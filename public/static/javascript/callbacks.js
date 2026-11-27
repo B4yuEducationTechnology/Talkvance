@@ -78,6 +78,28 @@ function applyTheme(theme) {
     }
 }
 
+
+// --- Mobile Floating Hamburger Drawer ---
+function toggleMobileNav() {
+    const drawer = document.getElementById('mobileNavDrawer');
+    const backdrop = document.getElementById('mobileNavBackdrop');
+    const btn = document.getElementById('mobileMenuBtn');
+    if (!drawer) return;
+    const willOpen = !drawer.classList.contains('open');
+    drawer.classList.toggle('open', willOpen);
+    if (backdrop) backdrop.classList.toggle('open', willOpen);
+    if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+}
+
+function closeMobileNav() {
+    const drawer = document.getElementById('mobileNavDrawer');
+    const backdrop = document.getElementById('mobileNavBackdrop');
+    const btn = document.getElementById('mobileMenuBtn');
+    if (drawer) drawer.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
 // --- IELTS & Private Course Modals ---
 function openIeltsModal() {
     const modal = document.getElementById('ieltsModal');
@@ -159,7 +181,10 @@ function speakWithSynthFallback(text, lang, onEndCallback = null) {
         'az': 'az-AZ',
         'id': 'id-ID',
         'es': 'es-ES',
-        'zh': 'zh-CN'
+        'zh': 'zh-CN',
+        'tr': 'tr-TR',
+        'it': 'it-IT',
+        'ru': 'ru-RU'
     };
     utter.lang = langTagMap[lang] || 'en-US';
 
@@ -232,7 +257,7 @@ async function initAudioDevices() {
             return;
         }
         mediaStream = await navigator.mediaDevices.getUserMedia({
-            audio: { channelCount: 1, sampleRate: 48000 }
+            audio: { channelCount: 1, sampleRate: 16000 }
         });
     } catch (err) {
         console.warn('Microphone permission required:', err);
@@ -289,6 +314,15 @@ function selectLanguage(lang, fetchNew = true) {
     } else if (lang === 'zh') {
         flag.innerText = '🇨🇳';
         text.innerText = 'Mandarin';
+    } else if (lang === 'tr') {
+        flag.innerText = '🇹🇷';
+        text.innerText = 'Turkish';
+    } else if (lang === 'it') {
+        flag.innerText = '🇮🇹';
+        text.innerText = 'Italian';
+    } else if (lang === 'ru') {
+        flag.innerText = '🇷🇺';
+        text.innerText = 'Russian';
     }
 
     // Update active highlight in menu items
@@ -339,6 +373,9 @@ async function getNextSample() {
         currentIpa = data.ipa_transcript || "";
         currentSampleAudioUrl = data.audio_url || null;
         hasEvaluatedCurrentPhrase = false;
+
+        // Warm up native reference audio in background so clicking Reference plays in 0ms
+        preloadReferenceAudio(currentText, currentLanguage, currentSampleAudioUrl);
 
         renderInteractivePhrase(currentText, currentIpa);
         document.getElementById('ipa_script').innerText = currentIpa ? `/ ${currentIpa} /` : "";
@@ -555,7 +592,11 @@ function setReferenceSpeed(speed) {
 // --- Audio Playback & Preloading Engine ---
 let referenceAudioPlayer = null;
 
-function preloadReferenceAudio() {}
+function preloadReferenceAudio(text, lang, staticUrl = null) {
+    const url = staticUrl || (text ? `/api/tts?text=${encodeURIComponent(text.trim())}&lang=${encodeURIComponent(lang || 'en')}` : null);
+    if (!url) return;
+    fetch(url).catch(() => {});
+}
 function preloadSentenceWords() {}
 
 function playAudio() {
@@ -585,32 +626,69 @@ function playAudio() {
     };
 
     const targetLang = currentLanguage;
-    if (currentSampleAudioUrl && !isEditingScript) {
-        referenceAudioPlayer = new Audio(currentSampleAudioUrl);
-        referenceAudioPlayer.preservesPitch = true;
-        referenceAudioPlayer.playbackRate = currentReferenceSpeed;
-        referenceAudioPlayer.onended = resetPlayBtn;
-        referenceAudioPlayer.onerror = () => speakWithSynthFallback(textToSpeak, targetLang, resetPlayBtn);
-        const playPromise = referenceAudioPlayer.play();
-        if (playPromise !== undefined) {
-            playPromise.then(() => {
-                if (referenceAudioPlayer) {
-                    referenceAudioPlayer.preservesPitch = true;
-                    referenceAudioPlayer.playbackRate = currentReferenceSpeed;
-                }
-            }).catch(() => speakWithSynthFallback(textToSpeak, targetLang, resetPlayBtn));
-        }
-        return;
-    }
+    const audioUrl = (currentSampleAudioUrl && !isEditingScript)
+        ? currentSampleAudioUrl
+        : `/api/tts?text=${encodeURIComponent(textToSpeak)}&lang=${encodeURIComponent(targetLang)}`;
 
-    speakWithSynthFallback(textToSpeak, targetLang, resetPlayBtn);
+    referenceAudioPlayer = new Audio(audioUrl);
+    referenceAudioPlayer.preservesPitch = true;
+    referenceAudioPlayer.playbackRate = currentReferenceSpeed;
+    referenceAudioPlayer.onended = resetPlayBtn;
+    referenceAudioPlayer.onerror = () => speakWithSynthFallback(textToSpeak, targetLang, resetPlayBtn);
+
+    const playPromise = referenceAudioPlayer.play();
+    if (playPromise !== undefined) {
+        playPromise.then(() => {
+            if (referenceAudioPlayer) {
+                referenceAudioPlayer.preservesPitch = true;
+                referenceAudioPlayer.playbackRate = currentReferenceSpeed;
+            }
+        }).catch(() => speakWithSynthFallback(textToSpeak, targetLang, resetPlayBtn));
+    }
 }
+
+let activeSingleWordPlayer = null;
+const singleWordUrlCache = new Map();
 
 function playSingleWord(word) {
     if (!word) return;
-    const cleanWord = word.trim().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'«»]/g, '');
+    const cleanWord = word.trim().replace(/^[\s.,\/#!$%\^&\*;:{}=\-_`~()?"'«»—–…]+|[\s.,\/#!$%\^&\*;:{}=\-_`~()?"'«»—–…]+$/g, '');
     if (!cleanWord) return;
-    speakWithSynthFallback(cleanWord, currentLanguage);
+
+    if (activeSingleWordPlayer) {
+        try { activeSingleWordPlayer.pause(); } catch (e) {}
+        activeSingleWordPlayer = null;
+    }
+
+    const targetLang = currentLanguage;
+    const cacheKey = `${targetLang}:${cleanWord.toLowerCase()}`;
+    let audioUrl = singleWordUrlCache.get(cacheKey);
+    if (!audioUrl) {
+        // Synchronous lookup keeps .play() inside the exact mobile tap gesture (prevents iOS/Android autoplay blocks!)
+        audioUrl = (window.TalkVanceEngine && window.TalkVanceEngine.getWordAudioUrlSync)
+            ? window.TalkVanceEngine.getWordAudioUrlSync(cleanWord, targetLang)
+            : `/api/tts?text=${encodeURIComponent(cleanWord)}&lang=${encodeURIComponent(targetLang)}`;
+        if (audioUrl) singleWordUrlCache.set(cacheKey, audioUrl);
+    }
+
+    if (!audioUrl) {
+        speakWithSynthFallback(cleanWord, targetLang);
+        return;
+    }
+
+    const audio = new Audio(audioUrl);
+    activeSingleWordPlayer = audio;
+    audio.preservesPitch = true;
+    audio.playbackRate = currentReferenceSpeed;
+    audio.onerror = () => speakWithSynthFallback(cleanWord, targetLang);
+
+    const p = audio.play();
+    if (p !== undefined) {
+        p.then(() => {
+            audio.preservesPitch = true;
+            audio.playbackRate = currentReferenceSpeed;
+        }).catch(() => speakWithSynthFallback(cleanWord, targetLang));
+    }
 }
 
 function playRecording(startSec = null, endSec = null) {
@@ -643,7 +721,7 @@ async function startRecording() {
         if (!mediaStream) {
             try {
                 mediaStream = await navigator.mediaDevices.getUserMedia({
-                    audio: { channelCount: 1, sampleRate: 48000 }
+                    audio: { channelCount: 1, sampleRate: 16000 }
                 });
             } catch (err) {
                 // Fallback for mobile devices that don't support custom sampleRate
@@ -661,11 +739,11 @@ async function startRecording() {
         let recorderOptions = {};
         if (typeof MediaRecorder !== 'undefined') {
             if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
-                recorderOptions = { mimeType: 'audio/webm;codecs=opus' };
+                recorderOptions = { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 32000 };
             } else if (MediaRecorder.isTypeSupported('audio/mp4')) {
-                recorderOptions = { mimeType: 'audio/mp4' };
+                recorderOptions = { mimeType: 'audio/mp4', audioBitsPerSecond: 32000 };
             } else if (MediaRecorder.isTypeSupported('audio/webm')) {
-                recorderOptions = { mimeType: 'audio/webm' };
+                recorderOptions = { mimeType: 'audio/webm', audioBitsPerSecond: 32000 };
             }
         }
         mediaRecorder = recorderOptions.mimeType ? new MediaRecorder(mediaStream, recorderOptions) : new MediaRecorder(mediaStream);
@@ -1245,20 +1323,12 @@ async function startShadowingFlow() {
     // Stage 1: Play Native Speech Model
     updateShadowBanner('listening', 'Step 1: Listening to Native Model', 'Focus on native rhythm, syllable stress, and vowel pauses...', '🔊');
 
-    if (currentSampleAudioUrl && !isEditingScript) {
-        shadowNativeAudio = new Audio(currentSampleAudioUrl);
-        shadowNativeAudio.preservesPitch = true;
-        shadowNativeAudio.playbackRate = shadowSpeed;
-    } else {
-        shadowNativeAudio = null;
-        const tStart = Date.now();
-        speakWithSynthFallback(phrase, currentLanguage, () => {
-            shadowNativeDuration = Math.max(1.5, (Date.now() - tStart) / 1000);
-            document.getElementById('nativeDuration').innerText = `${shadowNativeDuration.toFixed(1)}s`;
-            startShadowCountdown();
-        });
-        return;
-    }
+    const shadowAudioUrl = (currentSampleAudioUrl && !isEditingScript)
+        ? currentSampleAudioUrl
+        : `/api/tts?text=${encodeURIComponent(phrase)}&lang=${encodeURIComponent(currentLanguage)}`;
+    shadowNativeAudio = new Audio(shadowAudioUrl);
+    shadowNativeAudio.preservesPitch = true;
+    shadowNativeAudio.playbackRate = shadowSpeed;
 
     let audioStartTime = 0;
 
@@ -1328,7 +1398,7 @@ async function startShadowRecording() {
     try {
         if (!mediaStream) {
             mediaStream = await navigator.mediaDevices.getUserMedia({
-                audio: { channelCount: 1, sampleRate: 48000 }
+                audio: { channelCount: 1, sampleRate: 16000 }
             });
         }
 

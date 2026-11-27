@@ -50,7 +50,7 @@
         <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3cb1f5">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="stylesheet" href="/static/css/style-new.css?v=6">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=7">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
@@ -76,7 +76,8 @@
                         <a href="/" class="brand-name-link" title="TalkVance Home">
                             <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
                         </a>
-                        <span class="brand-subline">Advance Your Voice &bull; By <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I</a></span>
+                        <span class="brand-slogan">Advance Your Voice</span>
+                        <span class="brand-author">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I.</a></span>
                     </div>
                 </div>
 
@@ -238,6 +239,15 @@
                                 <button class="dropdown-item" onclick="selectLanguage('zh', true)">
                                     <span>🇨🇳 Mandarin Chinese (中文)</span>
                                 </button>
+                                <button class="dropdown-item" onclick="selectLanguage('tr', true)">
+                                    <span>🇹🇷 Turkish (Türkçe)</span>
+                                </button>
+                                <button class="dropdown-item" onclick="selectLanguage('it', true)">
+                                    <span>🇮🇹 Italian (Italiano)</span>
+                                </button>
+                                <button class="dropdown-item" onclick="selectLanguage('ru', true)">
+                                    <span>🇷🇺 Russian (Русский)</span>
+                                </button>
                             </div>
                         </div>
 
@@ -327,6 +337,7 @@
                                     <option value="ja">🇯🇵 Japanese (日本語)</option>
                                     <option value="zh-CN">🇨🇳 Chinese (中文)</option>
                                     <option value="tr">🇹🇷 Turkish (Türkçe)</option>
+                                    <option value="it">🇮🇹 Italian (Italiano)</option>
                                     <option value="vi">🇻🇳 Vietnamese (Tiếng Việt)</option>
                                     <option value="th">🇹🇭 Thai (ไทย)</option>
                                     <option value="ms">🇲🇾 Malay (Bahasa Melayu)</option>
@@ -586,50 +597,44 @@
         </main>
 
         <!-- Footer -->
-        <footer class="app-footer">
-            <div class="footer-left">
-                <span>Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a> &bull; Advance Your Voice</span>
-            </div>
-            <div class="footer-right">
-                <button class="footer-link" onclick="openAboutModal()">Mission & Credits</button>
-                <span class="sep">&bull;</span>
-                <span class="footer-credit">Free &amp; Open-Source (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link">AGPL-3.0</a>) &bull; Based on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato's ai-pronunciation-trainer</strong></a> (RWTH Aachen).</span>
-            </div>
+        <footer class="app-footer stacked-footer">
+            <div class="footer-line">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I.</strong></a></div>
+            <div class="footer-line footer-slogan">Advance Your Voice</div>
+            <div class="footer-line"><button type="button" class="footer-link" onclick="openAboutModal()">Mission and Credits</button></div>
+            <div class="footer-line">Free &amp; Open Source (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link">AGPL-3.0</a>)</div>
+            <div class="footer-line">Based on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato</strong></a> (RWTH Aachen)</div>
         </footer>
     </div>
 
-    <!-- Mobile Bottom Navigation Bar (Fixed for Mobile Screens) -->
-    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
-        <a href="/phonics" class="mobile-nav-tab" title="Phonemes Soundboard">
-            <span class="mobile-nav-icon">🔤</span>
-            <span class="mobile-nav-text">Phonemes</span>
+    <!-- Mobile Floating Bottom-Left Hamburger Menu (Clear of Netlify Badge) -->
+    <button type="button" id="mobileMenuBtn" class="mobile-hamburger-fab" onclick="toggleMobileNav()" aria-label="Open Navigation Menu" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+    </button>
+    <div id="mobileNavBackdrop" class="mobile-drawer-backdrop" onclick="closeMobileNav()"></div>
+    <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation Menu">
+        <div class="mobile-drawer-header">
+            <span class="mobile-drawer-title">🎙️ TalkVance Menu</span>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close Menu">&times;</button>
+        </div>
+        <a href="/" class="mobile-drawer-item active">
+            <span class="mobile-drawer-item-left"><span>🎙️</span><span>Practice Arena</span></span>
         </a>
-        <a href="/frameworks" class="mobile-nav-tab" title="Framework Coach">
-            <span class="mobile-nav-icon">🧭</span>
-            <span class="mobile-nav-text">Framework</span>
+        <a href="/phonics" class="mobile-drawer-item">
+            <span class="mobile-drawer-item-left"><span>🔤</span><span>Phonemes</span></span>
         </a>
-        <a href="/stories" class="mobile-nav-tab" title="Story Shadowing">
-            <span class="mobile-nav-icon">📚</span>
-            <span class="mobile-nav-text">Stories</span>
+        <a href="/frameworks" class="mobile-drawer-item">
+            <span class="mobile-drawer-item-left"><span>🧭</span><span>Frameworks</span></span>
         </a>
-
-        <!-- MIDDLE: Hero Floating Practice Arena Mic Button -->
-        <a href="/" class="mobile-nav-tab mobile-nav-arena active" title="Practice Arena">
-            <div class="mobile-mic-circle">
-                <span class="mobile-mic-icon">🎙️</span>
-            </div>
-            <span class="mobile-nav-text">Arena</span>
+        <a href="/stories" class="mobile-drawer-item">
+            <span class="mobile-drawer-item-left"><span>📚</span><span>Stories</span></span>
         </a>
-
-        <button type="button" class="mobile-nav-tab" onclick="openIeltsModal()" title="IELTS Speaking (Coming Soon)">
-            <span class="mobile-nav-icon">🎯</span>
-            <span class="mobile-nav-text">IELTS</span>
-            <span class="mobile-dot-soon"></span>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openIeltsModal();">
+            <span class="mobile-drawer-item-left"><span>🎯</span><span>IELTS</span></span>
+            <span class="nav-badge-soon">Soon</span>
         </button>
-
-        <button type="button" class="mobile-nav-tab" onclick="openPrivateCourseModal()" title="Private Course">
-            <span class="mobile-nav-icon">✉️</span>
-            <span class="mobile-nav-text">Classes</span>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();">
+            <span class="mobile-drawer-item-left"><span>✉️</span><span>Private Classes</span></span>
         </button>
     </nav>
 
@@ -835,8 +840,8 @@
     </div>
 
     <!-- JavaScript Controller -->
-    <script src="/static/javascript/talkvance-engine.js?v=1"></script>
-    <script src="/static/javascript/callbacks.js?v=5"></script>
+    <script src="/static/javascript/talkvance-engine.js?v=2"></script>
+    <script src="/static/javascript/callbacks.js?v=6"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {

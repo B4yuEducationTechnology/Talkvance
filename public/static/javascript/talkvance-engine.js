@@ -16,6 +16,8 @@
   let enIpaPromise = null;
   let azOfflinePack = null;
   let azOfflinePromise = null;
+  let azWordAudioMap = null;
+  let azWordAudioPromise = null;
 
   // =========================================================================
   // 1. Levenshtein Edit Distance & Exact Symmetric2 DTW Alignment
@@ -299,6 +301,48 @@
       .replace(/c/g, "k");
   }
 
+  function trWordToIpa(word) {
+    const map = {
+      a: "a", b: "b", c: "dʒ", ç: "tʃ", d: "d", e: "e", f: "f", g: "ɡ",
+      ğ: "ː", h: "h", ı: "ɯ", i: "i", j: "ʒ", k: "k", l: "l", m: "m",
+      n: "n", o: "o", ö: "ø", p: "p", r: "ɾ", s: "s", ş: "ʃ", t: "t",
+      u: "u", ü: "y", v: "v", y: "j", z: "z",
+    };
+    const low = word.replace(/\u0130/g, "i").toLowerCase().replace(/\u0307/g, "");
+    let out = "";
+    for (const ch of low) out += map[ch] || ch;
+    return out;
+  }
+
+  function itWordToIpa(word) {
+    let s = word.toLowerCase();
+    s = s
+      .replace(/gli(?=[aeiouàèéìòù])/g, "ʎ")
+      .replace(/gn/g, "ɲ")
+      .replace(/sc(?=[eièéì])/g, "ʃ")
+      .replace(/ch/g, "k")
+      .replace(/gh/g, "ɡ")
+      .replace(/c(?=[eièéì])/g, "tʃ")
+      .replace(/g(?=[eièéì])/g, "dʒ")
+      .replace(/qu/g, "kw")
+      .replace(/z/g, "ts")
+      .replace(/h/g, "");
+    return s;
+  }
+
+  function ruWordToIpa(word) {
+    const map = {
+      а: "a", б: "b", в: "v", г: "ɡ", д: "d", е: "je", ё: "jo", ж: "ʐ",
+      з: "z", и: "i", й: "j", к: "k", л: "l", м: "m", н: "n", о: "o",
+      п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "x", ц: "ts",
+      ч: "tɕ", ш: "ʂ", щ: "ɕː", ъ: "", ы: "ɨ", ь: "ʲ", э: "e", ю: "ju", я: "ja",
+    };
+    const low = word.toLowerCase();
+    let out = "";
+    for (const ch of low) out += map[ch] !== undefined ? map[ch] : ch;
+    return out;
+  }
+
   function convertWordToIpa(word, lang, zhMap = null) {
     if (!word || word === "-") return "-";
     const clean = word.replace(EDGE_PUNCT_RE, "");
@@ -308,6 +352,9 @@
     if (lang === "id") return idWordToIpa(clean);
     if (lang === "es") return esWordToIpa(clean);
     if (lang === "de") return deWordToIpa(clean);
+    if (lang === "tr") return trWordToIpa(clean);
+    if (lang === "it") return itWordToIpa(clean);
+    if (lang === "ru") return ruWordToIpa(clean);
     if (lang === "zh") {
       if (zhMap && zhMap[clean]) return zhMap[clean];
       return [...clean].map((c) => (zhMap && zhMap[c]) || c).join(" ");
@@ -470,12 +517,53 @@
   // =========================================================================
   // 4. Groq Whisper Proxy Call + Full Client-Side Phonetic Scoring
   // =========================================================================
-  async function transcribeAudio(audioBlob, language) {
+  async function ensureAzWordAudioMap() {
+    if (azWordAudioMap) return azWordAudioMap;
+    if (!azWordAudioPromise) {
+      azWordAudioPromise = fetch("/data/az_word_audio.json")
+        .then((r) => (r.ok ? r.json() : {}))
+        .then((d) => {
+          azWordAudioMap = d || {};
+          return azWordAudioMap;
+        })
+        .catch(() => {
+          azWordAudioMap = {};
+          return azWordAudioMap;
+        });
+    }
+    return azWordAudioPromise;
+  }
+
+  function getWordAudioUrlSync(word, language) {
+    const clean = String(word || "").trim().replace(EDGE_PUNCT_RE, "");
+    if (!clean) return null;
+    const lang = (language || "en").toLowerCase();
+    if (lang === "az" && azWordAudioMap) {
+      const key = cleanAzToken(clean);
+      if (azWordAudioMap[key]) return azWordAudioMap[key];
+    }
+    return `/api/tts?text=${encodeURIComponent(clean)}&lang=${encodeURIComponent(lang)}`;
+  }
+
+  async function getWordAudioUrl(word, language) {
+    const clean = String(word || "").trim().replace(EDGE_PUNCT_RE, "");
+    if (!clean) return null;
+    const lang = (language || "en").toLowerCase();
+    if (lang === "az") {
+      const map = await ensureAzWordAudioMap();
+      const key = cleanAzToken(clean);
+      if (map[key]) return map[key];
+    }
+    return `/api/tts?text=${encodeURIComponent(clean)}&lang=${encodeURIComponent(lang)}`;
+  }
+
+  async function transcribeAudio(audioBlob, language, mode = "words") {
     const form = new FormData();
     const mime = audioBlob.type || "audio/webm";
     const ext = mime.includes("mp4") ? "mp4" : mime.includes("wav") ? "wav" : mime.includes("ogg") ? "ogg" : "webm";
     form.append("audio", audioBlob, `recording.${ext}`);
     form.append("language", language || "en");
+    form.append("mode", mode || "words");
 
     const res = await fetch("/api/transcribe", { method: "POST", body: form });
     const data = await res.json().catch(() => ({}));
@@ -829,9 +917,16 @@
     };
   }
 
+  // Pre-warm lightweight dictionaries immediately so first tap/evaluation is synchronous & instant
+  ensureEnIpaLexicon();
+  ensureAzWordAudioMap();
+
   global.TalkVanceEngine = {
     getNextSample,
     getOfflineTranslation,
+    getWordAudioUrl,
+    getWordAudioUrlSync,
+    ensureAzWordAudioMap,
     transcribeAudio,
     evaluatePronunciation,
     analyzeCommunication,

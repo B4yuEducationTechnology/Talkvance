@@ -1,10 +1,10 @@
 /**
- * TalkVance Netlify Function: Groq Whisper Speech-to-Text Proxy
- * Accepts browser multipart/form-data audio (webm/mp4/ogg/wav) directly — zero FFmpeg required.
- * Set GROQ_API_KEY in Netlify Site Configuration > Environment Variables (Functions scope).
+ * TalkVance Netlify Function: High-Speed Groq Whisper Speech-to-Text Proxy
+ * Supports all 9 languages (en, de, az, id, es, zh, tr, it, ru).
+ * Uses temperature=0 greedy decoding and optional mode="fast" (omits word timestamps for Frameworks).
  */
 
-const ALLOWED_LANGS = new Set(["en", "de", "az", "id", "es", "zh"]);
+const ALLOWED_LANGS = new Set(["en", "de", "az", "id", "es", "zh", "tr", "it", "ru"]);
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -43,11 +43,13 @@ export default async (req) => {
     let audioBlob = null;
     let fileName = "recording.webm";
     let language = "en";
+    let mode = "words"; // "words" (Practice Arena) | "fast" (Frameworks — no word timestamp overhead)
 
     if (contentType.includes("multipart/form-data")) {
       const form = await req.formData();
       const file = form.get("audio");
       language = String(form.get("language") || "en").toLowerCase().trim();
+      mode = String(form.get("mode") || "words").toLowerCase().trim();
       if (!file || typeof file.arrayBuffer !== "function") {
         return jsonResponse({ error: "No audio file uploaded." }, 400);
       }
@@ -56,6 +58,7 @@ export default async (req) => {
     } else {
       const body = await req.json();
       language = String(body.language || "en").toLowerCase().trim();
+      mode = String(body.mode || "words").toLowerCase().trim();
       let b64 = String(body.base64Audio || "");
       let mime = "audio/webm";
       if (b64.includes(",")) {
@@ -74,14 +77,21 @@ export default async (req) => {
     }
 
     if (audioBlob.size < 200) {
-      return jsonResponse({ text: "", words: [] }, 200);
+      return jsonResponse({ text: "", words: [], duration: 0 }, 200);
     }
 
     const upstreamForm = new FormData();
     upstreamForm.append("file", audioBlob, fileName);
     upstreamForm.append("model", "whisper-large-v3-turbo");
-    upstreamForm.append("response_format", "verbose_json");
-    upstreamForm.append("timestamp_granularities[]", "word");
+    upstreamForm.append("temperature", "0");
+
+    if (mode === "fast") {
+      upstreamForm.append("response_format", "json");
+    } else {
+      upstreamForm.append("response_format", "verbose_json");
+      upstreamForm.append("timestamp_granularities[]", "word");
+    }
+
     if (ALLOWED_LANGS.has(language)) {
       upstreamForm.append("language", language);
     }

@@ -24,7 +24,7 @@
         <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3cb1f5">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="stylesheet" href="/static/css/style-new.css?v=6">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=7">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
@@ -650,7 +650,8 @@
                         <a href="/" class="brand-name-link" title="TalkVance Home">
                             <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
                         </a>
-                        <span class="brand-subline">Advance Your Voice &bull; By <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I</a></span>
+                        <span class="brand-slogan">Advance Your Voice</span>
+                        <span class="brand-author">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I.</a></span>
                     </div>
                 </div>
 
@@ -698,6 +699,14 @@
                             <span class="switch-thumb"></span>
                         </div>
                         <span class="theme-label" id="themeToggleLabel">Light</span>
+                    </button>
+
+                    <button class="control-btn icon-only-btn" title="About TalkVance & Research" onclick="openAboutModal()" aria-label="About TalkVance">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -886,52 +895,128 @@
         </section>
 
         <!-- Footer -->
-        <footer class="app-footer">
-            <div class="footer-left">
-                <span>Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a> &bull; Advance Your Voice</span>
-            </div>
-            <div class="footer-right">
-                <a href="/" class="footer-link">Back to Practice Arena</a>
-                <span class="sep">&bull;</span>
-                <span class="footer-credit">Free &amp; Open-Source (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link">AGPL-3.0</a>) &bull; Based on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato's ai-pronunciation-trainer</strong></a> (RWTH Aachen).</span>
-            </div>
+        <footer class="app-footer stacked-footer">
+            <div class="footer-line">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I.</strong></a></div>
+            <div class="footer-line footer-slogan">Advance Your Voice</div>
+            <div class="footer-line"><button type="button" class="footer-link" onclick="openAboutModal()">Mission and Credits</button></div>
+            <div class="footer-line">Free &amp; Open Source (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link">AGPL-3.0</a>)</div>
+            <div class="footer-line">Based on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato</strong></a> (RWTH Aachen)</div>
         </footer>
     </div>
 
-    <!-- Mobile Bottom Navigation Bar (Fixed for Mobile Screens) -->
-    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
-        <a href="/phonics" class="mobile-nav-tab" title="Phonemes Soundboard">
-            <span class="mobile-nav-icon">🔤</span>
-            <span class="mobile-nav-text">Phonemes</span>
+    <!-- Mobile Floating Bottom-Left Hamburger Menu (Clear of Netlify Badge) -->
+    <button type="button" id="mobileMenuBtn" class="mobile-hamburger-fab" onclick="toggleMobileNav()" aria-label="Open Navigation Menu" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+    </button>
+    <div id="mobileNavBackdrop" class="mobile-drawer-backdrop" onclick="closeMobileNav()"></div>
+    <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation Menu">
+        <div class="mobile-drawer-header">
+            <span class="mobile-drawer-title">🎙️ TalkVance Menu</span>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close Menu">&times;</button>
+        </div>
+        <a href="/" class="mobile-drawer-item">
+            <span class="mobile-drawer-item-left"><span>🎙️</span><span>Practice Arena</span></span>
         </a>
-        <a href="/frameworks" class="mobile-nav-tab active" title="Framework Coach">
-            <span class="mobile-nav-icon">🧭</span>
-            <span class="mobile-nav-text">Framework</span>
+        <a href="/phonics" class="mobile-drawer-item">
+            <span class="mobile-drawer-item-left"><span>🔤</span><span>Phonemes</span></span>
         </a>
-        <a href="/stories" class="mobile-nav-tab" title="Story Shadowing">
-            <span class="mobile-nav-icon">📚</span>
-            <span class="mobile-nav-text">Stories</span>
+        <a href="/frameworks" class="mobile-drawer-item active">
+            <span class="mobile-drawer-item-left"><span>🧭</span><span>Frameworks</span></span>
         </a>
-
-        <!-- MIDDLE: Hero Floating Practice Arena Mic Button -->
-        <a href="/" class="mobile-nav-tab mobile-nav-arena" title="Practice Arena">
-            <div class="mobile-mic-circle">
-                <span class="mobile-mic-icon">🎙️</span>
-            </div>
-            <span class="mobile-nav-text">Arena</span>
+        <a href="/stories" class="mobile-drawer-item">
+            <span class="mobile-drawer-item-left"><span>📚</span><span>Stories</span></span>
         </a>
-
-        <button type="button" class="mobile-nav-tab" onclick="openIeltsModal()" title="IELTS Speaking (Coming Soon)">
-            <span class="mobile-nav-icon">🎯</span>
-            <span class="mobile-nav-text">IELTS</span>
-            <span class="mobile-dot-soon"></span>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openIeltsModal();">
+            <span class="mobile-drawer-item-left"><span>🎯</span><span>IELTS</span></span>
+            <span class="nav-badge-soon">Soon</span>
         </button>
-
-        <button type="button" class="mobile-nav-tab" onclick="openPrivateCourseModal()" title="Private Course">
-            <span class="mobile-nav-icon">✉️</span>
-            <span class="mobile-nav-text">Classes</span>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();">
+            <span class="mobile-drawer-item-left"><span>✉️</span><span>Private Classes</span></span>
         </button>
     </nav>
+
+    <!-- About & Scholar Mission Modal -->
+    <div id="aboutModal" class="modal-backdrop hidden" onclick="closeAboutModal(event)">
+        <div class="modal-dialog" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-icon">🎙️</div>
+                    <div>
+                        <h3 class="modal-title">About TalkVance</h3>
+                        <p class="modal-subtitle">AI-Powered Speech Assessment for ESL Learners, IELTS students, and language enthusiasts.</p>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeAboutModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-creator-card">
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="modal-logo-wrap" title="TalkVance Official (Linktree)">
+                        <img src="/static/images/talkvance_logo_v2.png" alt="TalkVance Official Logo" class="modal-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png" alt="TalkVance Official Logo" class="modal-logo-img logo-dark">
+                    </a>
+                    <div class="modal-creator-info">
+                        <h4 class="creator-title">TalkVance &bull; Advance Your Voice</h4>
+                        <div class="creator-attribution">
+                            Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a> (Bayuaji Alghanny Istanto)
+                        </div>
+                        <div class="creator-role">
+                            Computer Science and IT Scholar &bull; Language Enthusiast &bull; English Educator: IELTS and TOEFL Tutor
+                        </div>
+                        <div class="reference-note">
+                            Free &amp; impact-oriented open-source project (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>AGPL-3.0</strong></a>), built directly on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato's ai-pronunciation-trainer</strong></a> (RWTH Aachen University).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scholar-badge">
+                    <span>🎓 Project Background &amp; Motivation</span>
+                </div>
+                <p>
+                    As an English teacher and a language learner who studies Computer Science, IT, and Educational Technology, I created <strong>TalkVance</strong> to solve a fundamental challenge in language acquisition: <em>objective, scalable, and non-judgmental pronunciation diagnostics</em>.
+                </p>
+                <p>
+                    Human instructors rarely have the time to dissect individual phonemes across hours of repetitive practice. TalkVance bridges this gap by giving students instant phonetic feedback on every syllable, and providing everyone equal opportunities to achieve fluency by talking into the mic.
+                </p>
+                <p>
+                    I am highly passionate about Natural Language Processing (NLP) and Deep Learning research and projects for education technology, I look forward to any opportunities in this field. Please do contact me at <a href="mailto:talkvance@gmail.com" class="creator-link">talkvance@gmail.com</a>
+                </p>
+
+                <div class="thiago-thanks-box">
+                    <strong>Special thank you to Thiago Lobato:</strong><br>
+                    Thank you immensely for sharing your project in this field as it has become an important asset to this cause. I am keen in refactoring the code and optimising it for better accuracy and efficiency.
+                </div>
+
+                <h4 class="modal-section-title">How the AI Engine Works</h4>
+                <div class="feature-steps">
+                    <div class="step-card">
+                        <span class="step-num">1</span>
+                        <div class="step-content">
+                            <strong>Automatic Speech Recognition</strong>
+                            <p>Captures user audio and uses OpenAI Whisper to transcribe spoken words with precise millisecond timestamps.</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">2</span>
+                        <div class="step-content">
+                            <strong>Grapheme-to-Phoneme (G2P) Mapping</strong>
+                            <p>Translates target text and spoken outputs into standardized International Phonetic Alphabet (IPA) tokens.</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">3</span>
+                        <div class="step-content">
+                            <strong>Phonemic Alignment &amp; Scoring</strong>
+                            <p>Applies Dynamic Time Warping (DTW) and Levenshtein distance metrics to isolate mispronounced vowels and consonants.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn next-btn" onclick="closeAboutModal()">Back to Practice</button>
+            </div>
+        </div>
+    </div>
 
     <!-- IELTS Speaking Modal -->
     <div id="ieltsModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'ieltsModal')">
@@ -1035,7 +1120,7 @@
         </div>
     </div>
 
-    <script src="/static/javascript/talkvance-engine.js?v=1"></script>
+    <script src="/static/javascript/talkvance-engine.js?v=2"></script>
     <!-- Frameworks Database (150 Prompts from TalkVance Study Guide) & Engine -->
     <script>
         const FRAMEWORKS_DATA = {
@@ -1496,7 +1581,7 @@
             fwRecordedAudio = new Audio(URL.createObjectURL(fwAudioBlob));
 
             try {
-                const asr = await window.TalkVanceEngine.transcribeAudio(fwAudioBlob, 'en');
+                const asr = await window.TalkVanceEngine.transcribeAudio(fwAudioBlob, 'en', 'fast');
                 const data = await window.TalkVanceEngine.analyzeCommunication(
                     fwAudioBlob,
                     asr.text || '',
@@ -1672,6 +1757,40 @@
         }
 
         updateThemeUI(localStorage.getItem('talkvance_theme') || 'light');
+
+
+        // --- Mobile Hamburger Drawer & About Modal ---
+        function toggleMobileNav() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            const backdrop = document.getElementById('mobileNavBackdrop');
+            const btn = document.getElementById('mobileMenuBtn');
+            if (!drawer) return;
+            const willOpen = !drawer.classList.contains('open');
+            drawer.classList.toggle('open', willOpen);
+            if (backdrop) backdrop.classList.toggle('open', willOpen);
+            if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        }
+
+        function closeMobileNav() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            const backdrop = document.getElementById('mobileNavBackdrop');
+            const btn = document.getElementById('mobileMenuBtn');
+            if (drawer) drawer.classList.remove('open');
+            if (backdrop) backdrop.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function openAboutModal() {
+            const modal = document.getElementById('aboutModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeAboutModal(e) {
+            if (!e || e.target.id === 'aboutModal' || e.target.classList.contains('modal-close-btn') || e.target.classList.contains('next-btn')) {
+                const modal = document.getElementById('aboutModal');
+                if (modal) modal.classList.add('hidden');
+            }
+        }
 
         // --- IELTS & Private Course Modals ---
         function openIeltsModal() {
