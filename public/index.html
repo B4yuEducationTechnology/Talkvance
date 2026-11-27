@@ -15,11 +15,11 @@
     <meta property="og:title" content="TalkVance — Advance Your Voice | Free AI Pronunciation Coach">
     <meta property="og:description" content="Instant AI phonemic diagnostics, interactive shadowing, 150 speaking framework prompts, and narrated stories in English & Azerbaijani.">
     <meta property="og:url" content="https://talkvance.netlify.app/">
-    <meta property="og:image" content="https://talkvance.netlify.app/static/images/talkvance_logo_v2.png">
+    <meta property="og:image" content="https://talkvance.netlify.app/static/images/talkvance_logo_v2.png?v=3">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="TalkVance — Advance Your Voice | Free AI Pronunciation Coach">
     <meta name="twitter:description" content="Free AI pronunciation diagnostics, IPA soundboard, speaking frameworks, and interactive stories.">
-    <meta name="twitter:image" content="https://talkvance.netlify.app/static/images/talkvance_logo_v2.png">
+    <meta name="twitter:image" content="https://talkvance.netlify.app/static/images/talkvance_logo_v2.png?v=3">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,7 +39,7 @@
       }
     }
     </script>
-    <link rel="icon" type="image/png" href="/static/images/talkvance_logo_v2.png">
+    <link rel="icon" type="image/png" href="/static/images/talkvance_logo_v2.png?v=3">
     
     <!-- Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +50,7 @@
         <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3cb1f5">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="stylesheet" href="/static/css/style-new.css?v=7">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=8">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
@@ -59,6 +59,81 @@
     </script>
 </head>
 <body>
+    <!-- First-Visit 2-Slide Welcome Guide Overlay -->
+    <div id="welcomeOverlay" class="welcome-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeSlide1Heading">
+        <div class="welcome-card" onclick="event.stopPropagation()">
+            <!-- Slide 1: Animation + Logo + Greeting -->
+            <div id="welcomeSlide1" class="welcome-slide">
+                <div class="welcome-video-frame">
+                    <video id="welcomeVideo" class="welcome-video" autoplay muted loop playsinline preload="auto">
+                        <source src="/static/videos/talkvance_welcome.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="welcome-brand-row">
+                    <div class="welcome-logo-box">
+                        <img src="/static/images/talkvance_logo_v2.png?v=3" alt="TalkVance Logo" class="welcome-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance Logo" class="welcome-logo-img logo-dark">
+                    </div>
+                    <h2 id="welcomeSlide1Heading" class="welcome-heading">Welcome to TalkVance, glad to have you here</h2>
+                    <p class="welcome-sub">Advance Your Voice &bull; Free AI Pronunciation &amp; Speaking Coach</p>
+                </div>
+                <div class="welcome-footer-row">
+                    <div class="welcome-dots" aria-hidden="true">
+                        <span class="welcome-dot active"></span>
+                        <span class="welcome-dot"></span>
+                    </div>
+                    <button type="button" id="btnWelcomeContinue" class="welcome-cta-btn" onclick="welcomeNextSlide()">
+                        <span>Continue</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slide 2: How to Use TalkVance + Features -->
+            <div id="welcomeSlide2" class="welcome-slide slide-hidden">
+                <div class="welcome-brand-row">
+                    <div class="welcome-logo-box" style="width:48px; height:48px;">
+                        <img src="/static/images/talkvance_logo_v2.png?v=3" alt="TalkVance Logo" class="welcome-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance Logo" class="welcome-logo-img logo-dark">
+                    </div>
+                    <h2 class="welcome-heading">How to use TalkVance</h2>
+                </div>
+
+                <div class="welcome-guide-grid">
+                    <div class="welcome-guide-box">
+                        <h3 class="welcome-guide-title">🎯 How to use TalkVance:</h3>
+                        <ol class="welcome-list">
+                            <li>Choose the language you're learning</li>
+                            <li>Listen to the reference</li>
+                            <li>Shadow their pronunciation</li>
+                            <li>Examine your pronunciation</li>
+                            <li>Advance your voice!</li>
+                        </ol>
+                    </div>
+                    <div class="welcome-guide-box">
+                        <h3 class="welcome-guide-title">✨ Features:</h3>
+                        <ol class="welcome-list">
+                            <li>Framework guide on public speaking and interviews</li>
+                            <li>Phonemes for accurate assessment</li>
+                            <li>Short stories to practice your English</li>
+                            <li>IELTS (coming soon!)</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="welcome-footer-row">
+                    <div class="welcome-dots" aria-hidden="true">
+                        <span class="welcome-dot"></span>
+                        <span class="welcome-dot active"></span>
+                    </div>
+                    <button type="button" id="btnWelcomeStart" class="welcome-cta-btn" onclick="finishWelcomeOverlay()">
+                        <span>Start now!</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Background Glow Effects -->
     <div class="bg-glow bg-glow-1"></div>
     <div class="bg-glow bg-glow-2"></div>
@@ -69,8 +144,8 @@
             <div class="navbar-wrapper">
                 <div class="brand-section">
                     <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="logo-badge" title="TalkVance Official (Linktree)">
-                        <img src="/static/images/talkvance_logo_v2.png" alt="TalkVance Logo" class="app-logo-img logo-light">
-                        <img src="/static/images/talkvance_logo_v2_dark.png" alt="TalkVance Logo" class="app-logo-img logo-dark">
+                        <img src="/static/images/talkvance_logo_v2.png?v=3" alt="TalkVance Logo" class="app-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance Logo" class="app-logo-img logo-dark">
                     </a>
                     <div class="brand-info">
                         <a href="/" class="brand-name-link" title="TalkVance Home">
@@ -654,8 +729,8 @@
             <div class="modal-body">
                 <div class="modal-creator-card">
                     <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="modal-logo-wrap" title="TalkVance Official (Linktree)">
-                        <img src="/static/images/talkvance_logo_v2.png" alt="TalkVance Official Logo" class="modal-logo-img logo-light">
-                        <img src="/static/images/talkvance_logo_v2_dark.png" alt="TalkVance Official Logo" class="modal-logo-img logo-dark">
+                        <img src="/static/images/talkvance_logo_v2.png?v=3" alt="TalkVance Official Logo" class="modal-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance Official Logo" class="modal-logo-img logo-dark">
                     </a>
                     <div class="modal-creator-info">
                         <h4 class="creator-title">TalkVance &bull; Advance Your Voice</h4>
@@ -715,6 +790,7 @@
                 </div>
             </div>
             <div class="modal-footer">
+                <button type="button" class="control-btn" onclick="closeAboutModal(); openWelcomeOverlay();">👋 Replay Welcome Guide</button>
                 <button class="action-btn next-btn" onclick="closeAboutModal()">Back to Practice</button>
             </div>
         </div>
@@ -841,7 +917,7 @@
 
     <!-- JavaScript Controller -->
     <script src="/static/javascript/talkvance-engine.js?v=2"></script>
-    <script src="/static/javascript/callbacks.js?v=6"></script>
+    <script src="/static/javascript/callbacks.js?v=7"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {

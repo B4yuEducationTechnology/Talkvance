@@ -1600,3 +1600,75 @@ async function evaluateShadowWithWhisper() {
     document.getElementById('recordStatusLabel').innerText = 'Analyzing shadowing phonemes with Whisper AI...';
     await handleRecordingFinished(shadowLearnerBlob);
 }
+
+
+// --- First-Visit 2-Slide Welcome Onboarding Overlay ---
+function initWelcomeOverlay() {
+    const overlay = document.getElementById('welcomeOverlay');
+    if (!overlay) return;
+    if (localStorage.getItem('talkvance_welcome_seen') !== '1') {
+        openWelcomeOverlay();
+    }
+}
+
+function openWelcomeOverlay() {
+    const overlay = document.getElementById('welcomeOverlay');
+    const slide1 = document.getElementById('welcomeSlide1');
+    const slide2 = document.getElementById('welcomeSlide2');
+    const video = document.getElementById('welcomeVideo');
+    if (!overlay || !slide1 || !slide2) return;
+
+    slide1.classList.remove('slide-hidden', 'slide-fade-out', 'slide-fade-in');
+    slide2.classList.add('slide-hidden');
+    slide2.classList.remove('slide-fade-out', 'slide-fade-in');
+    overlay.classList.remove('hidden', 'fade-out');
+
+    if (video) {
+        try {
+            video.currentTime = 0;
+            const p = video.play();
+            if (p !== undefined) p.catch(() => {});
+        } catch (e) {}
+    }
+}
+
+function welcomeNextSlide() {
+    const slide1 = document.getElementById('welcomeSlide1');
+    const slide2 = document.getElementById('welcomeSlide2');
+    const video = document.getElementById('welcomeVideo');
+    if (!slide1 || !slide2) return;
+
+    slide1.classList.add('slide-fade-out');
+    setTimeout(() => {
+        if (video) {
+            try { video.pause(); } catch (e) {}
+        }
+        slide1.classList.add('slide-hidden');
+        slide1.classList.remove('slide-fade-out');
+
+        slide2.classList.remove('slide-hidden');
+        slide2.classList.add('slide-fade-in');
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                slide2.classList.remove('slide-fade-in');
+            });
+        });
+    }, 280);
+}
+
+function finishWelcomeOverlay() {
+    const overlay = document.getElementById('welcomeOverlay');
+    const video = document.getElementById('welcomeVideo');
+    try { localStorage.setItem('talkvance_welcome_seen', '1'); } catch (e) {}
+    if (video) {
+        try { video.pause(); } catch (e) {}
+    }
+    if (!overlay) return;
+    overlay.classList.add('fade-out');
+    setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('fade-out');
+    }, 360);
+}
+
+document.addEventListener('DOMContentLoaded', initWelcomeOverlay);

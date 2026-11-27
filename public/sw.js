@@ -1,15 +1,15 @@
-const CACHE_NAME = "talkvance-v2";
+const CACHE_NAME = "talkvance-v3";
 const SHELL_ASSETS = [
   "/",
   "/phonics.html",
   "/stories.html",
   "/frameworks.html",
   "/manifest.json",
-  "/static/css/style-new.css?v=7",
+  "/static/css/style-new.css?v=8",
   "/static/javascript/talkvance-engine.js?v=2",
-  "/static/javascript/callbacks.js?v=6",
-  "/static/images/talkvance_logo_v2.png",
-  "/static/images/talkvance_logo_v2_dark.png",
+  "/static/javascript/callbacks.js?v=7",
+  "/static/images/talkvance_logo_v2.png?v=3",
+  "/static/images/talkvance_logo_v2_dark.png?v=3",
   "/static/images/whatsapp_circle.png",
   "/data/offline_az.json",
   "/data/stories_az.json",
