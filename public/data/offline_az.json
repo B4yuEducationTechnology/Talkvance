@@ -1,0 +1,561 @@
+{
+  "language": "az",
+  "language_name": "Azerbaijani",
+  "target_language": "en",
+  "sentences": {
+    "Salam, necəsiniz?": {
+      "en": "Hello, how are you?",
+      "words": [
+        {"word": "Salam", "meaning": "Hello / Peace", "note": "greeting"},
+        {"word": "necəsiniz", "meaning": "how are you?", "note": "necə (how) + -siniz (you, polite)"}
+      ]
+    },
+    "Sabahınız xeyir olsun.": {
+      "en": "Good morning (may your morning be blessed).",
+      "words": [
+        {"word": "Sabahınız", "meaning": "your morning", "note": "sabah (morning) + -ınız (your)"},
+        {"word": "xeyir", "meaning": "good / blessing", "note": "noun"},
+        {"word": "olsun", "meaning": "may it be", "note": "olmaq (to be) optative"}
+      ]
+    },
+    "Axşamınız xeyir.": {
+      "en": "Good evening.",
+      "words": [
+        {"word": "Axşamınız", "meaning": "your evening", "note": "axşam (evening) + -ınız (your)"},
+        {"word": "xeyir", "meaning": "good / blessing", "note": "greeting phrase"}
+      ]
+    },
+    "Gününüz aydın olsun.": {
+      "en": "Good day (may your day be bright).",
+      "words": [
+        {"word": "Gününüz", "meaning": "your day", "note": "gün (day) + -ünüz (your)"},
+        {"word": "aydın", "meaning": "bright / clear", "note": "adjective"},
+        {"word": "olsun", "meaning": "may it be", "note": "olmaq (to be) optative"}
+      ]
+    },
+    "Çox sağ olun, təşəkkür edirəm.": {
+      "en": "Thank you very much, I appreciate it.",
+      "words": [
+        {"word": "Çox", "meaning": "very / much", "note": "adverb"},
+        {"word": "sağ", "meaning": "healthy / well", "note": "with 'olun' = thank you"},
+        {"word": "olun", "meaning": "be (polite)", "note": "sağ olun = thank you"},
+        {"word": "təşəkkür", "meaning": "thanks / gratitude", "note": "noun"},
+        {"word": "edirəm", "meaning": "I do / offer", "note": "etmək (to do) + -irəm (I)"}
+      ]
+    },
+    "Dəyməz, xoşdur.": {
+      "en": "You're welcome, it's a pleasure.",
+      "words": [
+        {"word": "Dəyməz", "meaning": "you're welcome / don't mention it", "note": "lit. it's not worth mentioning"},
+        {"word": "xoşdur", "meaning": "it is pleasant / my pleasure", "note": "xoş (pleasant) + -dur (is)"}
+      ]
+    },
+    "Zəhmət olmasa mənə kömək edin.": {
+      "en": "Please help me.",
+      "words": [
+        {"word": "Zəhmət", "meaning": "trouble / effort", "note": "with 'olmasa' = please"},
+        {"word": "olmasa", "meaning": "if it is not", "note": "zəhmət olmasa = please"},
+        {"word": "mənə", "meaning": "to me", "note": "mən (I) + dative"},
+        {"word": "kömək", "meaning": "help / assistance", "note": "noun"},
+        {"word": "edin", "meaning": "do / give (polite)", "note": "etmək imperative"}
+      ]
+    },
+    "Görüşənədək, salamat qalın.": {
+      "en": "See you later, stay safe.",
+      "words": [
+        {"word": "Görüşənədək", "meaning": "until we meet again / see you", "note": "görüşmək (to meet) + -ənədək (until)"},
+        {"word": "salamat", "meaning": "safe / healthy", "note": "adjective"},
+        {"word": "qalın", "meaning": "stay / remain (polite)", "note": "qalmaq imperative"}
+      ]
+    },
+    "Mənim adım Bayuajidir.": {
+      "en": "My name is Bayuaji.",
+      "words": [
+        {"word": "Mənim", "meaning": "my", "note": "possessive pronoun"},
+        {"word": "adım", "meaning": "my name", "note": "ad (name) + -ım (my)"},
+        {"word": "Bayuajidir", "meaning": "is Bayuaji", "note": "Bayuaji + -dir (is)"}
+      ]
+    },
+    "Tanış olmağımıza çox şadam.": {
+      "en": "I am very glad to meet you.",
+      "words": [
+        {"word": "Tanış", "meaning": "acquainted", "note": "tanış olmaq = to meet"},
+        {"word": "olmağımıza", "meaning": "to our becoming", "note": "olmaq + -ımız (our) + -a (to)"},
+        {"word": "çox", "meaning": "very / much", "note": "adverb"},
+        {"word": "şadam", "meaning": "I am glad / happy", "note": "şad (glad) + -am (I am)"}
+      ]
+    },
+    "Azərbaycan dili çox zəngin və gözəl dildir.": {
+      "en": "The Azerbaijani language is a very rich and beautiful language.",
+      "words": [
+        {"word": "Azərbaycan", "meaning": "Azerbaijan / Azerbaijani", "note": "proper noun"},
+        {"word": "dili", "meaning": "its language", "note": "dil (language) + -i"},
+        {"word": "çox", "meaning": "very", "note": "adverb"},
+        {"word": "zəngin", "meaning": "rich", "note": "adjective"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "gözəl", "meaning": "beautiful", "note": "adjective"},
+        {"word": "dildir", "meaning": "is a language", "note": "dil + -dir (is)"}
+      ]
+    },
+    "Bakı Xəzər dənizinin sahilində yerləşir.": {
+      "en": "Baku is located on the shore of the Caspian Sea.",
+      "words": [
+        {"word": "Bakı", "meaning": "Baku", "note": "capital of Azerbaijan"},
+        {"word": "Xəzər", "meaning": "Caspian", "note": "proper noun"},
+        {"word": "dənizinin", "meaning": "of the sea", "note": "dəniz (sea) + -i + -nin (of)"},
+        {"word": "sahilində", "meaning": "on its shore / coast", "note": "sahil (shore) + -in + -də (on/at)"},
+        {"word": "yerləşir", "meaning": "is located / sits", "note": "yerləşmək (to be located)"}
+      ]
+    },
+    "Azərbaycan qədim tarixə və zəngin mədəniyyətə malikdir.": {
+      "en": "Azerbaijan has an ancient history and a rich culture.",
+      "words": [
+        {"word": "Azərbaycan", "meaning": "Azerbaijan", "note": "proper noun"},
+        {"word": "qədim", "meaning": "ancient / old", "note": "adjective"},
+        {"word": "tarixə", "meaning": "to/of history", "note": "tarix (history) + -ə (dative)"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "zəngin", "meaning": "rich", "note": "adjective"},
+        {"word": "mədəniyyətə", "meaning": "to/of culture", "note": "mədəniyyət (culture) + -ə"},
+        {"word": "malikdir", "meaning": "possesses / has", "note": "malik (possessing) + -dir (is)"}
+      ]
+    },
+    "Sumqayıt şəhəri Azərbaycanın böyük sənaye və təhsil mərkəzidir.": {
+      "en": "The city of Sumqayit is a major industrial and educational center of Azerbaijan.",
+      "words": [
+        {"word": "Sumqayıt", "meaning": "Sumqayit", "note": "city name"},
+        {"word": "şəhəri", "meaning": "city (of)", "note": "şəhər (city) + -i"},
+        {"word": "Azərbaycanın", "meaning": "of Azerbaijan", "note": "Azərbaycan + -ın (of)"},
+        {"word": "böyük", "meaning": "big / major", "note": "adjective"},
+        {"word": "sənaye", "meaning": "industry / industrial", "note": "noun"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "təhsil", "meaning": "education", "note": "noun"},
+        {"word": "mərkəzidir", "meaning": "is its center", "note": "mərkəz (center) + -i + -dir (is)"}
+      ]
+    },
+    "Sumqayıt Dövlət Universitetində təhsil almaq istəyirəm.": {
+      "en": "I want to study at Sumqayit State University.",
+      "words": [
+        {"word": "Sumqayıt", "meaning": "Sumqayit", "note": "city name"},
+        {"word": "Dövlət", "meaning": "State", "note": "noun"},
+        {"word": "Universitetində", "meaning": "at the University", "note": "universitet + -in + -də (at)"},
+        {"word": "təhsil", "meaning": "education", "note": "təhsil almaq = to study"},
+        {"word": "almaq", "meaning": "to receive / get", "note": "infinitive verb"},
+        {"word": "istəyirəm", "meaning": "I want", "note": "istəmək (to want) + -irəm (I)"}
+      ]
+    },
+    "Kompüter elmləri və informasiya texnologiyaları gələcəyin sahəsidir.": {
+      "en": "Computer science and information technology are the field of the future.",
+      "words": [
+        {"word": "Kompüter", "meaning": "Computer", "note": "noun"},
+        {"word": "elmləri", "meaning": "sciences", "note": "elm (science) + -lər (plural) + -i"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "informasiya", "meaning": "information", "note": "noun"},
+        {"word": "texnologiyaları", "meaning": "technologies", "note": "texnologiya + -lar (plural) + -ı"},
+        {"word": "gələcəyin", "meaning": "of the future", "note": "gələcək (future) + -in (of)"},
+        {"word": "sahəsidir", "meaning": "is the field (of)", "note": "sahə (field) + -si + -dir (is)"}
+      ]
+    },
+    "Təhsil almaq insanın həyatını tamamilə dəyişdirə bilər.": {
+      "en": "Getting an education can completely change a person's life.",
+      "words": [
+        {"word": "Təhsil", "meaning": "education", "note": "noun"},
+        {"word": "almaq", "meaning": "to get / receive", "note": "infinitive"},
+        {"word": "insanın", "meaning": "a person's / human's", "note": "insan (person) + -ın (of)"},
+        {"word": "həyatını", "meaning": "their life (object)", "note": "həyat (life) + -ın + -ı"},
+        {"word": "tamamilə", "meaning": "completely / entirely", "note": "adverb"},
+        {"word": "dəyişdirə", "meaning": "change", "note": "dəyişdirmək (to change)"},
+        {"word": "bilər", "meaning": "can / may", "note": "bilmək (can / be able)"}
+      ]
+    },
+    "Süni intellekt təhsil sahəsində böyük imkanlar yaradır.": {
+      "en": "Artificial intelligence creates great opportunities in the field of education.",
+      "words": [
+        {"word": "Süni", "meaning": "artificial", "note": "adjective"},
+        {"word": "intellekt", "meaning": "intelligence", "note": "süni intellekt = AI"},
+        {"word": "təhsil", "meaning": "education", "note": "noun"},
+        {"word": "sahəsində", "meaning": "in the field of", "note": "sahə (field) + -sin + -də (in)"},
+        {"word": "böyük", "meaning": "great / big", "note": "adjective"},
+        {"word": "imkanlar", "meaning": "opportunities", "note": "imkan (opportunity) + -lar (plural)"},
+        {"word": "yaradır", "meaning": "creates", "note": "yaratmaq (to create)"}
+      ]
+    },
+    "Yeni biliklər əldə etmək üçün hər gün çalışıram.": {
+      "en": "I work every day to gain new knowledge.",
+      "words": [
+        {"word": "Yeni", "meaning": "new", "note": "adjective"},
+        {"word": "biliklər", "meaning": "knowledge / skills", "note": "bilik (knowledge) + -lər (plural)"},
+        {"word": "əldə", "meaning": "in hand", "note": "əldə etmək = to obtain / gain"},
+        {"word": "etmək", "meaning": "to make / do", "note": "infinitive"},
+        {"word": "üçün", "meaning": "for / in order to", "note": "postposition"},
+        {"word": "hər", "meaning": "every / each", "note": "determiner"},
+        {"word": "gün", "meaning": "day", "note": "noun"},
+        {"word": "çalışıram", "meaning": "I work / strive", "note": "çalışmaq (to work/try) + -ıram (I)"}
+      ]
+    },
+    "Dost çətin gündə tanınar.": {
+      "en": "A friend is known in difficult times.",
+      "words": [
+        {"word": "Dost", "meaning": "friend", "note": "noun"},
+        {"word": "çətin", "meaning": "difficult / hard", "note": "adjective"},
+        {"word": "gündə", "meaning": "on a day / in times", "note": "gün (day) + -də (in/on)"},
+        {"word": "tanınar", "meaning": "is known / recognized", "note": "tanınmaq (to be known)"}
+      ]
+    },
+    "Hər kəs öz gələcəyini öz əlləri ilə qurur.": {
+      "en": "Everyone builds their own future with their own hands.",
+      "words": [
+        {"word": "Hər", "meaning": "every", "note": "hər kəs = everyone"},
+        {"word": "kəs", "meaning": "person / one", "note": "hər kəs = everyone"},
+        {"word": "öz", "meaning": "own / self", "note": "reflexive"},
+        {"word": "gələcəyini", "meaning": "their future (object)", "note": "gələcək + -in + -i"},
+        {"word": "əlləri", "meaning": "hands", "note": "əl (hand) + -lər (plural) + -i"},
+        {"word": "ilə", "meaning": "with / by", "note": "postposition"},
+        {"word": "qurur", "meaning": "builds / constructs", "note": "qurmaq (to build)"}
+      ]
+    },
+    "Elm öyrənmək heç vaxt gec deyil.": {
+      "en": "It is never too late to learn knowledge.",
+      "words": [
+        {"word": "Elm", "meaning": "knowledge / science", "note": "noun"},
+        {"word": "öyrənmək", "meaning": "to learn", "note": "infinitive"},
+        {"word": "heç", "meaning": "none / never", "note": "heç vaxt = never"},
+        {"word": "vaxt", "meaning": "time", "note": "heç vaxt = never"},
+        {"word": "gec", "meaning": "late", "note": "adverb/adjective"},
+        {"word": "deyil", "meaning": "is not", "note": "negation"}
+      ]
+    },
+    "Yaxşı danışmaq üçün çox dinləmək lazımdır.": {
+      "en": "To speak well, it is necessary to listen a lot.",
+      "words": [
+        {"word": "Yaxşı", "meaning": "well / good", "note": "adverb/adjective"},
+        {"word": "danışmaq", "meaning": "to speak / talk", "note": "infinitive"},
+        {"word": "üçün", "meaning": "in order to / for", "note": "postposition"},
+        {"word": "çox", "meaning": "a lot / much", "note": "adverb"},
+        {"word": "dinləmək", "meaning": "to listen", "note": "infinitive"},
+        {"word": "lazımdır", "meaning": "is necessary / needed", "note": "lazım (needed) + -dır (is)"}
+      ]
+    },
+    "Tələbələr kitabxanada imtahanlara hazırlaşırlar.": {
+      "en": "The students are preparing for exams in the library.",
+      "words": [
+        {"word": "Tələbələr", "meaning": "students", "note": "tələbə (student) + -lər (plural)"},
+        {"word": "kitabxanada", "meaning": "in the library", "note": "kitabxana (library) + -da (in)"},
+        {"word": "imtahanlara", "meaning": "for exams", "note": "imtahan (exam) + -lar + -a (to/for)"},
+        {"word": "hazırlaşırlar", "meaning": "they are preparing", "note": "hazırlaşmaq + -ırlar (they)"}
+      ]
+    },
+    "Biz sabah səhər tezdən yola düşəcəyik.": {
+      "en": "We will set off early tomorrow morning.",
+      "words": [
+        {"word": "Biz", "meaning": "we", "note": "pronoun"},
+        {"word": "sabah", "meaning": "tomorrow", "note": "adverb"},
+        {"word": "səhər", "meaning": "morning", "note": "noun"},
+        {"word": "tezdən", "meaning": "early", "note": "tez (fast/early) + -dən"},
+        {"word": "yola", "meaning": "onto the road", "note": "yola düşmək = to set off"},
+        {"word": "düşəcəyik", "meaning": "we will set off / fall", "note": "düşmək + -əcək (will) + -ik (we)"}
+      ]
+    },
+    "Hava bu gün çox gözəl və günəşlidir.": {
+      "en": "The weather today is very nice and sunny.",
+      "words": [
+        {"word": "Hava", "meaning": "weather / air", "note": "noun"},
+        {"word": "bu", "meaning": "this", "note": "bu gün = today"},
+        {"word": "gün", "meaning": "day", "note": "bu gün = today"},
+        {"word": "çox", "meaning": "very", "note": "adverb"},
+        {"word": "gözəl", "meaning": "beautiful / nice", "note": "adjective"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "günəşlidir", "meaning": "is sunny", "note": "günəşli (sunny) + -dir (is)"}
+      ]
+    },
+    "Xəzər dənizində gün batımı çox mənzərəlidir.": {
+      "en": "The sunset on the Caspian Sea is very scenic.",
+      "words": [
+        {"word": "Xəzər", "meaning": "Caspian", "note": "proper noun"},
+        {"word": "dənizində", "meaning": "on/in the sea", "note": "dəniz + -in + -də (in/on)"},
+        {"word": "gün", "meaning": "sun / day", "note": "gün batımı = sunset"},
+        {"word": "batımı", "meaning": "setting", "note": "gün batımı = sunset"},
+        {"word": "çox", "meaning": "very", "note": "adverb"},
+        {"word": "mənzərəlidir", "meaning": "is scenic / picturesque", "note": "mənzərə (view) + -li + -dir (is)"}
+      ]
+    },
+    "Məqsədim xaricdə təhsil alaraq cəmiyyətə faydalı mütəxəssis olmaqdır.": {
+      "en": "My goal is to become a useful specialist for society by studying abroad.",
+      "words": [
+        {"word": "Məqsədim", "meaning": "my goal", "note": "məqsəd (goal) + -im (my)"},
+        {"word": "xaricdə", "meaning": "abroad", "note": "xaric (foreign) + -də (in)"},
+        {"word": "təhsil", "meaning": "education", "note": "noun"},
+        {"word": "alaraq", "meaning": "by receiving / studying", "note": "almaq + -araq (by doing)"},
+        {"word": "cəmiyyətə", "meaning": "to/for society", "note": "cəmiyyət (society) + -ə"},
+        {"word": "faydalı", "meaning": "useful / beneficial", "note": "fayda (benefit) + -lı"},
+        {"word": "mütəxəssis", "meaning": "specialist / expert", "note": "noun"},
+        {"word": "olmaqdır", "meaning": "is to become", "note": "olmaq + -dır (is)"}
+      ]
+    },
+    "Uğur qazanmaq üçün səbir və zəhmət vacibdir.": {
+      "en": "Patience and hard work are essential to achieve success.",
+      "words": [
+        {"word": "Uğur", "meaning": "success", "note": "noun"},
+        {"word": "qazanmaq", "meaning": "to win / achieve", "note": "infinitive"},
+        {"word": "üçün", "meaning": "in order to / for", "note": "postposition"},
+        {"word": "səbir", "meaning": "patience", "note": "noun"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "zəhmət", "meaning": "hard work / effort", "note": "noun"},
+        {"word": "vacibdir", "meaning": "is important / essential", "note": "vacib (important) + -dir (is)"}
+      ]
+    },
+    "İnformasiya texnologiyaları dünyanı hər gün yeniləyir.": {
+      "en": "Information technology renews the world every day.",
+      "words": [
+        {"word": "İnformasiya", "meaning": "Information", "note": "noun"},
+        {"word": "texnologiyaları", "meaning": "technologies", "note": "texnologiya + -lar + -ı"},
+        {"word": "dünyanı", "meaning": "the world (object)", "note": "dünya (world) + -nı"},
+        {"word": "hər", "meaning": "every", "note": "determiner"},
+        {"word": "gün", "meaning": "day", "note": "noun"},
+        {"word": "yeniləyir", "meaning": "renews / updates", "note": "yeniləmək (to renew)"}
+      ]
+    },
+    "Tələbəlik illəri insanın ən yaddaqalan dövrüdür.": {
+      "en": "Student years are the most memorable period of a person's life.",
+      "words": [
+        {"word": "Tələbəlik", "meaning": "studenthood / student life", "note": "tələbə + -lik"},
+        {"word": "illəri", "meaning": "years (of)", "note": "il (year) + -lər + -i"},
+        {"word": "insanın", "meaning": "a person's", "note": "insan + -ın (of)"},
+        {"word": "ən", "meaning": "most", "note": "superlative marker"},
+        {"word": "yaddaqalan", "meaning": "memorable", "note": "lit. staying in memory"},
+        {"word": "dövrüdür", "meaning": "is the period (of)", "note": "dövr (period) + -ü + -dür (is)"}
+      ]
+    },
+    "Gələcək nəsillər üçün elm və texnologiyanı inkişaf etdirməliyik.": {
+      "en": "We must develop science and technology for future generations.",
+      "words": [
+        {"word": "Gələcək", "meaning": "future", "note": "adjective/noun"},
+        {"word": "nəsillər", "meaning": "generations", "note": "nəsil (generation) + -lər (plural)"},
+        {"word": "üçün", "meaning": "for", "note": "postposition"},
+        {"word": "elm", "meaning": "science", "note": "noun"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "texnologiyanı", "meaning": "technology (object)", "note": "texnologiya + -nı"},
+        {"word": "inkişaf", "meaning": "development", "note": "inkişaf etdirmək = to develop"},
+        {"word": "etdirməliyik", "meaning": "we must make/cause", "note": "etdirmək + -məli (must) + -yik (we)"}
+      ]
+    },
+    "Hər bir çətinliyin arxasında yeni bir fürsət gizlənir.": {
+      "en": "Behind every difficulty hides a new opportunity.",
+      "words": [
+        {"word": "Hər", "meaning": "every", "note": "hər bir = every single"},
+        {"word": "bir", "meaning": "one / a", "note": "indefinite article"},
+        {"word": "çətinliyin", "meaning": "of difficulty", "note": "çətinlik (difficulty) + -in (of)"},
+        {"word": "arxasında", "meaning": "behind it", "note": "arxa (back) + -sın + -da (at)"},
+        {"word": "yeni", "meaning": "new", "note": "adjective"},
+        {"word": "fürsət", "meaning": "opportunity / chance", "note": "noun"},
+        {"word": "gizlənir", "meaning": "hides / is hidden", "note": "gizlənmək (to hide)"}
+      ]
+    },
+    "Mən proqramlaşdırma dillərini və alqoritmləri öyrənirəm.": {
+      "en": "I am learning programming languages and algorithms.",
+      "words": [
+        {"word": "Mən", "meaning": "I", "note": "pronoun"},
+        {"word": "proqramlaşdırma", "meaning": "programming", "note": "noun"},
+        {"word": "dillərini", "meaning": "languages (object)", "note": "dil + -lər + -in + -i"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "alqoritmləri", "meaning": "algorithms (object)", "note": "alqoritm + -lər + -i"},
+        {"word": "öyrənirəm", "meaning": "I am learning", "note": "öyrənmək + -irəm (I)"}
+      ]
+    },
+    "Universitet həyatı insana yeni baxış bucağı qazandırır.": {
+      "en": "University life gives a person a new perspective.",
+      "words": [
+        {"word": "Universitet", "meaning": "University", "note": "noun"},
+        {"word": "həyatı", "meaning": "life (of)", "note": "həyat + -ı"},
+        {"word": "insana", "meaning": "to a person", "note": "insan + -a (to)"},
+        {"word": "yeni", "meaning": "new", "note": "adjective"},
+        {"word": "baxış", "meaning": "view / look", "note": "baxış bucağı = perspective"},
+        {"word": "bucağı", "meaning": "angle (of)", "note": "bucaq (angle) + -ı"},
+        {"word": "qazandırır", "meaning": "gives / earns for", "note": "qazandırmaq (to help gain)"}
+      ]
+    },
+    "Düzgün tələffüz dildə aydın anlaşılmanın ən vacib şərtidir.": {
+      "en": "Correct pronunciation is the most important condition for being clearly understood in a language.",
+      "words": [
+        {"word": "Düzgün", "meaning": "correct / proper", "note": "adjective"},
+        {"word": "tələffüz", "meaning": "pronunciation", "note": "noun"},
+        {"word": "dildə", "meaning": "in a language", "note": "dil (language) + -də (in)"},
+        {"word": "aydın", "meaning": "clearly / clear", "note": "adverb/adjective"},
+        {"word": "anlaşılmanın", "meaning": "of being understood", "note": "anlaşılmaq + -ma + -nın (of)"},
+        {"word": "ən", "meaning": "most", "note": "superlative"},
+        {"word": "vacib", "meaning": "important / essential", "note": "adjective"},
+        {"word": "şərtidir", "meaning": "is the condition (of)", "note": "şərt (condition) + -i + -dir (is)"}
+      ]
+    },
+    "Müasir dünyada xarici dilləri bilmək böyük üstünlükdür.": {
+      "en": "In the modern world, knowing foreign languages is a big advantage.",
+      "words": [
+        {"word": "Müasir", "meaning": "modern / contemporary", "note": "adjective"},
+        {"word": "dünyada", "meaning": "in the world", "note": "dünya + -da (in)"},
+        {"word": "xarici", "meaning": "foreign", "note": "adjective"},
+        {"word": "dilləri", "meaning": "languages (object)", "note": "dil + -lər + -i"},
+        {"word": "bilmək", "meaning": "to know", "note": "infinitive"},
+        {"word": "böyük", "meaning": "big / great", "note": "adjective"},
+        {"word": "üstünlükdür", "meaning": "is an advantage", "note": "üstünlük (advantage) + -dür (is)"}
+      ]
+    },
+    "Davamlı inkişaf və çalışqanlıq hər zaman müvəffəqiyyət gətirir.": {
+      "en": "Continuous development and diligence always bring success.",
+      "words": [
+        {"word": "Davamlı", "meaning": "continuous / sustained", "note": "davam (continuation) + -lı"},
+        {"word": "inkişaf", "meaning": "development / growth", "note": "noun"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "çalışqanlıq", "meaning": "diligence / hard work", "note": "çalışqan + -lıq"},
+        {"word": "hər", "meaning": "every", "note": "hər zaman = always"},
+        {"word": "zaman", "meaning": "time", "note": "hər zaman = always"},
+        {"word": "müvəffəqiyyət", "meaning": "success / achievement", "note": "noun"},
+        {"word": "gətirir", "meaning": "brings", "note": "gətirmək (to bring)"}
+      ]
+    },
+    "Kitablar insan təfəkkürünün ən yaxşı dostudur.": {
+      "en": "Books are the best friend of human thought.",
+      "words": [
+        {"word": "Kitablar", "meaning": "books", "note": "kitab (book) + -lar (plural)"},
+        {"word": "insan", "meaning": "human / person", "note": "noun"},
+        {"word": "təfəkkürünün", "meaning": "of thought / intellect", "note": "təfəkkür + -ü + -nün (of)"},
+        {"word": "ən", "meaning": "most / best", "note": "superlative"},
+        {"word": "yaxşı", "meaning": "good", "note": "ən yaxşı = best"},
+        {"word": "dostudur", "meaning": "is the friend (of)", "note": "dost (friend) + -u + -dur (is)"}
+      ]
+    },
+    "Birlikdə işləmək böyük nailiyyətlərin əsasını qoyur.": {
+      "en": "Working together lays the foundation for great achievements.",
+      "words": [
+        {"word": "Birlikdə", "meaning": "together", "note": "birlik (unity) + -də"},
+        {"word": "işləmək", "meaning": "to work", "note": "infinitive"},
+        {"word": "böyük", "meaning": "great / big", "note": "adjective"},
+        {"word": "nailiyyətlərin", "meaning": "of achievements", "note": "nailiyyət + -lər + -in (of)"},
+        {"word": "əsasını", "meaning": "the foundation (object)", "note": "əsas (foundation) + -ın + -ı"},
+        {"word": "qoyur", "meaning": "lays / puts", "note": "qoymaq (to put/lay)"}
+      ]
+    },
+    "Təhsil sərmayəsi gələcəyə qoyulan ən böyük sərmayədir.": {
+      "en": "Investment in education is the greatest investment made in the future.",
+      "words": [
+        {"word": "Təhsil", "meaning": "education", "note": "noun"},
+        {"word": "sərmayəsi", "meaning": "investment (of)", "note": "sərmayə + -si"},
+        {"word": "gələcəyə", "meaning": "in/to the future", "note": "gələcək + -ə (to)"},
+        {"word": "qoyulan", "meaning": "placed / invested", "note": "qoyulmaq participle"},
+        {"word": "ən", "meaning": "most", "note": "ən böyük = greatest"},
+        {"word": "böyük", "meaning": "big / great", "note": "adjective"},
+        {"word": "sərmayədir", "meaning": "is an investment", "note": "sərmayə + -dir (is)"}
+      ]
+    },
+    "Azərbaycan mətbəxi dünya miqyasında məşhur və ləzizdir.": {
+      "en": "Azerbaijani cuisine is world-renowned and delicious.",
+      "words": [
+        {"word": "Azərbaycan", "meaning": "Azerbaijani / Azerbaijan", "note": "proper noun"},
+        {"word": "mətbəxi", "meaning": "cuisine / kitchen (of)", "note": "mətbəx + -i"},
+        {"word": "dünya", "meaning": "world", "note": "dünya miqyasında = worldwide"},
+        {"word": "miqyasında", "meaning": "on the scale of", "note": "miqyas (scale) + -ın + -da"},
+        {"word": "məşhur", "meaning": "famous / renowned", "note": "adjective"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "ləzizdir", "meaning": "is delicious", "note": "ləziz (delicious) + -dir (is)"}
+      ]
+    },
+    "Mən məqsədlərimə çatmaq üçün bütün gücümlə çalışıram.": {
+      "en": "I work with all my strength to reach my goals.",
+      "words": [
+        {"word": "Mən", "meaning": "I", "note": "pronoun"},
+        {"word": "məqsədlərimə", "meaning": "to my goals", "note": "məqsəd + -lər + -im (my) + -ə (to)"},
+        {"word": "çatmaq", "meaning": "to reach / achieve", "note": "infinitive"},
+        {"word": "üçün", "meaning": "in order to / for", "note": "postposition"},
+        {"word": "bütün", "meaning": "all / whole", "note": "determiner"},
+        {"word": "gücümlə", "meaning": "with my strength", "note": "güc (strength) + -üm (my) + -lə (with)"},
+        {"word": "çalışıram", "meaning": "I work / strive", "note": "çalışmaq + -ıram (I)"}
+      ]
+    },
+    "Yaradıcı düşüncə və innovasiya müasir elmin tələbidir.": {
+      "en": "Creative thinking and innovation are the demand of modern science.",
+      "words": [
+        {"word": "Yaradıcı", "meaning": "creative", "note": "adjective"},
+        {"word": "düşüncə", "meaning": "thinking / thought", "note": "noun"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "innovasiya", "meaning": "innovation", "note": "noun"},
+        {"word": "müasir", "meaning": "modern", "note": "adjective"},
+        {"word": "elmin", "meaning": "of science", "note": "elm + -in (of)"},
+        {"word": "tələbidir", "meaning": "is the demand (of)", "note": "tələb (demand) + -i + -dir (is)"}
+      ]
+    },
+    "Hər bir uğurlu layihə kiçik bir addımla başlayır.": {
+      "en": "Every successful project begins with a small step.",
+      "words": [
+        {"word": "Hər", "meaning": "every", "note": "hər bir = every"},
+        {"word": "bir", "meaning": "a / one", "note": "article"},
+        {"word": "uğurlu", "meaning": "successful", "note": "uğur (success) + -lu"},
+        {"word": "layihə", "meaning": "project", "note": "noun"},
+        {"word": "kiçik", "meaning": "small / little", "note": "adjective"},
+        {"word": "addımla", "meaning": "with a step", "note": "addım (step) + -la (with)"},
+        {"word": "başlayır", "meaning": "begins / starts", "note": "başlamaq (to begin)"}
+      ]
+    },
+    "Gənclər cəmiyyətin ən dinamik və aparıcı qüvvəsidir.": {
+      "en": "Youth are the most dynamic and leading force of society.",
+      "words": [
+        {"word": "Gənclər", "meaning": "youth / young people", "note": "gənc (young) + -lər (plural)"},
+        {"word": "cəmiyyətin", "meaning": "of society", "note": "cəmiyyət + -in (of)"},
+        {"word": "ən", "meaning": "most", "note": "superlative"},
+        {"word": "dinamik", "meaning": "dynamic", "note": "adjective"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "aparıcı", "meaning": "leading / driving", "note": "adjective"},
+        {"word": "qüvvəsidir", "meaning": "is the force (of)", "note": "qüvvə (force) + -si + -dir (is)"}
+      ]
+    },
+    "Elmi tədqiqatlar aparmaq böyük maraq və məsuliyyət tələb edir.": {
+      "en": "Conducting scientific research requires great curiosity and responsibility.",
+      "words": [
+        {"word": "Elmi", "meaning": "scientific", "note": "elm + -i"},
+        {"word": "tədqiqatlar", "meaning": "research / studies", "note": "tədqiqat + -lar (plural)"},
+        {"word": "aparmaq", "meaning": "to conduct / carry out", "note": "infinitive"},
+        {"word": "böyük", "meaning": "great / big", "note": "adjective"},
+        {"word": "maraq", "meaning": "interest / curiosity", "note": "noun"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "məsuliyyət", "meaning": "responsibility", "note": "noun"},
+        {"word": "tələb", "meaning": "demand / requirement", "note": "tələb edir = requires"},
+        {"word": "edir", "meaning": "does / makes", "note": "tələb edir = requires"}
+      ]
+    },
+    "Dil bilikləri insanları və mədəniyyətləri bir-birinə yaxınlaşdırır.": {
+      "en": "Language skills bring people and cultures closer to each other.",
+      "words": [
+        {"word": "Dil", "meaning": "language", "note": "noun"},
+        {"word": "bilikləri", "meaning": "skills / knowledge (of)", "note": "bilik + -lər + -i"},
+        {"word": "insanları", "meaning": "people (object)", "note": "insan + -lar + -ı"},
+        {"word": "və", "meaning": "and", "note": "conjunction"},
+        {"word": "mədəniyyətləri", "meaning": "cultures (object)", "note": "mədəniyyət + -lər + -i"},
+        {"word": "bir-birinə", "meaning": "to each other", "note": "reciprocal pronoun"},
+        {"word": "yaxınlaşdırır", "meaning": "brings closer", "note": "yaxınlaşdırmaq (to bring closer)"}
+      ]
+    },
+    "Məqsədyönlü fəaliyyət insanı hər zaman zirvəyə çatdırır.": {
+      "en": "Purposeful effort always takes a person to the peak.",
+      "words": [
+        {"word": "Məqsədyönlü", "meaning": "purposeful / goal-oriented", "note": "məqsəd (goal) + yönlü (directed)"},
+        {"word": "fəaliyyət", "meaning": "activity / effort", "note": "noun"},
+        {"word": "insanı", "meaning": "a person (object)", "note": "insan + -ı"},
+        {"word": "hər", "meaning": "every", "note": "hər zaman = always"},
+        {"word": "zaman", "meaning": "time", "note": "hər zaman = always"},
+        {"word": "zirvəyə", "meaning": "to the peak / summit", "note": "zirvə (peak) + -yə (to)"},
+        {"word": "çatdırır", "meaning": "takes / delivers to", "note": "çatdırmaq (to deliver/bring to)"}
+      ]
+    },
+    "Gələcək planlarım arasında beynəlxalq layihələrdə iştirak etmək də var.": {
+      "en": "Participating in international projects is also among my future plans.",
+      "words": [
+        {"word": "Gələcək", "meaning": "future", "note": "adjective"},
+        {"word": "planlarım", "meaning": "my plans", "note": "plan + -lar (plural) + -ım (my)"},
+        {"word": "arasında", "meaning": "among / between", "note": "ara + -sın + -da"},
+        {"word": "beynəlxalq", "meaning": "international", "note": "adjective"},
+        {"word": "layihələrdə", "meaning": "in projects", "note": "layihə + -lər + -də (in)"},
+        {"word": "iştirak", "meaning": "participation", "note": "iştirak etmək = to participate"},
+        {"word": "etmək", "meaning": "to do", "note": "iştirak etmək = to participate"},
+        {"word": "də", "meaning": "also / too", "note": "particle"},
+        {"word": "var", "meaning": "there is / exists", "note": "existential"}
+      ]
+    }
+  }
+}

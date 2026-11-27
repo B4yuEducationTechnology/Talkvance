@@ -1,0 +1,142 @@
+/**
+ * TalkVance Netlify Function: Groq Whisper Speech-to-Text Proxy
+ * Accepts browser multipart/form-data audio (webm/mp4/ogg/wav) directly — zero FFmpeg required.
+ * Set GROQ_API_KEY in Netlify Site Configuration > Environment Variables (Functions scope).
+ */
+
+const ALLOWED_LANGS = new Set(["en", "de", "az", "id", "es", "zh"]);
+
+function jsonResponse(payload, status = 200) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+export default async (req) => {
+  if (req.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+
+  const groqApiKey = (
+    (typeof Netlify !== "undefined" && Netlify.env?.get("GROQ_API_KEY")) ||
+    process.env.GROQ_API_KEY ||
+    ""
+  ).trim();
+
+  if (!groqApiKey) {
+    return jsonResponse(
+      {
+        error:
+          "Speech recognition is not configured yet. Please add GROQ_API_KEY in Netlify Environment Variables and redeploy.",
+        code: "MISSING_GROQ_KEY",
+      },
+      503
+    );
+  }
+
+  try {
+    const contentType = req.headers.get("content-type") || "";
+    let audioBlob = null;
+    let fileName = "recording.webm";
+    let language = "en";
+
+    if (contentType.includes("multipart/form-data")) {
+      const form = await req.formData();
+      const file = form.get("audio");
+      language = String(form.get("language") || "en").toLowerCase().trim();
+      if (!file || typeof file.arrayBuffer !== "function") {
+        return jsonResponse({ error: "No audio file uploaded." }, 400);
+      }
+      audioBlob = file;
+      fileName = file.name || "recording.webm";
+    } else {
+      const body = await req.json();
+      language = String(body.language || "en").toLowerCase().trim();
+      let b64 = String(body.base64Audio || "");
+      let mime = "audio/webm";
+      if (b64.includes(",")) {
+        const [prefix, raw] = b64.split(",", 2);
+        const match = prefix.match(/data:([^;]+);base64/i);
+        if (match) mime = match[1];
+        b64 = raw;
+      }
+      if (!b64) {
+        return jsonResponse({ error: "No audio payload provided." }, 400);
+      }
+      const bytes = Buffer.from(b64, "base64");
+      const ext = mime.includes("mp4") ? "mp4" : mime.includes("wav") ? "wav" : mime.includes("ogg") ? "ogg" : "webm";
+      fileName = `recording.${ext}`;
+      audioBlob = new Blob([bytes], { type: mime });
+    }
+
+    if (audioBlob.size < 200) {
+      return jsonResponse({ text: "", words: [] }, 200);
+    }
+
+    const upstreamForm = new FormData();
+    upstreamForm.append("file", audioBlob, fileName);
+    upstreamForm.append("model", "whisper-large-v3-turbo");
+    upstreamForm.append("response_format", "verbose_json");
+    upstreamForm.append("timestamp_granularities[]", "word");
+    if (ALLOWED_LANGS.has(language)) {
+      upstreamForm.append("language", language);
+    }
+    if (language === "zh") {
+      upstreamForm.append("prompt", "以下是普通话的句子。");
+    }
+
+    const groqRes = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${groqApiKey}`,
+      },
+      body: upstreamForm,
+    });
+
+    if (groqRes.status === 429) {
+      return jsonResponse(
+        {
+          error: "Free AI speech quota is momentarily busy. Please wait a few seconds and try again.",
+          code: "RATE_LIMITED",
+        },
+        429
+      );
+    }
+
+    if (!groqRes.ok) {
+      const errText = await groqRes.text().catch(() => "");
+      console.error("Groq Whisper upstream error:", groqRes.status, errText);
+      return jsonResponse(
+        { error: `Speech service returned ${groqRes.status}. Please try speaking again.` },
+        502
+      );
+    }
+
+    const data = await groqRes.json();
+    const words = Array.isArray(data.words)
+      ? data.words.map((w) => ({
+          word: String(w.word || "").trim(),
+          start: Number(w.start || 0),
+          end: Number(w.end || 0),
+        }))
+      : [];
+
+    return jsonResponse({
+      text: String(data.text || "").trim(),
+      words,
+      duration: Number(data.duration || 0),
+    });
+  } catch (err) {
+    console.error("Transcribe function error:", err);
+    return jsonResponse({ error: "Failed to process speech audio." }, 500);
+  }
+};
+
+export const config = {
+  path: "/api/transcribe",
+  method: ["POST"],
+};

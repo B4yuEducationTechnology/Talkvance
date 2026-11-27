@@ -1,0 +1,18 @@
+{
+  "name": "TalkVance — AI Pronunciation & Speaking Coach",
+  "short_name": "TalkVance",
+  "description": "Free, impact-oriented AI pronunciation diagnostics, speaking frameworks, phonemes soundboard, and interactive story shadowing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0E0312",
+  "theme_color": "#3cb1f5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/static/images/talkvance_logo_v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

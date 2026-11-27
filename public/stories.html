@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalkVance | Story-Based Shadowing Studio</title>
+    <link rel="icon" type="image/png" href="/static/images/talkvance_logo_v2.png">
+    
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+        <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#3cb1f5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=6">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+    <style>
+        .story-hero {
+            text-align: center;
+            padding: 30px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .story-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: var(--radius-full);
+            color: var(--accent-cyan);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .story-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+        }
+
+        .story-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 720px;
+            line-height: 1.5;
+        }
+
+        .author-voice-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: var(--radius-full);
+            color: #a5b4fc;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        /* Category Filter Tabs */
+        .story-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 14px 20px;
+            backdrop-filter: blur(16px);
+        }
+
+        .story-filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .story-filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .story-filter-btn:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .story-filter-btn.active {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+        }
+
+        .story-filter-btn.coming-soon {
+            opacity: 0.6;
+            cursor: not-allowed;
+            border-style: dashed;
+        }
+
+        /* Story Reader Card */
+        .story-reader-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 32px 36px;
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .story-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 20px;
+        }
+
+        .story-name-group h2 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.02em;
+        }
+
+        .phoneme-target-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-family: var(--font-mono);
+        }
+
+        .story-meta-stats {
+            display: flex;
+            gap: 16px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            align-items: center;
+        }
+
+        /* Master Player Station */
+        .story-audio-station {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            padding: 18px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .player-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-story-play {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.45);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-story-play:hover {
+            transform: scale(1.06);
+            box-shadow: 0 6px 22px rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-skip {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transition: all 0.15s ease;
+        }
+
+        .btn-skip:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+        }
+
+        .story-scrubber-wrap {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .scrubber-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .scrubber-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+        }
+
+        .time-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+        }
+
+        .player-extras {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .speed-pill-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            padding: 5px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .speed-pill-btn.active {
+            background: var(--accent-cyan);
+            color: #090d16;
+            border-color: var(--accent-cyan);
+        }
+
+        /* Highlight Switch */
+        .highlight-toggle-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+        }
+
+        .toggle-switch-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        /* Story Prose Typography */
+        .story-prose {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.25rem;
+            line-height: 1.85;
+            color: #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .story-paragraph {
+            position: relative;
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .story-paragraph:hover {
+            background: rgba(255, 255, 255, 0.035);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+
+        .paragraph-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .btn-shadow-paragraph {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+            font-family: var(--font-main);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-shadow-paragraph:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Phoneme Highlights */
+        .focus-r {
+            font-weight: 700;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            padding: 1px 4px;
+            border-radius: 4px;
+            border-bottom: 2px solid rgba(56, 189, 248, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .focus-t {
+            font-weight: 700;
+            color: #facc15;
+            background: rgba(250, 204, 21, 0.12);
+            padding: 1px 4px;
+            border-radius: 4px;
+            border-bottom: 2px solid rgba(250, 204, 21, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .highlights-off .focus-r,
+        .highlights-off .focus-t {
+            font-weight: normal;
+            color: inherit;
+            background: transparent;
+            padding: 0;
+            border-bottom: none;
+        }
+
+        /* Paragraph Shadow Modal */
+        .para-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 15, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .para-modal-dialog {
+            background: #0f172a;
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            max-width: 700px;
+            width: 100%;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-layout">
+        <!-- Master Navigation Bar -->
+        <header class="app-header">
+            <div class="navbar-wrapper">
+                <div class="brand-section">
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="logo-badge" title="TalkVance Official (Linktree)">
+                        <img src="/static/images/talkvance_logo_v2.png" alt="TalkVance Logo" class="app-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png" alt="TalkVance Logo" class="app-logo-img logo-dark">
+                    </a>
+                    <div class="brand-info">
+                        <a href="/" class="brand-name-link" title="TalkVance Home">
+                            <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
+                        </a>
+                        <span class="brand-subline">Advance Your Voice &bull; By <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I</a></span>
+                    </div>
+                </div>
+
+                <!-- Desktop Master Navbar (Symbols & Middle Practice Arena) -->
+                <nav class="main-navbar" aria-label="Main Navigation">
+                    <a href="/phonics" class="nav-tab" title="Phonemes & IPA Soundboard">
+                        <span class="nav-symbol">🔤</span>
+                        <span>Phonemes</span>
+                    </a>
+                    <a href="/frameworks" class="nav-tab" title="Communication Framework Coach">
+                        <span class="nav-symbol">🧭</span>
+                        <span>Frameworks</span>
+                    </a>
+                    <a href="/stories" class="nav-tab active" title="Story-based Shadowing Studio">
+                        <span class="nav-symbol">📚</span>
+                        <span>Stories</span>
+                    </a>
+
+                    <!-- MIDDLE: Practice Arena with Mic Logo -->
+                    <a href="/" class="nav-tab nav-tab-arena" title="Practice Arena">
+                        <div class="arena-mic-badge">
+                            <span>🎙️</span>
+                        </div>
+                        <span>Practice Arena</span>
+                    </a>
+
+                    <button type="button" class="nav-tab" onclick="openIeltsModal()" title="IELTS Speaking - Coming Soon">
+                        <span class="nav-symbol">🎯</span>
+                        <span>IELTS</span>
+                        <span class="nav-badge-soon">Soon</span>
+                    </button>
+
+                    <button type="button" class="nav-tab" onclick="openPrivateCourseModal()" title="Private 1-on-1 Classes (talkvance@gmail.com)">
+                        <span class="nav-symbol">✉️</span>
+                        <span>Private Classes</span>
+                    </button>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="theme-switch-btn" onclick="toggleTheme()" title="Switch Light / Dark Theme" aria-label="Toggle theme">
+                        <div class="switch-track">
+                            <span class="switch-icon icon-sun">☀️</span>
+                            <span class="switch-icon icon-moon">🌙</span>
+                            <span class="switch-thumb"></span>
+                        </div>
+                        <span class="theme-label" id="themeToggleLabel">Light</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <div class="story-hero">
+            <div class="story-hero-badge">
+                <span>📖 Authentic Literature & Prosody Studio</span>
+            </div>
+            <h1 class="story-title">Story-Based Phonemic Shadowing</h1>
+            <p class="story-subtitle">
+                Master rhythm, natural liaisons, and troublesome consonants with authentic full-length narrations. Shadow sentence-by-sentence to build unconscious native cadence.
+            </p>
+            <div class="author-voice-pill" id="storyVoiceCreditPill">
+                <span>🎙️ Real Master Voice Narration by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a></span>
+            </div>
+        </div>
+
+        <!-- Story Language Switcher (English & Azerbaijani) -->
+        <div class="story-lang-tabs" role="tablist" aria-label="Story Language">
+            <button type="button" class="story-lang-tab active" id="tabStoryLangEn" onclick="setStoryLanguage('en')">
+                <span>🇬🇧 English Stories</span>
+            </button>
+            <button type="button" class="story-lang-tab" id="tabStoryLangAz" onclick="setStoryLanguage('az')">
+                <span>🇦🇿 Azerbaijani (Molla Nəsrəddin)</span>
+            </button>
+        </div>
+
+        <!-- Filter & Story Selector Toolbar -->
+        <div class="story-toolbar">
+            <div class="story-filter-group" id="storyFilterGroup">
+                <!-- Populated dynamically for English / Azerbaijani -->
+            </div>
+            <div class="highlight-toggle-bar" id="enHighlightToggleWrap">
+                <label class="toggle-switch-label">
+                    <input type="checkbox" id="toggleHighlights" checked onchange="togglePhonemeHighlights()">
+                    <span>Highlight Target Phonemes</span>
+                </label>
+            </div>
+            <div class="highlight-toggle-bar hidden" id="azTranslationToggleWrap">
+                <label class="toggle-switch-label">
+                    <input type="checkbox" id="toggleAzTranslations" onchange="toggleAzParagraphTranslations()">
+                    <span>📖 Show English Translations</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Main Story Reader Card -->
+        <main class="story-reader-card" id="storyReader">
+            <!-- Header Meta -->
+            <div class="story-header-row">
+                <div class="story-name-group">
+                    <h2 id="storyHeading">The River's Secret</h2>
+                    <div class="phoneme-target-badge" id="storyPhonemeBadge">
+                        <span>Target Phoneme: /r/ (Rhotic Approximant & Vowel-R)</span>
+                    </div>
+                </div>
+                <div class="story-meta-stats">
+                    <span id="storyWordCount">267 Words</span>
+                    <span>&bull;</span>
+                    <span id="storyAudioLength">~3:04 Narration</span>
+                </div>
+            </div>
+
+            <!-- Master Audio Player Station -->
+            <div class="story-audio-station">
+                <div class="player-row">
+                    <button class="btn-story-play" id="btnMainPlay" onclick="toggleMainStoryAudio()" title="Play / Pause Full Narration">
+                        <svg id="playIcon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        <svg id="pauseIcon" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                    </button>
+                    <button class="btn-skip" onclick="skipAudio(-5)" title="Rewind 5s">-5s</button>
+                    <button class="btn-skip" onclick="skipAudio(5)" title="Forward 5s">+5s</button>
+                    
+                    <div class="story-scrubber-wrap">
+                        <input type="range" class="scrubber-slider" id="audioScrubber" min="0" max="100" value="0" oninput="seekStoryAudio(this.value)">
+                        <div class="time-labels">
+                            <span id="currentTimeLabel">0:00</span>
+                            <span id="totalDurationLabel">3:04</span>
+                        </div>
+                    </div>
+
+                    <div class="player-extras" role="group" aria-label="Narration Speed">
+                        <button type="button" class="speed-pill-btn" data-speed="0.5" onclick="setStorySpeed(0.5)">0.5x</button>
+                        <button type="button" class="speed-pill-btn" data-speed="0.75" onclick="setStorySpeed(0.75)">0.75x</button>
+                        <button type="button" class="speed-pill-btn active" data-speed="1" onclick="setStorySpeed(1)">1x</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offline Word Translation Inspector Bar (Azerbaijani Stories) -->
+            <div id="azWordMeaningBar" class="story-word-meaning-bar hidden">
+                <div id="azWordMeaningPrompt" class="swm-prompt">
+                    <span>⚡ 100% Offline Glossary &bull; Tap any Azerbaijani word below to see its English meaning and hear it pronounced</span>
+                </div>
+                <div id="azWordMeaningActive" class="swm-active hidden">
+                    <div class="swm-left">
+                        <span id="swmWord" class="owc-word"></span>
+                        <span class="owc-arrow">→</span>
+                        <strong id="swmMeaning" class="owc-meaning"></strong>
+                        <span id="swmNote" class="owc-note"></span>
+                    </div>
+                    <button type="button" id="swmSpeakBtn" class="inspect-audio-btn" title="Listen to this word in Azerbaijani">
+                        🔊 Hear Word
+                    </button>
+                </div>
+            </div>
+
+            <!-- Story Prose Canvas -->
+            <div class="story-prose" id="storyProseContainer">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </main>
+
+        <!-- Paragraph Shadowing Workshop Modal -->
+        <div id="paraShadowModal" class="para-modal-backdrop hidden" onclick="closeParaShadowModal(event)">
+            <div class="para-modal-dialog" onclick="event.stopPropagation()">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span style="font-size:1.2rem;">🎙️</span>
+                        <h3 style="color:var(--text-primary); font-size:1.15rem; margin:0;" id="paraModalTitle">Shadow Paragraph Workshop</h3>
+                    </div>
+                    <button class="modal-close-btn" onclick="closeParaShadowModal()">&times;</button>
+                </div>
+
+                <div id="modalParaText" style="font-family:'Newsreader', serif; font-size:1.15rem; color:var(--text-primary); line-height:1.7; background:rgba(60,177,245,0.06); padding:16px; border-radius:var(--radius-md); border-left:3px solid var(--accent-cyan);">
+                    <!-- Paragraph text -->
+                </div>
+
+                <!-- Guided Controls -->
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                    <button id="btnModalPlayAuthor" class="action-btn" onclick="playModalAuthorAudio()">
+                        <span>🔊 Listen to Author</span>
+                    </button>
+                    <button id="btnModalRecord" class="action-btn next-btn" onclick="toggleModalRecording()">
+                        <span id="modalRecordLabel">🎙️ Start My Shadow</span>
+                    </button>
+                    <button id="btnModalDualPlay" class="action-btn disabled" onclick="playModalDualSync()">
+                        <span>⚡ Dual Sync Play</span>
+                    </button>
+                </div>
+
+                <div id="modalFeedbackBox" class="cadence-diagnostic-box hidden" style="margin-top:10px;">
+                    <div class="diag-icon" id="modalDiagIcon">🎯</div>
+                    <div class="diag-content">
+                        <strong id="modalDiagHeading">Cadence Analysis</strong>
+                        <p id="modalDiagText">Compare your rhythm and pacing with the author.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-left">
+                <span>Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a> &bull; Advance Your Voice</span>
+            </div>
+            <div class="footer-right">
+                <a href="/" class="footer-link">Back to Practice Arena</a>
+                <span class="sep">&bull;</span>
+                <span class="footer-credit">Free &amp; Open-Source (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link">AGPL-3.0</a>) &bull; Based on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato's ai-pronunciation-trainer</strong></a> (RWTH Aachen).</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar (Fixed for Mobile Screens) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <a href="/phonics" class="mobile-nav-tab" title="Phonemes Soundboard">
+            <span class="mobile-nav-icon">🔤</span>
+            <span class="mobile-nav-text">Phonemes</span>
+        </a>
+        <a href="/frameworks" class="mobile-nav-tab" title="Framework Coach">
+            <span class="mobile-nav-icon">🧭</span>
+            <span class="mobile-nav-text">Framework</span>
+        </a>
+        <a href="/stories" class="mobile-nav-tab active" title="Story Shadowing">
+            <span class="mobile-nav-icon">📚</span>
+            <span class="mobile-nav-text">Stories</span>
+        </a>
+
+        <!-- MIDDLE: Hero Floating Practice Arena Mic Button -->
+        <a href="/" class="mobile-nav-tab mobile-nav-arena" title="Practice Arena">
+            <div class="mobile-mic-circle">
+                <span class="mobile-mic-icon">🎙️</span>
+            </div>
+            <span class="mobile-nav-text">Arena</span>
+        </a>
+
+        <button type="button" class="mobile-nav-tab" onclick="openIeltsModal()" title="IELTS Speaking (Coming Soon)">
+            <span class="mobile-nav-icon">🎯</span>
+            <span class="mobile-nav-text">IELTS</span>
+            <span class="mobile-dot-soon"></span>
+        </button>
+
+        <button type="button" class="mobile-nav-tab" onclick="openPrivateCourseModal()" title="Private Course">
+            <span class="mobile-nav-icon">✉️</span>
+            <span class="mobile-nav-text">Classes</span>
+        </button>
+    </nav>
+
+    <!-- IELTS Speaking Modal -->
+    <div id="ieltsModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'ieltsModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">🎯</span>
+                    <div>
+                        <h3 class="modal-title">IELTS Speaking Coach</h3>
+                        <span class="badge-soon-pill">In Active Training &bull; Coming Soon</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeIeltsModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">
+                    Full IELTS Speaking modules powered by real-time phonemic scoring, fluency &amp; pause analytics, and Band 9 reference samples are coming soon. Preview the upcoming modules below:
+                </p>
+                <div class="ielts-options-grid">
+                    <button type="button" class="ielts-option-btn" data-label="What is IELTS Speaking?" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Complete guide to test format & Band descriptors (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>📘 What is IELTS Speaking?</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Part 1 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Everyday interview Q&A drills with instant pronunciation feedback (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>💬 Part 1 Practice</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Part 2 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — 1-minute prep & 2-minute cue-card long-turn coach (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>⏱️ Part 2 Practice</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Part 3 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Deep abstract discussion & structured opinion prompts (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>🧠 Part 3 Practice</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Mock Test" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Full end-to-end timed IELTS Speaking simulation with Band feedback (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>🎓 Mock Test</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                </div>
+                <div class="ielts-preview-notice hidden"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn next-btn" onclick="closeIeltsModal()">Got it, thank you!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Private Classes Modal -->
+    <div id="privateCourseModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'privateCourseModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">✉️</span>
+                    <div>
+                        <h3 class="modal-title">Private 1-on-1 Coaching</h3>
+                        <span class="modal-subheading">Personalized Training by Bayuaji A.I</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closePrivateCourseModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">
+                    Upgrade your spoken English for general English, public speaking, IELTS, executive presentations, overseas interviews, or native-level conversations with customized 1-on-1 coaching from me! I'm always open to any enquiries.
+                </p>
+                <div class="private-topics-strip" aria-label="Private Class Focus Areas">
+                    <span class="private-topic-obround">IELTS</span>
+                    <span class="private-topic-obround">Public Speaking</span>
+                    <span class="private-topic-obround">General English</span>
+                    <span class="private-topic-obround">Interview Preparation</span>
+                    <span class="private-topic-obround">Business English</span>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-label">Official Inquiries:</div>
+                    <div class="contact-email-row">
+                        <code id="privateEmailText" class="contact-email-val">talkvance@gmail.com</code>
+                        <button class="action-btn copy-email-btn" onclick="copyPrivateEmail()" title="Copy email address">
+                            <span id="copyEmailBtnText">📋 Copy</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="private-modal-actions">
+                    <a href="https://wa.me/6287776943109" target="_blank" rel="noopener noreferrer" class="private-action-link wa-cta">
+                        <img src="/static/images/whatsapp_circle.png" alt="WhatsApp" class="wa-btn-icon">
+                        <span>Message me!</span>
+                    </a>
+                    <a href="mailto:talkvance@gmail.com?subject=TalkVance%20Private%20Course%20Inquiry" class="private-action-link primary-cta">
+                        <span>✉️ Send Email</span>
+                    </a>
+                    <a href="https://sites.google.com/view/talkvance-management-versiona/full-page-embed" target="_blank" rel="noopener noreferrer" class="private-action-link">
+                        <span>📅 Check my availability</span>
+                    </a>
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="private-action-link">
+                        <span>ℹ️ More about TalkVance!</span>
+                    </a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="control-btn" onclick="closePrivateCourseModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stories Database & Controller -->
+    <script>
+        const STORIES_DATA = {
+            'r': {
+                id: 'r',
+                title: "The River's Secret",
+                phoneme: "Target Phoneme: /r/ (Rhotic Approximant & Vowel-R)",
+                audioSrc: "/static/audio/stories/the_rivers_secret.aac",
+                wordCount: "267 Words",
+                duration: "3:04",
+                paragraphs: [
+                    `The <span class="focus-r">river</span> <span class="focus-r">ran</span> through the <span class="focus-r">rugged</span> <span class="focus-r">terrain</span>, <span class="focus-r">roaring</span> and <span class="focus-r">rushing</span> over <span class="focus-r">rocks</span> that had <span class="focus-r">rested</span> the<span class="focus-r">re</span> fo<span class="focus-r">r</span> centuries. <span class="focus-r">Rachel</span> had hea<span class="focus-r">rd</span> the <span class="focus-r">rumors</span>, the <span class="focus-r">ridiculous</span> sto<span class="focus-r">ries</span> of a <span class="focus-r">treasure</span> hidden somewhe<span class="focus-r">re</span> along its banks, but she had neve<span class="focus-r">r</span> <span class="focus-r">really</span> believed them. Then one <span class="focus-r">rainy</span> mo<span class="focus-r">rning</span>, she <span class="focus-r">rose</span> ea<span class="focus-r">rly</span> and decided to <span class="focus-r">ramble</span> along the <span class="focus-r">river's</span> edge, just to clea<span class="focus-r">r</span> he<span class="focus-r">r</span> <span class="focus-r">racing</span> thoughts. The ai<span class="focus-r">r</span> was <span class="focus-r">raw</span> and <span class="focus-r">refreshing</span>, and the <span class="focus-r">river's</span> <span class="focus-r">rhythm</span> seemed to call to something deep within he<span class="focus-r">r</span>.`,
+
+                    `As she <span class="focus-r">rounded</span> a <span class="focus-r">rocky</span> co<span class="focus-r">rner</span>, <span class="focus-r">Rachel</span> noticed something st<span class="focus-r">range</span>. A <span class="focus-r">rusted</span> i<span class="focus-r">ron</span> <span class="focus-r">ring</span> was fastened to a g<span class="focus-r">reat</span> stone, and f<span class="focus-r">rom</span> it hung a <span class="focus-r">rotten</span> <span class="focus-r">rope</span> that disappea<span class="focus-r">red</span> into the <span class="focus-r">rushing</span> wate<span class="focus-r">r</span>. He<span class="focus-r">r</span> hea<span class="focus-r">rt</span> <span class="focus-r">raced</span> with a mixtu<span class="focus-r">re</span> of fea<span class="focus-r">r</span> and cu<span class="focus-r">riosity</span>. She <span class="focus-r">reached</span> fo<span class="focus-r">r</span> the <span class="focus-r">rope</span> and pulled with all he<span class="focus-r">r</span> st<span class="focus-r">rength</span>. Slowly, a <span class="focus-r">rusted</span> chest <span class="focus-r">rose</span> f<span class="focus-r">rom</span> the <span class="focus-r">river's</span> depths, wate<span class="focus-r">r</span> pou<span class="focus-r">ring</span> f<span class="focus-r">rom</span> its c<span class="focus-r">racks</span> and c<span class="focus-r">revices</span>. <span class="focus-r">Rachel's</span> b<span class="focus-r">reath</span> caught in he<span class="focus-r">r</span> th<span class="focus-r">roat</span> as she <span class="focus-r">realized</span> the <span class="focus-r">rumors</span> we<span class="focus-r">re</span> <span class="focus-r">real</span>.`,
+
+                    `Inside the chest we<span class="focus-r">re</span> t<span class="focus-r">reasures</span> beyond anything <span class="focus-r">Rachel</span> had eve<span class="focus-r">r</span> imagined. <span class="focus-r">Rare</span> jewels, ancient coins, and a <span class="focus-r">rolled</span> pa<span class="focus-r">rchment</span> that told the <span class="focus-r">remarkable</span> sto<span class="focus-r">ry</span> of a pi<span class="focus-r">rate</span> named <span class="focus-r">Redbeard</span>. But the g<span class="focus-r">reatest</span> t<span class="focus-r">reasure</span> was the <span class="focus-r">realization</span> that adventu<span class="focus-r">re</span> had been waiting <span class="focus-r">right</span> the<span class="focus-r">re</span> in he<span class="focus-r">r</span> own backya<span class="focus-r">rd</span>. <span class="focus-r">Rachel</span> <span class="focus-r">returned</span> the chest to the <span class="focus-r">river</span>, keeping only the pa<span class="focus-r">rchment</span>, fo<span class="focus-r">r</span> she unde<span class="focus-r">rstood</span> that some sec<span class="focus-r">rets</span> we<span class="focus-r">re</span> bette<span class="focus-r">r</span> left <span class="focus-r">resting</span>. F<span class="focus-r">rom</span> that <span class="focus-r">rainy</span> mo<span class="focus-r">rning</span> fo<span class="focus-r">rward</span>, she walked with a new app<span class="focus-r">reciation</span> fo<span class="focus-r">r</span> the <span class="focus-r">remarkable</span> wo<span class="focus-r">rld</span> a<span class="focus-r">round</span> he<span class="focus-r">r</span>, <span class="focus-r">ready</span> fo<span class="focus-r">r</span> whateve<span class="focus-r">r</span> su<span class="focus-r">rprises</span> might <span class="focus-r">rise</span> f<span class="focus-r">rom</span> the <span class="focus-r">river</span> next.`
+                ]
+            },
+            't': {
+                id: 't',
+                title: "The Timekeeper's Tale",
+                phoneme: "Target Phoneme: /t/ (Voiceless Alveolar Plosive)",
+                audioSrc: "/static/audio/stories/the_timekeepers_tale.aac",
+                wordCount: "283 Words",
+                duration: "3:10",
+                paragraphs: [
+                    `<span class="focus-t">Tom</span> <span class="focus-t">took</span> <span class="focus-t">the</span> old <span class="focus-t">tome</span> from <span class="focus-t">the</span> <span class="focus-t">table</span>, i<span class="focus-t">ts</span> lea<span class="focus-t">ther</span> cover cracked and <span class="focus-t">torn</span> from cen<span class="focus-t">turies</span> of <span class="focus-t">touching</span>. <span class="focus-t">The</span> <span class="focus-t">title</span>, barely visible, read "<span class="focus-t">Treatises</span> on <span class="focus-t">Time</span> and I<span class="focus-t">ts</span> <span class="focus-t">Terrors</span>." <span class="focus-t">Tom</span> had <span class="focus-t">taken</span> i<span class="focus-t">t</span> from his grandfather's a<span class="focus-t">ttic</span>, <span class="focus-t">tucked</span> be<span class="focus-t">tween</span> <span class="focus-t">tax</span> records and <span class="focus-t">tattered</span> pho<span class="focus-t">tographs</span>. <span class="focus-t">The</span> <span class="focus-t">thing</span> weighed a <span class="focus-t">ton</span>, or a<span class="focus-t">t</span> leas<span class="focus-t">t</span> i<span class="focus-t">t</span> fel<span class="focus-t">t</span> <span class="focus-t">that</span> way as <span class="focus-t">Tom</span> <span class="focus-t">tottered</span> <span class="focus-t">to</span> his chair. He had always <span class="focus-t">thought</span> <span class="focus-t">time</span> was simple, a <span class="focus-t">tick</span> and a <span class="focus-t">tock</span>, a measured <span class="focus-t">turn</span> of <span class="focus-t">the</span> clock. Bu<span class="focus-t">t</span> <span class="focus-t">this</span> <span class="focus-t">tome</span> <span class="focus-t">told</span> a differen<span class="focus-t">t</span> <span class="focus-t">tale</span> al<span class="focus-t">together</span>.`,
+
+                    `<span class="focus-t">The</span> <span class="focus-t">text</span> <span class="focus-t">told</span> of a <span class="focus-t">timekeeper</span>, a man named <span class="focus-t">Titus</span>, who had discovered <span class="focus-t">that</span> <span class="focus-t">time</span> was no<span class="focus-t">t</span> a s<span class="focus-t">traight</span> line bu<span class="focus-t">t</span> a <span class="focus-t">tangled</span> <span class="focus-t">tapestry</span>. <span class="focus-t">Titus</span> had <span class="focus-t">traveled</span> <span class="focus-t">to</span> <span class="focus-t">the</span> far<span class="focus-t">thest</span> <span class="focus-t">territories</span>, <span class="focus-t">talking</span> <span class="focus-t">to</span> <span class="focus-t">tribes</span> and <span class="focus-t">teachers</span>, <span class="focus-t">trying</span> <span class="focus-t">to</span> unders<span class="focus-t">tand</span> <span class="focus-t">the</span> <span class="focus-t">true</span> na<span class="focus-t">ture</span> of <span class="focus-t">time</span>. He had learned <span class="focus-t">that</span> <span class="focus-t">time</span> could <span class="focus-t">twist</span>, <span class="focus-t">that</span> i<span class="focus-t">t</span> could <span class="focus-t">turn</span> back on i<span class="focus-t">tself</span>, <span class="focus-t">that</span> i<span class="focus-t">t</span> could <span class="focus-t">trap</span> a man in a single momen<span class="focus-t">t</span> forever. <span class="focus-t">The</span> <span class="focus-t">tome</span> <span class="focus-t">told</span> of <span class="focus-t">Titus's</span> <span class="focus-t">trial</span>, his <span class="focus-t">temptation</span> <span class="focus-t">to</span> use <span class="focus-t">this</span> <span class="focus-t">terrible</span> knowledge, and his ul<span class="focus-t">timate</span> <span class="focus-t">triumph</span> over <span class="focus-t">the</span> desire <span class="focus-t">to</span> con<span class="focus-t">trol</span> wha<span class="focus-t">t</span> could no<span class="focus-t">t</span> be con<span class="focus-t">trolled</span>.`,
+
+                    `<span class="focus-t">Tom</span> <span class="focus-t">turned</span> <span class="focus-t">the</span> final page, his <span class="focus-t">thoughts</span> <span class="focus-t">tumbling</span> <span class="focus-t">through</span> every<span class="focus-t">thing</span> he had <span class="focus-t">taken</span> in. <span class="focus-t">The</span> <span class="focus-t">tome</span> had <span class="focus-t">taught</span> him some<span class="focus-t">thing</span> <span class="focus-t">true</span>: <span class="focus-t">time</span> was no<span class="focus-t">t</span> our <span class="focus-t">tool</span> bu<span class="focus-t">t</span> our <span class="focus-t">teacher</span>. We could no<span class="focus-t">t</span> <span class="focus-t">tame</span> i<span class="focus-t">t</span> or <span class="focus-t">take</span> i<span class="focus-t">t</span> or <span class="focus-t">trap</span> i<span class="focus-t">t</span>. We could only <span class="focus-t">touch</span> i<span class="focus-t">t</span>, <span class="focus-t">taste</span> i<span class="focus-t">t</span>, <span class="focus-t">treasure</span> i<span class="focus-t">t</span>, and <span class="focus-t">then</span> le<span class="focus-t">t</span> i<span class="focus-t">t</span> go. <span class="focus-t">Tom</span> <span class="focus-t">touched</span> <span class="focus-t">the</span> cover one las<span class="focus-t">t</span> <span class="focus-t">time</span>, <span class="focus-t">then</span> <span class="focus-t">took</span> <span class="focus-t">the</span> <span class="focus-t">tome</span> and placed i<span class="focus-t">t</span> back in <span class="focus-t">the</span> <span class="focus-t">trunk</span>. Some <span class="focus-t">things</span>, he <span class="focus-t">thought</span>, were <span class="focus-t">too</span> <span class="focus-t">tremendous</span> <span class="focus-t">to</span> keep. Some <span class="focus-t">truths</span> were mean<span class="focus-t">t</span> <span class="focus-t">to</span> be re<span class="focus-t">turned</span> <span class="focus-t">to</span> <span class="focus-t">time</span> i<span class="focus-t">tself</span>.`
+                ]
+            }
+        };
+
+        let AZ_STORIES_BUNDLE = { stories: [], lexicon: {} };
+        let AZ_STORIES_LIST = [];
+        let AZ_LEXICON = {};
+        const _azStoriesLoadedPromise = fetch('/data/stories_az.json')
+            .then(r => r.ok ? r.json() : { stories: [], lexicon: {} })
+            .then(d => {
+                AZ_STORIES_BUNDLE = d || { stories: [], lexicon: {} };
+                AZ_STORIES_LIST = AZ_STORIES_BUNDLE.stories || [];
+                AZ_LEXICON = AZ_STORIES_BUNDLE.lexicon || {};
+                if (currentStoryLang === 'az') {
+                    renderStoryToolbar();
+                    if (AZ_STORIES_LIST.length > 0) selectStory(AZ_STORIES_LIST[0].id);
+                }
+            })
+            .catch(() => {});
+
+        // State
+        let currentStoryLang = 'en'; // 'en' | 'az'
+        let currentStoryKey = 'r';
+        let showAzTranslations = false;
+        let mainAudio = new Audio();
+        let mainAudioSpeed = 1.0;
+        let isScrubbing = false;
+        let activeAzWordAudio = null;
+
+        // Modal Shadow State
+        let modalMediaRecorder = null;
+        let modalAudioChunks = [];
+        let modalLearnerBlob = null;
+        let modalLearnerAudio = null;
+        let modalAuthorAudio = null;
+        let isModalRecording = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setupAudioEvents();
+            setStoryLanguage('en');
+        });
+
+        function escapeStoryHtml(str) {
+            return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function cleanAzToken(tok) {
+            return (tok || '').replace(/\u0130/g, 'i').toLowerCase().replace(/\u0307/g, '').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+        }
+
+        function lookupAzWord(rawWord) {
+            const key = cleanAzToken(rawWord);
+            if (!key) return null;
+            if (AZ_LEXICON[key]) return { key, ...AZ_LEXICON[key] };
+            if (key.includes('-')) {
+                const parts = key.split('-').filter(Boolean);
+                const partMeanings = parts.map(p => AZ_LEXICON[p] ? AZ_LEXICON[p].meaning : '').filter(Boolean);
+                if (partMeanings.length) {
+                    return { key, meaning: partMeanings.join(' + '), note: 'compound expression' };
+                }
+            }
+            return { key, meaning: '', note: '' };
+        }
+
+        function setStoryLanguage(lang) {
+            currentStoryLang = (lang === 'az') ? 'az' : 'en';
+            document.getElementById('tabStoryLangEn').classList.toggle('active', currentStoryLang === 'en');
+            document.getElementById('tabStoryLangAz').classList.toggle('active', currentStoryLang === 'az');
+
+            const enToggle = document.getElementById('enHighlightToggleWrap');
+            const azToggle = document.getElementById('azTranslationToggleWrap');
+            const azBar = document.getElementById('azWordMeaningBar');
+            const voicePill = document.getElementById('storyVoiceCreditPill');
+
+            if (currentStoryLang === 'en') {
+                enToggle.classList.remove('hidden');
+                azToggle.classList.add('hidden');
+                azBar.classList.add('hidden');
+                voicePill.innerHTML = '<span>🎙️ Real Master Voice Narration by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a></span>';
+                renderStoryToolbar();
+                selectStory('r');
+            } else {
+                enToggle.classList.add('hidden');
+                azToggle.classList.remove('hidden');
+                azBar.classList.remove('hidden');
+                voicePill.innerHTML = '<span>🇦🇿 Azerbaijani Narration &bull; <strong>Molla Nəsrəddin Lətifələri</strong> (100% Offline Glossary)</span>';
+                renderStoryToolbar();
+                if (AZ_STORIES_LIST.length > 0) {
+                    selectStory(AZ_STORIES_LIST[0].id);
+                }
+            }
+        }
+
+        function renderStoryToolbar() {
+            const group = document.getElementById('storyFilterGroup');
+            if (!group) return;
+            if (currentStoryLang === 'en') {
+                group.innerHTML = `
+                    <button class="story-filter-btn" id="btnFilter-r" onclick="selectStory('r')">
+                        <span>🎯 Focus: "r" Sound &bull; The River's Secret</span>
+                    </button>
+                    <button class="story-filter-btn" id="btnFilter-t" onclick="selectStory('t')">
+                        <span>🎯 Focus: "T" Sound &bull; The Timekeeper's Tale</span>
+                    </button>
+                    <button class="story-filter-btn coming-soon" title="Audio recording coming soon in next session!">
+                        <span>⏳ Focus: "th" Sound (Coming Soon)</span>
+                    </button>
+                `;
+            } else {
+                group.innerHTML = AZ_STORIES_LIST.map((s, idx) => `
+                    <button class="story-filter-btn" id="btnFilter-${s.id}" onclick="selectStory('${s.id}')" title="${escapeStoryHtml(s.title_en)} (${escapeStoryHtml(s.source_page || '')})">
+                        <span>📖 ${idx + 1}. ${escapeStoryHtml(s.title)}</span>
+                    </button>
+                `).join('');
+            }
+        }
+
+        function getCurrentStoryObj(key) {
+            if (currentStoryLang === 'en') return STORIES_DATA[key] || null;
+            return AZ_STORIES_LIST.find(s => s.id === key) || null;
+        }
+
+        function renderAzInteractiveParagraph(text, paraIdx) {
+            const tokens = text.split(/(\s+)/);
+            let wordIdx = 0;
+            return tokens.map(tok => {
+                if (/^\s+$/.test(tok)) return tok;
+                const clean = cleanAzToken(tok);
+                if (!clean) return escapeStoryHtml(tok);
+                const id = `azw-${paraIdx}-${wordIdx++}`;
+                const safeArg = encodeURIComponent(tok);
+                return `<span class="story-word-chip" id="${id}" onclick="inspectAzStoryWord('${id}', decodeURIComponent('${safeArg}'))" title="Tap to translate &amp; hear word">${escapeStoryHtml(tok)}</span>`;
+            }).join('');
+        }
+
+        function inspectAzStoryWord(elemId, rawWord) {
+            document.querySelectorAll('.story-word-chip.selected').forEach(el => el.classList.remove('selected'));
+            const el = document.getElementById(elemId);
+            if (el) el.classList.add('selected');
+
+            const info = lookupAzWord(rawWord);
+            const promptEl = document.getElementById('azWordMeaningPrompt');
+            const activeEl = document.getElementById('azWordMeaningActive');
+            const wordEl = document.getElementById('swmWord');
+            const meaningEl = document.getElementById('swmMeaning');
+            const noteEl = document.getElementById('swmNote');
+            const speakBtn = document.getElementById('swmSpeakBtn');
+
+            if (promptEl) promptEl.classList.add('hidden');
+            if (activeEl) activeEl.classList.remove('hidden');
+
+            const displayWord = rawWord.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') || rawWord;
+            if (wordEl) wordEl.innerText = displayWord;
+            if (meaningEl) meaningEl.innerText = (info && info.meaning) ? info.meaning : 'Meaning not in offline lexicon yet';
+            if (noteEl) {
+                const noteTxt = (info && info.note) ? info.note : '';
+                noteEl.innerText = noteTxt;
+                noteEl.classList.toggle('hidden', !noteTxt);
+            }
+            if (speakBtn) {
+                speakBtn.onclick = () => playAzStoryWord(displayWord);
+            }
+            playAzStoryWord(displayWord);
+        }
+
+        function playAzStoryWord(word) {
+            const clean = (word || '').trim();
+            if (!clean) return;
+            if (activeAzWordAudio) {
+                try { activeAzWordAudio.pause(); } catch (e) {}
+            }
+            if (!window.speechSynthesis) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(clean);
+            u.lang = 'az-AZ';
+            u.rate = mainAudioSpeed;
+            const voices = window.speechSynthesis.getVoices();
+            const match = voices.find(v => v.lang.toLowerCase().startsWith('az') || v.lang.toLowerCase().startsWith('tr'));
+            if (match) u.voice = match;
+            window.speechSynthesis.speak(u);
+        }
+
+        function toggleAzParagraphTranslations() {
+            const chk = document.getElementById('toggleAzTranslations');
+            showAzTranslations = chk ? chk.checked : false;
+            document.querySelectorAll('.az-para-translation').forEach(el => {
+                el.classList.toggle('hidden', !showAzTranslations);
+            });
+        }
+
+        function selectStory(key) {
+            currentStoryKey = key;
+            const data = getCurrentStoryObj(key);
+            if (!data) return;
+
+            // Update toolbar buttons
+            document.querySelectorAll('.story-filter-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`btnFilter-${key}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // Reset AZ word meaning bar prompt
+            const promptEl = document.getElementById('azWordMeaningPrompt');
+            const activeEl = document.getElementById('azWordMeaningActive');
+            if (promptEl) promptEl.classList.remove('hidden');
+            if (activeEl) activeEl.classList.add('hidden');
+
+            // Update header info
+            document.getElementById('storyHeading').innerText = (currentStoryLang === 'az' && data.title_en)
+                ? `${data.title} — ${data.title_en}`
+                : data.title;
+            document.getElementById('storyPhonemeBadge').innerHTML = `<span>${currentStoryLang === 'az' ? (data.badge || '🇦🇿 Azerbaijani Folktale') : data.phoneme}</span>`;
+            document.getElementById('storyWordCount').innerText = data.wordCount;
+            document.getElementById('storyAudioLength').innerText = `~${data.duration} Narration`;
+            document.getElementById('currentTimeLabel').innerText = '0:00';
+            document.getElementById('totalDurationLabel').innerText = data.duration || '0:00';
+            document.getElementById('audioScrubber').value = 0;
+
+            // Reset and load audio
+            mainAudio.pause();
+            mainAudio.src = data.audioSrc;
+            mainAudio.preservesPitch = true;
+            mainAudio.playbackRate = mainAudioSpeed;
+            updatePlayIcon(false);
+
+            // Render prose
+            const container = document.getElementById('storyProseContainer');
+            let html = '';
+            if (currentStoryLang === 'en') {
+                data.paragraphs.forEach((para, idx) => {
+                    html += `
+                        <div class="story-paragraph" id="storyPara-${idx}">
+                            <div class="para-content">${para}</div>
+                            <div class="paragraph-actions">
+                                <button class="btn-shadow-paragraph" onclick="openParaShadowModal(${idx})">
+                                    <span>🎧 Shadow Paragraph ${idx + 1}</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                data.paragraphs.forEach((paraObj, idx) => {
+                    const interactiveHtml = renderAzInteractiveParagraph(paraObj.text, idx);
+                    const enHidden = showAzTranslations ? '' : 'hidden';
+                    html += `
+                        <div class="story-paragraph az-story-paragraph" id="storyPara-${idx}">
+                            <div class="para-content az-para-content">${interactiveHtml}</div>
+                            <div class="az-para-translation ${enHidden}">
+                                <span class="az-trans-label">EN:</span> ${escapeStoryHtml(paraObj.en || '')}
+                            </div>
+                            <div class="paragraph-actions">
+                                <button class="btn-shadow-paragraph" onclick="openParaShadowModal(${idx})">
+                                    <span>🎧 Shadow Paragraph ${idx + 1}</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            container.innerHTML = html;
+        }
+
+        function setupAudioEvents() {
+            mainAudio.ontimeupdate = () => {
+                if (!isScrubbing && mainAudio.duration) {
+                    const pct = (mainAudio.currentTime / mainAudio.duration) * 100;
+                    document.getElementById('audioScrubber').value = pct;
+                    document.getElementById('currentTimeLabel').innerText = formatTime(mainAudio.currentTime);
+                }
+            };
+
+            mainAudio.onloadedmetadata = () => {
+                document.getElementById('totalDurationLabel').innerText = formatTime(mainAudio.duration);
+                mainAudio.preservesPitch = true;
+                mainAudio.playbackRate = mainAudioSpeed;
+            };
+
+            mainAudio.onended = () => {
+                updatePlayIcon(false);
+            };
+        }
+
+        function toggleMainStoryAudio() {
+            if (mainAudio.paused) {
+                mainAudio.preservesPitch = true;
+                mainAudio.playbackRate = mainAudioSpeed;
+                const p = mainAudio.play();
+                if (p !== undefined) {
+                    p.then(() => {
+                        mainAudio.preservesPitch = true;
+                        mainAudio.playbackRate = mainAudioSpeed;
+                    }).catch(e => console.warn('Story audio play warning:', e));
+                }
+                updatePlayIcon(true);
+            } else {
+                mainAudio.pause();
+                updatePlayIcon(false);
+            }
+        }
+
+        function updatePlayIcon(isPlaying) {
+            document.getElementById('playIcon').classList.toggle('hidden', isPlaying);
+            document.getElementById('pauseIcon').classList.toggle('hidden', !isPlaying);
+        }
+
+        function skipAudio(sec) {
+            if (!mainAudio.duration) return;
+            mainAudio.currentTime = Math.max(0, Math.min(mainAudio.duration, mainAudio.currentTime + sec));
+        }
+
+        function seekStoryAudio(val) {
+            if (mainAudio.duration) {
+                mainAudio.currentTime = (val / 100) * mainAudio.duration;
+            }
+        }
+
+        function setStorySpeed(speed) {
+            mainAudioSpeed = parseFloat(speed) || 1.0;
+            mainAudio.preservesPitch = true;
+            mainAudio.playbackRate = mainAudioSpeed;
+            if (modalAuthorAudio) {
+                modalAuthorAudio.preservesPitch = true;
+                modalAuthorAudio.playbackRate = mainAudioSpeed;
+            }
+            document.querySelectorAll('.speed-pill-btn').forEach(b => {
+                b.classList.toggle('active', parseFloat(b.dataset.speed) === mainAudioSpeed);
+            });
+        }
+
+        function togglePhonemeHighlights() {
+            const isChecked = document.getElementById('toggleHighlights').checked;
+            document.getElementById('storyReader').classList.toggle('highlights-off', !isChecked);
+        }
+
+        function formatTime(sec) {
+            if (isNaN(sec) || !isFinite(sec)) return "0:00";
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
+        // --- Paragraph Shadow Modal Engine ---
+        function openParaShadowModal(idx) {
+            const story = getCurrentStoryObj(currentStoryKey);
+            if (!story) return;
+            const paraItem = story.paragraphs[idx];
+            const paraHtml = (currentStoryLang === 'az') ? escapeStoryHtml(paraItem.text) : paraItem;
+            document.getElementById('paraModalTitle').innerText = `Shadowing ${story.title} • Paragraph ${idx + 1}`;
+            document.getElementById('modalParaText').innerHTML = paraHtml;
+            document.getElementById('modalFeedbackBox').classList.add('hidden');
+            document.getElementById('btnModalDualPlay').classList.add('disabled');
+
+            // Pause main audio if playing
+            mainAudio.pause();
+            updatePlayIcon(false);
+
+            // Init author audio for this story (plays at currently chosen speed)
+            modalAuthorAudio = new Audio(story.audioSrc);
+            modalAuthorAudio.preservesPitch = true;
+            modalAuthorAudio.playbackRate = mainAudioSpeed;
+            modalLearnerAudio = null;
+            modalLearnerBlob = null;
+
+            document.getElementById('paraShadowModal').classList.remove('hidden');
+        }
+
+        function closeParaShadowModal(e) {
+            if (!e || e.target.id === 'paraShadowModal' || e.target.classList.contains('modal-close-btn')) {
+                if (modalAuthorAudio) modalAuthorAudio.pause();
+                if (modalLearnerAudio) modalLearnerAudio.pause();
+                if (modalMediaRecorder && modalMediaRecorder.state !== 'inactive') modalMediaRecorder.stop();
+                document.getElementById('paraShadowModal').classList.add('hidden');
+            }
+        }
+
+        function playModalAuthorAudio() {
+            if (!modalAuthorAudio) return;
+            modalAuthorAudio.currentTime = 0;
+            modalAuthorAudio.preservesPitch = true;
+            modalAuthorAudio.playbackRate = mainAudioSpeed;
+            modalAuthorAudio.play();
+        }
+
+        async function toggleModalRecording() {
+            if (isModalRecording) {
+                stopModalRecording();
+            } else {
+                await startModalRecording();
+            }
+        }
+
+        async function startModalRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, sampleRate: 48000 } });
+                modalAudioChunks = [];
+                modalMediaRecorder = new MediaRecorder(stream);
+                modalMediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) modalAudioChunks.push(e.data); };
+                modalMediaRecorder.onstop = handleModalRecordingStop;
+                modalMediaRecorder.start(100);
+                isModalRecording = true;
+
+                document.getElementById('modalRecordLabel').innerText = '⏹️ Finish My Shadow';
+                document.getElementById('btnModalRecord').style.background = '#ef4444';
+            } catch (e) {
+                alert('Please allow microphone permissions to practice shadowing.');
+            }
+        }
+
+        function stopModalRecording() {
+            if (modalMediaRecorder && modalMediaRecorder.state !== 'inactive') {
+                modalMediaRecorder.stop();
+            }
+            isModalRecording = false;
+            document.getElementById('modalRecordLabel').innerText = '🎙️ Start My Shadow';
+            document.getElementById('btnModalRecord').style.background = '';
+        }
+
+        function handleModalRecordingStop() {
+            modalLearnerBlob = new Blob(modalAudioChunks, { type: 'audio/wav' });
+            modalLearnerAudio = new Audio(URL.createObjectURL(modalLearnerBlob));
+            document.getElementById('btnModalDualPlay').classList.remove('disabled');
+
+            // Show feedback
+            const feedbackBox = document.getElementById('modalFeedbackBox');
+            feedbackBox.classList.remove('hidden');
+            document.getElementById('modalDiagHeading').innerText = 'Shadow Recorded Successfully!';
+            document.getElementById('modalDiagText').innerText = 'Click "⚡ Dual Sync Play" to hear how closely your intonation, liaison, and speed match the author!';
+        }
+
+        function playModalDualSync() {
+            if (!modalAuthorAudio || !modalLearnerAudio) return;
+            modalAuthorAudio.currentTime = 0;
+            modalLearnerAudio.currentTime = 0;
+            modalAuthorAudio.play();
+            modalLearnerAudio.play();
+        }
+
+        // --- Theme Switcher ---
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('talkvance_theme', next);
+            updateThemeUI(next);
+        }
+
+        function updateThemeUI(theme) {
+            const btn = document.getElementById('themeToggleBtn');
+            const lbl = document.getElementById('themeToggleLabel');
+            if (btn) btn.classList.toggle('dark-active', theme === 'dark');
+            if (lbl) lbl.innerText = theme === 'dark' ? 'Dark' : 'Light';
+        }
+
+        updateThemeUI(localStorage.getItem('talkvance_theme') || 'light');
+
+        // --- IELTS & Private Course Modals ---
+        function openIeltsModal() {
+            const modal = document.getElementById('ieltsModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeIeltsModal() {
+            const modal = document.getElementById('ieltsModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function openPrivateCourseModal() {
+            const modal = document.getElementById('privateCourseModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closePrivateCourseModal() {
+            const modal = document.getElementById('privateCourseModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function copyPrivateEmail() {
+            const email = "talkvance@gmail.com";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(() => {
+                    const btnText = document.getElementById('copyEmailBtnText');
+                    if (btnText) {
+                        btnText.innerText = '✓ Copied!';
+                        setTimeout(() => { btnText.innerText = '📋 Copy'; }, 2500);
+                    }
+                }).catch(() => {
+                    prompt('Contact email for TalkVance Private Course:', email);
+                });
+            } else {
+                prompt('Contact email for TalkVance Private Course:', email);
+            }
+        }
+
+        function closeModalOnBackdrop(e, modalId) {
+            if (e.target.id === modalId) {
+                const el = document.getElementById(modalId);
+                if (el) el.classList.add('hidden');
+            }
+        }
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>

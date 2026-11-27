@@ -1,0 +1,10 @@
+{
+  "name": "talkvance-netlify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TalkVance AI Pronunciation & Speaking Coach — Always-On Netlify Edition (AGPL-3.0)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

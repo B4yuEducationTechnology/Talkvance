@@ -1,0 +1,1532 @@
+/**
+ * TalkVance - AI Pronunciation Assessment Platform
+ * Controller & Audio Processing Engine
+ */
+
+// Application State
+let currentLanguage = 'en'; // Default to English
+let currentDifficulty = 1;  // Default: Easy (1-8 words)
+let currentText = "The quick brown fox jumps over the lazy dog.";
+let currentIpa = "";
+let currentSampleAudioUrl = null;
+let currentReferenceSpeed = 1.0; // 0.25, 0.5, 0.75, 1.0
+let isEditingScript = false;
+let hasEvaluatedCurrentPhrase = false;
+let currentScore = 0;
+let practicedCount = 0;
+let isRecording = false;
+
+// Audio Context & Recording
+let audioContext = null;
+let mediaStream = null;
+let mediaRecorder = null;
+let audioChunks = [];
+let audioBlob = null;
+let recordedAudioPlayer = null;
+let recordingTimerInterval = null;
+let recordingSeconds = 0;
+
+// Waveform Visualizer
+let analyser = null;
+let visualizerAnimationId = null;
+
+// Word Breakdown Data
+let wordsReal = [];
+let wordsSpoken = [];
+let wordsIpaReal = [];
+let wordsIpaSpoken = [];
+let wordsCategories = [];
+let wordsStartTimes = [];
+let wordsEndTimes = [];
+
+// Feedback Sound Buffers
+let soundGood = null;
+let soundOk = null;
+let soundBad = null;
+
+// Speech Synthesis
+const synth = window.speechSynthesis;
+let currentVoice = null;
+
+// --- Theme Switcher (Light / Dark Theme) ---
+function initTheme() {
+    const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
+    applyTheme(savedTheme);
+}
+
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    applyTheme(newTheme);
+    localStorage.setItem('talkvance_theme', newTheme);
+}
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (document.body) {
+        document.body.classList.toggle('light-theme', theme === 'light');
+        document.body.classList.toggle('dark-theme', theme === 'dark');
+    }
+
+    const switchBtn = document.getElementById('themeToggleBtn');
+    const label = document.getElementById('themeToggleLabel');
+    if (switchBtn) {
+        switchBtn.classList.toggle('dark-active', theme === 'dark');
+    }
+    if (label) {
+        label.innerText = theme === 'dark' ? 'Dark' : 'Light';
+    }
+}
+
+// --- IELTS & Private Course Modals ---
+function openIeltsModal() {
+    const modal = document.getElementById('ieltsModal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closeIeltsModal() {
+    const modal = document.getElementById('ieltsModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function openPrivateCourseModal() {
+    const modal = document.getElementById('privateCourseModal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closePrivateCourseModal() {
+    const modal = document.getElementById('privateCourseModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function copyPrivateEmail() {
+    const email = "talkvance@gmail.com";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+            const btnText = document.getElementById('copyEmailBtnText');
+            if (btnText) {
+                btnText.innerText = '✓ Copied!';
+                setTimeout(() => { btnText.innerText = '📋 Copy'; }, 2500);
+            }
+        }).catch(() => {
+            prompt('Contact email for TalkVance Private Course:', email);
+        });
+    } else {
+        prompt('Contact email for TalkVance Private Course:', email);
+    }
+}
+
+function closeModalOnBackdrop(e, modalId) {
+    if (e.target.id === modalId) {
+        const el = document.getElementById(modalId);
+        if (el) el.classList.add('hidden');
+    }
+}
+
+// --- Initialization ---
+document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    initSpeechSynthesis();
+    loadFeedbackSounds();
+    initAudioDevices();
+    getNextSample();
+});
+
+// --- Speech Synthesis Setup & Language Fallback ---
+function initSpeechSynthesis() {
+    if (!synth) return;
+    const populateVoices = () => {
+        const voices = synth.getVoices();
+        const langCode = (currentLanguage || 'en').toLowerCase();
+        currentVoice = voices.find(v => v.lang.toLowerCase().startsWith(langCode) || v.lang.replace('_', '-').toLowerCase().startsWith(langCode)) || null;
+    };
+    populateVoices();
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+    }
+}
+
+function speakWithSynthFallback(text, lang, onEndCallback = null) {
+    if (!synth) {
+        if (onEndCallback) onEndCallback();
+        return;
+    }
+    synth.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    const langTagMap = {
+        'en': 'en-US',
+        'de': 'de-DE',
+        'az': 'az-AZ',
+        'id': 'id-ID',
+        'es': 'es-ES',
+        'zh': 'zh-CN'
+    };
+    utter.lang = langTagMap[lang] || 'en-US';
+
+    const voices = synth.getVoices();
+    const matchVoice = voices.find(v => v.lang.toLowerCase().startsWith(lang.toLowerCase()) || v.lang.replace('_', '-').toLowerCase().startsWith(lang.toLowerCase()));
+    if (matchVoice) {
+        utter.voice = matchVoice;
+    } else {
+        utter.voice = null; // Do NOT force voices[0] (English) for foreign languages!
+    }
+
+    utter.rate = Math.max(0.25, Math.min(2.0, currentReferenceSpeed || 1.0));
+    if (onEndCallback) {
+        utter.onend = onEndCallback;
+        utter.onerror = onEndCallback;
+    }
+    synth.speak(utter);
+}
+
+// --- Load Sound Effects ---
+async function loadFeedbackSounds() {
+    try {
+        const ctx = getAudioContext();
+        const load = async (path) => {
+            const res = await fetch(path);
+            const buf = await res.arrayBuffer();
+            return await ctx.decodeAudioData(buf);
+        };
+        soundGood = await load('/static/ASR_good.wav');
+        soundOk = await load('/static/ASR_okay.wav');
+        soundBad = await load('/static/ASR_bad.wav');
+    } catch (e) {
+        console.warn('Could not cache feedback audio:', e);
+    }
+}
+
+function getAudioContext() {
+    if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+    return audioContext;
+}
+
+function playToneFeedback(score) {
+    try {
+        const ctx = getAudioContext();
+        let buf = soundGood;
+        if (score < 70) buf = soundOk;
+        if (score < 40) buf = soundBad;
+
+        if (buf) {
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            src.connect(ctx.destination);
+            src.start(0);
+        }
+    } catch (e) {
+        console.warn('Audio tone error:', e);
+    }
+}
+
+// --- Media Device & Audio Stream ---
+async function initAudioDevices() {
+    try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            console.warn('getUserMedia not supported in this browser');
+            return;
+        }
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+            audio: { channelCount: 1, sampleRate: 48000 }
+        });
+    } catch (err) {
+        console.warn('Microphone permission required:', err);
+    }
+}
+
+// --- Difficulty Selector ---
+function setDifficulty(diff) {
+    currentDifficulty = diff;
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.diff) === diff);
+    });
+    getNextSample();
+}
+
+// --- Language Dropdown & Mobile Action Sheet ---
+function toggleLangDropdown(forceState) {
+    const menu = document.getElementById('langMenu');
+    const backdrop = document.getElementById('langMenuBackdrop');
+    if (!menu) return;
+
+    const shouldShow = typeof forceState === 'boolean' ? forceState : !menu.classList.contains('show');
+    if (shouldShow) {
+        menu.classList.add('show');
+        if (backdrop) backdrop.classList.add('show');
+        document.body.classList.add('sheet-open');
+    } else {
+        menu.classList.remove('show');
+        if (backdrop) backdrop.classList.remove('show');
+        document.body.classList.remove('sheet-open');
+    }
+}
+
+function selectLanguage(lang, fetchNew = true) {
+    currentLanguage = lang;
+    const flag = document.getElementById('currentLangFlag');
+    const text = document.getElementById('currentLangText');
+
+    if (lang === 'en') {
+        flag.innerText = '🇬🇧';
+        text.innerText = 'English';
+    } else if (lang === 'de') {
+        flag.innerText = '🇩🇪';
+        text.innerText = 'German';
+    } else if (lang === 'az') {
+        flag.innerText = '🇦🇿';
+        text.innerText = 'Azerbaijani';
+    } else if (lang === 'id') {
+        flag.innerText = '🇮🇩';
+        text.innerText = 'Indonesian';
+    } else if (lang === 'es') {
+        flag.innerText = '🇪🇸';
+        text.innerText = 'Spanish';
+    } else if (lang === 'zh') {
+        flag.innerText = '🇨🇳';
+        text.innerText = 'Mandarin';
+    }
+
+    // Update active highlight in menu items
+    const menu = document.getElementById('langMenu');
+    if (menu) {
+        const items = menu.querySelectorAll('.dropdown-item');
+        items.forEach(btn => {
+            const isMatch = btn.getAttribute('onclick')?.includes(`'${lang}'`);
+            btn.classList.toggle('active', !!isMatch);
+        });
+    }
+
+    // Auto-adjust translation target if matching current language
+    const transSelect = document.getElementById('targetTransLang');
+    if (transSelect) {
+        if ((lang === 'id' || lang === 'es') && transSelect.value === lang) {
+            transSelect.value = 'en';
+        } else if (lang === 'en' && transSelect.value === 'en') {
+            transSelect.value = 'id';
+        }
+    }
+
+    toggleLangDropdown(false);
+    initSpeechSynthesis();
+
+    if (fetchNew) {
+        getNextSample();
+    }
+}
+
+// Close dropdown on outside click
+window.addEventListener('click', (e) => {
+    if (!e.target.closest('.language-dropdown-wrapper') && !e.target.closest('#langMenuBackdrop')) {
+        toggleLangDropdown(false);
+    }
+});
+
+// --- Fetch Next Practice Sample ---
+async function getNextSample() {
+    setLoadingState(true);
+    resetUserFeedback();
+
+    try {
+        const data = await window.TalkVanceEngine.getNextSample(currentLanguage, currentDifficulty);
+        const sentence = Array.isArray(data.real_transcript) ? data.real_transcript[0] : data.real_transcript;
+
+        currentText = sentence;
+        currentIpa = data.ipa_transcript || "";
+        currentSampleAudioUrl = data.audio_url || null;
+        hasEvaluatedCurrentPhrase = false;
+
+        renderInteractivePhrase(currentText, currentIpa);
+        document.getElementById('ipa_script').innerText = currentIpa ? `/ ${currentIpa} /` : "";
+
+        // Category Badge
+        const wordCount = currentText.trim().split(/\s+/).length;
+        let catName = 'Short Phrase';
+        if (wordCount > 8 && wordCount <= 20) catName = 'Intermediate Sentence';
+        if (wordCount > 20) catName = 'Advanced Passage';
+        document.getElementById('categoryBadge').innerText = catName;
+
+        // Dual Translation: auto-select Offline English if pack exists for this language (e.g. Azerbaijani)
+        if (data.offline_translation && data.offline_translation.available) {
+            currentOfflineData = data.offline_translation;
+            setTranslationMode('offline', true);
+            renderOfflineTranslation(currentOfflineData);
+        } else {
+            currentOfflineData = data.offline_translation || { available: false, english: '', words: [] };
+            if (currentTranslationMode === 'offline') {
+                setTranslationMode('google', true);
+            }
+            renderOfflineTranslation(currentOfflineData);
+            translateCurrentPhrase();
+        }
+    } catch (err) {
+        console.error('Error fetching sample:', err);
+        document.getElementById('original_script').innerText = "Click to type your own practice sentence here.";
+    } finally {
+        setLoadingState(false);
+    }
+}
+
+function resetUserFeedback() {
+    document.getElementById('userIpaRow').classList.add('hidden');
+    document.getElementById('btnPlayRecorded').classList.add('disabled');
+    document.getElementById('inspectorDetails').classList.add('hidden');
+    document.querySelector('.inspector-prompt').classList.remove('hidden');
+    document.getElementById('displayAccuracy').innerText = '-';
+    document.getElementById('displayAccuracy').style.color = 'var(--accent-cyan)';
+    recordedAudioPlayer = null;
+}
+
+function setLoadingState(loading) {
+    const btn = document.getElementById('btnNextSample');
+    if (loading) {
+        btn.classList.add('disabled');
+        btn.querySelector('span').innerText = 'Loading...';
+    } else {
+        btn.classList.remove('disabled');
+        btn.querySelector('span').innerText = 'Next Phrase';
+    }
+}
+
+// --- Pre-Record Tappable Words & Edit Text Toggle ---
+function escapeHtmlStr(str) {
+    return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function renderInteractivePhrase(sentence, ipaText = '') {
+    const scriptElem = document.getElementById('original_script');
+    if (!scriptElem) return;
+
+    isEditingScript = false;
+    scriptElem.setAttribute('contenteditable', 'false');
+    scriptElem.classList.remove('editing-active');
+
+    const editBtn = document.getElementById('btnToggleEditScript');
+    if (editBtn) {
+        editBtn.innerText = '✏️ Edit text';
+        editBtn.classList.remove('editing');
+    }
+    const instrText = document.getElementById('promptInstructionText');
+    if (instrText) {
+        instrText.innerText = 'Tap any word to hear pronunciation & meaning before recording';
+    }
+
+    const cleanSentence = (sentence || '').trim();
+    if (!cleanSentence) {
+        scriptElem.innerText = 'Click "Edit text" to type your own practice sentence.';
+        wordsReal = [];
+        return;
+    }
+
+    wordsReal = cleanSentence.split(/\s+/);
+    const ipaTokens = (ipaText || '').trim() ? (ipaText || '').trim().split(/\s+/) : [];
+    wordsIpaReal = (ipaTokens.length === wordsReal.length) ? ipaTokens : [];
+
+    scriptElem.innerHTML = wordsReal.map((word, idx) =>
+        `<span class="word-badge pre-record" data-word-idx="${idx}" onclick="inspectPreRecordWord(${idx})" title="Tap to hear &amp; inspect word">${escapeHtmlStr(word)}</span>`
+    ).join(' ');
+}
+
+function toggleScriptEditMode() {
+    const scriptElem = document.getElementById('original_script');
+    if (!scriptElem) return;
+    if (isEditingScript) {
+        finishScriptEdit();
+    } else {
+        isEditingScript = true;
+        scriptElem.innerText = currentText;
+        scriptElem.setAttribute('contenteditable', 'true');
+        scriptElem.classList.add('editing-active');
+        scriptElem.focus();
+
+        // Place caret at the end
+        try {
+            const range = document.createRange();
+            const sel = window.getSelection();
+            range.selectNodeContents(scriptElem);
+            range.collapse(false);
+            sel.removeAllRanges();
+            sel.addRange(range);
+        } catch (e) {}
+
+        const editBtn = document.getElementById('btnToggleEditScript');
+        if (editBtn) {
+            editBtn.innerText = '✓ Done';
+            editBtn.classList.add('editing');
+        }
+        const instrText = document.getElementById('promptInstructionText');
+        if (instrText) {
+            instrText.innerText = 'Type or paste your custom phrase, then click Done';
+        }
+    }
+}
+
+function finishScriptEdit() {
+    const scriptElem = document.getElementById('original_script');
+    if (!scriptElem || !isEditingScript) return;
+    const edited = scriptElem.innerText.replace(/\s+/g, ' ').trim();
+    if (edited && edited !== currentText) {
+        currentText = edited;
+        currentSampleAudioUrl = null;
+    }
+    hasEvaluatedCurrentPhrase = false;
+    resetUserFeedback();
+    renderInteractivePhrase(currentText, '');
+    preloadReferenceAudio(currentText, currentLanguage);
+    preloadSentenceWords(currentText, currentLanguage);
+    translateCurrentPhrase();
+}
+
+function inspectPreRecordWord(wIdx) {
+    if (isEditingScript) return;
+    const word = wordsReal[wIdx];
+    if (!word) return;
+
+    // Highlight selected word
+    document.querySelectorAll('#original_script .word-badge.pre-record').forEach((el, i) => {
+        el.classList.toggle('selected-pre-word', i === wIdx);
+    });
+
+    // Play pronunciation immediately at selected Reference speed
+    playSingleWord(word);
+
+    // Show inspector details (pre-record mode)
+    const inspectorPrompt = document.querySelector('.inspector-prompt');
+    const details = document.getElementById('inspectorDetails');
+    if (inspectorPrompt) inspectorPrompt.classList.add('hidden');
+    if (details) details.classList.remove('hidden');
+
+    const refIpa = wordsIpaReal[wIdx] || '';
+    const refEl = document.getElementById('inspectRefWord');
+    if (refEl) {
+        refEl.innerText = refIpa ? `${word} /${refIpa}/` : word;
+    }
+
+    // Hide post-record comparison columns until user records
+    const divEl = document.getElementById('inspectDivider');
+    const spokenWrap = document.getElementById('inspectSpokenWrap');
+    const btnUser = document.getElementById('btnInspectUserAudio');
+    if (divEl) divEl.classList.add('hidden');
+    if (spokenWrap) spokenWrap.classList.add('hidden');
+    if (btnUser) btnUser.classList.add('hidden');
+
+    // Show offline English meaning if available (e.g. Azerbaijani pack)
+    const meaningWrap = document.getElementById('inspectMeaningWrap');
+    const meaningVal = document.getElementById('inspectWordMeaning');
+    if (meaningWrap && meaningVal) {
+        const offlineMatch = findOfflineWordMeaning(word, wIdx);
+        if (offlineMatch && offlineMatch.meaning) {
+            meaningVal.innerText = offlineMatch.note
+                ? `${offlineMatch.meaning} (${offlineMatch.note})`
+                : offlineMatch.meaning;
+            meaningWrap.classList.remove('hidden');
+            if (currentTranslationMode === 'offline') {
+                selectOfflineWord(wIdx, false);
+            }
+        } else {
+            meaningWrap.classList.add('hidden');
+        }
+    }
+
+    const btnRef = document.getElementById('btnInspectRefAudio');
+    if (btnRef) {
+        btnRef.onclick = () => playSingleWord(word);
+    }
+}
+
+// --- Reference Voice Speed Selector (0.25x, 0.5x, 0.75x, 1x) ---
+function setReferenceSpeed(speed) {
+    currentReferenceSpeed = parseFloat(speed) || 1.0;
+    document.querySelectorAll('.ref-speed-btn').forEach(btn => {
+        btn.classList.toggle('active', parseFloat(btn.dataset.speed) === currentReferenceSpeed);
+    });
+    if (referenceAudioPlayer) {
+        try {
+            referenceAudioPlayer.preservesPitch = true;
+            referenceAudioPlayer.playbackRate = currentReferenceSpeed;
+        } catch (e) {}
+    }
+}
+
+// --- Audio Playback & Preloading Engine ---
+let referenceAudioPlayer = null;
+
+function preloadReferenceAudio() {}
+function preloadSentenceWords() {}
+
+function playAudio() {
+    const textToSpeak = (isEditingScript
+        ? document.getElementById('original_script').innerText
+        : (currentText || document.getElementById('original_script').innerText)).trim();
+    if (!textToSpeak) return;
+
+    if (referenceAudioPlayer) {
+        try { referenceAudioPlayer.pause(); } catch(e) {}
+        referenceAudioPlayer = null;
+    }
+
+    const playBtn = document.getElementById('btnPlayReference');
+    if (playBtn) {
+        playBtn.classList.add('playing-pulse');
+        const span = playBtn.querySelector('span');
+        if (span) span.innerText = 'Playing...';
+    }
+
+    const resetPlayBtn = () => {
+        if (playBtn) {
+            playBtn.classList.remove('playing-pulse');
+            const span = playBtn.querySelector('span');
+            if (span) span.innerText = 'Reference';
+        }
+    };
+
+    const targetLang = currentLanguage;
+    if (currentSampleAudioUrl && !isEditingScript) {
+        referenceAudioPlayer = new Audio(currentSampleAudioUrl);
+        referenceAudioPlayer.preservesPitch = true;
+        referenceAudioPlayer.playbackRate = currentReferenceSpeed;
+        referenceAudioPlayer.onended = resetPlayBtn;
+        referenceAudioPlayer.onerror = () => speakWithSynthFallback(textToSpeak, targetLang, resetPlayBtn);
+        const playPromise = referenceAudioPlayer.play();
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                if (referenceAudioPlayer) {
+                    referenceAudioPlayer.preservesPitch = true;
+                    referenceAudioPlayer.playbackRate = currentReferenceSpeed;
+                }
+            }).catch(() => speakWithSynthFallback(textToSpeak, targetLang, resetPlayBtn));
+        }
+        return;
+    }
+
+    speakWithSynthFallback(textToSpeak, targetLang, resetPlayBtn);
+}
+
+function playSingleWord(word) {
+    if (!word) return;
+    const cleanWord = word.trim().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'«»]/g, '');
+    if (!cleanWord) return;
+    speakWithSynthFallback(cleanWord, currentLanguage);
+}
+
+function playRecording(startSec = null, endSec = null) {
+    if (!recordedAudioPlayer) return;
+
+    if (startSec === null || endSec === null) {
+        recordedAudioPlayer.currentTime = 0;
+        recordedAudioPlayer.play();
+    } else {
+        recordedAudioPlayer.currentTime = Math.max(0, startSec);
+        recordedAudioPlayer.play();
+        const durationMs = Math.max(200, (endSec - startSec) * 1000);
+        setTimeout(() => {
+            recordedAudioPlayer.pause();
+        }, durationMs);
+    }
+}
+
+// --- Recording Management ---
+async function updateRecordingState() {
+    if (isRecording) {
+        stopRecording();
+    } else {
+        await startRecording();
+    }
+}
+
+async function startRecording() {
+    try {
+        if (!mediaStream) {
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    audio: { channelCount: 1, sampleRate: 48000 }
+                });
+            } catch (err) {
+                // Fallback for mobile devices that don't support custom sampleRate
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            }
+        }
+
+        const ctx = getAudioContext();
+        const source = ctx.createMediaStreamSource(mediaStream);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+
+        audioChunks = [];
+        let recorderOptions = {};
+        if (typeof MediaRecorder !== 'undefined') {
+            if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
+                recorderOptions = { mimeType: 'audio/webm;codecs=opus' };
+            } else if (MediaRecorder.isTypeSupported('audio/mp4')) {
+                recorderOptions = { mimeType: 'audio/mp4' };
+            } else if (MediaRecorder.isTypeSupported('audio/webm')) {
+                recorderOptions = { mimeType: 'audio/webm' };
+            }
+        }
+        mediaRecorder = recorderOptions.mimeType ? new MediaRecorder(mediaStream, recorderOptions) : new MediaRecorder(mediaStream);
+
+        mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) {
+                audioChunks.push(e.data);
+            }
+        };
+
+        mediaRecorder.onstop = async () => {
+            await handleRecordingFinished();
+        };
+
+        mediaRecorder.start(100);
+        isRecording = true;
+
+        // UI Updates
+        const btn = document.getElementById('recordAudio');
+        btn.classList.add('recording');
+        document.getElementById('micIcon').classList.add('hidden');
+        document.getElementById('stopIcon').classList.remove('hidden');
+        document.getElementById('recordStatusLabel').innerText = 'Listening... click stop when done';
+
+        // Start Timer & Waveform
+        startRecordingTimer();
+        startWaveformAnimation();
+    } catch (err) {
+        console.error('Error starting recording:', err);
+        alert('Please allow microphone access to practice speaking.');
+    }
+}
+
+function stopRecording() {
+    if (!mediaRecorder || mediaRecorder.state === 'inactive') return;
+
+    isRecording = false;
+    mediaRecorder.stop();
+
+    // UI Updates
+    const btn = document.getElementById('recordAudio');
+    btn.classList.remove('recording');
+    document.getElementById('micIcon').classList.remove('hidden');
+    document.getElementById('stopIcon').classList.add('hidden');
+    document.getElementById('recordStatusLabel').innerText = 'Analyzing phonemes with Whisper AI...';
+
+    stopRecordingTimer();
+    stopWaveformAnimation();
+}
+
+function startRecordingTimer() {
+    recordingSeconds = 0;
+    const timerElem = document.getElementById('recordingTimer');
+    timerElem.classList.remove('hidden');
+    timerElem.innerText = '00:00';
+
+    recordingTimerInterval = setInterval(() => {
+        recordingSeconds++;
+        const mins = String(Math.floor(recordingSeconds / 60)).padStart(2, '0');
+        const secs = String(recordingSeconds % 60).padStart(2, '0');
+        timerElem.innerText = `${mins}:${secs}`;
+    }, 1000);
+}
+
+function stopRecordingTimer() {
+    clearInterval(recordingTimerInterval);
+    document.getElementById('recordingTimer').classList.add('hidden');
+}
+
+// --- Live Waveform Visualizer ---
+function startWaveformAnimation() {
+    const canvas = document.getElementById('waveformCanvas');
+    const canvasCtx = canvas.getContext('2d');
+    const bufferLength = analyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+
+    function draw() {
+        visualizerAnimationId = requestAnimationFrame(draw);
+        analyser.getByteFrequencyData(dataArray);
+
+        canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const barWidth = (canvas.width / bufferLength) * 2.2;
+        let x = 0;
+
+        for (let i = 0; i < bufferLength; i++) {
+            const barHeight = (dataArray[i] / 255) * canvas.height * 0.9;
+            const gradient = canvasCtx.createLinearGradient(0, canvas.height, 0, 0);
+            gradient.addColorStop(0, '#6366F1');
+            gradient.addColorStop(1, '#38BDF8');
+
+            canvasCtx.fillStyle = gradient;
+            canvasCtx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
+            x += barWidth + 1;
+        }
+    }
+    draw();
+}
+
+function stopWaveformAnimation() {
+    if (visualizerAnimationId) {
+        cancelAnimationFrame(visualizerAnimationId);
+    }
+    const canvas = document.getElementById('waveformCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+// --- Process Recording via Backend AI ---
+async function handleRecordingFinished(customBlob = null) {
+    if (customBlob) {
+        audioBlob = customBlob;
+    } else {
+        const mime = (mediaRecorder && mediaRecorder.mimeType) ? mediaRecorder.mimeType : 'audio/webm';
+        audioBlob = new Blob(audioChunks, { type: mime });
+    }
+    const audioUrl = URL.createObjectURL(audioBlob);
+    recordedAudioPlayer = new Audio(audioUrl);
+    document.getElementById('btnPlayRecorded').classList.remove('disabled');
+
+    const rawSentence = currentText ? currentText.trim() : document.getElementById('original_script').innerText.trim();
+
+    try {
+        document.getElementById('recordStatusLabel').innerText = 'Evaluating pronunciation with Whisper AI...';
+        const asrResult = await window.TalkVanceEngine.transcribeAudio(audioBlob, currentLanguage);
+        const data = await window.TalkVanceEngine.evaluatePronunciation(rawSentence, asrResult, currentLanguage);
+        displayAccuracyResults(data, rawSentence);
+    } catch (err) {
+        console.error('Error evaluating speech accuracy:', err);
+        document.getElementById('recordStatusLabel').innerText = err.message || 'Could not detect clear audio. Please speak louder or closer to mic.';
+    }
+}
+
+function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(blob);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = (e) => reject(e);
+    });
+}
+
+// --- Display Diagnostic Results ---
+function displayAccuracyResults(data, originalSentence) {
+    const accuracy = parseInt(data.pronunciation_accuracy) || 0;
+
+    // Update Accuracy Score Display
+    const accElem = document.getElementById('displayAccuracy');
+    accElem.innerText = accuracy;
+    if (accuracy >= 80) {
+        accElem.style.color = 'var(--score-good)';
+    } else if (accuracy >= 55) {
+        accElem.style.color = 'var(--score-ok)';
+    } else {
+        accElem.style.color = 'var(--score-bad)';
+    }
+
+    // Play Feedback Audio
+    playToneFeedback(accuracy);
+
+    // Gamification & Session Counter
+    practicedCount++;
+    currentScore += Math.round(accuracy * (currentDifficulty === 3 ? 1.5 : 1.0));
+    document.getElementById('displayCount').innerText = practicedCount;
+    document.getElementById('displayScore').innerText = currentScore;
+
+    // Show IPA Transcripts
+    document.getElementById('ipa_script').innerText = data.real_transcripts_ipa ? `/ ${data.real_transcripts_ipa} /` : "";
+    document.getElementById('recorded_ipa_script').innerText = data.ipa_transcript ? `/ ${data.ipa_transcript} /` : "";
+    document.getElementById('userIpaRow').classList.remove('hidden');
+
+    // Parse Word Breakdown
+    wordsReal = originalSentence.split(/\s+/);
+    wordsIpaReal = (data.real_transcripts_ipa || '').split(/\s+/);
+    wordsIpaSpoken = (data.matched_transcripts_ipa || '').split(/\s+/);
+    wordsCategories = (data.pair_accuracy_category || '').split(/\s+/);
+    wordsStartTimes = (data.start_time || '').split(/\s+/);
+    wordsEndTimes = (data.end_time || '').split(/\s+/);
+
+    const lettersCorrect = (data.is_letter_correct_all_words || '').trim().split(/\s+/);
+
+    // Format Words with Letter-Level Colors
+    let formattedHTML = '';
+    wordsReal.forEach((word, wIdx) => {
+        const wordLettersCorrect = lettersCorrect[wIdx] || '';
+        let wordSpans = '';
+
+        for (let lIdx = 0; lIdx < word.length; lIdx++) {
+            const char = word[lIdx];
+            const isCorrect = wordLettersCorrect[lIdx] === '1';
+            const className = isCorrect ? 'letter-correct' : 'letter-incorrect';
+            wordSpans += `<span class="${className}">${char}</span>`;
+        }
+
+        const cat = parseInt(wordsCategories[wIdx]) || 0;
+        let badgeClass = 'good';
+        if (cat === 1) badgeClass = 'ok';
+        if (cat === 2) badgeClass = 'bad';
+
+        formattedHTML += `<span class="word-badge ${badgeClass}" onclick="inspectWord(${wIdx})">${wordSpans}</span> `;
+    });
+
+    document.getElementById('original_script').innerHTML = formattedHTML.trim();
+    document.getElementById('recordStatusLabel').innerText = `Completed! Score: ${accuracy}% - Click any word to inspect`;
+}
+
+// --- Inspect Specific Word ---
+function inspectWord(wIdx) {
+    const inspectorPrompt = document.querySelector('.inspector-prompt');
+    const details = document.getElementById('inspectorDetails');
+
+    if (!wordsReal[wIdx]) return;
+
+    // Show post-record comparison columns
+    const divEl = document.getElementById('inspectDivider');
+    const spokenWrap = document.getElementById('inspectSpokenWrap');
+    const btnUser = document.getElementById('btnInspectUserAudio');
+    if (divEl) divEl.classList.remove('hidden');
+    if (spokenWrap) spokenWrap.classList.remove('hidden');
+    if (btnUser) btnUser.classList.remove('hidden');
+
+    inspectorPrompt.classList.add('hidden');
+    details.classList.remove('hidden');
+
+    const refWord = wordsReal[wIdx];
+    const spokenWord = wordsIpaSpoken[wIdx] || '-';
+    const refIpa = wordsIpaReal[wIdx] || '';
+
+    document.getElementById('inspectRefWord').innerText = `${refWord} /${refIpa}/`;
+    document.getElementById('inspectSpokenWord').innerText = `/${spokenWord}/`;
+
+    // Show Offline Word Meaning in Word Inspector if available
+    const meaningWrap = document.getElementById('inspectMeaningWrap');
+    const meaningVal = document.getElementById('inspectWordMeaning');
+    if (meaningWrap && meaningVal) {
+        const offlineMatch = findOfflineWordMeaning(refWord, wIdx);
+        if (offlineMatch && offlineMatch.meaning) {
+            meaningVal.innerText = offlineMatch.note
+                ? `${offlineMatch.meaning} (${offlineMatch.note})`
+                : offlineMatch.meaning;
+            meaningWrap.classList.remove('hidden');
+        } else {
+            meaningWrap.classList.add('hidden');
+        }
+    }
+
+    // Wire Up Word Audio Buttons
+    const btnRef = document.getElementById('btnInspectRefAudio');
+    btnRef.onclick = () => {
+        playSingleWord(refWord);
+    };
+
+    const startSec = parseFloat(wordsStartTimes[wIdx]);
+    const endSec = parseFloat(wordsEndTimes[wIdx]);
+
+    if (btnUser) {
+        if (!isNaN(startSec) && !isNaN(endSec)) {
+            btnUser.classList.remove('disabled');
+            btnUser.onclick = () => playRecording(startSec, endSec);
+        } else {
+            btnUser.classList.add('disabled');
+        }
+    }
+}
+
+// --- About Modal ---
+function openAboutModal() {
+    document.getElementById('aboutModal').classList.remove('hidden');
+}
+
+function closeAboutModal(e) {
+    if (!e || e.target.id === 'aboutModal' || e.target.classList.contains('modal-close-btn') || e.target.classList.contains('next-btn')) {
+        document.getElementById('aboutModal').classList.add('hidden');
+    }
+}
+
+// --- Dual Translation Engine (Offline Native English + Google Translate) ---
+let translateDebounceTimer = null;
+let currentTranslationMode = 'google'; // 'offline' | 'google'
+let currentOfflineData = { available: false, english: '', words: [] };
+
+function setTranslationMode(mode, skipFetch = false) {
+    currentTranslationMode = mode === 'offline' ? 'offline' : 'google';
+
+    const btnOffline = document.getElementById('btnTransOffline');
+    const btnGoogle = document.getElementById('btnTransGoogle');
+    const googleControls = document.getElementById('googleTransControls');
+    const offlineBadge = document.getElementById('offlineTransBadgeWrap');
+    const googlePanel = document.getElementById('googleTransPanel');
+    const offlinePanel = document.getElementById('offlineTransPanel');
+
+    if (btnOffline) btnOffline.classList.toggle('active', currentTranslationMode === 'offline');
+    if (btnGoogle) btnGoogle.classList.toggle('active', currentTranslationMode === 'google');
+
+    if (currentTranslationMode === 'offline') {
+        if (googleControls) googleControls.classList.add('hidden');
+        if (offlineBadge) offlineBadge.classList.remove('hidden');
+        if (googlePanel) googlePanel.classList.add('hidden');
+        if (offlinePanel) offlinePanel.classList.remove('hidden');
+        if (!skipFetch) {
+            fetchOfflineTranslation();
+        }
+    } else {
+        if (googleControls) googleControls.classList.remove('hidden');
+        if (offlineBadge) offlineBadge.classList.add('hidden');
+        if (googlePanel) googlePanel.classList.remove('hidden');
+        if (offlinePanel) offlinePanel.classList.add('hidden');
+        if (!skipFetch) {
+            translateCurrentPhrase();
+        }
+    }
+}
+
+async function fetchOfflineTranslation() {
+    const rawSentence = currentText ? currentText.trim() : document.getElementById('original_script').innerText.trim();
+    if (!rawSentence) {
+        currentOfflineData = { available: false, english: '', words: [] };
+        renderOfflineTranslation(currentOfflineData);
+        return;
+    }
+
+    try {
+        const data = await window.TalkVanceEngine.getOfflineTranslation(rawSentence, currentLanguage);
+        currentOfflineData = data;
+        renderOfflineTranslation(data);
+    } catch (err) {
+        console.error('Offline translation lookup error:', err);
+    }
+}
+
+function renderOfflineTranslation(data) {
+    const engEl = document.getElementById('offlineEnglishText');
+    const chipsEl = document.getElementById('offlineWordChips');
+    const cardEl = document.getElementById('offlineWordMeaningCard');
+    if (!engEl || !chipsEl || !cardEl) return;
+
+    cardEl.classList.add('hidden');
+
+    if (!data || !data.available) {
+        engEl.innerText = 'Offline English dictionary is currently available for Azerbaijani (🇦🇿) — more languages coming soon! Switch to Google Translate for online translation.';
+        chipsEl.innerHTML = '';
+        return;
+    }
+
+    engEl.innerText = data.english || 'Tap any word below to check its meaning.';
+
+    const words = data.words || [];
+    chipsEl.innerHTML = words.map((w, idx) => {
+        const hasMeaning = Boolean(w.meaning);
+        const cls = hasMeaning ? 'offline-word-chip' : 'offline-word-chip unknown';
+        const tip = hasMeaning ? `${w.meaning}` : 'Not in offline dictionary yet';
+        return `<button type="button" class="${cls}" data-word-idx="${idx}" onclick="selectOfflineWord(${idx})" title="${tip.replace(/"/g, '&quot;')}">${w.word}</button>`;
+    }).join('');
+}
+
+function selectOfflineWord(idx, speakWord = false) {
+    const words = (currentOfflineData && currentOfflineData.words) ? currentOfflineData.words : [];
+    const item = words[idx];
+    if (!item) return;
+
+    document.querySelectorAll('.offline-word-chip').forEach((btn, i) => {
+        btn.classList.toggle('selected', i === idx);
+    });
+
+    const cardEl = document.getElementById('offlineWordMeaningCard');
+    const wordEl = document.getElementById('owcWord');
+    const meaningEl = document.getElementById('owcMeaning');
+    const noteEl = document.getElementById('owcNote');
+    const speakBtn = document.getElementById('owcSpeakBtn');
+
+    if (wordEl) wordEl.innerText = item.word;
+    if (meaningEl) meaningEl.innerText = item.meaning || 'Meaning not in offline lexicon yet';
+    if (noteEl) {
+        noteEl.innerText = item.note || '';
+        noteEl.classList.toggle('hidden', !item.note);
+    }
+    if (speakBtn) {
+        speakBtn.onclick = () => playSingleWord(item.word);
+    }
+    if (cardEl) cardEl.classList.remove('hidden');
+    if (speakWord) {
+        playSingleWord(item.word);
+    }
+}
+
+function findOfflineWordMeaning(word, wIdx) {
+    const words = (currentOfflineData && currentOfflineData.words) ? currentOfflineData.words : [];
+    if (words[wIdx] && words[wIdx].meaning) {
+        return words[wIdx];
+    }
+    const clean = (word || '').replace(/\u0130/g, 'i').toLowerCase().replace(/\u0307/g, '').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+    return words.find(w => (w.clean || '').replace(/\u0307/g, '') === clean) || null;
+}
+
+function copyOfflineTranslation() {
+    const el = document.getElementById('offlineEnglishText');
+    if (!el) return;
+    const text = el.innerText.trim();
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => {
+        const orig = el.innerText;
+        el.innerText = '✓ Copied offline English translation!';
+        setTimeout(() => { el.innerText = orig; }, 1500);
+    });
+}
+
+async function translateCurrentPhrase() {
+    if (currentTranslationMode === 'offline') {
+        await fetchOfflineTranslation();
+        return;
+    }
+    const rawSentence = currentText ? currentText.trim() : document.getElementById('original_script').innerText.trim();
+    const transElem = document.getElementById('translated_script');
+    if (!transElem) return;
+
+    if (!rawSentence) {
+        transElem.innerText = '';
+        return;
+    }
+
+    const select = document.getElementById('targetTransLang');
+    const targetLang = select ? select.value : 'id';
+
+    transElem.innerText = 'Translating with Google...';
+
+    try {
+        const res = await fetch('/translate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                text: rawSentence,
+                source_lang: currentLanguage,
+                target_lang: targetLang
+            })
+        });
+
+        const data = await res.json();
+        if (data.translated_text) {
+            transElem.innerText = data.translated_text;
+        } else {
+            transElem.innerText = 'Translation unavailable';
+        }
+    } catch (err) {
+        console.error('Translation error:', err);
+        transElem.innerText = 'Translation service unreachable';
+    }
+}
+
+function speakTranslatedPhrase() {
+    const text = document.getElementById('translated_script').innerText.trim();
+    if (!text || text.includes('Translating')) return;
+
+    const select = document.getElementById('targetTransLang');
+    const targetLang = select ? select.value : 'id';
+
+    if (synth) {
+        synth.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = targetLang;
+        utter.rate = 0.9;
+        const voices = synth.getVoices();
+        const matchedVoice = voices.find(v => v.lang.startsWith(targetLang));
+        if (matchedVoice) utter.voice = matchedVoice;
+        synth.speak(utter);
+    }
+}
+
+function copyTranslatedPhrase() {
+    const text = document.getElementById('translated_script').innerText.trim();
+    if (!text || text.includes('Translating')) return;
+
+    navigator.clipboard.writeText(text).then(() => {
+        const transElem = document.getElementById('translated_script');
+        const origText = transElem.innerText;
+        transElem.innerText = '✓ Copied to clipboard!';
+        setTimeout(() => {
+            transElem.innerText = origText;
+        }, 1500);
+    });
+}
+
+// Real-time re-translation & Enter-to-finish when user edits target sentence
+document.addEventListener('DOMContentLoaded', () => {
+    const scriptElem = document.getElementById('original_script');
+    if (scriptElem) {
+        scriptElem.addEventListener('input', () => {
+            if (!isEditingScript) return;
+            currentText = scriptElem.innerText.trim();
+            clearTimeout(translateDebounceTimer);
+            translateDebounceTimer = setTimeout(translateCurrentPhrase, 700);
+        });
+        scriptElem.addEventListener('keydown', (e) => {
+            if (isEditingScript && e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                finishScriptEdit();
+            }
+        });
+    }
+});
+
+// ==========================================================================
+// Practice Mode Switcher
+// ==========================================================================
+let currentPracticeMode = 'accuracy'; // 'accuracy' | 'shadowing'
+
+function switchPracticeMode(mode) {
+    currentPracticeMode = mode;
+    const tabAcc = document.getElementById('tabAccuracy');
+    const tabShad = document.getElementById('tabShadowing');
+    const viewAcc = document.getElementById('accuracyView');
+    const viewShad = document.getElementById('shadowingView');
+
+    if (mode === 'accuracy') {
+        if (tabAcc) tabAcc.classList.add('active');
+        if (tabShad) tabShad.classList.remove('active');
+        if (viewAcc) viewAcc.classList.remove('hidden');
+        if (viewShad) viewShad.classList.add('hidden');
+    } else {
+        if (tabAcc) tabAcc.classList.remove('active');
+        if (tabShad) tabShad.classList.add('active');
+        if (viewAcc) viewAcc.classList.add('hidden');
+        if (viewShad) viewShad.classList.remove('hidden');
+    }
+}
+
+// ==========================================================================
+// Shadowing Studio Engine
+// ==========================================================================
+let shadowSpeed = 1.0;
+let shadowNativeAudio = null;
+let shadowLearnerAudio = null;
+let shadowLearnerBlob = null;
+let shadowNativeDuration = 0;
+let shadowLearnerDuration = 0;
+let isShadowRecording = false;
+let shadowMediaRecorder = null;
+let shadowAudioChunks = [];
+let shadowCountdownInterval = null;
+let shadowRecordTimeout = null;
+
+function setShadowSpeed(speed) {
+    shadowSpeed = parseFloat(speed);
+    document.querySelectorAll('.shadow-speed-btn').forEach(btn => {
+        btn.classList.toggle('active', parseFloat(btn.dataset.speed) === shadowSpeed);
+    });
+}
+
+function updateShadowBanner(status, title, desc, icon = '💡') {
+    const banner = document.getElementById('shadowStatusBanner');
+    const iconEl = document.getElementById('shadowBannerIcon');
+    const titleEl = document.getElementById('shadowBannerTitle');
+    const descEl = document.getElementById('shadowBannerDesc');
+
+    if (banner) {
+        banner.className = `shadow-banner status-${status}`;
+    }
+    if (iconEl) iconEl.innerText = icon;
+    if (titleEl) titleEl.innerText = title;
+    if (descEl) descEl.innerText = desc;
+}
+
+async function startShadowingFlow() {
+    const phrase = document.getElementById('original_script').innerText.trim();
+    if (!phrase) return;
+
+    // Reset previous session
+    if (shadowNativeAudio) shadowNativeAudio.pause();
+    if (shadowLearnerAudio) shadowLearnerAudio.pause();
+    if (shadowCountdownInterval) clearInterval(shadowCountdownInterval);
+    if (shadowRecordTimeout) clearTimeout(shadowRecordTimeout);
+
+    document.getElementById('shadowDeck').classList.add('hidden');
+    document.getElementById('btnStartShadowFlow').classList.add('hidden');
+    document.getElementById('btnStopShadowEarly').classList.add('hidden');
+    document.getElementById('shadowCountdownOverlay').classList.add('hidden');
+
+    // Stage 1: Play Native Speech Model
+    updateShadowBanner('listening', 'Step 1: Listening to Native Model', 'Focus on native rhythm, syllable stress, and vowel pauses...', '🔊');
+
+    if (currentSampleAudioUrl && !isEditingScript) {
+        shadowNativeAudio = new Audio(currentSampleAudioUrl);
+        shadowNativeAudio.preservesPitch = true;
+        shadowNativeAudio.playbackRate = shadowSpeed;
+    } else {
+        shadowNativeAudio = null;
+        const tStart = Date.now();
+        speakWithSynthFallback(phrase, currentLanguage, () => {
+            shadowNativeDuration = Math.max(1.5, (Date.now() - tStart) / 1000);
+            document.getElementById('nativeDuration').innerText = `${shadowNativeDuration.toFixed(1)}s`;
+            startShadowCountdown();
+        });
+        return;
+    }
+
+    let audioStartTime = 0;
+
+    shadowNativeAudio.onloadedmetadata = () => {
+        if (shadowNativeAudio.duration && isFinite(shadowNativeAudio.duration)) {
+            shadowNativeDuration = shadowNativeAudio.duration;
+        }
+    };
+
+    shadowNativeAudio.onplay = () => {
+        audioStartTime = Date.now();
+    };
+
+    shadowNativeAudio.onended = () => {
+        if (!shadowNativeDuration || shadowNativeDuration <= 0) {
+            shadowNativeDuration = (Date.now() - audioStartTime) / 1000;
+        }
+        document.getElementById('nativeDuration').innerText = `${shadowNativeDuration.toFixed(1)}s`;
+        startShadowCountdown();
+    };
+
+    shadowNativeAudio.onerror = () => {
+        console.warn('Native audio stream error, continuing to countdown');
+        shadowNativeDuration = Math.max(2, phrase.split(/\s+/).length * 0.4);
+        document.getElementById('nativeDuration').innerText = `${shadowNativeDuration.toFixed(1)}s`;
+        startShadowCountdown();
+    };
+
+    try {
+        await shadowNativeAudio.play();
+    } catch (e) {
+        console.warn('Playback error:', e);
+        startShadowCountdown();
+    }
+}
+
+function startShadowCountdown() {
+    updateShadowBanner('countdown', 'Step 2: Get Ready...', 'Inhale gently and prepare your mouth to shadow the phrase.', '⏱️');
+    const overlay = document.getElementById('shadowCountdownOverlay');
+    const digitEl = document.getElementById('countdownNumber');
+    const captionEl = document.getElementById('countdownText');
+
+    overlay.classList.remove('hidden');
+    let count = 3;
+    digitEl.innerText = count;
+    captionEl.innerText = 'Prepare to repeat...';
+
+    shadowCountdownInterval = setInterval(() => {
+        count--;
+        if (count > 0) {
+            digitEl.innerText = count;
+            digitEl.style.animation = 'none';
+            void digitEl.offsetWidth;
+            digitEl.style.animation = 'popNumber 0.8s ease';
+        } else if (count === 0) {
+            digitEl.innerText = 'Speak!';
+            captionEl.innerText = 'Shadow with native rhythm!';
+        } else {
+            clearInterval(shadowCountdownInterval);
+            overlay.classList.add('hidden');
+            startShadowRecording();
+        }
+    }, 750);
+}
+
+async function startShadowRecording() {
+    try {
+        if (!mediaStream) {
+            mediaStream = await navigator.mediaDevices.getUserMedia({
+                audio: { channelCount: 1, sampleRate: 48000 }
+            });
+        }
+
+        shadowAudioChunks = [];
+        shadowMediaRecorder = new MediaRecorder(mediaStream);
+
+        shadowMediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) {
+                shadowAudioChunks.push(e.data);
+            }
+        };
+
+        const recordStartTime = Date.now();
+
+        shadowMediaRecorder.onstop = () => {
+            shadowLearnerDuration = (Date.now() - recordStartTime) / 1000;
+            finishShadowSession();
+        };
+
+        shadowMediaRecorder.start(100);
+        isShadowRecording = true;
+
+        updateShadowBanner('recording', 'Step 3: Recording Shadow Repetition', 'Speak naturally, matching the native tempo...', '🎙️');
+        document.getElementById('btnStopShadowEarly').classList.remove('hidden');
+
+        // Auto-stop after native duration + 1.8s cushion (or 12s max)
+        const maxRecordMs = Math.min(12000, Math.max(3000, (shadowNativeDuration + 1.8) * 1000));
+        shadowRecordTimeout = setTimeout(() => {
+            if (isShadowRecording) {
+                stopShadowRecordingEarly();
+            }
+        }, maxRecordMs);
+
+    } catch (err) {
+        console.error('Shadow recording error:', err);
+        alert('Please allow microphone access to practice shadowing.');
+        resetShadowControls();
+    }
+}
+
+function stopShadowRecordingEarly() {
+    if (shadowRecordTimeout) clearTimeout(shadowRecordTimeout);
+    if (shadowMediaRecorder && shadowMediaRecorder.state !== 'inactive') {
+        isShadowRecording = false;
+        shadowMediaRecorder.stop();
+    }
+}
+
+function finishShadowSession() {
+    resetShadowControls();
+    updateShadowBanner('finished', 'Shadow Complete! Review Your Prosody', 'Compare your recording with the native speaker below.', '✨');
+
+    shadowLearnerBlob = new Blob(shadowAudioChunks, { type: 'audio/wav' });
+    shadowLearnerAudio = new Audio(URL.createObjectURL(shadowLearnerBlob));
+
+    // Update Learner Duration
+    document.getElementById('learnerDuration').innerText = `${shadowLearnerDuration.toFixed(1)}s`;
+
+    // Compute Cadence & Rhythm Score
+    calculateCadenceMetrics();
+
+    // Show A/B Comparison Deck
+    document.getElementById('shadowDeck').classList.remove('hidden');
+}
+
+function resetShadowControls() {
+    isShadowRecording = false;
+    document.getElementById('btnStartShadowFlow').classList.remove('hidden');
+    document.getElementById('btnStopShadowEarly').classList.add('hidden');
+}
+
+function calculateCadenceMetrics() {
+    if (!shadowNativeDuration || shadowNativeDuration <= 0) shadowNativeDuration = 2.5;
+    if (!shadowLearnerDuration || shadowLearnerDuration <= 0) shadowLearnerDuration = 2.5;
+
+    const diff = Math.abs(shadowLearnerDuration - shadowNativeDuration);
+    const ratio = shadowLearnerDuration / shadowNativeDuration;
+
+    // Cadence match algorithm
+    let score = Math.round(100 - (diff / shadowNativeDuration) * 75);
+    score = Math.max(52, Math.min(98, score));
+
+    const scoreBadge = document.getElementById('cadenceScoreVal');
+    if (scoreBadge) scoreBadge.innerText = `${score}%`;
+
+    const diagIcon = document.getElementById('diagIcon');
+    const diagHeadline = document.getElementById('diagHeadline');
+    const diagDetails = document.getElementById('diagDetails');
+
+    if (ratio >= 0.85 && ratio <= 1.15) {
+        diagIcon.innerText = '🎯';
+        diagHeadline.innerText = 'Outstanding Cadence & Rhythm!';
+        diagDetails.innerText = 'Your speech tempo closely mirrors the native speaker. Great control of pauses and vowel elongation!';
+    } else if (ratio > 1.15) {
+        diagIcon.innerText = '🐢';
+        diagHeadline.innerText = 'Slightly Slower Than Native';
+        diagDetails.innerText = 'Try connecting words more fluidly (linking / liaison) and reducing unstressed grammatical function words.';
+    } else {
+        diagIcon.innerText = '🐇';
+        diagHeadline.innerText = 'A Bit Rushed';
+        diagDetails.innerText = 'Give full duration to stressed vowel sounds and ensure consonant clusters are clearly articulated without rushing.';
+    }
+}
+
+// Track Playbacks
+let nativeTrackInterval = null;
+let learnerTrackInterval = null;
+
+function playNativeShadow() {
+    if (!shadowNativeAudio) return;
+    if (shadowLearnerAudio) shadowLearnerAudio.pause();
+
+    shadowNativeAudio.currentTime = 0;
+    const bar = document.getElementById('nativeProgressBar');
+
+    if (nativeTrackInterval) clearInterval(nativeTrackInterval);
+    nativeTrackInterval = setInterval(() => {
+        if (shadowNativeAudio.duration) {
+            const pct = (shadowNativeAudio.currentTime / shadowNativeAudio.duration) * 100;
+            if (bar) bar.style.width = `${pct}%`;
+        }
+    }, 50);
+
+    shadowNativeAudio.onended = () => {
+        clearInterval(nativeTrackInterval);
+        if (bar) bar.style.width = '100%';
+        setTimeout(() => { if (bar) bar.style.width = '0%'; }, 500);
+    };
+
+    shadowNativeAudio.play();
+}
+
+function playLearnerShadow() {
+    if (!shadowLearnerAudio) return;
+    if (shadowNativeAudio) shadowNativeAudio.pause();
+
+    shadowLearnerAudio.currentTime = 0;
+    const bar = document.getElementById('learnerProgressBar');
+
+    if (learnerTrackInterval) clearInterval(learnerTrackInterval);
+    learnerTrackInterval = setInterval(() => {
+        if (shadowLearnerAudio.duration) {
+            const pct = (shadowLearnerAudio.currentTime / shadowLearnerAudio.duration) * 100;
+            if (bar) bar.style.width = `${pct}%`;
+        }
+    }, 50);
+
+    shadowLearnerAudio.onended = () => {
+        clearInterval(learnerTrackInterval);
+        if (bar) bar.style.width = '100%';
+        setTimeout(() => { if (bar) bar.style.width = '0%'; }, 500);
+    };
+
+    shadowLearnerAudio.play();
+}
+
+function playDualSync() {
+    if (!shadowNativeAudio || !shadowLearnerAudio) return;
+
+    shadowNativeAudio.currentTime = 0;
+    shadowLearnerAudio.currentTime = 0;
+
+    const nativeBar = document.getElementById('nativeProgressBar');
+    const learnerBar = document.getElementById('learnerProgressBar');
+
+    if (nativeTrackInterval) clearInterval(nativeTrackInterval);
+    if (learnerTrackInterval) clearInterval(learnerTrackInterval);
+
+    nativeTrackInterval = setInterval(() => {
+        if (shadowNativeAudio.duration) {
+            const pct = (shadowNativeAudio.currentTime / shadowNativeAudio.duration) * 100;
+            if (nativeBar) nativeBar.style.width = `${pct}%`;
+        }
+    }, 50);
+
+    learnerTrackInterval = setInterval(() => {
+        if (shadowLearnerAudio.duration) {
+            const pct = (shadowLearnerAudio.currentTime / shadowLearnerAudio.duration) * 100;
+            if (learnerBar) learnerBar.style.width = `${pct}%`;
+        }
+    }, 50);
+
+    shadowNativeAudio.play();
+    shadowLearnerAudio.play();
+}
+
+async function evaluateShadowWithWhisper() {
+    if (!shadowLearnerBlob) return;
+
+    // Switch to accuracy view so the user sees the phoneme breakdown
+    switchPracticeMode('accuracy');
+
+    // Transfer shadow audio to main recording state
+    audioBlob = shadowLearnerBlob;
+    recordedAudioPlayer = new Audio(URL.createObjectURL(audioBlob));
+    document.getElementById('btnPlayRecorded').classList.remove('disabled');
+
+    // Trigger full Whisper AI scoring
+    document.getElementById('recordStatusLabel').innerText = 'Analyzing shadowing phonemes with Whisper AI...';
+    await handleRecordingFinished(shadowLearnerBlob);
+}

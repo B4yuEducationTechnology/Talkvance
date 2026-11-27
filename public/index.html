@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalkVance | AI Phonetic Pronunciation Coach</title>
+    <link rel="icon" type="image/png" href="/static/images/talkvance_logo_v2.png">
+    
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+        <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#3cb1f5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=6">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body>
+    <!-- Background Glow Effects -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-layout">
+        <!-- Master Navigation Bar -->
+        <header class="app-header">
+            <div class="navbar-wrapper">
+                <div class="brand-section">
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="logo-badge" title="TalkVance Official (Linktree)">
+                        <img src="/static/images/talkvance_logo_v2.png" alt="TalkVance Logo" class="app-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png" alt="TalkVance Logo" class="app-logo-img logo-dark">
+                    </a>
+                    <div class="brand-info">
+                        <a href="/" class="brand-name-link" title="TalkVance Home">
+                            <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
+                        </a>
+                        <span class="brand-subline">Advance Your Voice &bull; By <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I</a></span>
+                    </div>
+                </div>
+
+                <!-- Desktop Master Navbar (Symbols & Middle Practice Arena) -->
+                <nav class="main-navbar" aria-label="Main Navigation">
+                    <a href="/phonics" class="nav-tab" title="Phonemes & IPA Soundboard">
+                        <span class="nav-symbol">🔤</span>
+                        <span>Phonemes</span>
+                    </a>
+                    <a href="/frameworks" class="nav-tab" title="Communication Framework Coach">
+                        <span class="nav-symbol">🧭</span>
+                        <span>Frameworks</span>
+                    </a>
+                    <a href="/stories" class="nav-tab" title="Story-based Shadowing Studio">
+                        <span class="nav-symbol">📚</span>
+                        <span>Stories</span>
+                    </a>
+
+                    <!-- MIDDLE: Practice Arena with Mic Logo -->
+                    <a href="/" class="nav-tab nav-tab-arena active" title="Practice Arena">
+                        <div class="arena-mic-badge">
+                            <span>🎙️</span>
+                        </div>
+                        <span>Practice Arena</span>
+                    </a>
+
+                    <button type="button" class="nav-tab" onclick="openIeltsModal()" title="IELTS Speaking - Coming Soon">
+                        <span class="nav-symbol">🎯</span>
+                        <span>IELTS</span>
+                        <span class="nav-badge-soon">Soon</span>
+                    </button>
+
+                    <button type="button" class="nav-tab" onclick="openPrivateCourseModal()" title="Private 1-on-1 Classes (talkvance@gmail.com)">
+                        <span class="nav-symbol">✉️</span>
+                        <span>Private Classes</span>
+                    </button>
+                </nav>
+
+                <!-- Header Actions: Theme Switch + About Modal -->
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="theme-switch-btn" onclick="toggleTheme()" title="Switch Light / Dark Theme" aria-label="Toggle theme">
+                        <div class="switch-track">
+                            <span class="switch-icon icon-sun">☀️</span>
+                            <span class="switch-icon icon-moon">🌙</span>
+                            <span class="switch-thumb"></span>
+                        </div>
+                        <span class="theme-label" id="themeToggleLabel">Light</span>
+                    </button>
+
+                    <button class="control-btn icon-only-btn" title="About TalkVance & Research" onclick="openAboutModal()" aria-label="About TalkVance">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Stats Bar -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Accuracy Score</span>
+                    <div class="stat-value-group">
+                        <span id="displayAccuracy" class="stat-value highlight-score">-</span>
+                        <span class="stat-unit">%</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Cumulative Score</span>
+                    <div class="stat-value-group">
+                        <span id="displayScore" class="stat-value">0</span>
+                        <span class="stat-unit">pts</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Practiced</span>
+                    <div class="stat-value-group">
+                        <span id="displayCount" class="stat-value">0</span>
+                        <span class="stat-unit">phrases</span>
+                    </div>
+                </div>
+
+                <div class="stat-card difficulty-card">
+                    <span class="stat-label">Difficulty</span>
+                    <div class="difficulty-pills">
+                        <button class="diff-btn active" data-diff="1" onclick="setDifficulty(1)">Easy</button>
+                        <button class="diff-btn" data-diff="2" onclick="setDifficulty(2)">Med</button>
+                        <button class="diff-btn" data-diff="3" onclick="setDifficulty(3)">Hard</button>
+                        <button class="diff-btn" data-diff="0" onclick="setDifficulty(0)">Mix</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Studio Card -->
+            <section class="practice-card">
+                <!-- Practice Mode Switcher Tabs -->
+                <div class="mode-switcher-bar">
+                    <button id="tabAccuracy" class="mode-tab-btn active" onclick="switchPracticeMode('accuracy')">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span>Phonetic Accuracy</span>
+                    </button>
+                    <button id="tabShadowing" class="mode-tab-btn" onclick="switchPracticeMode('shadowing')">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="22"/>
+                            <line x1="8" y1="22" x2="16" y2="22"/>
+                        </svg>
+                        <span>Shadowing Studio</span>
+                        <span class="mode-pill-pro">STUDIO</span>
+                    </button>
+                </div>
+
+                <div class="practice-header">
+                    <div class="practice-badge" id="categoryBadge">Reading Exercise</div>
+                    <div class="practice-actions">
+                        <!-- Practice Language Selector (Left of Reference) -->
+                        <div class="language-dropdown-wrapper inline-lang-dropdown">
+                            <button id="langButton" type="button" class="action-btn inline-lang-btn" onclick="toggleLangDropdown()" title="Change Practice Language" aria-label="Change practice language">
+                                <span id="currentLangFlag">🇬🇧</span>
+                                <span id="currentLangText">English</span>
+                                <svg class="chevron-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2.2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div id="langMenuBackdrop" class="dropdown-backdrop" onclick="toggleLangDropdown(false)"></div>
+                            <div id="langMenu" class="dropdown-menu inline-lang-menu">
+                                <div class="sheet-handle-bar"></div>
+                                <div class="sheet-title-row">
+                                    <span class="sheet-title">🌐 Practice Language</span>
+                                    <button class="sheet-close-btn" type="button" onclick="toggleLangDropdown(false)">✕</button>
+                                </div>
+                                <button class="dropdown-item active" onclick="selectLanguage('en', true)">
+                                    <span>🇬🇧 English</span>
+                                    <span class="check-mark">✓</span>
+                                </button>
+                                <button class="dropdown-item" onclick="selectLanguage('de', true)">
+                                    <span>🇩🇪 German (Deutsch)</span>
+                                </button>
+                                <button class="dropdown-item" onclick="selectLanguage('az', true)">
+                                    <span>🇦🇿 Azerbaijani (Azərbaycan dili)</span>
+                                </button>
+                                <button class="dropdown-item" onclick="selectLanguage('id', true)">
+                                    <span>🇮🇩 Indonesian (Bahasa Indonesia)</span>
+                                </button>
+                                <button class="dropdown-item" onclick="selectLanguage('es', true)">
+                                    <span>🇪🇸 Spanish (Español)</span>
+                                </button>
+                                <button class="dropdown-item" onclick="selectLanguage('zh', true)">
+                                    <span>🇨🇳 Mandarin Chinese (中文)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Reference Audio + Speed Options (0.25x, 0.5x, 0.75x, 1x) -->
+                        <div class="ref-audio-control-group">
+                            <button id="btnPlayReference" class="action-btn" title="Listen to Native Speaker" onclick="playAudio()">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                                </svg>
+                                <span>Reference</span>
+                            </button>
+                            <div class="ref-speed-group" role="group" aria-label="Reference Voice Speed">
+                                <button type="button" class="ref-speed-btn" data-speed="0.25" onclick="setReferenceSpeed(0.25)" title="0.25x speed">0.25x</button>
+                                <button type="button" class="ref-speed-btn" data-speed="0.5" onclick="setReferenceSpeed(0.5)" title="0.5x speed">0.5x</button>
+                                <button type="button" class="ref-speed-btn" data-speed="0.75" onclick="setReferenceSpeed(0.75)" title="0.75x speed">0.75x</button>
+                                <button type="button" class="ref-speed-btn active" data-speed="1" onclick="setReferenceSpeed(1)" title="1x normal speed">1x</button>
+                            </div>
+                        </div>
+
+                        <button id="btnPlayRecorded" class="action-btn disabled" title="Listen to Your Recording" onclick="playRecording()">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                            </svg>
+                            <span>My Voice</span>
+                        </button>
+                        <button id="btnNextSample" class="action-btn next-btn" title="Next Practice Phrase" onclick="getNextSample()">
+                            <span>Next</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Text Display Canvas -->
+                <div class="text-canvas">
+                    <div class="prompt-instruction">
+                        <span id="promptInstructionText">Tap any word to hear pronunciation &amp; meaning before recording</span>
+                        <button type="button" id="btnToggleEditScript" class="edit-script-toggle-btn" onclick="toggleScriptEditMode()" title="Edit or paste custom sentence">
+                            ✏️ Edit text
+                        </button>
+                    </div>
+                    
+                    <h2 id="original_script" class="target-sentence" contenteditable="false" spellcheck="false">
+                        Loading sample phrase...
+                    </h2>
+
+                    <!-- Phonetic IPA Transcriptions -->
+                    <div class="ipa-container">
+                        <div class="ipa-row reference-ipa">
+                            <span class="ipa-label">TARGET IPA:</span>
+                            <span id="ipa_script" class="ipa-text">/ ... /</span>
+                        </div>
+                        <div id="userIpaRow" class="ipa-row user-ipa hidden">
+                            <span class="ipa-label">YOU SAID:</span>
+                            <span id="recorded_ipa_script" class="ipa-text">/ ... /</span>
+                        </div>
+                    </div>
+
+                    <!-- Dual Translation Widget (Offline Native English + Google Translate) -->
+                    <div class="google-trans-bar" id="translationBar">
+                        <div class="trans-top-row">
+                            <div class="trans-mode-pills" role="tablist" aria-label="Translation Mode">
+                                <button type="button" id="btnTransOffline" class="trans-mode-pill" onclick="setTranslationMode('offline')" title="Native offline English translation & word-by-word meanings">
+                                    <span>📖 English (Offline)</span>
+                                </button>
+                                <button type="button" id="btnTransGoogle" class="trans-mode-pill active" onclick="setTranslationMode('google')" title="Online Google Translate for other languages">
+                                    <span>🌐 Google Translate</span>
+                                </button>
+                            </div>
+                            <div class="trans-controls-wrap" id="googleTransControls">
+                                <span class="trans-to-text">Translate to:</span>
+                                <select id="targetTransLang" class="trans-lang-select" onchange="translateCurrentPhrase()">
+                                    <option value="id" selected>🇮🇩 Indonesian (Bahasa Indonesia)</option>
+                                    <option value="az">🇦🇿 Azerbaijani (Azərbaycan dili)</option>
+                                    <option value="es">🇪🇸 Spanish (Español)</option>
+                                    <option value="fr">🇫🇷 French (Français)</option>
+                                    <option value="de">🇩🇪 German (Deutsch)</option>
+                                    <option value="en">🇬🇧 English</option>
+                                    <option value="ar">🇸🇦 Arabic (العربية)</option>
+                                    <option value="ru">🇷🇺 Russian (Русский)</option>
+                                    <option value="ko">🇰🇷 Korean (한국어)</option>
+                                    <option value="ja">🇯🇵 Japanese (日本語)</option>
+                                    <option value="zh-CN">🇨🇳 Chinese (中文)</option>
+                                    <option value="tr">🇹🇷 Turkish (Türkçe)</option>
+                                    <option value="vi">🇻🇳 Vietnamese (Tiếng Việt)</option>
+                                    <option value="th">🇹🇭 Thai (ไทย)</option>
+                                    <option value="ms">🇲🇾 Malay (Bahasa Melayu)</option>
+                                </select>
+                                <button class="trans-mini-btn" title="Speak Translation" onclick="speakTranslatedPhrase()">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    </svg>
+                                </button>
+                                <button class="trans-mini-btn" title="Copy Translation" onclick="copyTranslatedPhrase()">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2">
+                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="trans-controls-wrap hidden" id="offlineTransBadgeWrap">
+                                <span class="offline-ready-badge">⚡ 100% Offline &bull; Tap any word below for meaning</span>
+                                <button class="trans-mini-btn" title="Copy English Translation" onclick="copyOfflineTranslation()">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2">
+                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Online Google Translate Output -->
+                        <div class="trans-output-wrap" id="googleTransPanel">
+                            <span id="translated_script" class="translation-text">Translating phrase with Google...</span>
+                        </div>
+
+                        <!-- Offline Native English + Word-by-Word Meaning Panel -->
+                        <div class="offline-trans-panel hidden" id="offlineTransPanel">
+                            <div id="offlineEnglishText" class="translation-text offline-english-main"></div>
+                            <div id="offlineWordChips" class="offline-word-chips"></div>
+                            <div id="offlineWordMeaningCard" class="offline-word-card hidden">
+                                <div class="owc-left">
+                                    <span id="owcWord" class="owc-word"></span>
+                                    <span class="owc-arrow">→</span>
+                                    <strong id="owcMeaning" class="owc-meaning"></strong>
+                                    <span id="owcNote" class="owc-note"></span>
+                                </div>
+                                <button type="button" id="owcSpeakBtn" class="inspect-audio-btn" title="Listen to pronunciation of this word">
+                                    🔊 Hear Word
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="translationBox" class="hidden"></div>
+                </div>
+
+                <!-- VIEW 1: Phonetic Accuracy Mode -->
+                <div id="accuracyView">
+                    <!-- Word Diagnostic Inspector Bar -->
+                    <div id="wordInspector" class="word-inspector">
+                        <div class="inspector-prompt">
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Tap any word above for sound comparison & phonetics</span>
+                        </div>
+                        <div id="inspectorDetails" class="inspector-details hidden">
+                            <div class="inspector-word-pair">
+                                <span class="badge-label">Reference</span>
+                                <span id="inspectRefWord" class="inspect-val">-</span>
+                            </div>
+                            <div id="inspectDivider" class="inspector-divider">vs</div>
+                            <div id="inspectSpokenWrap" class="inspector-word-pair">
+                                <span class="badge-label">You Pronounced</span>
+                                <span id="inspectSpokenWord" class="inspect-val">-</span>
+                            </div>
+                            <div id="inspectMeaningWrap" class="inspector-word-pair hidden">
+                                <span class="badge-label">Meaning (EN)</span>
+                                <span id="inspectWordMeaning" class="inspect-val inspect-meaning-val">-</span>
+                            </div>
+                            <div class="inspector-actions">
+                                <button id="btnInspectRefAudio" class="inspect-audio-btn" title="Listen to Reference Word">
+                                    🔊 Native Word
+                                </button>
+                                <button id="btnInspectUserAudio" class="inspect-audio-btn" title="Listen to Your Spoken Word">
+                                    🎙️ Your Attempt
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Waveform Visualizer & Record Bar -->
+                    <div class="record-station">
+                        <!-- Live Canvas Waveform -->
+                        <div class="waveform-container">
+                            <canvas id="waveformCanvas" class="waveform-canvas" width="600" height="60"></canvas>
+                            <div id="recordingTimer" class="recording-timer hidden">00:00</div>
+                        </div>
+
+                        <!-- Main Recording Button -->
+                        <div class="record-btn-wrapper">
+                            <button id="recordAudio" class="mic-main-btn" onclick="updateRecordingState()" title="Click to Speak">
+                                <div class="btn-ripple"></div>
+                                <svg id="micIcon" class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                    <line x1="12" y1="19" x2="12" y2="22"/>
+                                    <line x1="8" y1="22" x2="16" y2="22"/>
+                                </svg>
+                                <svg id="stopIcon" class="stop-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+                                    <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                                </svg>
+                            </button>
+                            <div id="recordStatusLabel" class="record-status-label">Click mic to record</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: Shadowing Studio Mode -->
+                <div id="shadowingView" class="shadowing-view hidden">
+                    <div class="shadowing-card-inner">
+                        <!-- Shadowing Control Strip -->
+                        <div class="shadow-top-strip">
+                            <div class="shadow-mode-info">
+                                <span class="shadow-badge">🎧 Rhythm & Cadence Engine</span>
+                                <span class="shadow-subtitle">Listen to native prosody, watch the countdown, and shadow the phrase!</span>
+                            </div>
+                            <div class="shadow-speed-group">
+                                <span class="speed-title">Speed:</span>
+                                <button class="shadow-speed-btn active" data-speed="1.0" onclick="setShadowSpeed(1.0)">1.0x Normal</button>
+                                <button class="shadow-speed-btn" data-speed="0.8" onclick="setShadowSpeed(0.8)">0.8x Practice</button>
+                            </div>
+                        </div>
+
+                        <!-- Guided Flow Station -->
+                        <div class="shadow-flow-station">
+                            <!-- Visual Countdown Box -->
+                            <div id="shadowCountdownOverlay" class="countdown-overlay hidden">
+                                <div id="countdownNumber" class="countdown-digit">3</div>
+                                <div id="countdownText" class="countdown-caption">Get ready to speak...</div>
+                            </div>
+
+                            <!-- Live Step Banner -->
+                            <div id="shadowStatusBanner" class="shadow-banner status-ready">
+                                <div class="banner-icon-col" id="shadowBannerIcon">✨</div>
+                                <div class="banner-text-col">
+                                    <div class="banner-step-title" id="shadowBannerTitle">Step 1: Prepare & Listen</div>
+                                    <div class="banner-step-desc" id="shadowBannerDesc">Click "Start Guided Shadowing" to play authentic native audio.</div>
+                                </div>
+                            </div>
+
+                            <!-- Controls -->
+                            <div class="shadow-action-row">
+                                <button id="btnStartShadowFlow" class="shadow-btn-primary" onclick="startShadowingFlow()">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    <span>Start Guided Shadowing</span>
+                                </button>
+                                <button id="btnStopShadowEarly" class="shadow-btn-danger hidden" onclick="stopShadowRecordingEarly()">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                        <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                                    </svg>
+                                    <span>Stop & Analyze Now</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Comparative A/B Prosody Deck -->
+                        <div id="shadowDeck" class="shadow-deck hidden">
+                            <div class="deck-header">
+                                <div class="deck-title-group">
+                                    <h4>A/B Prosody Comparison</h4>
+                                    <span class="deck-tag">Dual Audio Analysis</span>
+                                </div>
+                                <div class="cadence-score-chip" id="cadenceScoreBadge">
+                                    <span class="cadence-title">Cadence Match</span>
+                                    <span class="cadence-number" id="cadenceScoreVal">--%</span>
+                                </div>
+                            </div>
+
+                            <div class="compare-tracks-grid">
+                                <!-- Track 1: Native Model -->
+                                <div class="track-card native-track">
+                                    <div class="track-header">
+                                        <div class="track-label">
+                                            <span class="track-dot native"></span>
+                                            <strong>🔊 Native Model</strong>
+                                        </div>
+                                        <span id="nativeDuration" class="track-time">0.0s</span>
+                                    </div>
+                                    <div class="track-controls">
+                                        <button id="btnPlayNativeTrack" class="track-play-btn" onclick="playNativeShadow()">
+                                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                            </svg>
+                                            <span>Play Native</span>
+                                        </button>
+                                        <div class="track-progress-bar">
+                                            <div id="nativeProgressBar" class="track-fill native"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Track 2: Learner Attempt -->
+                                <div class="track-card learner-track">
+                                    <div class="track-header">
+                                        <div class="track-label">
+                                            <span class="track-dot learner"></span>
+                                            <strong>🎙️ Your Shadow</strong>
+                                        </div>
+                                        <span id="learnerDuration" class="track-time">0.0s</span>
+                                    </div>
+                                    <div class="track-controls">
+                                        <button id="btnPlayLearnerTrack" class="track-play-btn" onclick="playLearnerShadow()">
+                                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                            </svg>
+                                            <span>Play Your Voice</span>
+                                        </button>
+                                        <div class="track-progress-bar">
+                                            <div id="learnerProgressBar" class="track-fill learner"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Synchronized Comparison & Deep AI Check -->
+                            <div class="deck-footer-actions">
+                                <button id="btnDualSync" class="deck-action-btn sync-btn" onclick="playDualSync()">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                    </svg>
+                                    <span>⚡ Dual Sync Play (Hear Simultaneous)</span>
+                                </button>
+                                <button class="deck-action-btn whisper-btn" onclick="evaluateShadowWithWhisper()">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 14 14"></polyline>
+                                    </svg>
+                                    <span>Deep IPA Check with Whisper</span>
+                                </button>
+                            </div>
+
+                            <!-- Diagnostic Guidance -->
+                            <div class="cadence-diagnostic-box" id="cadenceDiagnostic">
+                                <div class="diag-icon" id="diagIcon">💡</div>
+                                <div class="diag-content">
+                                    <strong id="diagHeadline">Cadence Analysis</strong>
+                                    <p id="diagDetails">Listen to both tracks to compare rhythm, stress, and vowel lengths.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-left">
+                <span>Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a> &bull; Advance Your Voice</span>
+            </div>
+            <div class="footer-right">
+                <button class="footer-link" onclick="openAboutModal()">Mission & Credits</button>
+                <span class="sep">&bull;</span>
+                <span class="footer-credit">Free &amp; Open-Source (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link">AGPL-3.0</a>) &bull; Based on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato's ai-pronunciation-trainer</strong></a> (RWTH Aachen).</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar (Fixed for Mobile Screens) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <a href="/phonics" class="mobile-nav-tab" title="Phonemes Soundboard">
+            <span class="mobile-nav-icon">🔤</span>
+            <span class="mobile-nav-text">Phonemes</span>
+        </a>
+        <a href="/frameworks" class="mobile-nav-tab" title="Framework Coach">
+            <span class="mobile-nav-icon">🧭</span>
+            <span class="mobile-nav-text">Framework</span>
+        </a>
+        <a href="/stories" class="mobile-nav-tab" title="Story Shadowing">
+            <span class="mobile-nav-icon">📚</span>
+            <span class="mobile-nav-text">Stories</span>
+        </a>
+
+        <!-- MIDDLE: Hero Floating Practice Arena Mic Button -->
+        <a href="/" class="mobile-nav-tab mobile-nav-arena active" title="Practice Arena">
+            <div class="mobile-mic-circle">
+                <span class="mobile-mic-icon">🎙️</span>
+            </div>
+            <span class="mobile-nav-text">Arena</span>
+        </a>
+
+        <button type="button" class="mobile-nav-tab" onclick="openIeltsModal()" title="IELTS Speaking (Coming Soon)">
+            <span class="mobile-nav-icon">🎯</span>
+            <span class="mobile-nav-text">IELTS</span>
+            <span class="mobile-dot-soon"></span>
+        </button>
+
+        <button type="button" class="mobile-nav-tab" onclick="openPrivateCourseModal()" title="Private Course">
+            <span class="mobile-nav-icon">✉️</span>
+            <span class="mobile-nav-text">Classes</span>
+        </button>
+    </nav>
+
+    <!-- About & Scholar Mission Modal -->
+    <div id="aboutModal" class="modal-backdrop hidden" onclick="closeAboutModal(event)">
+        <div class="modal-dialog" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-icon">🎙️</div>
+                    <div>
+                        <h3 class="modal-title">About TalkVance</h3>
+                        <p class="modal-subtitle">AI-Powered Speech Assessment for ESL Learners, IELTS students, and language enthusiasts.</p>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeAboutModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-creator-card">
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="modal-logo-wrap" title="TalkVance Official (Linktree)">
+                        <img src="/static/images/talkvance_logo_v2.png" alt="TalkVance Official Logo" class="modal-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png" alt="TalkVance Official Logo" class="modal-logo-img logo-dark">
+                    </a>
+                    <div class="modal-creator-info">
+                        <h4 class="creator-title">TalkVance &bull; Advance Your Voice</h4>
+                        <div class="creator-attribution">
+                            Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a> (Bayuaji Alghanny Istanto)
+                        </div>
+                        <div class="creator-role">
+                            Computer Science and IT Scholar &bull; Language Enthusiast &bull; English Educator: IELTS and TOEFL Tutor
+                        </div>
+                        <div class="reference-note">
+                            Free &amp; impact-oriented open-source project (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>AGPL-3.0</strong></a>), built directly on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato's ai-pronunciation-trainer</strong></a> (RWTH Aachen University).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scholar-badge">
+                    <span>🎓 Project Background &amp; Motivation</span>
+                </div>
+                <p>
+                    As an English teacher and a language learner who studies Computer Science, IT, and Educational Technology, I created <strong>TalkVance</strong> to solve a fundamental challenge in language acquisition: <em>objective, scalable, and non-judgmental pronunciation diagnostics</em>.
+                </p>
+                <p>
+                    Human instructors rarely have the time to dissect individual phonemes across hours of repetitive practice. TalkVance bridges this gap by giving students instant phonetic feedback on every syllable, and providing everyone equal opportunities to achieve fluency by talking into the mic.
+                </p>
+                <p>
+                    I am highly passionate about Natural Language Processing (NLP) and Deep Learning research and projects for education technology, I look forward to any opportunities in this field. Please do contact me at <a href="mailto:talkvance@gmail.com" class="creator-link">talkvance@gmail.com</a>
+                </p>
+
+                <div class="thiago-thanks-box">
+                    <strong>Special thank you to Thiago Lobato:</strong><br>
+                    Thank you immensely for sharing your project in this field as it has become an important asset to this cause. I am keen in refactoring the code and optimising it for better accuracy and efficiency.
+                </div>
+
+                <h4 class="modal-section-title">How the AI Engine Works</h4>
+                <div class="feature-steps">
+                    <div class="step-card">
+                        <span class="step-num">1</span>
+                        <div class="step-content">
+                            <strong>Automatic Speech Recognition</strong>
+                            <p>Captures user audio and uses OpenAI Whisper to transcribe spoken words with precise millisecond timestamps.</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">2</span>
+                        <div class="step-content">
+                            <strong>Grapheme-to-Phoneme (G2P) Mapping</strong>
+                            <p>Translates target text and spoken outputs into standardized International Phonetic Alphabet (IPA) tokens.</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">3</span>
+                        <div class="step-content">
+                            <strong>Phonemic Alignment &amp; Scoring</strong>
+                            <p>Applies Dynamic Time Warping (DTW) and Levenshtein distance metrics to isolate mispronounced vowels and consonants.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn next-btn" onclick="closeAboutModal()">Back to Practice</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IELTS Speaking Modal -->
+    <div id="ieltsModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'ieltsModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">🎯</span>
+                    <div>
+                        <h3 class="modal-title">IELTS Speaking Coach</h3>
+                        <span class="badge-soon-pill">In Active Training &bull; Coming Soon</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeIeltsModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">
+                    Full IELTS Speaking modules powered by real-time phonemic scoring, fluency &amp; pause analytics, and Band 9 reference samples are coming soon. Preview the upcoming modules below:
+                </p>
+                <div class="ielts-options-grid">
+                    <button type="button" class="ielts-option-btn" data-label="What is IELTS Speaking?" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Complete guide to test format & Band descriptors (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>📘 What is IELTS Speaking?</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Part 1 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Everyday interview Q&A drills with instant pronunciation feedback (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>💬 Part 1 Practice</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Part 2 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — 1-minute prep & 2-minute cue-card long-turn coach (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>⏱️ Part 2 Practice</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Part 3 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Deep abstract discussion & structured opinion prompts (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>🧠 Part 3 Practice</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Mock Test" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Full end-to-end timed IELTS Speaking simulation with Band feedback (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>🎓 Mock Test</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                </div>
+                <div class="ielts-preview-notice hidden"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn next-btn" onclick="closeIeltsModal()">Got it, thank you!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Private Classes Modal -->
+    <div id="privateCourseModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'privateCourseModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">✉️</span>
+                    <div>
+                        <h3 class="modal-title">Private 1-on-1 Coaching</h3>
+                        <span class="modal-subheading">Personalized Training by Bayuaji A.I</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closePrivateCourseModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">
+                    Upgrade your spoken English for general English, public speaking, IELTS, executive presentations, overseas interviews, or native-level conversations with customized 1-on-1 coaching from me! I'm always open to any enquiries.
+                </p>
+                <div class="private-topics-strip" aria-label="Private Class Focus Areas">
+                    <span class="private-topic-obround">IELTS</span>
+                    <span class="private-topic-obround">Public Speaking</span>
+                    <span class="private-topic-obround">General English</span>
+                    <span class="private-topic-obround">Interview Preparation</span>
+                    <span class="private-topic-obround">Business English</span>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-label">Official Inquiries:</div>
+                    <div class="contact-email-row">
+                        <code id="privateEmailText" class="contact-email-val">talkvance@gmail.com</code>
+                        <button class="action-btn copy-email-btn" onclick="copyPrivateEmail()" title="Copy email address">
+                            <span id="copyEmailBtnText">📋 Copy</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="private-modal-actions">
+                    <a href="https://wa.me/6287776943109" target="_blank" rel="noopener noreferrer" class="private-action-link wa-cta">
+                        <img src="/static/images/whatsapp_circle.png" alt="WhatsApp" class="wa-btn-icon">
+                        <span>Message me!</span>
+                    </a>
+                    <a href="mailto:talkvance@gmail.com?subject=TalkVance%20Private%20Course%20Inquiry" class="private-action-link primary-cta">
+                        <span>✉️ Send Email</span>
+                    </a>
+                    <a href="https://sites.google.com/view/talkvance-management-versiona/full-page-embed" target="_blank" rel="noopener noreferrer" class="private-action-link">
+                        <span>📅 Check my availability</span>
+                    </a>
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="private-action-link">
+                        <span>ℹ️ More about TalkVance!</span>
+                    </a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="control-btn" onclick="closePrivateCourseModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden compatibility elements for existing callback references -->
+    <div style="display:none;">
+        <span id="main_title">TalkVance</span>
+        <span id="section_accuracy"></span>
+        <span id="pronunciation_accuracy"></span>
+        <span id="single_word_ipa_pair"></span>
+        <span id="recordIcon"></span>
+        <a id="playSampleAudio"></a>
+        <a id="playRecordedAudio"></a>
+        <button id="buttonNext"></button>
+        <span id="languageBox">English</span>
+        <input type="radio" id="lengthCat1" name="legacy_diff">
+        <input type="radio" id="lengthCat2" name="legacy_diff">
+        <input type="radio" id="lengthCat3" name="legacy_diff">
+        <input type="radio" id="lengthCat4" name="legacy_diff">
+    </div>
+
+    <!-- JavaScript Controller -->
+    <script src="/static/javascript/talkvance-engine.js?v=1"></script>
+    <script src="/static/javascript/callbacks.js?v=5"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>

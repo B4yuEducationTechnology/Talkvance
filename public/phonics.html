@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalkVance | Phonics & IPA Master Soundboard</title>
+    <link rel="icon" type="image/png" href="/static/images/talkvance_logo_v2.png">
+    
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+        <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#3cb1f5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=6">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+    <style>
+        .phonics-hero {
+            text-align: center;
+            padding: 30px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .phonics-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: var(--radius-full);
+            color: var(--accent-indigo);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .phonics-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+        }
+
+        .phonics-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            line-height: 1.5;
+        }
+
+        /* Filter & Search Bar */
+        .phonics-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            backdrop-filter: blur(16px);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .filter-btn:hover {
+            color: white;
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .filter-btn.active {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+        }
+
+        .search-wrapper {
+            position: relative;
+            min-width: 260px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 9px 14px 9px 36px;
+            color: white;
+            font-family: inherit;
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        /* Phonics Cards Grid */
+        .phonics-section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 28px 0 16px;
+        }
+
+        .section-counter {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-full);
+            color: var(--text-muted);
+        }
+
+        .phonics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 18px;
+        }
+
+        .phoneme-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            cursor: pointer;
+            position: relative;
+            backdrop-filter: blur(12px);
+            transition: all var(--transition-smooth);
+            overflow: hidden;
+        }
+
+        .phoneme-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .phoneme-card.playing {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .phoneme-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .phoneme-ipa-badge {
+            font-family: var(--font-mono);
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 4px 14px;
+            border-radius: var(--radius-sm);
+            line-height: 1.2;
+        }
+
+        .phoneme-audio-btn {
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: var(--accent-indigo);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .phoneme-card:hover .phoneme-audio-btn {
+            background: var(--accent-primary);
+            color: white;
+            transform: scale(1.08);
+        }
+
+        .phoneme-card.playing .phoneme-audio-btn {
+            background: var(--accent-cyan);
+            color: #0f172a;
+            animation: pulse-audio 1s infinite alternate;
+        }
+
+        @keyframes pulse-audio {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+
+        .phoneme-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .phoneme-examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .example-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-sans);
+        }
+
+        .example-chip strong {
+            color: var(--accent-cyan);
+        }
+
+        .phoneme-articulatory-box {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+            border-left: 3px solid var(--accent-primary);
+        }
+
+        .articulatory-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+        }
+
+        .articulatory-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .language-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            align-self: flex-start;
+        }
+
+        .language-tag.de {
+            background: rgba(234, 179, 8, 0.15);
+            color: #facc15;
+            border: 1px solid rgba(234, 179, 8, 0.3);
+        }
+
+        .language-tag.az {
+            background: rgba(14, 165, 233, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        .language-tag.id {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .language-tag.es {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-layout">
+        <!-- Master Navigation Bar -->
+        <header class="app-header">
+            <div class="navbar-wrapper">
+                <div class="brand-section">
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="logo-badge" title="TalkVance Official (Linktree)">
+                        <img src="/static/images/talkvance_logo_v2.png" alt="TalkVance Logo" class="app-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png" alt="TalkVance Logo" class="app-logo-img logo-dark">
+                    </a>
+                    <div class="brand-info">
+                        <a href="/" class="brand-name-link" title="TalkVance Home">
+                            <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
+                        </a>
+                        <span class="brand-subline">Advance Your Voice &bull; By <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I</a></span>
+                    </div>
+                </div>
+
+                <!-- Desktop Master Navbar (Symbols & Middle Practice Arena) -->
+                <nav class="main-navbar" aria-label="Main Navigation">
+                    <a href="/phonics" class="nav-tab active" title="Phonemes & IPA Soundboard">
+                        <span class="nav-symbol">🔤</span>
+                        <span>Phonemes</span>
+                    </a>
+                    <a href="/frameworks" class="nav-tab" title="Communication Framework Coach">
+                        <span class="nav-symbol">🧭</span>
+                        <span>Frameworks</span>
+                    </a>
+                    <a href="/stories" class="nav-tab" title="Story-based Shadowing Studio">
+                        <span class="nav-symbol">📚</span>
+                        <span>Stories</span>
+                    </a>
+
+                    <!-- MIDDLE: Practice Arena with Mic Logo -->
+                    <a href="/" class="nav-tab nav-tab-arena" title="Practice Arena">
+                        <div class="arena-mic-badge">
+                            <span>🎙️</span>
+                        </div>
+                        <span>Practice Arena</span>
+                    </a>
+
+                    <button type="button" class="nav-tab" onclick="openIeltsModal()" title="IELTS Speaking - Coming Soon">
+                        <span class="nav-symbol">🎯</span>
+                        <span>IELTS</span>
+                        <span class="nav-badge-soon">Soon</span>
+                    </button>
+
+                    <button type="button" class="nav-tab" onclick="openPrivateCourseModal()" title="Private 1-on-1 Classes (talkvance@gmail.com)">
+                        <span class="nav-symbol">✉️</span>
+                        <span>Private Classes</span>
+                    </button>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="theme-switch-btn" onclick="toggleTheme()" title="Switch Light / Dark Theme" aria-label="Toggle theme">
+                        <div class="switch-track">
+                            <span class="switch-icon icon-sun">☀️</span>
+                            <span class="switch-icon icon-moon">🌙</span>
+                            <span class="switch-thumb"></span>
+                        </div>
+                        <span class="theme-label" id="themeToggleLabel">Light</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <div class="phonics-hero">
+            <div class="phonics-hero-badge">
+                <span>🔊 Interactive Phonetic Soundboard</span>
+            </div>
+            <h1 class="phonics-title">Master Every Sound with Articulatory AI</h1>
+            <p class="phonics-subtitle">
+                Click any sound card to listen to the isolated phoneme and sample words with AI voice-over. Learn the exact tongue, teeth, and lip placement needed for clear native speech.
+            </p>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="phonics-toolbar">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all" onclick="filterCategory('all')">All Sounds</button>
+                <button class="filter-btn" data-filter="vowel" onclick="filterCategory('vowel')">Vowels</button>
+                <button class="filter-btn" data-filter="diphthong" onclick="filterCategory('diphthong')">Diphthongs</button>
+                <button class="filter-btn" data-filter="consonant" onclick="filterCategory('consonant')">Consonants</button>
+                <button class="filter-btn" data-filter="difficult" onclick="filterCategory('difficult')">ESL Tricky Sounds</button>
+                <button class="filter-btn" data-filter="german" onclick="filterCategory('german')">🇩🇪 German Special</button>
+                <button class="filter-btn" data-filter="azerbaijani" onclick="filterCategory('azerbaijani')">🇦🇿 Azerbaijani Special</button>
+                <button class="filter-btn" data-filter="indonesian" onclick="filterCategory('indonesian')">🇮🇩 Indonesian Special</button>
+                <button class="filter-btn" data-filter="spanish" onclick="filterCategory('spanish')">🇪🇸 Spanish Special</button>
+            </div>
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="phonicsSearch" class="search-input" placeholder="Search /θ/, /ʃ/, think, cat..." oninput="handleSearch()">
+            </div>
+        </div>
+
+        <!-- Cards Container -->
+        <main id="phonicsContainer">
+            <!-- Will be dynamically populated by JavaScript -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-left">
+                <span>Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a> &bull; Advance Your Voice</span>
+            </div>
+            <div class="footer-right">
+                <a href="/" class="footer-link">Back to Practice Arena</a>
+                <span class="sep">&bull;</span>
+                <span class="footer-credit">Free &amp; Open-Source (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link">AGPL-3.0</a>) &bull; Based on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato's ai-pronunciation-trainer</strong></a> (RWTH Aachen).</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar (Fixed for Mobile Screens) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <a href="/phonics" class="mobile-nav-tab active" title="Phonemes Soundboard">
+            <span class="mobile-nav-icon">🔤</span>
+            <span class="mobile-nav-text">Phonemes</span>
+        </a>
+        <a href="/frameworks" class="mobile-nav-tab" title="Framework Coach">
+            <span class="mobile-nav-icon">🧭</span>
+            <span class="mobile-nav-text">Framework</span>
+        </a>
+        <a href="/stories" class="mobile-nav-tab" title="Story Shadowing">
+            <span class="mobile-nav-icon">📚</span>
+            <span class="mobile-nav-text">Stories</span>
+        </a>
+
+        <!-- MIDDLE: Hero Floating Practice Arena Mic Button -->
+        <a href="/" class="mobile-nav-tab mobile-nav-arena" title="Practice Arena">
+            <div class="mobile-mic-circle">
+                <span class="mobile-mic-icon">🎙️</span>
+            </div>
+            <span class="mobile-nav-text">Arena</span>
+        </a>
+
+        <button type="button" class="mobile-nav-tab" onclick="openIeltsModal()" title="IELTS Speaking (Coming Soon)">
+            <span class="mobile-nav-icon">🎯</span>
+            <span class="mobile-nav-text">IELTS</span>
+            <span class="mobile-dot-soon"></span>
+        </button>
+
+        <button type="button" class="mobile-nav-tab" onclick="openPrivateCourseModal()" title="Private Course">
+            <span class="mobile-nav-icon">✉️</span>
+            <span class="mobile-nav-text">Classes</span>
+        </button>
+    </nav>
+
+    <!-- IELTS Speaking Modal -->
+    <div id="ieltsModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'ieltsModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">🎯</span>
+                    <div>
+                        <h3 class="modal-title">IELTS Speaking Coach</h3>
+                        <span class="badge-soon-pill">In Active Training &bull; Coming Soon</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeIeltsModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">
+                    Full IELTS Speaking modules powered by real-time phonemic scoring, fluency &amp; pause analytics, and Band 9 reference samples are coming soon. Preview the upcoming modules below:
+                </p>
+                <div class="ielts-options-grid">
+                    <button type="button" class="ielts-option-btn" data-label="What is IELTS Speaking?" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Complete guide to test format & Band descriptors (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>📘 What is IELTS Speaking?</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Part 1 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Everyday interview Q&A drills with instant pronunciation feedback (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>💬 Part 1 Practice</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Part 2 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — 1-minute prep & 2-minute cue-card long-turn coach (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>⏱️ Part 2 Practice</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Part 3 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Deep abstract discussion & structured opinion prompts (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>🧠 Part 3 Practice</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Mock Test" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Full end-to-end timed IELTS Speaking simulation with Band feedback (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>🎓 Mock Test</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                </div>
+                <div class="ielts-preview-notice hidden"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn next-btn" onclick="closeIeltsModal()">Got it, thank you!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Private Classes Modal -->
+    <div id="privateCourseModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'privateCourseModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">✉️</span>
+                    <div>
+                        <h3 class="modal-title">Private 1-on-1 Coaching</h3>
+                        <span class="modal-subheading">Personalized Training by Bayuaji A.I</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closePrivateCourseModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">
+                    Upgrade your spoken English for general English, public speaking, IELTS, executive presentations, overseas interviews, or native-level conversations with customized 1-on-1 coaching from me! I'm always open to any enquiries.
+                </p>
+                <div class="private-topics-strip" aria-label="Private Class Focus Areas">
+                    <span class="private-topic-obround">IELTS</span>
+                    <span class="private-topic-obround">Public Speaking</span>
+                    <span class="private-topic-obround">General English</span>
+                    <span class="private-topic-obround">Interview Preparation</span>
+                    <span class="private-topic-obround">Business English</span>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-label">Official Inquiries:</div>
+                    <div class="contact-email-row">
+                        <code id="privateEmailText" class="contact-email-val">talkvance@gmail.com</code>
+                        <button class="action-btn copy-email-btn" onclick="copyPrivateEmail()" title="Copy email address">
+                            <span id="copyEmailBtnText">📋 Copy</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="private-modal-actions">
+                    <a href="https://wa.me/6287776943109" target="_blank" rel="noopener noreferrer" class="private-action-link wa-cta">
+                        <img src="/static/images/whatsapp_circle.png" alt="WhatsApp" class="wa-btn-icon">
+                        <span>Message me!</span>
+                    </a>
+                    <a href="mailto:talkvance@gmail.com?subject=TalkVance%20Private%20Course%20Inquiry" class="private-action-link primary-cta">
+                        <span>✉️ Send Email</span>
+                    </a>
+                    <a href="https://sites.google.com/view/talkvance-management-versiona/full-page-embed" target="_blank" rel="noopener noreferrer" class="private-action-link">
+                        <span>📅 Check my availability</span>
+                    </a>
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="private-action-link">
+                        <span>ℹ️ More about TalkVance!</span>
+                    </a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="control-btn" onclick="closePrivateCourseModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phonics Database & Audio Engine -->
+    <script>
+        const PHONICS_DATA = [
+            // --- TRICKY CONSONANTS FIRST (Highest learner demand) ---
+            {
+                ipa: "/θ/",
+                name: "Voiceless Dental Fricative (Soft TH)",
+                category: "consonant difficult",
+                examples: ["think", "thin", "math", "breath", "path"],
+                speechText: "Theta sound. Think. Thin. Math.",
+                articulatory: "Gently place the tip of your tongue between your upper and lower front teeth. Blow air through without vibrating your vocal cords.",
+                lang: "en"
+            },
+            {
+                ipa: "/ð/",
+                name: "Voiced Dental Fricative (Hard TH)",
+                category: "consonant difficult",
+                examples: ["this", "that", "mother", "breathe", "weather"],
+                speechText: "This. That. Mother. Breathe.",
+                articulatory: "Same tongue position as /θ/ (between teeth), but turn your vocal cords ON so you feel a vibration in your throat.",
+                lang: "en"
+            },
+            {
+                ipa: "/ʃ/",
+                name: "Voiceless Postalveolar Fricative (SH)",
+                category: "consonant",
+                examples: ["she", "ship", "fashion", "wash", "special"],
+                speechText: "She. Ship. Fashion. Wash.",
+                articulatory: "Round your lips slightly. Raise the blade of your tongue close to the roof of your mouth just behind your upper teeth. Blow a continuous 'shh' sound.",
+                lang: "en"
+            },
+            {
+                ipa: "/ʒ/",
+                name: "Voiced Postalveolar Fricative (ZH)",
+                category: "consonant difficult",
+                examples: ["measure", "vision", "genre", "beige", "decision"],
+                speechText: "Measure. Vision. Genre. Beige.",
+                articulatory: "Same mouth shape as /ʃ/ (lips slightly flared), but vibrate your vocal cords like a gentle buzz.",
+                lang: "en"
+            },
+            {
+                ipa: "/tʃ/",
+                name: "Voiceless Postalveolar Affricate (CH)",
+                category: "consonant",
+                examples: ["chair", "church", "catch", "nature", "watch"],
+                speechText: "Chair. Church. Catch. Nature.",
+                articulatory: "Start with tongue pressed against upper roof (like making a /t/), then release abruptly into a /ʃ/ sound.",
+                lang: "en"
+            },
+            {
+                ipa: "/dʒ/",
+                name: "Voiced Postalveolar Affricate (J)",
+                category: "consonant",
+                examples: ["judge", "joy", "general", "bridge", "major"],
+                speechText: "Judge. Joy. General. Bridge.",
+                articulatory: "Start with tongue pressed behind front teeth (like making a /d/), then explode into a voiced /ʒ/ sound.",
+                lang: "en"
+            },
+            {
+                ipa: "/ŋ/",
+                name: "Velar Nasal (NG)",
+                category: "consonant difficult",
+                examples: ["sing", "song", "thinking", "longer", "bank"],
+                speechText: "Sing. Song. Thinking. Longer.",
+                articulatory: "Press the back of your tongue against your soft palate. Let air escape through your nose. Do NOT pronounce a hard 'G' at the end!",
+                lang: "en"
+            },
+            {
+                ipa: "/v/",
+                name: "Voiced Labiodental Fricative (V)",
+                category: "consonant difficult",
+                examples: ["voice", "very", "travel", "love", "every"],
+                speechText: "Voice. Very. Travel. Love.",
+                articulatory: "Rest your upper front teeth lightly on your lower inner lip. Blow air with voice vibration. Don't make a 'W' or 'B' sound!",
+                lang: "en"
+            },
+            {
+                ipa: "/w/",
+                name: "Voiced Labiovelar Approximant (W)",
+                category: "consonant",
+                examples: ["water", "world", "win", "away", "queen"],
+                speechText: "Water. World. Win. Away.",
+                articulatory: "Round your lips into a tight small 'O' shape without letting your teeth touch your lips, then smoothly glide into the vowel.",
+                lang: "en"
+            },
+            {
+                ipa: "/r/",
+                name: "Alveolar / Postalveolar Approximant (R)",
+                category: "consonant difficult",
+                examples: ["red", "right", "arrive", "friend", "try"],
+                speechText: "Red. Right. Arrive. Friend.",
+                articulatory: "Curl your tongue tip slightly back toward the roof of your mouth without touching it. Keep sides of tongue against upper molars.",
+                lang: "en"
+            },
+
+            // --- VOWELS (Monophthongs) ---
+            {
+                ipa: "/iː/",
+                name: "Close Front Unrounded Long Vowel (Long EE)",
+                category: "vowel",
+                examples: ["sheep", "feel", "tree", "team", "piece"],
+                speechText: "Sheep. Feel. Tree. Team.",
+                articulatory: "Smile widely! Tongue is high and far forward near the roof of your mouth, lips stretched and unrounded.",
+                lang: "en"
+            },
+            {
+                ipa: "/ɪ/",
+                name: "Near-Close Near-Front Lax Vowel (Short I)",
+                category: "vowel difficult",
+                examples: ["ship", "bit", "sit", "minute", "busy"],
+                speechText: "Ship. Bit. Sit. Minute.",
+                articulatory: "Relax your mouth completely! Drop your jaw slightly lower than /iː/. Do not smile as wide; keep it lax and short.",
+                lang: "en"
+            },
+            {
+                ipa: "/e/",
+                name: "Open-Mid Front Vowel (Short E)",
+                category: "vowel",
+                examples: ["bed", "red", "head", "many", "said"],
+                speechText: "Bed. Red. Head. Said.",
+                articulatory: "Drop your jaw halfway between /ɪ/ and /æ/. Tongue rests mid-height in the front of your mouth.",
+                lang: "en"
+            },
+            {
+                ipa: "/æ/",
+                name: "Near-Open Front Vowel (Short A / Cat)",
+                category: "vowel difficult",
+                examples: ["cat", "apple", "bad", "hand", "man"],
+                speechText: "Cat. Apple. Bad. Hand.",
+                articulatory: "Open your jaw wide, flatten your tongue against the bottom of your mouth, and pull mouth corners back slightly.",
+                lang: "en"
+            },
+            {
+                ipa: "/ɑː/",
+                name: "Open Back Unrounded Long Vowel (Car / Father)",
+                category: "vowel",
+                examples: ["father", "car", "calm", "hard", "dark"],
+                speechText: "Father. Car. Calm. Hard.",
+                articulatory: "Drop your jaw open low as if at the doctor saying 'ahh'. Tongue flat at the bottom-back, lips relaxed and unrounded.",
+                lang: "en"
+            },
+            {
+                ipa: "/ɒ/",
+                name: "Open Back Rounded Short Vowel (Hot / Stop)",
+                category: "vowel",
+                examples: ["hot", "box", "stop", "clock", "want"],
+                speechText: "Hot. Box. Stop. Clock.",
+                articulatory: "Open your jaw wide and round your lips into an oval shape with tongue low in the back of your mouth.",
+                lang: "en"
+            },
+            {
+                ipa: "/ɔː/",
+                name: "Open-Mid Back Rounded Long Vowel (Door / Saw)",
+                category: "vowel",
+                examples: ["door", "saw", "call", "walk", "thought"],
+                speechText: "Door. Saw. Call. Thought.",
+                articulatory: "Round your lips firmly into an 'O' shape, tongue held in the back of your mouth. Hold the sound longer.",
+                lang: "en"
+            },
+            {
+                ipa: "/ʊ/",
+                name: "Near-Close Near-Back Rounded Lax Vowel (Put / Book)",
+                category: "vowel difficult",
+                examples: ["book", "put", "look", "good", "could"],
+                speechText: "Book. Put. Look. Good.",
+                articulatory: "Lips slightly pursed, tongue relaxed and drawn back. Lax and short (do not tense lips into 'oo').",
+                lang: "en"
+            },
+            {
+                ipa: "/uː/",
+                name: "Close Back Rounded Long Vowel (Boot / Goose)",
+                category: "vowel",
+                examples: ["boot", "blue", "food", "group", "two"],
+                speechText: "Boot. Blue. Food. Two.",
+                articulatory: "Round your lips tightly forward into a small circle like a kiss. Tongue pulled high in the back of the mouth.",
+                lang: "en"
+            },
+            {
+                ipa: "/ʌ/",
+                name: "Open-Mid Back Unrounded Vowel (Cup / Sun)",
+                category: "vowel",
+                examples: ["cup", "sun", "love", "blood", "money"],
+                speechText: "Cup. Sun. Love. Money.",
+                articulatory: "Relax your tongue in the center-back of your mouth with neutral lips and slightly lowered jaw.",
+                lang: "en"
+            },
+            {
+                ipa: "/ɜː/",
+                name: "Open-Mid Central Unrounded Long Vowel (Bird / Girl)",
+                category: "vowel",
+                examples: ["bird", "girl", "nurse", "learn", "world"],
+                speechText: "Bird. Girl. Nurse. Learn.",
+                articulatory: "Keep your lips relaxed and neutral. Bunch your tongue in the very middle of your mouth and prolong the sound.",
+                lang: "en"
+            },
+            {
+                ipa: "/ə/",
+                name: "Mid Central Vowel (The Schwa)",
+                category: "vowel difficult",
+                examples: ["about", "sofa", "banana", "pencil", "police"],
+                speechText: "About. Sofa. Banana. Police.",
+                articulatory: "The most common vowel in English! Completely relax your entire mouth, jaw, and tongue. It is always unstressed and short.",
+                lang: "en"
+            },
+
+            // --- DIPHTHONGS ---
+            {
+                ipa: "/eɪ/",
+                name: "Diphthong /e/ to /ɪ/ (Face / Day)",
+                category: "diphthong",
+                examples: ["face", "day", "make", "eight", "break"],
+                speechText: "Face. Day. Make. Eight.",
+                articulatory: "Start with mouth in /e/ position and glide smoothly upward into /ɪ/ while narrowing your jaw.",
+                lang: "en"
+            },
+            {
+                ipa: "/aɪ/",
+                name: "Diphthong /a/ to /ɪ/ (Price / My)",
+                category: "diphthong",
+                examples: ["price", "my", "time", "high", "eye"],
+                speechText: "Price. My. Time. High.",
+                articulatory: "Open wide for /a/, then glide upward toward /ɪ/ as your jaw closes slightly.",
+                lang: "en"
+            },
+            {
+                ipa: "/ɔɪ/",
+                name: "Diphthong /ɔ/ to /ɪ/ (Choice / Boy)",
+                category: "diphthong",
+                examples: ["choice", "boy", "voice", "coin", "noise"],
+                speechText: "Choice. Boy. Voice. Coin.",
+                articulatory: "Round lips firmly for /ɔ/, then unround and glide upward toward the /ɪ/ vowel.",
+                lang: "en"
+            },
+            {
+                ipa: "/aʊ/",
+                name: "Diphthong /a/ to /ʊ/ (Mouth / Now)",
+                category: "diphthong",
+                examples: ["mouth", "now", "house", "town", "brown"],
+                speechText: "Mouth. Now. House. Town.",
+                articulatory: "Start wide open with /a/, then purse your lips forward into a rounded /ʊ/ shape.",
+                lang: "en"
+            },
+            {
+                ipa: "/əʊ/",
+                name: "Diphthong /ə/ to /ʊ/ (Goat / Home / No)",
+                category: "diphthong",
+                examples: ["goat", "no", "home", "boat", "cold"],
+                speechText: "Goat. No. Home. Boat.",
+                articulatory: "Start with neutral relaxed schwa /ə/, then round lips forward into /ʊ/.",
+                lang: "en"
+            },
+
+            // --- GERMAN SPECIAL PHONEMES ---
+            {
+                ipa: "/ç/",
+                name: "Voiceless Palatal Fricative (Ich-Laut)",
+                category: "german difficult",
+                examples: ["ich", "nicht", "Milch", "Mädchen", "Küche"],
+                speechText: "Ich. Nicht. Milch. Küche.",
+                articulatory: "German 'Ich' sound! Place the middle of your tongue high against your hard palate (like saying 'yes') and hiss air like a cat.",
+                lang: "de"
+            },
+            {
+                ipa: "/x/",
+                name: "Voiceless Velar Fricative (Ach-Laut)",
+                category: "german difficult",
+                examples: ["Bach", "Buch", "Nacht", "doch", "Kuchen"],
+                speechText: "Bach. Buch. Nacht. Doch.",
+                articulatory: "German 'Ach' sound! Used after a, o, u. Raise the back of your tongue near your uvula and scrape air gently through your throat.",
+                lang: "de"
+            },
+            {
+                ipa: "/yː/",
+                name: "Close Front Rounded Long Vowel (Long Ü)",
+                category: "german",
+                examples: ["Tür", "über", "süß", "grün", "für"],
+                speechText: "Tür. Über. Süß. Grün.",
+                articulatory: "Position your tongue as if saying 'ee' (/iː/), but tightly round your lips into an 'oo' circle without moving your tongue!",
+                lang: "de"
+            },
+            {
+                ipa: "/øː/",
+                name: "Close-Mid Front Rounded Vowel (Long Ö)",
+                category: "german",
+                examples: ["schön", "Öl", "hören", "böse", "Söhne"],
+                speechText: "Schön. Öl. Hören. Böse.",
+                articulatory: "Position your tongue as if saying 'ay' (/eɪ/), but round your lips into an 'oh' circle!",
+                lang: "de"
+            },
+            {
+                ipa: "/pf/",
+                name: "Voiceless Labiodental Affricate (PF)",
+                category: "german",
+                examples: ["Pferd", "Apfel", "Pfeffer", "Kopf", "Pfund"],
+                speechText: "Pferd. Apfel. Pfeffer. Kopf.",
+                articulatory: "German PF affricate: Close both lips for /p/ and immediately explode into a labiodental /f/ with upper teeth on lower lip.",
+                lang: "de"
+            },
+
+            // --- AZERBAIJANI SPECIAL PHONEMES ---
+            {
+                ipa: "/æ/ (Ə)",
+                name: "Open-Mid Front Unrounded Vowel (Aze: Ə / ə)",
+                category: "azerbaijani vowel difficult",
+                examples: ["mən", "sən", "vətən", "həyat", "dərs"],
+                speechText: "Mən. Sən. Vətən. Həyat.",
+                articulatory: "The signature Azerbaijani sound (Ə)! Open your jaw wider than English /e/, tongue flat and forward.",
+                lang: "az"
+            },
+            {
+                ipa: "/ɣ/ (Ğ)",
+                name: "Voiced Velar Fricative (Aze: Ğ / ğ)",
+                category: "azerbaijani consonant difficult",
+                examples: ["dağ", "bağ", "yağış", "oğlan", "sağ"],
+                speechText: "Dağ. Bağ. Yağış. Oğlan.",
+                articulatory: "Bring the back of your tongue close to the soft palate (uvula) and vibrate your voice gently with friction.",
+                lang: "az"
+            },
+            {
+                ipa: "/x/ (X)",
+                name: "Voiceless Velar Fricative (Aze: X / x)",
+                category: "azerbaijani consonant",
+                examples: ["xalq", "xoş", "baxmaq", "yaxşı", "xəbər"],
+                speechText: "Xalq. Xoş. Baxmaq. Yaxşı.",
+                articulatory: "Raise the back of your tongue toward the soft palate and scrape air through without voice.",
+                lang: "az"
+            },
+            {
+                ipa: "/ɯ/ (I)",
+                name: "Close Back Unrounded Vowel (Aze: I / ı)",
+                category: "azerbaijani vowel difficult",
+                examples: ["qız", "qış", "isti", "yaxşı", "balıq"],
+                speechText: "Qız. Qış. Yaxşı. Balıq.",
+                articulatory: "The undotted 'I' (ı). Position lips unrounded as in /i/, but pull your tongue back into the throat.",
+                lang: "az"
+            },
+            {
+                ipa: "/d͡ʒ/ (C)",
+                name: "Voiced Postalveolar Affricate (Aze: C / c)",
+                category: "azerbaijani consonant",
+                examples: ["can", "cavab", "cəsur", "cavan", "cücə"],
+                speechText: "Can. Cavab. Cəsur. Cavan.",
+                articulatory: "In Azerbaijani, the letter 'C' is pronounced exactly like the English 'J' in joy!",
+                lang: "az"
+            },
+            {
+                ipa: "/t͡ʃ/ (Ç)",
+                name: "Voiceless Postalveolar Affricate (Aze: Ç / ç)",
+                category: "azerbaijani consonant",
+                examples: ["çay", "çox", "çörək", "çanta", "çiçək"],
+                speechText: "Çay. Çox. Çörək. Çiçək.",
+                articulatory: "The letter 'Ç' is pronounced exactly like English 'CH' in church!",
+                lang: "az"
+            },
+            {
+                ipa: "/ʃ/ (Ş)",
+                name: "Voiceless Postalveolar Fricative (Aze: Ş / ş)",
+                category: "azerbaijani consonant",
+                examples: ["şəhər", "şirin", "qardaş", "iş", "yaşayış"],
+                speechText: "Şəhər. Şirin. Qardaş. İş.",
+                articulatory: "The letter 'Ş' is pronounced exactly like English 'SH' in she!",
+                lang: "az"
+            },
+
+            // --- INDONESIAN SPECIAL PHONEMES ---
+            {
+                ipa: "/ə/ (E Pepet)",
+                name: "Vokal Madya Pusat (E Pepet / Schwa)",
+                category: "indonesian vowel difficult",
+                examples: ["enam", "teman", "sedang", "empat", "sepeda"],
+                speechText: "Enam. Teman. Sedang. Empat.",
+                articulatory: "Posisi lidah rileks di tengah mulut tanpa tekanan. Khas bahasa Indonesia yang membedakan kata 'sedang' (pepet) dari 'sédang'!",
+                lang: "id"
+            },
+            {
+                ipa: "/e/ (E Taling)",
+                name: "Vokal Madya Depan (E Taling / Terbuka)",
+                category: "indonesian vowel",
+                examples: ["meja", "sore", "bebek", "enak", "leher"],
+                speechText: "Meja. Sore. Bebek. Enak.",
+                articulatory: "Bibir melebar ringan seperti senyum tipis, rahang sedikit terbuka. Sangat jelas pada kata 'bebek' atau 'sore'.",
+                lang: "id"
+            },
+            {
+                ipa: "/r/ (R Getar)",
+                name: "Konsonan Getar Alveolar (R Menggelinding / Rolled R)",
+                category: "indonesian consonant difficult",
+                examples: ["rumah", "merah", "hari", "pagi", "kura-kura"],
+                speechText: "Rumah. Merah. Hari. Kura-kura.",
+                articulatory: "Ujung lidah digetarkan rapat pada gusi atas (alveolar ridge) dengan aliran udara kuat. Berbeda tegas dengan R lunak bahasa Inggris!",
+                lang: "id"
+            },
+            {
+                ipa: "/ɲ/ (NY)",
+                name: "Konsonan Sengau Palatal (Digraf NY)",
+                category: "indonesian consonant",
+                examples: ["nyanyi", "nyamuk", "punya", "banyak", "senyap"],
+                speechText: "Nyanyi. Nyamuk. Punya. Banyak.",
+                articulatory: "Punggung lidah ditempelkan pipih ke langit-langit keras, udara dialirkan melalui rongga hidung. Sangat melodis dan khas Nusantara!",
+                lang: "id"
+            },
+            {
+                ipa: "/ŋ/ (NG)",
+                name: "Konsonan Sengau Velar (Digraf NG)",
+                category: "indonesian consonant",
+                examples: ["senang", "bunga", "tangan", "ngantuk", "hangat"],
+                speechText: "Senang. Bunga. Tangan. Hangat.",
+                articulatory: "Pangkal lidah menempel ke langit-langit lunak, udara keluar dari hidung. Dalam bahasa Indonesia, NG lazim muncul di awal kata ('ngantuk')!",
+                lang: "id"
+            },
+            {
+                ipa: "[ʔ] (K Coda)",
+                name: "Hentian Glotal / Hamzah (Huruf K di Akhir Suku Kata)",
+                category: "indonesian consonant difficult",
+                examples: ["bapak", "tidak", "anak", "kakak", "rakyat"],
+                speechText: "Bapak. Tidak. Anak. Kakak.",
+                articulatory: "Pita suara dikatupkan rapat seketika. Huruf 'K' di akhir kata tidak diletupkan berhembus, melainkan dihentikan di tenggorokan.",
+                lang: "id"
+            },
+            {
+                ipa: "/x/ (KH)",
+                name: "Konsonan Geser Velar Tak Bersuara (Digraf KH)",
+                category: "indonesian consonant",
+                examples: ["khusus", "akhir", "ikhlas", "khawatir", "makhluk"],
+                speechText: "Khusus. Akhir. Ikhlas. Khawatir.",
+                articulatory: "Pangkal lidah didekatkan ke langit-langit lunak tanpa menyentuh rapat, mengalirkan udara gesek halus seperti 'ch' Jerman (Bach).",
+                lang: "id"
+            },
+            {
+                ipa: "/ʃ/ (SY)",
+                name: "Konsonan Geser Pasca-Alveolar (Digraf SY)",
+                category: "indonesian consonant",
+                examples: ["syarat", "syukur", "masyarakat", "isyarat", "syal"],
+                speechText: "Syarat. Syukur. Masyarakat. Isyarat.",
+                articulatory: "Bibir agak membulat, bilah lidah dinaikkan di belakang gigi atas menghembuskan desis lembut, seperti 'sh' pada 'she'.",
+                lang: "id"
+            },
+            {
+                ipa: "/t͡ʃ/ (C)",
+                name: "Konsonan Paduan Pasca-Alveolar Tak Bersuara (Huruf C)",
+                category: "indonesian consonant",
+                examples: ["cantik", "cinta", "cahaya", "kucing", "cepat"],
+                speechText: "Cantik. Cinta. Cahaya. Kucing.",
+                articulatory: "Huruf 'C' dalam bahasa Indonesia selalu dilafalkan /t͡ʃ/ (seperti 'ch' pada 'chat'), tidak pernah berbunyi 'S' atau 'K'!",
+                lang: "id"
+            },
+            {
+                ipa: "/d͡ʒ/ (J)",
+                name: "Konsonan Paduan Pasca-Alveolar Bersuara (Huruf J)",
+                category: "indonesian consonant",
+                examples: ["jalan", "jajan", "jendela", "janji", "hujan"],
+                speechText: "Jalan. Jajan. Jendela. Hujan.",
+                articulatory: "Ujung lidah menempel di belakang gigi atas lalu dilepaskan dengan getaran pita suara, seperti 'J' pada kata 'judge'.",
+                lang: "id"
+            },
+
+            // --- SPANISH SPECIAL PHONEMES ---
+            {
+                ipa: "/r/ (RR)",
+                name: "Vibrante Múltiple Alveolar (Erre Fuerte / RR)",
+                category: "spanish consonant difficult",
+                examples: ["perro", "rojo", "tierra", "rápido", "carro"],
+                speechText: "Perro. Rojo. Tierra. Rápido.",
+                articulatory: "La punta de la lengua vibra con firmeza de dos a tres veces contra los alvéolos superiores. ¡Crucial para diferenciar 'pero' de 'perro'!",
+                lang: "es"
+            },
+            {
+                ipa: "/ɾ/ (R Suave)",
+                name: "Vibrante Simple Alveolar (Erre Suave / Tap)",
+                category: "spanish consonant",
+                examples: ["pero", "caro", "para", "mar", "tres"],
+                speechText: "Pero. Caro. Para. Mar.",
+                articulatory: "Un solo toque veloz y relajado de la punta de la lengua contra el paladar alveolar. Muy parecido al sonido de 'tt' en el inglés 'butter'.",
+                lang: "es"
+            },
+            {
+                ipa: "/θ/ (Z / C suave)",
+                name: "Fricativa Dental Sorda (Ceceo / Distinción Española)",
+                category: "spanish consonant difficult",
+                examples: ["zapato", "cinco", "gracias", "cerveza", "corazón"],
+                speechText: "Zapato. Cinco. Gracias. Cerveza.",
+                articulatory: "Coloca la punta de la lengua entre los dientes incisivos superiores e inferiores y expulsa aire suavemente sin vibrar las cuerdas vocales.",
+                lang: "es"
+            },
+            {
+                ipa: "/x/ (J / G suave)",
+                name: "Fricativa Velar Sorda (Jota Española)",
+                category: "spanish consonant",
+                examples: ["jamón", "jardín", "rojo", "gente", "viaje"],
+                speechText: "Jamón. Jardín. Rojo. Gente.",
+                articulatory: "El dorso de la lengua se eleva hacia el velo del paladar, permitiendo que el aire pase con una fricción áspera y seca en la garganta.",
+                lang: "es"
+            },
+            {
+                ipa: "/ɲ/ (Ñ)",
+                name: "Nasal Palatal Sonora (La letra Ñ)",
+                category: "spanish consonant",
+                examples: ["español", "año", "niño", "montaña", "señor"],
+                speechText: "Español. Año. Niño. Montaña.",
+                articulatory: "El dorso de la lengua se presiona ampliamente contra el paladar duro, dejando salir el flujo sonoro por la cavidad nasal. ¡El sonido más emblemático del español!",
+                lang: "es"
+            },
+            {
+                ipa: "/ʝ/ ~ /ʎ/ (LL / Y)",
+                name: "Fricativa Palatal Sonora (Doble L / Yeísmo)",
+                category: "spanish consonant",
+                examples: ["lluvia", "calle", "pollo", "llave", "playa"],
+                speechText: "Lluvia. Calle. Pollo. Llave.",
+                articulatory: "La lengua se acerca al paladar duro con fricción suave. En la gran mayoría del mundo hispanohablante se pronuncia con yeísmo sonoro natural.",
+                lang: "es"
+            },
+            {
+                ipa: "[β] (B / V intervocálica)",
+                name: "Aproximante Bilabial Sonora (B y V entre vocales)",
+                category: "spanish consonant difficult",
+                examples: ["lobo", "beber", "abuelo", "uva", "Cuba"],
+                speechText: "Lobo. Beber. Abuelo. Uva.",
+                articulatory: "Los dos labios se aproximan estrechamente sin llegar a cerrarse del todo, dejando pasar el aire de forma continua y suave. ¡En español no se muerde el labio como en inglés!",
+                lang: "es"
+            },
+            {
+                ipa: "[ð] (D intervocálica)",
+                name: "Aproximante Dental Sonora (D suave entre vocales)",
+                category: "spanish consonant difficult",
+                examples: ["nada", "todo", "ciudad", "lado", "madre"],
+                speechText: "Nada. Todo. Ciudad. Lado.",
+                articulatory: "La punta de la lengua se aproxima suavemente a la parte posterior de los dientes superiores sin presionar fuerte, creando un sonido relajado.",
+                lang: "es"
+            },
+            {
+                ipa: "/t͡ʃ/ (CH)",
+                name: "Africada Postalveolar Sorda (Dígrafo CH)",
+                category: "spanish consonant",
+                examples: ["chico", "noche", "leche", "chocolate", "ocho"],
+                speechText: "Chico. Noche. Leche. Chocolate.",
+                articulatory: "Comienza con la lengua apoyada tras los dientes (como una 't') y se libera instantáneamente en una fricción palatal sorda y enérgica.",
+                lang: "es"
+            },
+            {
+                ipa: "/o/ (Vocal O)",
+                name: "Vocal Media Posterior Redondeada (Vocal O pura)",
+                category: "spanish vowel",
+                examples: ["sol", "ojo", "hola", "toro", "corazón"],
+                speechText: "Sol. Ojo. Hola. Toro.",
+                articulatory: "Los labios se redondean con firmeza formando una 'O' limpia y estable. A diferencia del inglés, no se convierte en diptongo al final (no es 'ou').",
+                lang: "es"
+            }
+        ];
+
+        // Assign stable ID to each phoneme item
+        PHONICS_DATA.forEach((item, index) => {
+            item.id = index;
+        });
+
+        let currentFilter = 'all';
+        let currentSearchQuery = '';
+        let synth = window.speechSynthesis;
+        let currentPlayingAudio = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPhonicsCards();
+        });
+
+        function filterCategory(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === cat);
+            });
+            renderPhonicsCards();
+        }
+
+        function handleSearch() {
+            currentSearchQuery = document.getElementById('phonicsSearch').value.toLowerCase().trim();
+            renderPhonicsCards();
+        }
+
+        function renderPhonicsCards() {
+            const container = document.getElementById('phonicsContainer');
+            
+            const filtered = PHONICS_DATA.filter(item => {
+                const matchesCategory = currentFilter === 'all' || item.category.includes(currentFilter);
+                const matchesSearch = !currentSearchQuery || 
+                    item.ipa.toLowerCase().includes(currentSearchQuery) ||
+                    item.name.toLowerCase().includes(currentSearchQuery) ||
+                    item.examples.some(w => w.toLowerCase().includes(currentSearchQuery)) ||
+                    item.articulatory.toLowerCase().includes(currentSearchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding: 60px 20px; color: var(--text-muted);">
+                        <h3>No phonetic sounds matched your search</h3>
+                        <p>Try searching for a symbol like <code>/θ/</code> or word like <code>think</code>.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <div class="phonics-section-title">
+                    <span>Showing Sounds</span>
+                    <span class="section-counter">${filtered.length} Phonemes</span>
+                </div>
+                <div class="phonics-grid">
+            `;
+
+            filtered.forEach(item => {
+                const isAz = item.lang === 'az';
+                const isDe = item.lang === 'de';
+                const isId = item.lang === 'id';
+                const isEs = item.lang === 'es';
+                let langBadge = '<span class="language-tag">🇬🇧 English</span>';
+                if (isAz) langBadge = '<span class="language-tag az">🇦🇿 Azerbaijani</span>';
+                else if (isDe) langBadge = '<span class="language-tag de">🇩🇪 German</span>';
+                else if (isId) langBadge = '<span class="language-tag id">🇮🇩 Indonesian</span>';
+                else if (isEs) langBadge = '<span class="language-tag es">🇪🇸 Spanish</span>';
+                const exampleChips = item.examples.map(ex => `<span class="example-chip">${ex}</span>`).join('');
+
+                html += `
+                    <div class="phoneme-card" id="card-${item.id}" onclick="speakPhoneme(${item.id})">
+                        <div class="phoneme-card-top">
+                            <div>
+                                <span class="phoneme-ipa-badge">${item.ipa}</span>
+                                <div style="margin-top: 6px;">${langBadge}</div>
+                            </div>
+                            <button class="phoneme-audio-btn" title="Listen with Native AI Voice" onclick="event.stopPropagation(); speakPhoneme(${item.id})">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="phoneme-name">${item.name}</div>
+
+                        <div class="phoneme-examples">
+                            ${exampleChips}
+                        </div>
+
+                        <div class="phoneme-articulatory-box">
+                            <div class="articulatory-label">How to Pronounce:</div>
+                            <div class="articulatory-desc">${item.articulatory}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        const phonicsAudioCache = {};
+
+        function speakPhoneme(id) {
+            const item = PHONICS_DATA.find(p => p.id === id);
+            if (!item) return;
+
+            // Highlight card
+            document.querySelectorAll('.phoneme-card').forEach(c => c.classList.remove('playing'));
+            const activeCard = document.getElementById(`card-${item.id}`);
+            if (activeCard) activeCard.classList.add('playing');
+
+            if (currentPlayingAudio) {
+                currentPlayingAudio.pause();
+                currentPlayingAudio = null;
+            }
+
+            if (synth) {
+                synth.cancel();
+                const utter = new SpeechSynthesisUtterance(item.speechText);
+                const langTagMap = { az: 'az-AZ', de: 'de-DE', id: 'id-ID', es: 'es-ES', en: 'en-US' };
+                utter.lang = langTagMap[item.lang] || 'en-US';
+                utter.rate = 0.88;
+                const voices = synth.getVoices();
+                const match = voices.find(v => v.lang.toLowerCase().startsWith(item.lang));
+                if (match) utter.voice = match;
+                utter.onend = () => { if (activeCard) activeCard.classList.remove('playing'); };
+                utter.onerror = () => { if (activeCard) activeCard.classList.remove('playing'); };
+                synth.speak(utter);
+            } else {
+                if (activeCard) activeCard.classList.remove('playing');
+            }
+        }
+
+        // --- Theme Switcher ---
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('talkvance_theme', next);
+            updateThemeUI(next);
+        }
+
+        function updateThemeUI(theme) {
+            const btn = document.getElementById('themeToggleBtn');
+            const lbl = document.getElementById('themeToggleLabel');
+            if (btn) btn.classList.toggle('dark-active', theme === 'dark');
+            if (lbl) lbl.innerText = theme === 'dark' ? 'Dark' : 'Light';
+        }
+
+        // Initialize UI button state on load
+        updateThemeUI(localStorage.getItem('talkvance_theme') || 'light');
+
+        // --- IELTS & Private Course Modals ---
+        function openIeltsModal() {
+            const modal = document.getElementById('ieltsModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeIeltsModal() {
+            const modal = document.getElementById('ieltsModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function openPrivateCourseModal() {
+            const modal = document.getElementById('privateCourseModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closePrivateCourseModal() {
+            const modal = document.getElementById('privateCourseModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function copyPrivateEmail() {
+            const email = "talkvance@gmail.com";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(() => {
+                    const btnText = document.getElementById('copyEmailBtnText');
+                    if (btnText) {
+                        btnText.innerText = '✓ Copied!';
+                        setTimeout(() => { btnText.innerText = '📋 Copy'; }, 2500);
+                    }
+                }).catch(() => {
+                    prompt('Contact email for TalkVance Private Course:', email);
+                });
+            } else {
+                prompt('Contact email for TalkVance Private Course:', email);
+            }
+        }
+
+        function closeModalOnBackdrop(e, modalId) {
+            if (e.target.id === modalId) {
+                const el = document.getElementById(modalId);
+                if (el) el.classList.add('hidden');
+            }
+        }
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>

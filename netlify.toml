@@ -1,0 +1,55 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Clean multi-page routes matching the local TalkVance URLs
+[[redirects]]
+  from = "/phonics"
+  to = "/phonics.html"
+  status = 200
+
+[[redirects]]
+  from = "/stories"
+  to = "/stories.html"
+  status = 200
+
+[[redirects]]
+  from = "/frameworks"
+  to = "/frameworks.html"
+  status = 200
+
+[[redirects]]
+  from = "/license"
+  to = "/LICENSE.txt"
+  status = 200
+
+[[redirects]]
+  from = "/api/stories/az"
+  to = "/data/stories_az.json"
+  status = 200
+
+# Aggressive CDN caching for immutable audio & static packs
+[[headers]]
+  for = "/static/audio/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/static/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"

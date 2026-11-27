@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalkVance | Communication Framework Coach & Speech Diagnostics</title>
+    <link rel="icon" type="image/png" href="/static/images/talkvance_logo_v2.png">
+
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+        <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#3cb1f5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=6">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+    <style>
+        .framework-hero {
+            text-align: center;
+            padding: 14px 16px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .framework-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: var(--radius-full);
+            color: #059669;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        [data-theme="dark"] .framework-hero-badge {
+            color: #34d399;
+        }
+
+        .framework-title {
+            font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+        }
+
+        .framework-subtitle {
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            max-width: 720px;
+            line-height: 1.5;
+        }
+
+        /* Framework Category Tabs */
+        .framework-tabs-bar {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .fw-tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 9px 18px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fw-tab-btn:hover {
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
+            background: rgba(60, 177, 245, 0.08);
+        }
+
+        .fw-tab-btn.active {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 16px rgba(60, 177, 245, 0.35);
+        }
+
+        /* Framework Guide Box */
+        .fw-guide-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .fw-guide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .fw-guide-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .fw-use-case-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #0369A1;
+            background: rgba(60, 177, 245, 0.12);
+            border: 1px solid rgba(60, 177, 245, 0.28);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+        }
+
+        [data-theme="dark"] .fw-use-case-tag {
+            color: var(--accent-cyan);
+        }
+
+        .fw-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .fw-step-card {
+            background: rgba(60, 177, 245, 0.04);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 13px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .fw-step-card.stage-p { border-top: 3px solid #6366f1; }
+        .fw-step-card.stage-r { border-top: 3px solid #38bdf8; }
+        .fw-step-card.stage-e { border-top: 3px solid #10b981; }
+        .fw-step-card.stage-p2 { border-top: 3px solid #f59e0b; }
+
+        .fw-step-name {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .fw-step-desc {
+            font-size: 0.79rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .fw-step-cue {
+            font-size: 0.73rem;
+            font-family: var(--font-mono);
+            color: #0284C7;
+            margin-top: 4px;
+            line-height: 1.45;
+        }
+
+        [data-theme="dark"] .fw-step-cue {
+            color: var(--accent-cyan);
+        }
+
+        /* Active Prompt Station */
+        .prompt-station-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 22px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .prompt-header-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .prompt-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #0369A1;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        [data-theme="dark"] .prompt-badge {
+            color: var(--accent-cyan);
+        }
+
+        .prompt-controls-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .prompt-select {
+            background: rgba(60, 177, 245, 0.07);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 7px 10px;
+            border-radius: var(--radius-full);
+            max-width: 230px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        [data-theme="dark"] .prompt-select {
+            background: rgba(15, 23, 42, 0.8);
+            color: #E2F4FD;
+        }
+
+        .prompt-question {
+            font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.35;
+            letter-spacing: -0.02em;
+        }
+
+        .btn-roll-prompt {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: var(--radius-full);
+            background: rgba(60, 177, 245, 0.1);
+            border: 1px solid rgba(60, 177, 245, 0.3);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-roll-prompt:hover {
+            background: var(--accent-primary);
+            color: #ffffff;
+            border-color: var(--accent-primary);
+        }
+
+        /* Framework Checklist Bar */
+        .framework-checklist {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: rgba(60, 177, 245, 0.04);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 9px 12px;
+        }
+
+        .check-step-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            background: rgba(27, 13, 33, 0.04);
+            border: 1px solid transparent;
+        }
+
+        [data-theme="dark"] .check-step-item {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .check-step-item.detected {
+            background: rgba(16, 185, 129, 0.14);
+            color: #059669;
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+
+        [data-theme="dark"] .check-step-item.detected {
+            color: #34d399;
+        }
+
+        /* Results & Analysis Dashboard */
+        .analysis-dashboard {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            box-shadow: var(--shadow-card);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .dashboard-heading-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .dashboard-heading {
+            color: var(--text-primary);
+            font-size: 1.18rem;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .stats-overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 12px;
+        }
+
+        .overview-stat-card {
+            background: rgba(60, 177, 245, 0.04);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 13px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .stat-top-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+        }
+
+        .stat-big-val {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .stat-sub-info {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+
+        /* Pause Detection Diagnostics Panel */
+        .pause-panel {
+            background: rgba(60, 177, 245, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pause-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pause-panel-title {
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .pause-status-pill {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .pause-status-pill.good {
+            background: rgba(16, 185, 129, 0.14);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .pause-status-pill.moderate,
+        .pause-status-pill.rushed {
+            background: rgba(245, 158, 11, 0.14);
+            color: #d97706;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        .pause-status-pill.hesitant {
+            background: rgba(239, 68, 68, 0.14);
+            color: #dc2626;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+
+        [data-theme="dark"] .pause-status-pill.good { color: #34d399; }
+        [data-theme="dark"] .pause-status-pill.moderate,
+        [data-theme="dark"] .pause-status-pill.rushed { color: #fbbf24; }
+        [data-theme="dark"] .pause-status-pill.hesitant { color: #f87171; }
+
+        .pause-timeline-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pause-timeline-bar {
+            position: relative;
+            width: 100%;
+            height: 22px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.3), rgba(56, 189, 248, 0.3));
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+        }
+
+        .pause-segment {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            cursor: pointer;
+            transition: opacity 0.15s ease;
+        }
+
+        .pause-segment.strategic {
+            background: rgba(56, 189, 248, 0.85);
+        }
+
+        .pause-segment.long {
+            background: rgba(239, 68, 68, 0.88);
+        }
+
+        .pause-segment:hover {
+            opacity: 0.78;
+        }
+
+        .pause-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 3px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .pause-chips-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .pause-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.15s ease;
+        }
+
+        .pause-chip:hover {
+            transform: translateY(-1px);
+        }
+
+        .pause-chip.strategic {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: rgba(56, 189, 248, 0.35);
+            color: #0284C7;
+        }
+
+        .pause-chip.long {
+            background: rgba(239, 68, 68, 0.14);
+            border-color: rgba(239, 68, 68, 0.35);
+            color: #dc2626;
+        }
+
+        [data-theme="dark"] .pause-chip.strategic { color: #7dd3fc; }
+        [data-theme="dark"] .pause-chip.long { color: #f87171; }
+
+        .pause-feedback-note {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        /* Transcript Prose Box */
+        .transcript-prose-card {
+            background: rgba(60, 177, 245, 0.04);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .prose-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .prose-title {
+            color: var(--text-primary);
+            font-size: 0.94rem;
+            font-weight: 800;
+        }
+
+        .transcript-text {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: var(--text-primary);
+        }
+
+        /* Word Repetition & Fillers Strip */
+        .repetition-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .section-sub-heading {
+            color: var(--text-primary);
+            font-size: 0.94rem;
+            font-weight: 800;
+        }
+
+        .repetition-chips-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .rep-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+            background: rgba(60, 177, 245, 0.06);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+        }
+
+        .rep-chip.filler {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        .rep-chip.repeated {
+            background: rgba(245, 158, 11, 0.12);
+            border-color: rgba(245, 158, 11, 0.3);
+            color: #d97706;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .rep-chip.filler { color: #f87171; }
+        [data-theme="dark"] .rep-chip.repeated { color: #fbbf24; }
+
+        .rep-count-badge {
+            background: rgba(0, 0, 0, 0.12);
+            padding: 2px 6px;
+            border-radius: var(--radius-full);
+            font-size: 0.74rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-layout">
+        <!-- Master Navigation Bar -->
+        <header class="app-header">
+            <div class="navbar-wrapper">
+                <div class="brand-section">
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="logo-badge" title="TalkVance Official (Linktree)">
+                        <img src="/static/images/talkvance_logo_v2.png" alt="TalkVance Logo" class="app-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png" alt="TalkVance Logo" class="app-logo-img logo-dark">
+                    </a>
+                    <div class="brand-info">
+                        <a href="/" class="brand-name-link" title="TalkVance Home">
+                            <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
+                        </a>
+                        <span class="brand-subline">Advance Your Voice &bull; By <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I</a></span>
+                    </div>
+                </div>
+
+                <!-- Desktop Master Navbar (Symbols & Middle Practice Arena) -->
+                <nav class="main-navbar" aria-label="Main Navigation">
+                    <a href="/phonics" class="nav-tab" title="Phonemes & IPA Soundboard">
+                        <span class="nav-symbol">🔤</span>
+                        <span>Phonemes</span>
+                    </a>
+                    <a href="/frameworks" class="nav-tab active" title="Communication Framework Coach">
+                        <span class="nav-symbol">🧭</span>
+                        <span>Frameworks</span>
+                    </a>
+                    <a href="/stories" class="nav-tab" title="Story-based Shadowing Studio">
+                        <span class="nav-symbol">📚</span>
+                        <span>Stories</span>
+                    </a>
+
+                    <!-- MIDDLE: Practice Arena with Mic Logo -->
+                    <a href="/" class="nav-tab nav-tab-arena" title="Practice Arena">
+                        <div class="arena-mic-badge">
+                            <span>🎙️</span>
+                        </div>
+                        <span>Practice Arena</span>
+                    </a>
+
+                    <button type="button" class="nav-tab" onclick="openIeltsModal()" title="IELTS Speaking - Coming Soon">
+                        <span class="nav-symbol">🎯</span>
+                        <span>IELTS</span>
+                        <span class="nav-badge-soon">Soon</span>
+                    </button>
+
+                    <button type="button" class="nav-tab" onclick="openPrivateCourseModal()" title="Private 1-on-1 Classes (talkvance@gmail.com)">
+                        <span class="nav-symbol">✉️</span>
+                        <span>Private Classes</span>
+                    </button>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="theme-switch-btn" onclick="toggleTheme()" title="Switch Light / Dark Theme" aria-label="Toggle theme">
+                        <div class="switch-track">
+                            <span class="switch-icon icon-sun">☀️</span>
+                            <span class="switch-icon icon-moon">🌙</span>
+                            <span class="switch-thumb"></span>
+                        </div>
+                        <span class="theme-label" id="themeToggleLabel">Light</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <div class="framework-hero">
+            <div class="framework-hero-badge">
+                <span>🧭 Executive Communication &bull; 150 Prompts &bull; Pause Detection</span>
+            </div>
+            <h1 class="framework-title">Structure Your Thoughts, Master Your Voice</h1>
+            <p class="framework-subtitle">
+                Pick a speaking framework, practice across 150 targeted prompts, and analyze your delivery for structural alignment, pacing (WPM), acoustic pauses, and verbal fillers.
+            </p>
+        </div>
+
+        <!-- Framework Category Tabs -->
+        <div class="framework-tabs-bar">
+            <button class="fw-tab-btn active" id="tabPrep" onclick="selectFramework('PREP')">
+                <span>🎯 PREP (50 Prompts)</span>
+            </button>
+            <button class="fw-tab-btn" id="tabWhat" onclick="selectFramework('WHAT_SO_WHAT_NOW_WHAT')">
+                <span>🔍 What? &bull; So What? &bull; Now What? (50)</span>
+            </button>
+            <button class="fw-tab-btn" id="tabPast" onclick="selectFramework('PAST_PRESENT_FUTURE')">
+                <span>⏳ Past &bull; Present &bull; Future (50)</span>
+            </button>
+        </div>
+
+        <!-- Framework Structural Guide Box -->
+        <div class="fw-guide-box" id="frameworkGuideCard">
+            <!-- Dynamically populated by JS based on active framework -->
+        </div>
+
+        <!-- Active Prompt Station -->
+        <main class="prompt-station-card">
+            <div class="prompt-header-strip">
+                <div class="prompt-badge" id="promptCategoryBadge">PREP Framework &bull; Prompt 1 of 50</div>
+                <div class="prompt-controls-row">
+                    <select id="promptJumpSelect" class="prompt-select" onchange="jumpToPrompt(this.value)" title="Select a specific prompt"></select>
+                    <button class="btn-roll-prompt" onclick="stepPrompt(-1)" title="Previous prompt">← Prev</button>
+                    <button class="btn-roll-prompt" onclick="rollRandomPrompt()" title="Pick a random prompt">🎲 Random</button>
+                    <button class="btn-roll-prompt" onclick="stepPrompt(1)" title="Next prompt">Next →</button>
+                </div>
+            </div>
+
+            <h2 class="prompt-question" id="displayPromptQuestion">
+                What's the best way to start the day?
+            </h2>
+
+            <!-- Mental Checklist -->
+            <div class="framework-checklist" id="mentalChecklistStrip">
+                <!-- Dynamically generated cues -->
+            </div>
+
+            <!-- Speech Recording Station -->
+            <div class="record-station" style="margin-top: 6px;">
+                <div class="waveform-container">
+                    <canvas id="waveformCanvas" class="waveform-canvas" width="600" height="60"></canvas>
+                    <div id="recordingTimer" class="recording-timer hidden">00:00</div>
+                </div>
+
+                <div class="record-btn-wrapper">
+                    <button id="btnRecordFw" class="mic-main-btn" onclick="toggleFrameworkRecording()" title="Click to Deliver Speech">
+                        <div class="btn-ripple"></div>
+                        <svg id="fwMicIcon" class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="22"/>
+                            <line x1="8" y1="22" x2="16" y2="22"/>
+                        </svg>
+                        <svg id="fwStopIcon" class="stop-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                        </svg>
+                    </button>
+                    <div id="fwStatusLabel" class="record-status-label">Click mic to record your structured response (1–3 min recommended)</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Diagnostics & Analysis Dashboard -->
+        <section id="analysisDashboard" class="analysis-dashboard hidden">
+            <div class="dashboard-heading-row">
+                <h3 class="dashboard-heading">
+                    📊 Speech Structure, Pause &amp; Pattern Diagnostics
+                </h3>
+                <div class="cadence-score-chip" id="structureScoreBadge">
+                    <span class="cadence-title">Structure Alignment</span>
+                    <span class="cadence-number" id="structureScoreVal">--%</span>
+                </div>
+            </div>
+
+            <!-- Overview Metrics Grid -->
+            <div class="stats-overview-grid">
+                <div class="overview-stat-card">
+                    <span class="stat-top-label">Speaking Pace</span>
+                    <span class="stat-big-val" id="metricWpm">--</span>
+                    <span class="stat-sub-info" id="metricWpmLabel">Words / Min (Target: 110–160)</span>
+                </div>
+
+                <div class="overview-stat-card">
+                    <span class="stat-top-label">Speech Duration</span>
+                    <span class="stat-big-val" id="metricDuration">--s</span>
+                    <span class="stat-sub-info" id="metricWordCount">-- Words Total</span>
+                </div>
+
+                <div class="overview-stat-card">
+                    <span class="stat-top-label">Pauses Detected</span>
+                    <span class="stat-big-val" id="metricPauses">0</span>
+                    <span class="stat-sub-info" id="metricPauseSummary">0 strategic &bull; 0 long</span>
+                </div>
+
+                <div class="overview-stat-card">
+                    <span class="stat-top-label">Verbal Fillers</span>
+                    <span class="stat-big-val" id="metricFillers">0</span>
+                    <span class="stat-sub-info">Crutch words detected</span>
+                </div>
+
+                <div class="overview-stat-card">
+                    <span class="stat-top-label">Pacing Assessment</span>
+                    <span class="stat-big-val" style="font-size:1.1rem; color:var(--accent-primary);" id="metricPacingStatus">Optimal</span>
+                    <span class="stat-sub-info" id="metricPacingDesc">Executive clarity</span>
+                </div>
+            </div>
+
+            <!-- Acoustic Pause Detection Panel -->
+            <div class="pause-panel" id="pauseDiagnosticsPanel">
+                <div class="pause-panel-header">
+                    <span class="pause-panel-title">⏸️ Acoustic Pause Detection &amp; Rhythm Timeline</span>
+                    <span class="pause-status-pill good" id="pauseStatusPill">Balanced</span>
+                </div>
+
+                <div class="pause-timeline-wrap">
+                    <div class="pause-timeline-bar" id="pauseTimelineBar" title="Click any pause marker to replay that moment"></div>
+                    <div class="pause-legend">
+                        <span><span class="legend-dot" style="background:rgba(16,185,129,0.55);"></span>Active Speech</span>
+                        <span><span class="legend-dot" style="background:rgba(56,189,248,0.9);"></span>Strategic Pause (0.4–1.2s)</span>
+                        <span><span class="legend-dot" style="background:rgba(239,68,68,0.9);"></span>Long Hesitation (&ge;1.2s)</span>
+                        <span id="pauseRatioMeta">Pause ratio: 0% &bull; Longest: 0.0s</span>
+                    </div>
+                </div>
+
+                <div class="pause-chips-wrap" id="pauseChipsContainer">
+                    <!-- Clickable timestamp chips populated dynamically -->
+                </div>
+
+                <div class="pause-feedback-note" id="pauseFeedbackText">
+                    Record your speech to inspect strategic pauses and long hesitations.
+                </div>
+            </div>
+
+            <!-- Full Verbatim Speech Transcript -->
+            <div class="transcript-prose-card">
+                <div class="prose-header-row">
+                    <strong class="prose-title">Entire Speech Transcript (Whisper AI)</strong>
+                    <div style="display:flex; gap:8px;">
+                        <button class="action-btn" onclick="playUserFrameworkRecording()" style="padding:5px 11px; font-size:0.76rem;">
+                            🔊 Listen My Speech
+                        </button>
+                        <button class="action-btn" onclick="copyFrameworkTranscript()" style="padding:5px 11px; font-size:0.76rem;">
+                            📋 Copy Text
+                        </button>
+                    </div>
+                </div>
+                <p class="transcript-text" id="fwTranscriptText">
+                    <!-- Complete user speech -->
+                </p>
+            </div>
+
+            <!-- Overly Repeated & Filler Word Analysis -->
+            <div class="repetition-section">
+                <strong class="section-sub-heading">Word Pattern &amp; Crutch Diagnostics:</strong>
+                <div class="repetition-chips-wrap" id="repetitionChipsContainer">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Framework Stage Breakdown Checklist -->
+            <div class="cadence-diagnostic-box" id="coachingFeedbackBox">
+                <div class="diag-icon" id="coachIcon">🎯</div>
+                <div class="diag-content">
+                    <strong id="coachHeading">Executive Coaching Insights</strong>
+                    <p id="coachText">Deliver another response to continue refining your structured thought delivery.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-left">
+                <span>Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a> &bull; Advance Your Voice</span>
+            </div>
+            <div class="footer-right">
+                <a href="/" class="footer-link">Back to Practice Arena</a>
+                <span class="sep">&bull;</span>
+                <span class="footer-credit">Free &amp; Open-Source (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link">AGPL-3.0</a>) &bull; Based on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato's ai-pronunciation-trainer</strong></a> (RWTH Aachen).</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar (Fixed for Mobile Screens) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <a href="/phonics" class="mobile-nav-tab" title="Phonemes Soundboard">
+            <span class="mobile-nav-icon">🔤</span>
+            <span class="mobile-nav-text">Phonemes</span>
+        </a>
+        <a href="/frameworks" class="mobile-nav-tab active" title="Framework Coach">
+            <span class="mobile-nav-icon">🧭</span>
+            <span class="mobile-nav-text">Framework</span>
+        </a>
+        <a href="/stories" class="mobile-nav-tab" title="Story Shadowing">
+            <span class="mobile-nav-icon">📚</span>
+            <span class="mobile-nav-text">Stories</span>
+        </a>
+
+        <!-- MIDDLE: Hero Floating Practice Arena Mic Button -->
+        <a href="/" class="mobile-nav-tab mobile-nav-arena" title="Practice Arena">
+            <div class="mobile-mic-circle">
+                <span class="mobile-mic-icon">🎙️</span>
+            </div>
+            <span class="mobile-nav-text">Arena</span>
+        </a>
+
+        <button type="button" class="mobile-nav-tab" onclick="openIeltsModal()" title="IELTS Speaking (Coming Soon)">
+            <span class="mobile-nav-icon">🎯</span>
+            <span class="mobile-nav-text">IELTS</span>
+            <span class="mobile-dot-soon"></span>
+        </button>
+
+        <button type="button" class="mobile-nav-tab" onclick="openPrivateCourseModal()" title="Private Course">
+            <span class="mobile-nav-icon">✉️</span>
+            <span class="mobile-nav-text">Classes</span>
+        </button>
+    </nav>
+
+    <!-- IELTS Speaking Modal -->
+    <div id="ieltsModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'ieltsModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">🎯</span>
+                    <div>
+                        <h3 class="modal-title">IELTS Speaking Coach</h3>
+                        <span class="badge-soon-pill">In Active Training &bull; Coming Soon</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeIeltsModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">
+                    Full IELTS Speaking modules powered by real-time phonemic scoring, fluency &amp; pause analytics, and Band 9 reference samples are coming soon. Preview the upcoming modules below:
+                </p>
+                <div class="ielts-options-grid">
+                    <button type="button" class="ielts-option-btn" data-label="What is IELTS Speaking?" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Complete guide to test format & Band descriptors (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>📘 What is IELTS Speaking?</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Part 1 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Everyday interview Q&A drills with instant pronunciation feedback (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>💬 Part 1 Practice</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Part 2 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — 1-minute prep & 2-minute cue-card long-turn coach (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>⏱️ Part 2 Practice</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Part 3 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Deep abstract discussion & structured opinion prompts (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>🧠 Part 3 Practice</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                    <button type="button" class="ielts-option-btn" data-label="Mock Test" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent='✨ '+this.dataset.label+' — Full end-to-end timed IELTS Speaking simulation with Band feedback (Coming Soon).'; n.classList.remove('hidden');">
+                        <span>🎓 Mock Test</span>
+                        <span class="ielts-option-tag">Soon</span>
+                    </button>
+                </div>
+                <div class="ielts-preview-notice hidden"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn next-btn" onclick="closeIeltsModal()">Got it, thank you!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Private Classes Modal -->
+    <div id="privateCourseModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'privateCourseModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">✉️</span>
+                    <div>
+                        <h3 class="modal-title">Private 1-on-1 Coaching</h3>
+                        <span class="modal-subheading">Personalized Training by Bayuaji A.I</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closePrivateCourseModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">
+                    Upgrade your spoken English for general English, public speaking, IELTS, executive presentations, overseas interviews, or native-level conversations with customized 1-on-1 coaching from me! I'm always open to any enquiries.
+                </p>
+                <div class="private-topics-strip" aria-label="Private Class Focus Areas">
+                    <span class="private-topic-obround">IELTS</span>
+                    <span class="private-topic-obround">Public Speaking</span>
+                    <span class="private-topic-obround">General English</span>
+                    <span class="private-topic-obround">Interview Preparation</span>
+                    <span class="private-topic-obround">Business English</span>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-label">Official Inquiries:</div>
+                    <div class="contact-email-row">
+                        <code id="privateEmailText" class="contact-email-val">talkvance@gmail.com</code>
+                        <button class="action-btn copy-email-btn" onclick="copyPrivateEmail()" title="Copy email address">
+                            <span id="copyEmailBtnText">📋 Copy</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="private-modal-actions">
+                    <a href="https://wa.me/6287776943109" target="_blank" rel="noopener noreferrer" class="private-action-link wa-cta">
+                        <img src="/static/images/whatsapp_circle.png" alt="WhatsApp" class="wa-btn-icon">
+                        <span>Message me!</span>
+                    </a>
+                    <a href="mailto:talkvance@gmail.com?subject=TalkVance%20Private%20Course%20Inquiry" class="private-action-link primary-cta">
+                        <span>✉️ Send Email</span>
+                    </a>
+                    <a href="https://sites.google.com/view/talkvance-management-versiona/full-page-embed" target="_blank" rel="noopener noreferrer" class="private-action-link">
+                        <span>📅 Check my availability</span>
+                    </a>
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="private-action-link">
+                        <span>ℹ️ More about TalkVance!</span>
+                    </a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="control-btn" onclick="closePrivateCourseModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/javascript/talkvance-engine.js?v=1"></script>
+    <!-- Frameworks Database (150 Prompts from TalkVance Study Guide) & Engine -->
+    <script>
+        const FRAMEWORKS_DATA = {
+            'PREP': {
+                key: 'PREP',
+                title: "PREP Framework",
+                tagline: "Sharing opinions, making recommendations, and answering persuasive questions.",
+                steps: [
+                    {
+                        name: "Point",
+                        desc: "State your main opinion or recommendation clearly right away.",
+                        cue: "\"In my opinion, the best approach is...\" • \"I firmly believe that...\" • \"If I had to recommend one option, I would say...\""
+                    },
+                    {
+                        name: "Reason",
+                        desc: "Explain why you hold this view with one or two logical reasons.",
+                        cue: "\"The main reason for this is...\" • \"This is primarily because...\" • \"What makes this so effective is that...\""
+                    },
+                    {
+                        name: "Example",
+                        desc: "Support your reason with a concrete story, fact, or real-life example.",
+                        cue: "\"For instance, in my own experience...\" • \"A great example of this is when...\" • \"To illustrate this point, consider...\""
+                    },
+                    {
+                        name: "Point (Restate)",
+                        desc: "Wrap up strongly by reinforcing your original message.",
+                        cue: "\"So, for these reasons, I truly think...\" • \"Ultimately, that is why I recommend...\" • \"All in all, it comes down to...\""
+                    }
+                ],
+                prompts: [
+                    "What's the best way to start the day?",
+                    "Should meetings be held in person or virtually?",
+                    "Is it better to specialize in one skill or be a generalist?",
+                    "What's the most effective way to give feedback?",
+                    "Should we adopt a four-day workweek?",
+                    "Is remote work more productive than office work?",
+                    "What's the best approach to handling stress?",
+                    "Should companies prioritize profit over social responsibility?",
+                    "Is multitasking beneficial or detrimental?",
+                    "What's the most important quality in a leader?",
+                    "Should artificial intelligence be allowed in school classrooms?",
+                    "Is it better to learn English from native speakers or non-native teachers?",
+                    "Should employees be required to answer work messages after hours?",
+                    "What is the best way to prepare for a job interview?",
+                    "Is a university degree still necessary for career success today?",
+                    "Should social media platforms have stricter age limits?",
+                    "What is the most effective habit for improving spoken English?",
+                    "Is it better to work for a large corporation or a small startup?",
+                    "Should public transportation be free in major cities?",
+                    "What is the best way to build trust in a new team?",
+                    "Is digital note-taking better than writing by hand?",
+                    "Should schools teach financial literacy as a mandatory subject?",
+                    "What is the most valuable soft skill in the modern workplace?",
+                    "Is it better to travel solo or with a group?",
+                    "Should companies monitor their remote employees' screen activity?",
+                    "What is the best way to stay motivated on a long-term project?",
+                    "Is reading books better than listening to audiobooks?",
+                    "Should fast food advertising be restricted?",
+                    "What is the most effective way to resolve a disagreement with a colleague?",
+                    "Is it better to save money or invest it early in your career?",
+                    "Should smartphones be banned during family meals?",
+                    "What is the best strategy for managing time during a busy week?",
+                    "Is online learning as effective as traditional classroom learning?",
+                    "Should businesses go completely cashless?",
+                    "What is the best way to make a strong first impression?",
+                    "Is it better to have a high-paying job you dislike or a lower-paying job you love?",
+                    "Should governments invest more in space exploration or ocean research?",
+                    "What is the most important factor when choosing a place to live?",
+                    "Is watching movies with subtitles helpful for language learners?",
+                    "Should performance reviews happen once a year or every month?",
+                    "What is the best way to overcome the fear of public speaking?",
+                    "Is it better to plan every detail of a vacation or be spontaneous?",
+                    "Should companies offer unlimited paid time off?",
+                    "What is the best way to disconnect from technology on weekends?",
+                    "Is competition healthy or harmful in the workplace?",
+                    "Should electric vehicles replace gas-powered cars completely?",
+                    "What is the most effective way to network professionally?",
+                    "Is it better to focus on improving your weaknesses or maximizing your strengths?",
+                    "Should dress codes be eliminated in modern offices?",
+                    "What is the best advice you would give to someone starting their first job?"
+                ]
+            },
+            'WHAT_SO_WHAT_NOW_WHAT': {
+                key: 'WHAT_SO_WHAT_NOW_WHAT',
+                title: "What? → So What? → Now What?",
+                tagline: "Explaining situations, analyzing implications, and proposing clear next steps.",
+                steps: [
+                    {
+                        name: "What?",
+                        desc: "Briefly describe the situation, event, or fact objectively.",
+                        cue: "\"Recently, we noticed that...\" • \"The core situation here is...\" • \"To give you some context, what happened was...\""
+                    },
+                    {
+                        name: "So What?",
+                        desc: "Explain why it matters, its impact, or its deeper implications.",
+                        cue: "\"This is significant because...\" • \"The biggest impact of this is...\" • \"Why this matters to us is that...\""
+                    },
+                    {
+                        name: "Now What?",
+                        desc: "Propose clear next steps, solutions, or actions moving forward.",
+                        cue: "\"Moving forward, we should...\" • \"As a next step, I propose that we...\" • \"To address this effectively, our focus needs to be...\""
+                    }
+                ],
+                prompts: [
+                    "Describe a recent challenge your team faced.",
+                    "Explain a new trend in your industry.",
+                    "Discuss a recent change in company policy.",
+                    "Analyze the impact of a recent project you worked on.",
+                    "Explain the significance of a recent news event.",
+                    "Describe a technological advancement affecting your field.",
+                    "Discuss a customer complaint and its implications.",
+                    "Explain the outcome of a recent team meeting.",
+                    "Analyze the results of a recent survey or study.",
+                    "Discuss the implications of a competitor's new product launch.",
+                    "Explain a recent supply chain delay and how it affects operations.",
+                    "Describe a miscommunication that happened at work or school.",
+                    "Analyze the rising cost of living in major cities.",
+                    "Discuss the impact of generative AI tools on daily workflows.",
+                    "Explain a sudden drop in customer engagement on a platform.",
+                    "Describe a time a deadline was missed and what followed.",
+                    "Analyze the effects of high employee turnover in a department.",
+                    "Discuss a recent cybersecurity or data privacy incident in the news.",
+                    "Explain the consequences of relying too heavily on one major client.",
+                    "Describe a recent shift in consumer buying habits.",
+                    "Analyze the impact of extreme weather events on local businesses.",
+                    "Discuss a bottleneck you noticed in a daily work process.",
+                    "Explain the significance of a new government regulation in your sector.",
+                    "Describe a situation where a team member suddenly left mid-project.",
+                    "Analyze the growing popularity of short-form video content.",
+                    "Discuss the impact of subscription fatigue among modern consumers.",
+                    "Explain a recent technical outage and how it affected users.",
+                    "Describe a budget cut in an organization and its ripple effects.",
+                    "Analyze the trend of hybrid work becoming the new standard.",
+                    "Discuss a situation where a product launch did not meet expectations.",
+                    "Explain the impact of social media algorithms on how people get news.",
+                    "Describe a conflict between two departments with different priorities.",
+                    "Analyze the increasing demand for sustainable, eco-friendly products.",
+                    "Discuss the implications of an aging workforce in many countries.",
+                    "Explain a recent mistake in a presentation or report and its effect.",
+                    "Describe the impact of rising remote work on downtown local businesses.",
+                    "Analyze why a popular brand recently lost public trust.",
+                    "Discuss a time when new software was introduced without enough training.",
+                    "Explain the significance of declining attention spans in education.",
+                    "Describe a situation where a project scope expanded unexpectedly.",
+                    "Analyze the impact of automation on entry-level jobs.",
+                    "Discuss a recent health or wellness trend gaining global attention.",
+                    "Explain the consequences of poor onboarding for new hires.",
+                    "Describe a feedback session that revealed an unexpected issue.",
+                    "Analyze the effect of influencer marketing on traditional advertising.",
+                    "Discuss a situation where a team had to pivot its strategy quickly.",
+                    "Explain the impact of global inflation on everyday household budgets.",
+                    "Describe a recent event that changed how your community communicates.",
+                    "Analyze the pros and cons of a recent redesign of an app you use.",
+                    "Discuss a recurring problem in your daily routine that needs fixing."
+                ]
+            },
+            'PAST_PRESENT_FUTURE': {
+                key: 'PAST_PRESENT_FUTURE',
+                title: "PPF (Past → Present → Future)",
+                tagline: "Giving progress updates, describing career or personal growth, and telling stories over time.",
+                steps: [
+                    {
+                        name: "Past",
+                        desc: "Set the baseline by sharing where things started or how they used to be.",
+                        cue: "\"A couple of years ago, I used to...\" • \"When this first started, the situation was...\" • \"Looking back, my initial approach was...\""
+                    },
+                    {
+                        name: "Present",
+                        desc: "Describe where things stand right now and what has changed.",
+                        cue: "\"Today, however, I find that...\" • \"Currently, we are at a stage where...\" • \"Right now, the biggest difference is...\""
+                    },
+                    {
+                        name: "Future",
+                        desc: "Share your goals, predictions, or what comes next.",
+                        cue: "\"Looking ahead, my goal is to...\" • \"Over the next year, I plan to...\" • \"In the future, I expect this will lead to...\""
+                    }
+                ],
+                prompts: [
+                    "How has your role evolved over the past year?",
+                    "Describe your career journey so far.",
+                    "How have your goals changed over time?",
+                    "What skills have you developed recently?",
+                    "How has your team grown or changed?",
+                    "Describe a project from inception to its current state.",
+                    "How has your perspective on work-life balance shifted?",
+                    "What habits have you adopted for personal growth?",
+                    "How has your industry changed over the years?",
+                    "What are your future aspirations?",
+                    "How has your English speaking confidence changed over time?",
+                    "Describe how your daily routine has evolved since you were a student.",
+                    "How has your approach to handling criticism developed?",
+                    "Describe how technology has transformed the way you communicate.",
+                    "How has your definition of success changed over the years?",
+                    "Describe your journey with learning a difficult skill.",
+                    "How has your leadership or teamwork style matured?",
+                    "Describe how your hometown or city has changed over the last decade.",
+                    "How has your relationship with social media evolved?",
+                    "Describe a personal habit you broke and how it affects you today.",
+                    "How has your approach to managing finances developed?",
+                    "Describe how your reading or learning habits have changed.",
+                    "How has your network of friends or colleagues evolved?",
+                    "Describe a long-term goal you started years ago and where it stands now.",
+                    "How has your attitude toward making mistakes changed?",
+                    "Describe how your workspace or study environment has evolved.",
+                    "How has your health and fitness journey progressed?",
+                    "Describe how the way you travel has changed over the years.",
+                    "How has your time management strategy improved over time?",
+                    "Describe a hobby you picked up and how it fits into your life.",
+                    "How has your industry's use of digital tools evolved?",
+                    "Describe how your communication style with family or peers has shifted.",
+                    "How has your perspective on taking risks changed?",
+                    "Describe a challenge that shaped who you are today.",
+                    "How has your approach to setting boundaries at work evolved?",
+                    "Describe how education in your country has changed over the years.",
+                    "How has your morning or evening routine transformed?",
+                    "Describe your journey with public speaking or giving presentations.",
+                    "How has your view on remote work or flexible schedules shifted?",
+                    "Describe how a mentor's advice has influenced your path.",
+                    "How has your approach to problem-solving matured?",
+                    "Describe how your favorite brand or product has evolved over time.",
+                    "How has your interest in a particular field grown?",
+                    "Describe how your priorities have shifted in the last five years.",
+                    "How has your way of staying organized changed?",
+                    "Describe a skill you used to struggle with that feels easier now.",
+                    "How has the entertainment industry changed in your lifetime?",
+                    "Describe how your approach to teamwork has developed.",
+                    "How has your mindset toward continuous learning evolved?",
+                    "Describe where you see your personal development heading next year."
+                ]
+            }
+        };
+
+        // State
+        let currentFwKey = 'PREP';
+        let currentPromptIndex = 0;
+        let isRecordingFw = false;
+        let fwMediaStream = null;
+        let fwMediaRecorder = null;
+        let fwAudioChunks = [];
+        let fwAudioBlob = null;
+        let fwRecordedAudio = null;
+        let fwTimerInterval = null;
+        let fwSeconds = 0;
+
+        // Waveform Visualizer
+        let fwAudioCtx = null;
+        let fwAnalyser = null;
+        let fwAnimId = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            selectFramework('PREP');
+        });
+
+        function selectFramework(key) {
+            currentFwKey = key;
+            const fw = FRAMEWORKS_DATA[key];
+            if (!fw) return;
+
+            document.querySelectorAll('.fw-tab-btn').forEach(btn => btn.classList.remove('active'));
+            if (key === 'PREP') document.getElementById('tabPrep').classList.add('active');
+            if (key === 'WHAT_SO_WHAT_NOW_WHAT') document.getElementById('tabWhat').classList.add('active');
+            if (key === 'PAST_PRESENT_FUTURE') document.getElementById('tabPast').classList.add('active');
+
+            renderFrameworkGuide(fw);
+            populatePromptSelect(fw);
+
+            currentPromptIndex = 0;
+            updatePromptDisplay();
+        }
+
+        function populatePromptSelect(fw) {
+            const sel = document.getElementById('promptJumpSelect');
+            if (!sel) return;
+            sel.innerHTML = fw.prompts.map((p, idx) => {
+                const shortLabel = p.length > 42 ? p.slice(0, 42) + '…' : p;
+                return `<option value="${idx}">#${idx + 1}: ${shortLabel}</option>`;
+            }).join('');
+        }
+
+        function renderFrameworkGuide(fw) {
+            const container = document.getElementById('frameworkGuideCard');
+            const stepClasses = ['stage-p', 'stage-r', 'stage-e', 'stage-p2'];
+            let stepsHtml = '';
+            fw.steps.forEach((st, idx) => {
+                const cls = stepClasses[idx % stepClasses.length];
+                stepsHtml += `
+                    <div class="fw-step-card ${cls}">
+                        <span class="fw-step-name">${idx + 1}. ${st.name}</span>
+                        <p class="fw-step-desc">${st.desc}</p>
+                        <span class="fw-step-cue">${st.cue}</span>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="fw-guide-header">
+                    <span class="fw-guide-title">${fw.title} Roadmap</span>
+                    <span class="fw-use-case-tag">${fw.tagline}</span>
+                </div>
+                <div class="fw-steps-grid">
+                    ${stepsHtml}
+                </div>
+            `;
+
+            const checklist = document.getElementById('mentalChecklistStrip');
+            checklist.innerHTML = fw.steps.map((s, idx) => `
+                <div class="check-step-item" id="stageCheck-${idx}">
+                    <span>○</span>
+                    <span>${s.name}</span>
+                </div>
+            `).join('');
+        }
+
+        function updatePromptDisplay() {
+            const fw = FRAMEWORKS_DATA[currentFwKey];
+            const q = fw.prompts[currentPromptIndex];
+            document.getElementById('displayPromptQuestion').innerText = q;
+            document.getElementById('promptCategoryBadge').innerText = `${fw.title} • Prompt ${currentPromptIndex + 1} of ${fw.prompts.length}`;
+            const sel = document.getElementById('promptJumpSelect');
+            if (sel) sel.value = String(currentPromptIndex);
+        }
+
+        function stepPrompt(delta) {
+            const fw = FRAMEWORKS_DATA[currentFwKey];
+            currentPromptIndex = (currentPromptIndex + delta + fw.prompts.length) % fw.prompts.length;
+            updatePromptDisplay();
+        }
+
+        function rollRandomPrompt() {
+            const fw = FRAMEWORKS_DATA[currentFwKey];
+            if (fw.prompts.length <= 1) return;
+            let nextIdx = currentPromptIndex;
+            while (nextIdx === currentPromptIndex) {
+                nextIdx = Math.floor(Math.random() * fw.prompts.length);
+            }
+            currentPromptIndex = nextIdx;
+            updatePromptDisplay();
+        }
+
+        function jumpToPrompt(val) {
+            const idx = parseInt(val, 10);
+            const fw = FRAMEWORKS_DATA[currentFwKey];
+            if (!isNaN(idx) && idx >= 0 && idx < fw.prompts.length) {
+                currentPromptIndex = idx;
+                updatePromptDisplay();
+            }
+        }
+
+        // Recording Controller
+        async function toggleFrameworkRecording() {
+            if (isRecordingFw) {
+                stopFrameworkRecording();
+            } else {
+                await startFrameworkRecording();
+            }
+        }
+
+        async function startFrameworkRecording() {
+            try {
+                if (!fwMediaStream) {
+                    fwMediaStream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, sampleRate: 48000 } });
+                }
+
+                if (!fwAudioCtx) fwAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (fwAudioCtx.state === 'suspended') fwAudioCtx.resume();
+                const src = fwAudioCtx.createMediaStreamSource(fwMediaStream);
+                fwAnalyser = fwAudioCtx.createAnalyser();
+                fwAnalyser.fftSize = 256;
+                src.connect(fwAnalyser);
+
+                fwAudioChunks = [];
+                fwMediaRecorder = new MediaRecorder(fwMediaStream);
+                fwMediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) fwAudioChunks.push(e.data); };
+                fwMediaRecorder.onstop = handleFrameworkRecordingStop;
+                fwMediaRecorder.start(100);
+                isRecordingFw = true;
+
+                document.getElementById('btnRecordFw').classList.add('recording');
+                document.getElementById('fwMicIcon').classList.add('hidden');
+                document.getElementById('fwStopIcon').classList.remove('hidden');
+                document.getElementById('fwStatusLabel').innerText = 'Listening... Speak through each stage of the framework';
+
+                startTimer();
+                startWaveform();
+            } catch (err) {
+                console.error(err);
+                alert('Microphone access required to record framework delivery.');
+            }
+        }
+
+        function stopFrameworkRecording() {
+            if (fwMediaRecorder && fwMediaRecorder.state !== 'inactive') {
+                fwMediaRecorder.stop();
+            }
+            isRecordingFw = false;
+            document.getElementById('btnRecordFw').classList.remove('recording');
+            document.getElementById('fwMicIcon').classList.remove('hidden');
+            document.getElementById('fwStopIcon').classList.add('hidden');
+            document.getElementById('fwStatusLabel').innerText = 'Analyzing speech structure, pacing & acoustic pauses...';
+
+            stopTimer();
+            stopWaveform();
+        }
+
+        function startTimer() {
+            fwSeconds = 0;
+            const tEl = document.getElementById('recordingTimer');
+            tEl.classList.remove('hidden');
+            tEl.innerText = '00:00';
+            fwTimerInterval = setInterval(() => {
+                fwSeconds++;
+                const m = String(Math.floor(fwSeconds / 60)).padStart(2, '0');
+                const s = String(fwSeconds % 60).padStart(2, '0');
+                tEl.innerText = `${m}:${s}`;
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(fwTimerInterval);
+            document.getElementById('recordingTimer').classList.add('hidden');
+        }
+
+        function startWaveform() {
+            const canvas = document.getElementById('waveformCanvas');
+            const ctx = canvas.getContext('2d');
+            const bufLen = fwAnalyser.frequencyBinCount;
+            const data = new Uint8Array(bufLen);
+
+            function draw() {
+                fwAnimId = requestAnimationFrame(draw);
+                fwAnalyser.getByteFrequencyData(data);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const barWidth = (canvas.width / bufLen) * 2.2;
+                let x = 0;
+                for (let i = 0; i < bufLen; i++) {
+                    const barHeight = (data[i] / 255) * canvas.height * 0.9;
+                    const gradient = ctx.createLinearGradient(0, canvas.height, 0, 0);
+                    gradient.addColorStop(0, '#10B981');
+                    gradient.addColorStop(1, '#38BDF8');
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
+                    x += barWidth + 1;
+                }
+            }
+            draw();
+        }
+
+        function stopWaveform() {
+            if (fwAnimId) cancelAnimationFrame(fwAnimId);
+            const canvas = document.getElementById('waveformCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        async function handleFrameworkRecordingStop() {
+            const mime = (fwMediaRecorder && fwMediaRecorder.mimeType) ? fwMediaRecorder.mimeType : 'audio/webm';
+            fwAudioBlob = new Blob(fwAudioChunks, { type: mime });
+            fwRecordedAudio = new Audio(URL.createObjectURL(fwAudioBlob));
+
+            try {
+                const asr = await window.TalkVanceEngine.transcribeAudio(fwAudioBlob, 'en');
+                const data = await window.TalkVanceEngine.analyzeCommunication(
+                    fwAudioBlob,
+                    asr.text || '',
+                    currentFwKey,
+                    asr.duration || 0
+                );
+                renderAnalysisResults(data);
+            } catch (err) {
+                console.error(err);
+                alert('Transcription error: ' + (err.message || 'Connection to server failed.'));
+                document.getElementById('fwStatusLabel').innerText = 'Ready to try again.';
+            }
+        }
+
+        function formatTimestamp(sec) {
+            const total = Math.max(0, Math.floor(sec));
+            const m = Math.floor(total / 60);
+            const s = String(total % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function jumpToPausePlayback(startSec) {
+            if (!fwRecordedAudio) return;
+            fwRecordedAudio.currentTime = Math.max(0, startSec - 0.8);
+            fwRecordedAudio.play();
+        }
+
+        function renderPauseDiagnostics(data) {
+            const count = data.pause_count || 0;
+            const strategic = data.strategic_pauses || 0;
+            const longPauses = data.long_pauses || 0;
+            const longest = data.longest_pause_sec || 0;
+            const ratio = data.pause_ratio_pct || 0;
+            const status = data.pause_status || 'good';
+            const duration = Math.max(0.5, data.duration_sec || 1);
+
+            document.getElementById('metricPauses').innerText = count;
+            document.getElementById('metricPauseSummary').innerText = `${strategic} strategic • ${longPauses} long`;
+
+            const pill = document.getElementById('pauseStatusPill');
+            pill.className = `pause-status-pill ${status}`;
+            const statusLabels = {
+                good: 'Balanced Rhythm',
+                moderate: 'Mostly Smooth',
+                hesitant: 'Hesitations Detected',
+                rushed: 'Needs Breathing Room'
+            };
+            pill.innerText = statusLabels[status] || status;
+
+            document.getElementById('pauseRatioMeta').innerText = `Pause ratio: ${ratio}% • Longest: ${longest}s`;
+            document.getElementById('pauseFeedbackText').innerText = data.pause_feedback || '';
+
+            const bar = document.getElementById('pauseTimelineBar');
+            const chips = document.getElementById('pauseChipsContainer');
+            const pauses = data.pauses || [];
+
+            if (pauses.length === 0) {
+                bar.innerHTML = '';
+                chips.innerHTML = '<span style="color:var(--score-good); font-size:0.82rem; font-weight:600;">✓ Continuous flow — no pauses over 0.4s detected inside your speech.</span>';
+                return;
+            }
+
+            bar.innerHTML = pauses.map(p => {
+                const leftPct = Math.min(99, (p.start_sec / duration) * 100);
+                const widthPct = Math.max(1.2, (p.duration_sec / duration) * 100);
+                const label = p.type === 'long' ? 'Long hesitation' : 'Strategic pause';
+                return `<div class="pause-segment ${p.type}" style="left:${leftPct.toFixed(2)}%; width:${widthPct.toFixed(2)}%;" title="${label} at ${formatTimestamp(p.start_sec)} (${p.duration_sec}s) — click to replay" onclick="jumpToPausePlayback(${p.start_sec})"></div>`;
+            }).join('');
+
+            chips.innerHTML = pauses.map(p => {
+                const icon = p.type === 'long' ? '⚠️' : '⏸️';
+                return `<button type="button" class="pause-chip ${p.type}" onclick="jumpToPausePlayback(${p.start_sec})" title="Click to replay around ${formatTimestamp(p.start_sec)}">${icon} ${formatTimestamp(p.start_sec)} (${p.duration_sec}s)</button>`;
+            }).join('');
+        }
+
+        function renderAnalysisResults(data) {
+            document.getElementById('fwStatusLabel').innerText = 'Analysis Complete! View your communication score below.';
+            document.getElementById('analysisDashboard').classList.remove('hidden');
+
+            document.getElementById('structureScoreVal').innerText = `${data.structure_score}%`;
+            document.getElementById('metricWpm').innerText = data.wpm;
+            document.getElementById('metricDuration').innerText = `${data.duration_sec}s`;
+            document.getElementById('metricWordCount').innerText = `${data.word_count} Words Total`;
+            document.getElementById('metricFillers').innerText = data.total_fillers;
+
+            document.getElementById('metricPacingStatus').innerText = data.pacing_status.toUpperCase();
+            document.getElementById('metricPacingDesc').innerText = data.pacing_feedback;
+
+            renderPauseDiagnostics(data);
+
+            document.getElementById('fwTranscriptText').innerText = data.transcript || "No words recognized.";
+
+            const chipsBox = document.getElementById('repetitionChipsContainer');
+            let chipsHtml = '';
+
+            if (data.fillers && data.fillers.length > 0) {
+                data.fillers.forEach(f => {
+                    chipsHtml += `<span class="rep-chip filler">⚠️ ${f.word} <span class="rep-count-badge">&times;${f.count}</span></span>`;
+                });
+            }
+
+            if (data.overly_repeated && data.overly_repeated.length > 0) {
+                data.overly_repeated.forEach(r => {
+                    chipsHtml += `<span class="rep-chip repeated">🔄 ${r.word} <span class="rep-count-badge">&times;${r.count}</span></span>`;
+                });
+            }
+
+            if (!chipsHtml) {
+                chipsHtml = '<span style="color:var(--score-good); font-size:0.85rem; font-weight:600;">✨ Clean Speech Pattern! Minimal filler words and healthy vocabulary variance.</span>';
+            }
+            chipsBox.innerHTML = chipsHtml;
+
+            if (data.framework_stages) {
+                data.framework_stages.forEach((st, idx) => {
+                    const el = document.getElementById(`stageCheck-${idx}`);
+                    if (el) {
+                        el.classList.toggle('detected', st.detected);
+                        el.querySelector('span:first-child').innerText = st.detected ? '✓' : '○';
+                    }
+                });
+            }
+
+            const coachHeading = document.getElementById('coachHeading');
+            const coachText = document.getElementById('coachText');
+            if (data.structure_score >= 75) {
+                coachHeading.innerText = '🌟 Executive Structure Achieved!';
+                coachText.innerText = `You navigated through the stages of ${FRAMEWORKS_DATA[currentFwKey].title} with clarity. ${data.pause_feedback || ''}`;
+            } else {
+                coachHeading.innerText = '💡 Structure Coaching Opportunity';
+                coachText.innerText = `You achieved ${data.structure_score}% structure alignment. Try using the sentence starters shown above to signal each transition clearly. ${data.pause_feedback || ''}`;
+            }
+
+            document.getElementById('analysisDashboard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function playUserFrameworkRecording() {
+            if (fwRecordedAudio) {
+                fwRecordedAudio.currentTime = 0;
+                fwRecordedAudio.play();
+            }
+        }
+
+        function copyFrameworkTranscript() {
+            const text = document.getElementById('fwTranscriptText').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Transcript copied to clipboard!');
+            });
+        }
+
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        // --- Theme Switcher ---
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('talkvance_theme', next);
+            updateThemeUI(next);
+        }
+
+        function updateThemeUI(theme) {
+            const btn = document.getElementById('themeToggleBtn');
+            const lbl = document.getElementById('themeToggleLabel');
+            if (btn) btn.classList.toggle('dark-active', theme === 'dark');
+            if (lbl) lbl.innerText = theme === 'dark' ? 'Dark' : 'Light';
+        }
+
+        updateThemeUI(localStorage.getItem('talkvance_theme') || 'light');
+
+        // --- IELTS & Private Course Modals ---
+        function openIeltsModal() {
+            const modal = document.getElementById('ieltsModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeIeltsModal() {
+            const modal = document.getElementById('ieltsModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function openPrivateCourseModal() {
+            const modal = document.getElementById('privateCourseModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closePrivateCourseModal() {
+            const modal = document.getElementById('privateCourseModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function copyPrivateEmail() {
+            const email = "talkvance@gmail.com";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(() => {
+                    const btnText = document.getElementById('copyEmailBtnText');
+                    if (btnText) {
+                        btnText.innerText = '✓ Copied!';
+                        setTimeout(() => { btnText.innerText = '📋 Copy'; }, 2500);
+                    }
+                }).catch(() => {
+                    prompt('Contact email for TalkVance Private Course:', email);
+                });
+            } else {
+                prompt('Contact email for TalkVance Private Course:', email);
+            }
+        }
+
+        function closeModalOnBackdrop(e, modalId) {
+            if (e.target.id === modalId) {
+                const el = document.getElementById(modalId);
+                if (el) el.classList.add('hidden');
+            }
+        }
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
