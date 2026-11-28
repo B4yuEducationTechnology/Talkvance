@@ -1334,14 +1334,41 @@
             const item = PHONICS_DATA.find(p => p.id === id);
             if (!item) return;
 
-            // Highlight card
             document.querySelectorAll('.phoneme-card').forEach(c => c.classList.remove('playing'));
             const activeCard = document.getElementById(`card-${item.id}`);
             if (activeCard) activeCard.classList.add('playing');
 
             if (currentPlayingAudio) {
-                currentPlayingAudio.pause();
+                try { currentPlayingAudio.pause(); } catch (e) {}
                 currentPlayingAudio = null;
+            }
+
+            let fellBack = false;
+            const fallbackSynth = () => {
+                if (fellBack) return;
+                fellBack = true;
+                delete phonicsAudioCache[id];
+                if (synth) {
+                    try {
+                        if (synth.paused) synth.resume();
+                        if (synth.speaking || synth.pending) synth.cancel();
+                    } catch (e) {}
+                    const utter = new SpeechSynthesisUtterance(item.speechText);
+                    const langTagMap = { az: 'az-AZ', de: 'de-DE', id: 'id-ID', es: 'es-ES', en: 'en-US', tr: 'tr-TR', it: 'it-IT', ru: 'ru-RU', fr: 'fr-FR', hi: 'hi-IN', ur: 'ur-PK', ja: 'ja-JP', ko: 'ko-KR' };
+                    utter.lang = langTagMap[item.lang] || 'en-US';
+                    utter.rate = 0.88;
+                    window._activePhonicsUtter = utter;
+                    utter.onend = () => { if (activeCard) activeCard.classList.remove('playing'); };
+                    utter.onerror = () => { if (activeCard) activeCard.classList.remove('playing'); };
+                    synth.speak(utter);
+                } else if (activeCard) {
+                    activeCard.classList.remove('playing');
+                }
+            };
+
+            if (navigator.onLine === false && !phonicsAudioCache[id]) {
+                fallbackSynth();
+                return;
             }
 
             if (!phonicsAudioCache[id]) {
@@ -1350,24 +1377,11 @@
                 phonicsAudioCache[id].preload = 'auto';
             }
             currentPlayingAudio = phonicsAudioCache[id];
-            currentPlayingAudio.currentTime = 0;
+            try { currentPlayingAudio.currentTime = 0; } catch (e) {}
             currentPlayingAudio.onended = () => { if (activeCard) activeCard.classList.remove('playing'); };
-            const fallbackSynth = () => {
-                if (synth) {
-                    synth.cancel();
-                    const utter = new SpeechSynthesisUtterance(item.speechText);
-                    const langTagMap = { az: 'az-AZ', de: 'de-DE', id: 'id-ID', es: 'es-ES', en: 'en-US', tr: 'tr-TR', it: 'it-IT', ru: 'ru-RU' };
-                    utter.lang = langTagMap[item.lang] || 'en-US';
-                    utter.rate = 0.88;
-                    utter.onend = () => { if (activeCard) activeCard.classList.remove('playing'); };
-                    utter.onerror = () => { if (activeCard) activeCard.classList.remove('playing'); };
-                    synth.speak(utter);
-                } else if (activeCard) {
-                    activeCard.classList.remove('playing');
-                }
-            };
             currentPlayingAudio.onerror = fallbackSynth;
-            currentPlayingAudio.play().catch(fallbackSynth);
+            const p = currentPlayingAudio.play();
+            if (p !== undefined) p.catch(fallbackSynth);
         }
 
         // --- Theme Switcher ---

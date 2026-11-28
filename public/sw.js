@@ -1,4 +1,4 @@
-const CACHE_NAME = "talkvance-v5";
+const CACHE_NAME = "talkvance-v6";
 const TTS_CACHE_NAME = "talkvance-tts-v1";
 const SHELL_ASSETS = [
   "/",
@@ -8,15 +8,19 @@ const SHELL_ASSETS = [
   "/manifest.json",
   "/static/css/style-new.css?v=9",
   "/static/javascript/talkvance-engine.js?v=4",
-  "/static/javascript/callbacks.js?v=9",
+  "/static/javascript/callbacks.js?v=10",
   "/static/images/talkvance_logo_v2.png?v=3",
   "/static/images/talkvance_logo_v2_dark.png?v=3",
   "/static/images/whatsapp_circle.png",
+  "/data/samples_en.json",
   "/data/offline_en.json",
   "/data/offline_az.json",
   "/data/stories_az.json",
   "/data/az_word_audio.json"
 ];
+
+// Deduplicate concurrent fetches for the exact same audio URL so preload + tap never race
+const inflightAudio = new Map();
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -38,45 +42,92 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+async function buildRangeResponse(baseRes, rangeHeader, contentType) {
+  if (!rangeHeader) return baseRes;
+  const buf = await baseRes.arrayBuffer();
+  const total = buf.byteLength;
+  const m = /bytes=(\d*)-(\d*)/.exec(rangeHeader);
+  if (!m || total === 0) {
+    return new Response(buf, {
+      status: 200,
+      headers: {
+        "Content-Type": contentType,
+        "Content-Length": String(total),
+        "Accept-Ranges": "bytes",
+      },
+    });
+  }
+  const start = m[1] ? Math.min(parseInt(m[1], 10), Math.max(0, total - 1)) : 0;
+  const end = m[2] ? Math.min(parseInt(m[2], 10), total - 1) : total - 1;
+  const slice = buf.slice(start, end + 1);
+  return new Response(slice, {
+    status: 206,
+    headers: {
+      "Content-Type": contentType,
+      "Content-Range": `bytes ${start}-${end}/${total}`,
+      "Content-Length": String(slice.byteLength),
+      "Accept-Ranges": "bytes",
+    },
+  });
+}
+
+async function fetchAndCacheAudio(cacheName, href) {
+  const cache = await caches.open(cacheName);
+  const cacheKey = new Request(href, { method: "GET" });
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+
+  let pending = inflightAudio.get(href);
+  if (!pending) {
+    pending = (async () => {
+      try {
+        const res = await fetch(cacheKey);
+        if (res && res.status === 200) {
+          const buf = await res.arrayBuffer();
+          if (buf.byteLength >= 128) {
+            const ct = res.headers.get("Content-Type") || "audio/mpeg";
+            const stored = new Response(buf, {
+              status: 200,
+              headers: {
+                "Content-Type": ct,
+                "Content-Length": String(buf.byteLength),
+                "Accept-Ranges": "bytes",
+              },
+            });
+            await cache.put(cacheKey, stored.clone()).catch(() => {});
+            return stored;
+          }
+        }
+        return new Response(null, { status: res ? res.status : 502 });
+      } catch {
+        return new Response(null, { status: 503, statusText: "Offline" });
+      } finally {
+        inflightAudio.delete(href);
+      }
+    })();
+    inflightAudio.set(href, pending);
+  }
+  const result = await pending;
+  return result.clone();
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Cache immutable /api/tts MP3s locally (with full Range support for iOS Safari)
-  if (url.pathname === "/api/tts") {
-    const cacheKey = new Request(url.href, { method: "GET" });
+  // Audio routes (/api/tts & /static/audio/*): deduplicated, cached, Range-safe, and offline-safe
+  if (url.pathname === "/api/tts" || url.pathname.startsWith("/static/audio/")) {
+    const targetCache = url.pathname === "/api/tts" ? TTS_CACHE_NAME : CACHE_NAME;
     const rangeHeader = req.headers.get("range");
     event.respondWith(
-      caches.open(TTS_CACHE_NAME).then(async (cache) => {
-        let baseRes = await cache.match(cacheKey);
-        if (!baseRes) {
-          const fresh = await fetch(cacheKey);
-          if (fresh && fresh.status === 200) {
-            cache.put(cacheKey, fresh.clone()).catch(() => {});
-            baseRes = fresh;
-          } else {
-            return fresh;
-          }
-        }
-        if (!rangeHeader) return baseRes;
-        const buf = await baseRes.arrayBuffer();
-        const m = /bytes=(\d*)-(\d*)/.exec(rangeHeader);
-        if (!m) return new Response(buf, { status: 200, headers: { "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes" } });
-        const total = buf.byteLength;
-        const start = m[1] ? parseInt(m[1], 10) : 0;
-        const end = m[2] ? Math.min(parseInt(m[2], 10), total - 1) : total - 1;
-        const slice = buf.slice(start, end + 1);
-        return new Response(slice, {
-          status: 206,
-          headers: {
-            "Content-Type": "audio/mpeg",
-            "Content-Range": `bytes ${start}-${end}/${total}`,
-            "Content-Length": String(slice.byteLength),
-            "Accept-Ranges": "bytes",
-          },
-        });
-      })
+      fetchAndCacheAudio(targetCache, url.href)
+        .then((res) => {
+          if (!res || res.status !== 200) return res || new Response(null, { status: 503 });
+          const ct = res.headers.get("Content-Type") || "audio/mpeg";
+          return buildRangeResponse(res, rangeHeader, ct);
+        })
+        .catch(() => new Response(null, { status: 503, statusText: "Offline" }))
     );
     return;
   }
@@ -88,13 +139,15 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res && res.status === 200 && res.type === "basic") {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
-        }
-        return res;
-      });
+      return fetch(req)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === "basic") {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => new Response("", { status: 503, statusText: "Offline" }));
     })
   );
 });

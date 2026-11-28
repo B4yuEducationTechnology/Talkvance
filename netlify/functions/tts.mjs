@@ -1,8 +1,9 @@
 /**
- * TalkVance Netlify Function: Native Multi-Language TTS Proxy (Durable CDN Cached)
- * Streams authentic native audio/mpeg for all 14 languages (en, de, id, es, zh, tr,
- * it, ru, fr, hi, ur, ja, ko + Turkic fallback for unseen custom AZ words).
- * Pre-generated static az-AZ-BanuNeural MP3s handle all Azerbaijani phrases, stories & words.
+ * TalkVance Netlify Function: High-Reliability Native Multi-Language TTS Proxy
+ * - 3-endpoint automatic fallback cascade (tw-ob -> gtx -> dict-chrome-ex)
+ * - Per-instance warm RAM LRU cache + Netlify Global Durable CDN cache
+ * - Concurrent multi-chunk fetching for long Hard sentences
+ * - Supports all 14 practice languages + Google Translate output languages
  */
 
 const LANG_CODE_MAP = {
@@ -28,6 +29,36 @@ const LANG_CODE_MAP = {
 
 const BREAK_CHARS = ["。", "！", "？", "।", "؟", ".", "!", "?", "、", "，", "،", ",", " "];
 
+const TTS_ENDPOINTS = [
+  (tl, part) =>
+    `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(part)}`,
+  (tl, part) =>
+    `https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(part)}`,
+  (tl, part) =>
+    `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=dict-chrome-ex&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(part)}`,
+];
+
+// Warm in-memory LRU cache inside serverless instance
+const MAX_MEM_ENTRIES = 200;
+const memCache = new Map();
+
+function memGet(key) {
+  const val = memCache.get(key);
+  if (!val) return null;
+  memCache.delete(key);
+  memCache.set(key, val);
+  return val;
+}
+
+function memSet(key, buf) {
+  if (memCache.has(key)) memCache.delete(key);
+  memCache.set(key, buf);
+  if (memCache.size > MAX_MEM_ENTRIES) {
+    const oldest = memCache.keys().next().value;
+    memCache.delete(oldest);
+  }
+}
+
 function splitChunks(text, maxLen = 175) {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length <= maxLen) return [clean];
@@ -52,35 +83,53 @@ function splitChunks(text, maxLen = 175) {
   return chunks;
 }
 
-async function fetchTtsChunk(tl, part, attempt = 0) {
-  const ttsUrl =
-    `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob` +
-    `&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(part)}`;
-
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 6000);
-  try {
-    const upstream = await fetch(ttsUrl, {
-      signal: ctrl.signal,
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        Referer: "https://translate.google.com/",
-      },
-    });
-    if (!upstream.ok) {
-      if (attempt === 0 && (upstream.status === 429 || upstream.status >= 500)) {
-        return fetchTtsChunk(tl, part, 1);
+async function fetchTtsChunk(tl, part) {
+  let lastErr = null;
+  for (const buildUrl of TTS_ENDPOINTS) {
+    const ttsUrl = buildUrl(tl, part);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+    try {
+      const upstream = await fetch(ttsUrl, {
+        signal: ctrl.signal,
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+          Referer: "https://translate.google.com/",
+          Accept: "audio/mpeg, audio/*;q=0.9, */*;q=0.5",
+        },
+      });
+      if (!upstream.ok) {
+        lastErr = new Error(`Upstream HTTP ${upstream.status}`);
+        continue;
       }
-      throw new Error(`Upstream TTS HTTP ${upstream.status}`);
+      const ct = (upstream.headers.get("content-type") || "").toLowerCase();
+      const buf = Buffer.from(await upstream.arrayBuffer());
+      if (buf.length < 128 || (ct && ct.includes("text/html"))) {
+        lastErr = new Error("Invalid non-audio TTS response");
+        continue;
+      }
+      return buf;
+    } catch (err) {
+      lastErr = err;
+    } finally {
+      clearTimeout(timer);
     }
-    const buf = Buffer.from(await upstream.arrayBuffer());
-    if (buf.length < 128) {
-      throw new Error("Empty upstream TTS payload");
-    }
-    return buf;
-  } finally {
-    clearTimeout(timer);
   }
+  throw lastErr || new Error("All TTS upstream endpoints failed");
+}
+
+function audioResponse(audio) {
+  return new Response(audio, {
+    status: 200,
+    headers: {
+      "Content-Type": "audio/mpeg",
+      "Content-Length": String(audio.length),
+      "Accept-Ranges": "bytes",
+      "Cache-Control": "public, max-age=31536000, immutable",
+      "Netlify-CDN-Cache-Control": "public, durable, max-age=31536000, immutable",
+      "Netlify-Vary": "query=text|lang",
+    },
+  });
 }
 
 export default async (req) => {
@@ -93,23 +142,19 @@ export default async (req) => {
   }
 
   const tl = LANG_CODE_MAP[lang] || "en";
+  const cacheKey = `${tl}:${text}`;
+  const cached = memGet(cacheKey);
+  if (cached) {
+    return audioResponse(cached);
+  }
+
   const parts = splitChunks(text, 175);
 
   try {
-    // Fetch all chunks concurrently for multi-chunk Hard sentences (2x faster)
     const buffers = await Promise.all(parts.map((part) => fetchTtsChunk(tl, part)));
     const audio = buffers.length === 1 ? buffers[0] : Buffer.concat(buffers);
-
-    return new Response(audio, {
-      status: 200,
-      headers: {
-        "Content-Type": "audio/mpeg",
-        "Content-Length": String(audio.length),
-        "Cache-Control": "public, max-age=31536000, immutable",
-        "Netlify-CDN-Cache-Control": "public, durable, max-age=31536000, immutable",
-        "Netlify-Vary": "query=text|lang",
-      },
-    });
+    memSet(cacheKey, audio);
+    return audioResponse(audio);
   } catch (err) {
     console.error("TTS proxy error:", err);
     return new Response(null, { status: 502 });
