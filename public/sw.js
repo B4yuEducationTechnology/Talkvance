@@ -1,12 +1,12 @@
-const CACHE_NAME = "talkvance-v6";
+const CACHE_NAME = "talkvance-v7";
 const TTS_CACHE_NAME = "talkvance-tts-v1";
 const SHELL_ASSETS = [
   "/",
-  "/phonics.html",
-  "/stories.html",
-  "/frameworks.html",
+  "/phonics",
+  "/stories",
+  "/frameworks",
   "/manifest.json",
-  "/static/css/style-new.css?v=9",
+  "/static/css/style-new.css?v=10",
   "/static/javascript/talkvance-engine.js?v=4",
   "/static/javascript/callbacks.js?v=10",
   "/static/images/talkvance_logo_v2.png?v=3",
@@ -116,7 +116,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Audio routes (/api/tts & /static/audio/*): deduplicated, cached, Range-safe, and offline-safe
+  // 1. Audio routes (/api/tts & /static/audio/*): deduplicated, cached, Range-safe, and offline-safe
   if (url.pathname === "/api/tts" || url.pathname.startsWith("/static/audio/")) {
     const targetCache = url.pathname === "/api/tts" ? TTS_CACHE_NAME : CACHE_NAME;
     const rangeHeader = req.headers.get("range");
@@ -132,10 +132,41 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // 2. Dynamic API routes: never cache
   if (url.pathname.startsWith("/api/") || url.pathname === "/translate" || url.pathname === "/health") {
     return;
   }
 
+  // 3. HTML page navigations: NETWORK-FIRST so desktop & mobile ALWAYS see fresh updates immediately,
+  //    falling back seamlessly to the cached page only when offline!
+  const accept = req.headers.get("accept") || "";
+  const isHtmlNav =
+    req.mode === "navigate" ||
+    accept.includes("text/html") ||
+    url.pathname === "/" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname === "/phonics" ||
+    url.pathname === "/stories" ||
+    url.pathname === "/frameworks";
+
+  if (isHtmlNav) {
+    event.respondWith(
+      fetch(req, { cache: "no-cache" })
+        .then((res) => {
+          if (res && res.status === 200 && res.type === "basic") {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(req).then((cached) => cached || caches.match("/") || new Response("Offline", { status: 503 }))
+        )
+    );
+    return;
+  }
+
+  // 4. Versioned static assets (CSS, JS, images, data packs): cache-first with clean offline fallback
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
