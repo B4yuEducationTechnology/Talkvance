@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalkVance | Implementative Grammar (A1–B2 Speaking Studio)</title>
+    <meta name="description" content="Implementative Grammar by TalkVance: learn A1–B2 English grammar through color-coded Lego formulas, visual examples, native voice drills, and AI-graded speaking practice.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://talkvance.netlify.app/grammar">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TalkVance">
+    <meta property="og:title" content="TalkVance | Implementative Grammar (Speaking-First A1–B2)">
+    <meta property="og:description" content="Stop memorizing rules passively — build and speak real English sentences with color-coded formulas and instant AI coaching.">
+    <meta property="og:url" content="https://talkvance.netlify.app/grammar">
+    <meta property="og:image" content="https://talkvance.netlify.app/static/images/talkvance_logo_v2.png?v=3">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#3cb1f5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" type="image/png" href="/static/images/talkvance_logo_v2.png?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=11">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-layout">
+        <!-- Master Navigation Bar -->
+        <header class="app-header">
+            <div class="navbar-wrapper">
+                <div class="brand-section">
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="logo-badge" title="TalkVance Official (Linktree)">
+                        <img src="/static/images/talkvance_logo_v2.png?v=3" alt="TalkVance Logo" class="app-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance Logo" class="app-logo-img logo-dark">
+                    </a>
+                    <div class="brand-info">
+                        <a href="/" class="brand-name-link" title="TalkVance Home">
+                            <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
+                        </a>
+                        <span class="brand-slogan">Advance Your Voice</span>
+                        <span class="brand-author">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I.</a></span>
+                    </div>
+                </div>
+
+                <nav class="main-navbar" aria-label="Main Navigation">
+                    <a href="/phonics" class="nav-tab" title="Phonemes & IPA Soundboard">
+                        <span class="nav-symbol">🔤</span>
+                        <span>Phonemes</span>
+                    </a>
+                    <a href="/grammar" class="nav-tab active" title="Implementative Grammar Studio (A1–B2)">
+                        <span class="nav-symbol">🧩</span>
+                        <span>Grammar</span>
+                    </a>
+                    <a href="/frameworks" class="nav-tab" title="Communication Framework Coach">
+                        <span class="nav-symbol">🧭</span>
+                        <span>Frameworks</span>
+                    </a>
+                    <a href="/stories" class="nav-tab" title="Story-based Shadowing Studio">
+                        <span class="nav-symbol">📚</span>
+                        <span>Stories</span>
+                    </a>
+                    <a href="/" class="nav-tab nav-tab-arena" title="Practice Arena">
+                        <div class="arena-mic-badge"><span>🎙️</span></div>
+                        <span>Practice Arena</span>
+                    </a>
+                    <button type="button" class="nav-tab" onclick="openIeltsModal()" title="IELTS Speaking - Coming Soon">
+                        <span class="nav-symbol">🎯</span>
+                        <span>IELTS</span>
+                        <span class="nav-badge-soon">Soon</span>
+                    </button>
+                    <button type="button" class="nav-tab" onclick="openPrivateCourseModal()" title="Private 1-on-1 Classes (talkvance@gmail.com)">
+                        <span class="nav-symbol">✉️</span>
+                        <span>Private Classes</span>
+                    </button>
+                </nav>
+
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="theme-switch-btn" onclick="toggleTheme()" title="Switch Light / Dark Theme" aria-label="Toggle theme">
+                        <div class="switch-track">
+                            <span class="switch-icon icon-sun">☀️</span>
+                            <span class="switch-icon icon-moon">🌙</span>
+                            <span class="switch-thumb"></span>
+                        </div>
+                        <span class="theme-label" id="themeToggleLabel">Light</span>
+                    </button>
+                    <button class="control-btn icon-only-btn" title="About TalkVance & Research" onclick="openAboutModal()" aria-label="About TalkVance">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- VIEW A: Curriculum Hub (A1 / A2 / B1 / B2 Selector + Module Cards) -->
+            <section id="grammarHubView">
+                <div class="gm-hero">
+                    <span class="gm-hero-badge">🧩 Speaking-First Implementative Grammar</span>
+                    <h1 class="gm-hero-title">Learn Grammar by Speaking It Out Loud</h1>
+                    <p class="gm-hero-sub">
+                        Each rule guides you through <strong>6 focused slides</strong> — visual color-coded Lego formulas, clear examples, listen-then-read mic warm-ups, 5 bilingual word prompts, and 3 original spoken sentences with AI feedback.
+                    </p>
+                </div>
+
+                <div class="gm-hub-toolbar">
+                    <div class="gm-level-tabs" role="tablist" aria-label="CEFR Grammar Levels">
+                        <button type="button" class="gm-level-tab active" data-level="A1" onclick="selectGrammarLevel('A1')">
+                            <span>A1 Beginner</span>
+                            <span class="gm-lvl-pill">8 Live</span>
+                        </button>
+                        <button type="button" class="gm-level-tab" data-level="A2" onclick="selectGrammarLevel('A2')">
+                            <span>A2</span>
+                            <span class="gm-lvl-pill">Soon</span>
+                        </button>
+                        <button type="button" class="gm-level-tab" data-level="B1" onclick="selectGrammarLevel('B1')">
+                            <span>B1</span>
+                            <span class="gm-lvl-pill">Soon</span>
+                        </button>
+                        <button type="button" class="gm-level-tab" data-level="B2" onclick="selectGrammarLevel('B2')">
+                            <span>B2</span>
+                            <span class="gm-lvl-pill">Soon</span>
+                        </button>
+                    </div>
+
+                    <div class="gm-l1-picker">
+                        <label for="hubL1Select">🌐 Prompt Language:</label>
+                        <select id="hubL1Select" class="gm-l1-select" onchange="changeGrammarL1(this.value)"></select>
+                    </div>
+                </div>
+
+                <div id="levelSummaryBanner" class="gm-level-banner"></div>
+                <div id="grammarModuleGrid" class="gm-module-grid">
+                    <div class="gm-empty-state">Loading A1 curriculum...</div>
+                </div>
+            </section>
+
+            <!-- VIEW B: 6-Slide Interactive Lesson Studio (1 Stage Per Slide!) -->
+            <section id="grammarLessonView" class="gm-lesson-shell hidden">
+                <div class="gm-lesson-topbar">
+                    <button type="button" class="action-btn" onclick="exitGrammarLesson()">← All Modules</button>
+                    <div class="gm-lesson-heading">
+                        <span id="lessonBadgeText" class="gm-lesson-badge">A1 • Module 1</span>
+                        <h2 id="lessonTitleText" class="gm-lesson-title">Word Classes</h2>
+                    </div>
+                    <button type="button" class="action-btn" onclick="toggleLessonLegend()" title="Show 6-Color Coding Legend">🎨 Color Key</button>
+                </div>
+
+                <div id="lessonLegendDrawer" class="gm-legend-drawer hidden"></div>
+
+                <!-- 6-Step Progress Stepper -->
+                <div class="gm-stepper" role="tablist" aria-label="6 Lesson Steps">
+                    <button type="button" class="gm-stepper-item active" data-step="1" onclick="goToGrammarStep(1)">
+                        <span class="gm-stepper-num">1</span>
+                        <span>Rule</span>
+                    </button>
+                    <button type="button" class="gm-stepper-item" data-step="2" onclick="goToGrammarStep(2)">
+                        <span class="gm-stepper-num">2</span>
+                        <span>Examples</span>
+                    </button>
+                    <button type="button" class="gm-stepper-item" data-step="3" onclick="goToGrammarStep(3)">
+                        <span class="gm-stepper-num">3</span>
+                        <span>Read Mic</span>
+                    </button>
+                    <button type="button" class="gm-stepper-item" data-step="4" onclick="goToGrammarStep(4)">
+                        <span class="gm-stepper-num">4</span>
+                        <span>5 Prompts</span>
+                    </button>
+                    <button type="button" class="gm-stepper-item" data-step="5" onclick="goToGrammarStep(5)">
+                        <span class="gm-stepper-num">5</span>
+                        <span>3 Free</span>
+                    </button>
+                    <button type="button" class="gm-stepper-item" data-step="6" onclick="goToGrammarStep(6)">
+                        <span class="gm-stepper-num">6</span>
+                        <span>Summary</span>
+                    </button>
+                </div>
+
+                <!-- SLIDE 1: Rule Explanation & Visual Formulas -->
+                <div id="gmSlide1" class="gm-slide">
+                    <div class="gm-slide-header">
+                        <span class="gm-step-pill">Step 1 of 6 • Teaching Card</span>
+                        <span class="gm-weight-pill">Learn (0%)</span>
+                    </div>
+
+                    <div class="gm-card-box">
+                        <span class="gm-box-label">What It Is &amp; When to Use It</span>
+                        <p id="s1WhatItIs" class="gm-rule-text"></p>
+                    </div>
+
+                    <div class="gm-card-box">
+                        <span class="gm-box-label">Lego Visual Formula Bar</span>
+                        <div id="s1Formulas" class="gm-formulas-wrap"></div>
+                    </div>
+
+                    <div class="gm-card-box">
+                        <span class="gm-box-label">Locked 6-Color Legend (A1–B2)</span>
+                        <div id="s1Legend"></div>
+                    </div>
+
+                    <div class="gm-watchout-box">
+                        <strong>⚠️ Watch Out Micro-Tip:</strong> <span id="s1WatchOut"></span>
+                    </div>
+
+                    <div class="gm-slide-footer">
+                        <button type="button" class="action-btn" onclick="exitGrammarLesson()">← Modules</button>
+                        <button type="button" class="action-btn next-btn" onclick="goToGrammarStep(2)">Next: Visual Examples →</button>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: Visual Examples & Side-by-Side Teaching -->
+                <div id="gmSlide2" class="gm-slide hidden">
+                    <div class="gm-slide-header">
+                        <span class="gm-step-pill">Step 2 of 6 • Visual Examples</span>
+                        <span class="gm-weight-pill">Learn (0%)</span>
+                    </div>
+
+                    <div id="s2VisualCue" class="gm-visual-cue"></div>
+                    <div id="s2ExamplesList" class="gm-examples-list"></div>
+
+                    <div class="gm-mistake-compare">
+                        <div class="gm-mistake-col wrong">
+                            <span class="gm-box-label">❌ Common Mistake</span>
+                            <div id="s2MistakeWrong" class="gm-mistake-text"></div>
+                        </div>
+                        <div class="gm-mistake-col right">
+                            <span class="gm-box-label">✅ Natural English</span>
+                            <div id="s2MistakeRight" class="gm-right-tokens"></div>
+                        </div>
+                    </div>
+
+                    <div class="gm-slide-footer">
+                        <button type="button" class="action-btn" onclick="goToGrammarStep(1)">← Back to Rule</button>
+                        <button type="button" class="action-btn next-btn" onclick="goToGrammarStep(3)">Next: Listen &amp; Read Mic →</button>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: Listen-Then-Read Mic Practice (25%) -->
+                <div id="gmSlide3" class="gm-slide hidden">
+                    <div class="gm-slide-header">
+                        <span class="gm-step-pill">Step 3 of 6 • Listen-Then-Read Mic</span>
+                        <span class="gm-weight-pill">25% of Score</span>
+                    </div>
+
+                    <div class="gm-practice-stage">
+                        <div id="s3Counter" class="gm-sub-counter">Sentence 1 of 3</div>
+                        <h3 id="s3TargetText" class="gm-target-read"></h3>
+                        <div id="s3FocusTip" class="gm-focus-pill"></div>
+
+                        <div class="gm-listen-row">
+                            <button type="button" id="s3ListenBtn" class="action-btn" onclick="playStep3Model()">🔊 Listen First</button>
+                            <div class="ref-speed-group">
+                                <button type="button" class="ref-speed-btn gm-s3-speed-btn" data-speed="0.75" onclick="setStep3Speed(0.75)">0.75x</button>
+                                <button type="button" class="ref-speed-btn gm-s3-speed-btn active" data-speed="1" onclick="setStep3Speed(1)">1x</button>
+                            </div>
+                        </div>
+
+                        <div class="gm-mic-area">
+                            <button type="button" id="s3MicBtn" class="mic-main-btn" onclick="toggleGrammarMic(3)" title="Tap to Read Aloud">
+                                <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                    <line x1="12" y1="19" x2="12" y2="22"/>
+                                    <line x1="8" y1="22" x2="16" y2="22"/>
+                                </svg>
+                            </button>
+                            <div id="s3MicStatus" class="record-status-label">Listen first, then tap mic to read aloud</div>
+                        </div>
+
+                        <div id="s3FeedbackBox" class="gm-feedback-box hidden"></div>
+                    </div>
+
+                    <div class="gm-slide-footer">
+                        <button type="button" class="action-btn" onclick="goToGrammarStep(2)">← Back to Examples</button>
+                        <button type="button" id="s3NextBtn" class="action-btn next-btn" onclick="advanceStep3()" disabled>Next Sentence →</button>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: Guided Sentence Formation — 5 Word Prompts (45%) -->
+                <div id="gmSlide4" class="gm-slide hidden">
+                    <div class="gm-slide-header">
+                        <span class="gm-step-pill">Step 4 of 6 • Guided Sentence Formation</span>
+                        <span class="gm-weight-pill">45% of Score</span>
+                    </div>
+
+                    <div class="gm-card-box">
+                        <div class="gm-slide-header">
+                            <span class="gm-box-label">Formula Reference</span>
+                            <div class="gm-l1-picker" style="padding:3px 8px;">
+                                <label for="step4L1Select">🌐</label>
+                                <select id="step4L1Select" class="gm-l1-select" onchange="changeGrammarL1(this.value)"></select>
+                            </div>
+                        </div>
+                        <div id="s4FormulaRef" class="gm-formulas-wrap"></div>
+                    </div>
+
+                    <div class="gm-practice-stage">
+                        <div id="s4Counter" class="gm-sub-counter">Prompt 1 of 5</div>
+                        <div class="gm-prompt-hero">
+                            <span class="gm-prompt-caption">Make &amp; speak a sentence using:</span>
+                            <div class="gm-prompt-word-line">
+                                <span id="s4PromptWord" class="gm-prompt-word"></span>
+                                <span id="s4PromptTrans" class="gm-prompt-trans"></span>
+                            </div>
+                        </div>
+
+                        <div id="s4HintBox" class="gm-hint-box hidden">
+                            <strong>💡 Starter Hint:</strong> <span id="s4HintText"></span>
+                        </div>
+
+                        <div id="s4SafetyNetBox" class="gm-safetynet-box hidden">
+                            <span class="gm-box-label">3-Try Safety Net • Model Sentence</span>
+                            <div id="s4ModelAnswerText" class="gm-safetynet-model"></div>
+                            <div class="gm-safetynet-actions">
+                                <button type="button" class="action-btn" onclick="playStep4Model()">🔊 Hear Model</button>
+                                <button type="button" class="action-btn next-btn" onclick="useStep4SafetyNet()">See Model &amp; Continue →</button>
+                            </div>
+                        </div>
+
+                        <div class="gm-mic-area">
+                            <button type="button" id="s4MicBtn" class="mic-main-btn" onclick="toggleGrammarMic(4)" title="Tap to Speak Sentence">
+                                <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                    <line x1="12" y1="19" x2="12" y2="22"/>
+                                    <line x1="8" y1="22" x2="16" y2="22"/>
+                                </svg>
+                            </button>
+                            <div id="s4MicStatus" class="record-status-label">Tap the mic and speak your sentence</div>
+                        </div>
+
+                        <div id="s4FeedbackBox" class="gm-feedback-box hidden"></div>
+                    </div>
+
+                    <div class="gm-slide-footer">
+                        <button type="button" class="action-btn" onclick="goToGrammarStep(3)">← Back to Read Mic</button>
+                        <button type="button" id="s4NextBtn" class="action-btn next-btn" onclick="advanceStep4()" disabled>Next Prompt →</button>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: Free Production Challenge — 3 Unprompted Sentences (30%) -->
+                <div id="gmSlide5" class="gm-slide hidden">
+                    <div class="gm-slide-header">
+                        <span class="gm-step-pill">Step 5 of 6 • Free Production Challenge</span>
+                        <span class="gm-weight-pill">30% of Score</span>
+                    </div>
+
+                    <div class="gm-practice-stage">
+                        <div id="s5Counter" class="gm-sub-counter">Original Sentence 1 of 3</div>
+                        <div class="gm-rule-reminder-bar">📌 Rule Reminder: <span id="s5RuleReminder"></span></div>
+                        <p id="s5AppPrompt" class="gm-free-prompt-text"></p>
+
+                        <div id="s5CompletedList" class="gm-done-sent-list hidden"></div>
+
+                        <div class="gm-mic-area">
+                            <button type="button" id="s5MicBtn" class="mic-main-btn" onclick="toggleGrammarMic(5)" title="Tap to Speak Original Sentence">
+                                <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                    <line x1="12" y1="19" x2="12" y2="22"/>
+                                    <line x1="8" y1="22" x2="16" y2="22"/>
+                                </svg>
+                            </button>
+                            <div id="s5MicStatus" class="record-status-label">No hints — invent your own sentence!</div>
+                        </div>
+
+                        <button type="button" id="s5SafetyContinueBtn" class="action-btn hidden" onclick="useStep5SafetySkip()">Continue to Next Sentence →</button>
+                        <div id="s5FeedbackBox" class="gm-feedback-box hidden"></div>
+                    </div>
+
+                    <div class="gm-slide-footer">
+                        <button type="button" class="action-btn" onclick="goToGrammarStep(4)">← Back to Prompts</button>
+                        <button type="button" id="s5NextBtn" class="action-btn next-btn" onclick="advanceStep5()" disabled>Next Original Sentence →</button>
+                    </div>
+                </div>
+
+                <!-- SLIDE 6: Weighted Score Calculation & Lesson Summary -->
+                <div id="gmSlide6" class="gm-slide hidden">
+                    <div class="gm-slide-header">
+                        <span class="gm-step-pill">Step 6 of 6 • Lesson Complete</span>
+                        <span class="gm-weight-pill">100% Weighted Score</span>
+                    </div>
+
+                    <div class="gm-summary-hero">
+                        <div class="gm-score-circle">
+                            <span id="s6TotalScore" class="gm-score-big">0%</span>
+                            <span class="gm-score-lbl">Final Score</span>
+                        </div>
+                        <h3 id="s6ScoreHeadline" class="gm-lesson-title"></h3>
+                    </div>
+
+                    <div class="gm-weight-breakdown">
+                        <div class="gm-wb-card">
+                            <div class="gm-wb-top"><span>Step 3 • Read Mic (25%)</span><span id="s6Step3Score" class="gm-wb-val">0%</span></div>
+                            <div class="gm-wb-track"><div id="s6Step3Bar" class="gm-wb-fill"></div></div>
+                        </div>
+                        <div class="gm-wb-card">
+                            <div class="gm-wb-top"><span>Step 4 • 5 Prompts (45%)</span><span id="s6Step4Score" class="gm-wb-val">0%</span></div>
+                            <div class="gm-wb-track"><div id="s6Step4Bar" class="gm-wb-fill"></div></div>
+                        </div>
+                        <div class="gm-wb-card">
+                            <div class="gm-wb-top"><span>Step 5 • 3 Free (30%)</span><span id="s6Step5Score" class="gm-wb-val">0%</span></div>
+                            <div class="gm-wb-track"><div id="s6Step5Bar" class="gm-wb-fill"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="gm-coaching-pair">
+                        <div class="gm-coach-card strength">
+                            <span class="gm-box-label">🌟 1 Strength</span>
+                            <p id="s6StrengthText"></p>
+                        </div>
+                        <div class="gm-coach-card tip">
+                            <span class="gm-box-label">💡 1 Quick Tip</span>
+                            <p id="s6QuickTipText"></p>
+                        </div>
+                    </div>
+
+                    <div class="gm-slide-footer">
+                        <button type="button" class="action-btn" onclick="retryCurrentModule()">🔄 Retry Lesson</button>
+                        <button type="button" class="action-btn" onclick="exitGrammarLesson()">📚 All Modules</button>
+                        <button type="button" id="s6NextModuleBtn" class="action-btn next-btn">Next Module →</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer stacked-footer">
+            <div class="footer-line">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I.</strong></a></div>
+            <div class="footer-line footer-slogan">Advance Your Voice</div>
+            <div class="footer-line"><button type="button" class="footer-link" onclick="openAboutModal()">Mission and Credits</button></div>
+            <div class="footer-line">Free &amp; Open Source (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link">AGPL-3.0</a>)</div>
+            <div class="footer-line">Based on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato</strong></a> (RWTH Aachen)</div>
+        </footer>
+    </div>
+
+    <!-- Mobile Floating Bottom-Left Hamburger Menu -->
+    <button type="button" id="mobileMenuBtn" class="mobile-hamburger-fab" onclick="toggleMobileNav()" aria-label="Open Navigation Menu" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+    </button>
+    <div id="mobileNavBackdrop" class="mobile-drawer-backdrop" onclick="closeMobileNav()"></div>
+    <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation Menu">
+        <div class="mobile-drawer-header">
+            <span class="mobile-drawer-title">🎙️ TalkVance Menu</span>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close Menu">&times;</button>
+        </div>
+        <a href="/" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span>🎙️</span><span>Practice Arena</span></span></a>
+        <a href="/phonics" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span>🔤</span><span>Phonemes</span></span></a>
+        <a href="/grammar" class="mobile-drawer-item active"><span class="mobile-drawer-item-left"><span>🧩</span><span>Grammar</span></span></a>
+        <a href="/frameworks" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span>🧭</span><span>Frameworks</span></span></a>
+        <a href="/stories" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span>📚</span><span>Stories</span></span></a>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openIeltsModal();">
+            <span class="mobile-drawer-item-left"><span>🎯</span><span>IELTS</span></span>
+            <span class="nav-badge-soon">Soon</span>
+        </button>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();">
+            <span class="mobile-drawer-item-left"><span>✉️</span><span>Private Classes</span></span>
+        </button>
+    </nav>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal-backdrop hidden" onclick="closeAboutModal(event)">
+        <div class="modal-dialog" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-icon">🎙️</div>
+                    <div>
+                        <h3 class="modal-title">About TalkVance</h3>
+                        <p class="modal-subtitle">AI-Powered Speech Assessment for ESL Learners, IELTS students, and language enthusiasts.</p>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeAboutModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-creator-card">
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="modal-logo-wrap" title="TalkVance Official (Linktree)">
+                        <img src="/static/images/talkvance_logo_v2.png?v=3" alt="TalkVance Official Logo" class="modal-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance Official Logo" class="modal-logo-img logo-dark">
+                    </a>
+                    <div class="modal-creator-info">
+                        <h4 class="creator-title">TalkVance &bull; Advance Your Voice</h4>
+                        <div class="creator-attribution">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a> (Bayuaji Alghanny Istanto)</div>
+                        <div class="creator-role">Computer Science and IT Scholar &bull; Language Enthusiast &bull; English Educator: IELTS and TOEFL Tutor</div>
+                        <div class="reference-note">Free &amp; impact-oriented open-source project (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>AGPL-3.0</strong></a>), built directly on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato's ai-pronunciation-trainer</strong></a> (RWTH Aachen University).</div>
+                    </div>
+                </div>
+                <p>TalkVance's <strong>Implementative Grammar</strong> studio pairs beginner-friendly visual formulas with real-time voice transcription and rule-scoped AI feedback so learners speak grammar naturally from Day 1.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn next-btn" onclick="closeAboutModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IELTS Coming Soon Modal -->
+    <div id="ieltsModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'ieltsModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">🎯</span>
+                    <div>
+                        <h3 class="modal-title">IELTS Speaking Coach</h3>
+                        <span class="badge-soon-pill">In Active Training &bull; Coming Soon</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeIeltsModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">Full IELTS Speaking modules powered by real-time phonemic scoring, fluency &amp; pause analytics, and Band 9 reference samples are coming soon.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn next-btn" onclick="closeIeltsModal()">Got it, thank you!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Private Classes Modal -->
+    <div id="privateCourseModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'privateCourseModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">✉️</span>
+                    <div>
+                        <h3 class="modal-title">Private 1-on-1 Coaching</h3>
+                        <span class="modal-subheading">Personalized Training by Bayuaji A.I</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closePrivateCourseModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">Upgrade your spoken English for general English, public speaking, IELTS, executive presentations, overseas interviews, or native-level conversations with customized 1-on-1 coaching from me!</p>
+                <div class="contact-card">
+                    <div class="contact-label">Official Inquiries:</div>
+                    <div class="contact-email-row">
+                        <code class="contact-email-val">talkvance@gmail.com</code>
+                        <button class="action-btn copy-email-btn" onclick="copyPrivateEmail()"><span id="copyEmailBtnText">📋 Copy</span></button>
+                    </div>
+                </div>
+                <div class="private-modal-actions">
+                    <a href="https://wa.me/6287776943109" target="_blank" rel="noopener noreferrer" class="private-action-link wa-cta">
+                        <img src="/static/images/whatsapp_circle.png" alt="WhatsApp" class="wa-btn-icon">
+                        <span>Message me!</span>
+                    </a>
+                    <a href="mailto:talkvance@gmail.com?subject=TalkVance%20Private%20Course%20Inquiry" class="private-action-link primary-cta"><span>✉️ Send Email</span></a>
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="private-action-link"><span>ℹ️ More about TalkVance!</span></a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="control-btn" onclick="closePrivateCourseModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('talkvance_theme', next);
+            updateThemeUI(next);
+        }
+        function updateThemeUI(theme) {
+            const btn = document.getElementById('themeToggleBtn');
+            const lbl = document.getElementById('themeToggleLabel');
+            if (btn) btn.classList.toggle('dark-active', theme === 'dark');
+            if (lbl) lbl.innerText = theme === 'dark' ? 'Dark' : 'Light';
+        }
+        updateThemeUI(localStorage.getItem('talkvance_theme') || 'light');
+
+        function toggleMobileNav() {
+            const d = document.getElementById('mobileNavDrawer');
+            const b = document.getElementById('mobileNavBackdrop');
+            const btn = document.getElementById('mobileMenuBtn');
+            if (!d) return;
+            const open = !d.classList.contains('open');
+            d.classList.toggle('open', open);
+            if (b) b.classList.toggle('open', open);
+            if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        function closeMobileNav() {
+            const d = document.getElementById('mobileNavDrawer');
+            const b = document.getElementById('mobileNavBackdrop');
+            const btn = document.getElementById('mobileMenuBtn');
+            if (d) d.classList.remove('open');
+            if (b) b.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+        function openAboutModal() { document.getElementById('aboutModal')?.classList.remove('hidden'); }
+        function closeAboutModal(e) {
+            if (!e || e.target.id === 'aboutModal' || e.target.classList.contains('modal-close-btn') || e.target.classList.contains('next-btn')) {
+                document.getElementById('aboutModal')?.classList.add('hidden');
+            }
+        }
+        function openIeltsModal() { document.getElementById('ieltsModal')?.classList.remove('hidden'); }
+        function closeIeltsModal() { document.getElementById('ieltsModal')?.classList.add('hidden'); }
+        function openPrivateCourseModal() { document.getElementById('privateCourseModal')?.classList.remove('hidden'); }
+        function closePrivateCourseModal() { document.getElementById('privateCourseModal')?.classList.add('hidden'); }
+        function closeModalOnBackdrop(e, id) { if (e.target.id === id) document.getElementById(id)?.classList.add('hidden'); }
+        function copyPrivateEmail() {
+            navigator.clipboard?.writeText('talkvance@gmail.com').then(() => {
+                const t = document.getElementById('copyEmailBtnText');
+                if (t) { t.innerText = '✓ Copied!'; setTimeout(() => t.innerText = '📋 Copy', 2200); }
+            }).catch(() => {});
+        }
+    </script>
+    <script src="/static/javascript/talkvance-engine.js?v=4"></script>
+    <script src="/static/javascript/grammar.js?v=1"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
