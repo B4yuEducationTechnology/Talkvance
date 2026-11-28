@@ -29,6 +29,11 @@
   status = 200
 
 [[redirects]]
+  from = "/conversations"
+  to = "/conversations.html"
+  status = 200
+
+[[redirects]]
   from = "/license"
   to = "/LICENSE.txt"
   status = 200
@@ -86,6 +91,11 @@
 
 [[headers]]
   for = "/grammar"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/conversations"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 

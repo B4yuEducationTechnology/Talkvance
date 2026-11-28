@@ -1,0 +1,510 @@
+{
+  "version": "1.0",
+  "levels": [
+    {
+      "code": "A1",
+      "name": "A1 Survival",
+      "title": "Stage 1 — Everyday Survival Conversations",
+      "target_response": "1 short sentence (5–10 sec)",
+      "ai_focus": "Relevance, basic SVO clarity, and polite keywords (please, thank you).",
+      "default_cheatsheet_open": true
+    },
+    {
+      "code": "A2",
+      "name": "A2 Routines",
+      "title": "Stage 2 — Everyday Routines & Requests",
+      "target_response": "1–2 sentences (10–15 sec)",
+      "ai_focus": "Relevance, polite requests (I'd like to...), basic past/future & prepositions.",
+      "default_cheatsheet_open": true
+    },
+    {
+      "code": "B1",
+      "name": "B1 Problem-Solving",
+      "title": "Stage 3 — Problem-Solving & Personal Opinions",
+      "target_response": "2–3 sentences (15–25 sec)",
+      "ai_focus": "Relevance, explaining reasons, modals/conditionals, and coherent problem-solving.",
+      "default_cheatsheet_open": false
+    },
+    {
+      "code": "B2",
+      "name": "B2 Workplace & Academic",
+      "title": "Stage 4 — Workplace, Academic & Structured Arguments",
+      "target_response": "3–5 sentences (25–45 sec)",
+      "ai_focus": "Relevance, diplomatic hedging, structured arguments, and academic/business register.",
+      "default_cheatsheet_open": false
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "C01",
+      "level": "A1",
+      "category": "Food & Drink",
+      "title": "Ordering Coffee & Pastry",
+      "persona_name": "Maya",
+      "persona_role": "Barista at Morning Bean Café",
+      "persona_desc": "Warm, fast-paced café counter interaction.",
+      "avatar_color": "#16A34A",
+      "avatar_icon": "coffee",
+      "goal": "Order one drink and one snack, choose hot or iced, and pay.",
+      "target_response": "1 short sentence (5–10 sec)",
+      "cheat_sheet": [
+        "Can I have a... please?",
+        "I'd like an iced...",
+        "By card, please.",
+        "For here / To go."
+      ],
+      "questions": [
+        "Hi there! Welcome to Morning Bean. What can I get for you today?",
+        "Got it! Would you like that hot or iced, and what size?",
+        "Sure thing. Would you like any pastry or snack with that?",
+        "Alright. Is this for here or to go?",
+        "Perfect. That comes to six dollars—will you pay by cash or card?"
+      ],
+      "ai_focus": "Check that each turn answers the exact choice asked (item, temperature/size, snack yes/no, here/to go, payment). Flag missing infinitives (want to order) or abrupt tone (suggest adding please).",
+      "sample_rewrite_turn": 1,
+      "sample_rewrite": "Hi! Can I have a medium iced latte, please?"
+    },
+    {
+      "id": "C02",
+      "level": "A1",
+      "category": "Social",
+      "title": "Meeting a New Neighbor",
+      "persona_name": "Alena",
+      "persona_role": "Your New Neighbor (Apartment 3B)",
+      "persona_desc": "Friendly casual hallway introduction.",
+      "avatar_color": "#D97706",
+      "avatar_icon": "home",
+      "goal": "Introduce yourself, say where you are from, and share what you do.",
+      "target_response": "1 short sentence (5–10 sec)",
+      "cheat_sheet": [
+        "Hi, my name is...",
+        "I'm from...",
+        "I work as a... / I'm a student.",
+        "Nice to meet you!"
+      ],
+      "questions": [
+        "Oh, hello! I'm Alena from apartment 3B. What's your name?",
+        "Nice to meet you! Where are you from?",
+        "Oh, lovely! Do you live here alone or with family?",
+        "Got it. What do you do—do you work or study around here?",
+        "Well, welcome to the building! Let me know if you need anything, okay?"
+      ],
+      "ai_focus": "Verify personal info answers match each question. Check 'to be' accuracy (I am from..., not I from...) and basic Simple Present (I work / I study).",
+      "sample_rewrite_turn": 2,
+      "sample_rewrite": "Nice to meet you too, Alena! I'm from Indonesia."
+    },
+    {
+      "id": "C03",
+      "level": "A1",
+      "category": "Transport",
+      "title": "Buying a Bus Ticket",
+      "persona_name": "David",
+      "persona_role": "Bus Station Ticket Clerk",
+      "persona_desc": "Polite, straightforward travel counter transaction.",
+      "avatar_color": "#0284C7",
+      "avatar_icon": "bus",
+      "goal": "Buy a bus ticket by stating your destination, ticket type, and departure time.",
+      "target_response": "1 short sentence (5–10 sec)",
+      "cheat_sheet": [
+        "I need a ticket to...",
+        "One-way / Round-trip, please.",
+        "Just one ticket.",
+        "What platform is it?"
+      ],
+      "questions": [
+        "Good morning! Where are you traveling to today?",
+        "Sure. Would you like a one-way ticket or a return ticket?",
+        "Alright. How many tickets do you need, and what time do you want to leave?",
+        "Okay, your bus leaves from Gate 4. Do you have any questions before you go?"
+      ],
+      "ai_focus": "Check destination, one-way/return choice, quantity, and time expression (at 2 o'clock). Gently remind learners to use 'to + city name' and 'at + clock time'.",
+      "sample_rewrite_turn": 3,
+      "sample_rewrite": "I need one ticket, and I want to leave at ten o'clock."
+    },
+    {
+      "id": "C04",
+      "level": "A1",
+      "category": "Shopping",
+      "title": "Buying a T-Shirt",
+      "persona_name": "Siti",
+      "persona_role": "Clothing Store Assistant",
+      "persona_desc": "Helpful retail assistant at a casual clothing shop.",
+      "avatar_color": "#DB2777",
+      "avatar_icon": "shirt",
+      "goal": "Ask for a specific clothing item, state your size and preferred color, and decide to buy it.",
+      "target_response": "1 short sentence (5–10 sec)",
+      "cheat_sheet": [
+        "I'm looking for a...",
+        "My size is medium.",
+        "Do you have it in blue?",
+        "I'll take it!"
+      ],
+      "questions": [
+        "Hello! Welcome to Urban Wear. Can I help you find something today?",
+        "Of course! What size are you looking for?",
+        "Got it. Do you have a favorite color—we have black, white, blue, and green?",
+        "Here you go! Would you like to try it on in the fitting room?",
+        "Alright—how is it? Would you like to buy this one today?"
+      ],
+      "ai_focus": "Check color + noun order (a blue shirt, not a shirt blue) and clear yes/no decisions. Ignore minor article drops if meaning is clear.",
+      "sample_rewrite_turn": 1,
+      "sample_rewrite": "Hi! I'm looking for a simple cotton T-shirt, please."
+    },
+    {
+      "id": "C05",
+      "level": "A1",
+      "category": "Daily Life",
+      "title": "Asking for Directions",
+      "persona_name": "Tom",
+      "persona_role": "Friendly Local Passerby",
+      "persona_desc": "Quick street-side interaction when you need to find a place.",
+      "avatar_color": "#65A30D",
+      "avatar_icon": "map",
+      "goal": "Politely ask where a nearby place is, confirm how far it is, and thank the person.",
+      "target_response": "1 short sentence (5–10 sec)",
+      "cheat_sheet": [
+        "Excuse me, where is the...?",
+        "Is it far from here?",
+        "Can I walk there?",
+        "Thank you so much!"
+      ],
+      "questions": [
+        "Oh, hi! You look a little lost—are you looking for somewhere?",
+        "Sure, I know where that is! Are you walking or taking a taxi?",
+        "Okay, just go straight for two blocks and turn left at the bank—it's next to the café. Does that make sense?",
+        "You're welcome! Need help finding anything else around here?"
+      ],
+      "ai_focus": "Check polite opening (Excuse me / Yes, I'm looking for...), clear transport answer, and confirmation/thanks. Flag inverted question order (Where the pharmacy is? -> Where is the pharmacy?).",
+      "sample_rewrite_turn": 1,
+      "sample_rewrite": "Yes, excuse me! Where is the nearest pharmacy?"
+    },
+    {
+      "id": "C06",
+      "level": "A2",
+      "category": "Dining Out",
+      "title": "Ordering at a Restaurant",
+      "persona_name": "Marco",
+      "persona_role": "Waiter at Pasta Delicioso",
+      "persona_desc": "Attentive full-service Italian restaurant dinner.",
+      "avatar_color": "#EA580C",
+      "avatar_icon": "utensils",
+      "goal": "Order a main dish and drink, mention any allergies, and ask for the bill.",
+      "target_response": "1–2 sentences (10–15 sec)",
+      "cheat_sheet": [
+        "I'd like to order...",
+        "I'm allergic to... / No allergies.",
+        "Could I have the bill, please?",
+        "That's all, thank you."
+      ],
+      "questions": [
+        "Hello, welcome to Pasta Delicioso! What would you like to order today?",
+        "Got it—noted! Before I send that to the kitchen, do you have any food allergies?",
+        "Thanks for letting me know. Would you like anything to drink with your meal?",
+        "Alright, I'll bring that right out. Would you like to start with soup or garlic bread?",
+        "Here is your food—enjoy! Later on: how was everything tonight?",
+        "I'm glad to hear that. Can I get you any dessert, or would you like the bill?"
+      ],
+      "ai_focus": "Check polite ordering (want to order / would like to order, flagging missing 'to'), clear allergy/drink/starter responses, and natural closing phrases ('That's all, thank you' instead of 'all I want').",
+      "sample_rewrite_turn": 1,
+      "sample_rewrite": "Hello! I'd like to order one plate of fettuccine Alfredo. That's all, thank you."
+    },
+    {
+      "id": "C07",
+      "level": "A2",
+      "category": "Travel",
+      "title": "Checking into a Hotel",
+      "persona_name": "Elena",
+      "persona_role": "Front Desk Receptionist at Harbor View Hotel",
+      "persona_desc": "Polite hotel check-in with room preferences and amenities.",
+      "avatar_color": "#0D9488",
+      "avatar_icon": "hotel",
+      "goal": "Confirm your reservation, state how many nights you are staying, and ask about hotel services.",
+      "target_response": "1–2 sentences (10–15 sec)",
+      "cheat_sheet": [
+        "I have a reservation under...",
+        "For three nights.",
+        "Is breakfast included?",
+        "What's the Wi-Fi password?"
+      ],
+      "questions": [
+        "Good evening! Welcome to Harbor View Hotel. Do you have a reservation with us?",
+        "Thank you. Could I have your full name and see your passport, please?",
+        "Got it—I see your booking right here. Just to confirm, how many nights are you staying?",
+        "Great. Do you prefer a room on a high floor or near the elevator?",
+        "No problem, I've assigned you Room 508. Breakfast is from 7 to 10—would you like to add breakfast to your stay?",
+        "Here are your key cards. Do you have any questions about Wi-Fi or check-out time?"
+      ],
+      "ai_focus": "Check clear confirmation of booking details, duration prepositions (for three nights), and polite question formation in Q6 (What time is check-out?).",
+      "sample_rewrite_turn": 1,
+      "sample_rewrite": "Good evening! Yes, I have a reservation under my name for tonight."
+    },
+    {
+      "id": "C08",
+      "level": "A2",
+      "category": "Travel & Border",
+      "title": "Airport Immigration Check",
+      "persona_name": "Officer Karim",
+      "persona_role": "Airport Immigration Officer",
+      "persona_desc": "Formal, calm border-control questioning upon arrival.",
+      "avatar_color": "#334155",
+      "avatar_icon": "passport",
+      "goal": "State your purpose of visit, length of stay, accommodation, and return plan clearly.",
+      "target_response": "1–2 sentences (10–15 sec)",
+      "cheat_sheet": [
+        "I'm here for tourism / business.",
+        "I'm staying for five days.",
+        "I'm staying at...",
+        "No, nothing to declare."
+      ],
+      "questions": [
+        "Next, please. Good afternoon—may I see your passport, and what is the purpose of your visit?",
+        "Understood. How long do you plan to stay in the country?",
+        "Alright. Where will you be staying during your trip?",
+        "Okay. Do you already have a return ticket booked, and what do you do back home?",
+        "Thank you. Do you have any food, plants, or large amounts of cash to declare?"
+      ],
+      "ai_focus": "Check direct, calm answers to every official question. Check prepositions (for tourism, for one week, at a hotel) and future plans (I'm going to stay... / I fly back on Sunday).",
+      "sample_rewrite_turn": 1,
+      "sample_rewrite": "Good afternoon. Here is my passport. I'm visiting for tourism."
+    },
+    {
+      "id": "C09",
+      "level": "A2",
+      "category": "Health",
+      "title": "Visiting a Clinic for a Cold",
+      "persona_name": "Dr. Nadia",
+      "persona_role": "General Practitioner",
+      "persona_desc": "Caring doctor's appointment to describe basic symptoms.",
+      "avatar_color": "#0369A1",
+      "avatar_icon": "clinic",
+      "goal": "Explain your symptoms, when they started, any medicine you took, and ask for advice.",
+      "target_response": "1–2 sentences (10–15 sec)",
+      "cheat_sheet": [
+        "I have a headache / sore throat.",
+        "It started two days ago.",
+        "I took some...",
+        "How often should I take this?"
+      ],
+      "questions": [
+        "Hello, please have a seat. What brings you to the clinic today?",
+        "I see—that sounds uncomfortable. When did these symptoms start?",
+        "Got it. Have you had a fever, or any trouble sleeping?",
+        "Okay. Have you taken any medicine already, and do you have any drug allergies?",
+        "Alright, I'll prescribe some medicine and recommend plenty of water and rest. Do you need a doctor's note for work or school?",
+        "No problem. Do you have any questions about how to take the medicine?"
+      ],
+      "ai_focus": "Check symptom expressions (I have a fever / my throat hurts) and Simple Past time markers (It started two days ago, not since two days).",
+      "sample_rewrite_turn": 2,
+      "sample_rewrite": "It started two days ago, and it got worse last night."
+    },
+    {
+      "id": "C10",
+      "level": "A2",
+      "category": "Social",
+      "title": "Making Weekend Plans",
+      "persona_name": "Leo",
+      "persona_role": "Your Close Friend",
+      "persona_desc": "Relaxed, upbeat chat about hanging out this weekend.",
+      "avatar_color": "#CA8A04",
+      "avatar_icon": "calendar",
+      "goal": "Share your weekend availability, suggest an activity, and agree on a meeting time and place.",
+      "target_response": "1–2 sentences (10–15 sec)",
+      "cheat_sheet": [
+        "I'm free on Saturday.",
+        "How about going to...?",
+        "Let's meet at...",
+        "Sounds great!"
+      ],
+      "questions": [
+        "Hey! It's been a busy week—are you free at all this weekend?",
+        "Nice! What kind of thing are you in the mood to do—food, a movie, or something outdoors?",
+        "That works for me! Which day and time is better for you?",
+        "Sounds like a plan. Where should we meet up?",
+        "Awesome—should we invite anyone else, or just the two of us?"
+      ],
+      "ai_focus": "Check future arrangements (I'm going to... / Let's meet...), time/day prepositions (on Saturday at 3 PM), and natural conversational tone.",
+      "sample_rewrite_turn": 3,
+      "sample_rewrite": "Saturday afternoon is better for me—maybe around three o'clock?"
+    },
+    {
+      "id": "C11",
+      "level": "B1",
+      "category": "Customer Service",
+      "title": "Returning a Faulty Laptop",
+      "persona_name": "Rachel",
+      "persona_role": "Manager at TechPoint Electronics",
+      "persona_desc": "Polite but policy-minded customer support resolution.",
+      "avatar_color": "#4F46E5",
+      "avatar_icon": "laptop",
+      "goal": "Explain a technical defect clearly, describe what you already tried, and negotiate a refund or replacement.",
+      "target_response": "2–3 sentences (15–25 sec)",
+      "cheat_sheet": [
+        "I bought this last week, and...",
+        "It keeps shutting down...",
+        "I'd prefer a replacement / full refund."
+      ],
+      "questions": [
+        "Hello, I'm Rachel, the store manager. I heard you're having an issue with a recent purchase—what seems to be the problem?",
+        "I'm sorry to hear that. When did you buy the item, and do you have the receipt with you?",
+        "Understood. Could you describe exactly when the problem happens and whether you've tried troubleshooting it?",
+        "Thanks for explaining. Normally we send devices for repair first, which takes five days—how would that work for you?",
+        "I understand your situation. Would you prefer a brand-new replacement unit or a full refund to your original payment method?",
+        "Alright, let me process that for you right away. Is there anything else I can help you with today?"
+      ],
+      "ai_focus": "Check clear cause-and-effect explanation (because, so, whenever), accurate Past Simple vs. Present Perfect (I bought it... / It has stopped working...), and polite firmness in Q4–Q5.",
+      "sample_rewrite_turn": 4,
+      "sample_rewrite": "Honestly, five days is too long because I need it for work every day. Is it possible to get a replacement today instead?"
+    },
+    {
+      "id": "C12",
+      "level": "B1",
+      "category": "Career",
+      "title": "Entry-Level Job Interview",
+      "persona_name": "Mr. Hendra",
+      "persona_role": "HR Recruiter at BrightPath Digital",
+      "persona_desc": "Structured, encouraging first-round hiring interview.",
+      "avatar_color": "#1D4ED8",
+      "avatar_icon": "briefcase",
+      "goal": "Introduce your background, highlight a strength with an example, explain a challenge you solved, and ask a smart closing question.",
+      "target_response": "2–3 sentences (15–25 sec)",
+      "cheat_sheet": [
+        "I recently graduated / worked as...",
+        "One of my main strengths is...",
+        "For example, when...",
+        "Could you tell me more about...?"
+      ],
+      "questions": [
+        "Thanks for coming in today! To start off, could you tell me a little about yourself and your background?",
+        "That's great to hear. What made you interested in applying for this role?",
+        "Makes sense. What would you say is your biggest strength, and how have you used it in a real project or job?",
+        "Got it. On the other hand, what is one skill you are currently trying to improve?",
+        "I appreciate your honesty. Tell me about a time you had a tight deadline or a disagreement in a team—how did you handle it?",
+        "Good approach. Where do you see yourself professionally in the next two to three years?",
+        "Before we wrap up, do you have any questions for me about the team or the position?"
+      ],
+      "ai_focus": "Check structured 2–3 sentence answers (claim + example), accurate past tense when telling the Q5 story, and professional tone. Flag overly short 1-sentence answers as needing more detail.",
+      "sample_rewrite_turn": 4,
+      "sample_rewrite": "I'm currently working on my public speaking skills, so I've been volunteering to present updates during team meetings."
+    },
+    {
+      "id": "C13",
+      "level": "B1",
+      "category": "Housing",
+      "title": "Viewing & Renting an Apartment",
+      "persona_name": "Mrs. Demir",
+      "persona_role": "Apartment Landlord",
+      "persona_desc": "Practical apartment viewing covering lease terms, bills, and move-in dates.",
+      "avatar_color": "#475569",
+      "avatar_icon": "key",
+      "goal": "Share your housing needs, clarify what is included in the rent, and discuss move-in terms.",
+      "target_response": "2–3 sentences (15–25 sec)",
+      "cheat_sheet": [
+        "I'm looking for a place that...",
+        "Are utilities included in the rent?",
+        "Would it be possible to move in on...?"
+      ],
+      "questions": [
+        "Welcome! Feel free to look around. What kind of apartment are you hoping to find, and how long do you plan to stay?",
+        "I see. Will you be living here alone, and do you have any pets?",
+        "Alright. The rent is eight hundred dollars a month, plus electricity and internet—does that fit your budget?",
+        "Good to know. We require a one-month security deposit and a twelve-month contract. Do you have any concerns about that?",
+        "Understood. If you decide to take the place, what move-in date would work best for you?",
+        "Before you go, do you have any questions about the neighborhood, parking, or repairs?"
+      ],
+      "ai_focus": "Check polite indirect questions (Could you tell me if... / Would it be possible to...), clear discussion of preferences, and conditional phrasing in Q5 (If I take it, I'd like to move in...).",
+      "sample_rewrite_turn": 6,
+      "sample_rewrite": "Yes, could you tell me how close the nearest supermarket is, and who handles maintenance if something breaks?"
+    },
+    {
+      "id": "C14",
+      "level": "B2",
+      "category": "University",
+      "title": "Postgraduate Admissions Interview",
+      "persona_name": "Prof. Alistair Vance",
+      "persona_role": "Graduate Admissions Chair",
+      "persona_desc": "Formal academic interview evaluating motivation, research fit, and critical thinking.",
+      "avatar_color": "#7E22CE",
+      "avatar_icon": "grad",
+      "goal": "Defend why you chose this degree, outline a topic you want to research, address a potential challenge, and articulate your long-term impact.",
+      "target_response": "3–5 sentences (25–45 sec)",
+      "cheat_sheet": [
+        "What particularly drew me to this program is...",
+        "From my perspective...",
+        "While I recognize that..., I believe..."
+      ],
+      "questions": [
+        "Good morning, and thank you for joining us. To begin, what motivated you to apply specifically to our program rather than a similar one elsewhere?",
+        "Interesting perspective. How does your previous academic or professional experience prepare you for graduate-level work here?",
+        "Thank you. Is there a particular research question or industry problem you hope to explore during your studies?",
+        "That's a timely area. What do you think is the biggest obstacle or limitation in solving that problem today?",
+        "Good point. Graduate study can be demanding—tell me about a complex project where things did not go as planned, and what you learned from it.",
+        "Well handled. Looking ahead, how do you intend to apply this degree to your career or community after graduation?",
+        "Finally, is there anything about our faculty, curriculum, or research facilities that you'd like to ask me about?"
+      ],
+      "ai_focus": "Evaluate argument depth (3–5 sentences), formal academic register (avoiding overly casual slang), cohesive linkers (furthermore, however, consequently), and clear alignment between past experience and future goals.",
+      "sample_rewrite_turn": 4,
+      "sample_rewrite": "While technology has advanced rapidly, the primary obstacle remains unequal access to reliable data—which makes scalable implementation difficult in developing regions."
+    },
+    {
+      "id": "C15",
+      "level": "B2",
+      "category": "Workplace",
+      "title": "Pitching a New Workflow Idea",
+      "persona_name": "Claire",
+      "persona_role": "Operations Director",
+      "persona_desc": "Sharp, results-focused internal business pitch meeting.",
+      "avatar_color": "#A21CAF",
+      "avatar_icon": "chart",
+      "goal": "Present a workplace improvement idea, justify its ROI, address budget/training pushback, and propose a low-risk pilot.",
+      "target_response": "3–5 sentences (25–45 sec)",
+      "cheat_sheet": [
+        "Currently, our biggest bottleneck is...",
+        "In the long run, this would save...",
+        "To minimize risk, we could run a two-week pilot..."
+      ],
+      "questions": [
+        "Thanks for setting up this meeting. I know you want to propose a change to how our team works—what problem are we trying to solve?",
+        "Okay, I follow. What exact solution or new workflow are you recommending?",
+        "Sounds promising on paper, but what measurable benefits would we actually see—in terms of time, cost, or quality?",
+        "Fair enough. My main concern is disruption: some team members resist new tools—how would you handle onboarding and pushback?",
+        "That's a sensible approach. What budget or resources would we need upfront to make this happen?",
+        "Before committing the whole department, how could we test this on a smaller scale to prove it works?",
+        "Alright, if I give you the green light for a pilot, what would be your first two steps next week?"
+      ],
+      "ai_focus": "Check persuasive structure (problem -> solution -> impact), accurate 2nd conditional for hypotheticals (If we automated this, we would save...), and diplomatic handling of management pushback in Q4.",
+      "sample_rewrite_turn": 6,
+      "sample_rewrite": "To minimize risk, we could run a two-week pilot with just five volunteers and compare their turnaround time against our current baseline."
+    },
+    {
+      "id": "C16",
+      "level": "B2",
+      "category": "Client Relations",
+      "title": "Handling a Delayed Delivery",
+      "persona_name": "Mr. Takahashi",
+      "persona_role": "Key Enterprise Client",
+      "persona_desc": "High-stakes, frustrated client call requiring empathy, accountability, and a recovery plan.",
+      "avatar_color": "#3730A3",
+      "avatar_icon": "handshake",
+      "goal": "Apologize professionally without making excuses, explain the root cause transparently, negotiate a revised timeline, and rebuild trust.",
+      "target_response": "3–5 sentences (25–45 sec)",
+      "cheat_sheet": [
+        "I completely understand your frustration...",
+        "We take full responsibility for...",
+        "To make up for this delay, we can..."
+      ],
+      "questions": [
+        "Thanks for getting on the call. Frankly, I'm quite concerned—we were promised the final deliverables yesterday, and our launch is next week. What is going on?",
+        "I hear your explanation, but why weren't we warned earlier before the deadline actually passed?",
+        "Alright—let's focus on solutions. Realistically, when can you guarantee we will have the completed work in our hands?",
+        "How can I be confident that this new deadline won't slip again?",
+        "Because of this delay, my marketing team now has to work overtime over the weekend. What can your company do to compensate for the inconvenience?",
+        "That helps. In the meantime, is there a partial version you can send today so our team can at least start testing?",
+        "Okay. How will you keep me updated between now and the final delivery?",
+        "Alright, I appreciate you stepping up directly. Let's confirm our exact next steps before we hang up."
+      ],
+      "ai_focus": "Check de-escalation and diplomatic tone (validating client feelings before explaining), accountability (avoiding defensive blaming), clear commitment verbs (We will deliver... / I'll personally send...), and concise action-item summary in Q8.",
+      "sample_rewrite_turn": 2,
+      "sample_rewrite": "You're completely right—we should have flagged the bottleneck as soon as it appeared, and we take full responsibility for that communication gap."
+    }
+  ]
+}

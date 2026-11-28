@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalkVance | Real-Life Conversations &amp; Roleplay Studio (A1–B2)</title>
+    <meta name="description" content="Practice 16 real-life English conversations from A1 to B2 — cafés, restaurants, hotels, clinics, job interviews, and client meetings — with voice transcription, relevance checks, and natural native rewrites.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://talkvance.netlify.app/conversations">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TalkVance">
+    <meta property="og:title" content="TalkVance | Real-Life Conversations &amp; Roleplay (A1–B2)">
+    <meta property="og:description" content="Turn-by-turn spoken English roleplay across 16 real-life situations with instant AI relevance checks, Point A/B coaching, and native rewrite audio.">
+    <meta property="og:url" content="https://talkvance.netlify.app/conversations">
+    <meta property="og:image" content="https://talkvance.netlify.app/static/images/talkvance_logo_v2.png?v=3">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#3cb1f5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" type="image/png" href="/static/images/talkvance_logo_v2.png?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=12">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-layout">
+        <!-- Master Navigation Bar -->
+        <header class="app-header">
+            <div class="navbar-wrapper">
+                <div class="brand-section">
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="logo-badge" title="TalkVance Official (Linktree)">
+                        <img src="/static/images/talkvance_logo_v2.png?v=3" alt="TalkVance Logo" class="app-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance Logo" class="app-logo-img logo-dark">
+                    </a>
+                    <div class="brand-info">
+                        <a href="/" class="brand-name-link" title="TalkVance Home">
+                            <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
+                        </a>
+                        <span class="brand-slogan">Advance Your Voice</span>
+                        <span class="brand-author">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I.</a></span>
+                    </div>
+                </div>
+
+                <nav class="main-navbar" aria-label="Main Navigation">
+                    <a href="/phonics" class="nav-tab" title="Phonemes & IPA Soundboard">
+                        <span class="nav-symbol">🔤</span>
+                        <span>Phonemes</span>
+                    </a>
+                    <a href="/grammar" class="nav-tab" title="Implementative Grammar Studio (A1–B2)">
+                        <span class="nav-symbol">🧩</span>
+                        <span>Grammar</span>
+                    </a>
+                    <a href="/conversations" class="nav-tab active" title="Real-Life Conversations & Roleplay (A1–B2)">
+                        <span class="nav-symbol">💬</span>
+                        <span>Roleplay</span>
+                    </a>
+                    <a href="/frameworks" class="nav-tab" title="Communication Framework Coach">
+                        <span class="nav-symbol">🧭</span>
+                        <span>Frameworks</span>
+                    </a>
+                    <a href="/stories" class="nav-tab" title="Story-based Shadowing Studio">
+                        <span class="nav-symbol">📚</span>
+                        <span>Stories</span>
+                    </a>
+                    <a href="/" class="nav-tab nav-tab-arena" title="Practice Arena">
+                        <div class="arena-mic-badge"><span>🎙️</span></div>
+                        <span>Practice Arena</span>
+                    </a>
+                    <button type="button" class="nav-tab" onclick="openIeltsModal()" title="IELTS Speaking - Coming Soon">
+                        <span class="nav-symbol">🎯</span>
+                        <span>IELTS</span>
+                        <span class="nav-badge-soon">Soon</span>
+                    </button>
+                    <button type="button" class="nav-tab" onclick="openPrivateCourseModal()" title="Private 1-on-1 Classes (talkvance@gmail.com)">
+                        <span class="nav-symbol">✉️</span>
+                        <span>Private Classes</span>
+                    </button>
+                </nav>
+
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="theme-switch-btn" onclick="toggleTheme()" title="Switch Light / Dark Theme" aria-label="Toggle theme">
+                        <div class="switch-track">
+                            <span class="switch-icon icon-sun">☀️</span>
+                            <span class="switch-icon icon-moon">🌙</span>
+                            <span class="switch-thumb"></span>
+                        </div>
+                        <span class="theme-label" id="themeToggleLabel">Light</span>
+                    </button>
+                    <button class="control-btn icon-only-btn" title="About TalkVance & Research" onclick="openAboutModal()" aria-label="About TalkVance">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- VIEW A: Scenario Picker Hub (All 16 Scenarios across A1–B2) -->
+            <section id="convHubView">
+                <div class="gm-hero">
+                    <span class="gm-hero-badge">💬 Real-Life English Roleplay Studio (A1–B2)</span>
+                    <h1 class="gm-hero-title">Practice Real-Life Conversations Out Loud</h1>
+                    <p class="gm-hero-sub">
+                        Choose from <strong>16 everyday &amp; workplace scenarios</strong> — listen to your partner's question, answer into the mic, and get instant relevance checks, clear Point A/B coaching, and natural native rewrites.
+                    </p>
+                </div>
+
+                <div class="cv-filter-bar" role="tablist" aria-label="Filter Scenarios by CEFR Level">
+                    <button type="button" class="cv-level-tab active" data-level="ALL" onclick="filterConvLevel('ALL')">
+                        <span>All Scenarios</span><span class="gm-lvl-pill">16</span>
+                    </button>
+                    <button type="button" class="cv-level-tab" data-level="A1" onclick="filterConvLevel('A1')">
+                        <span>A1 Survival</span><span class="gm-lvl-pill">5</span>
+                    </button>
+                    <button type="button" class="cv-level-tab" data-level="A2" onclick="filterConvLevel('A2')">
+                        <span>A2 Routines</span><span class="gm-lvl-pill">5</span>
+                    </button>
+                    <button type="button" class="cv-level-tab" data-level="B1" onclick="filterConvLevel('B1')">
+                        <span>B1 Problem-Solving</span><span class="gm-lvl-pill">3</span>
+                    </button>
+                    <button type="button" class="cv-level-tab" data-level="B2" onclick="filterConvLevel('B2')">
+                        <span>B2 Workplace &amp; Academic</span><span class="gm-lvl-pill">3</span>
+                    </button>
+                </div>
+
+                <div id="convLevelBanner" class="gm-level-banner"></div>
+                <div id="convScenarioGrid" class="cv-scenario-grid">
+                    <div class="gm-empty-state">Loading 16 real-life scenarios...</div>
+                </div>
+            </section>
+
+            <!-- VIEW B: Focused Turn-by-Turn Roleplay Studio (1 Question Per Turn) -->
+            <section id="convStudioView" class="cv-studio-shell hidden">
+                <div class="gm-lesson-topbar">
+                    <button type="button" class="action-btn" onclick="exitConvStudio()">← All Scenarios</button>
+                    <div class="gm-lesson-heading">
+                        <span id="cvStudioBadge" class="gm-lesson-badge">A2 • Dining Out</span>
+                        <h2 id="cvStudioTitle" class="gm-lesson-title">Ordering at a Restaurant</h2>
+                    </div>
+                    <button type="button" id="cvCheatToggleBtn" class="action-btn" onclick="toggleCheatSheet()">💡 Phrase Cheat Sheet</button>
+                </div>
+
+                <!-- Turn Progress Strip -->
+                <div class="cv-turn-bar">
+                    <span id="cvTurnCounter" class="gm-step-pill">Question 1 of 6</span>
+                    <div id="cvTurnStepper" class="cv-turn-dots"></div>
+                </div>
+
+                <!-- Collapsible Goal & Phrase Cheat Sheet Drawer -->
+                <div id="cvCheatDrawer" class="cv-cheat-drawer">
+                    <div class="cv-cheat-goal">
+                        <span>🎯 <strong>Your Goal:</strong> <span id="cvGoalText"></span></span>
+                        <span class="cv-target-tag">Target: <span id="cvTargetRespText"></span></span>
+                    </div>
+                    <div class="cv-cheat-sub">Tap any phrase to hear how a native speaker says it:</div>
+                    <div id="cvCheatChips" class="cv-cheat-chips"></div>
+                </div>
+
+                <!-- Main Focused Turn Card -->
+                <div class="cv-turn-card">
+                    <!-- Partner Question Bubble -->
+                    <div class="cv-partner-block">
+                        <div class="cv-partner-head">
+                            <div id="cvPartnerAvatar"></div>
+                            <div class="cv-partner-meta">
+                                <div id="cvPartnerName" class="cv-partner-name">Marco</div>
+                                <div id="cvPartnerRole" class="cv-partner-role">Waiter at Pasta Delicioso</div>
+                            </div>
+                        </div>
+                        <div id="cvPartnerQuestion" class="cv-partner-question"></div>
+                        <div class="cv-audio-controls">
+                            <button type="button" id="cvListenBtn" class="action-btn" onclick="playCurrentPartnerQuestion()">🔊 Listen</button>
+                            <div class="ref-speed-group">
+                                <button type="button" class="ref-speed-btn cv-speed-btn" data-speed="0.75" onclick="setConvSpeed(0.75)">0.75x</button>
+                                <button type="button" class="ref-speed-btn cv-speed-btn active" data-speed="1" onclick="setConvSpeed(1)">1x</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frameworks-Style Mic & Live Waveform Stage -->
+                    <div class="cv-speak-stage">
+                        <div id="cvWaveWrap" class="cv-wave-wrap hidden">
+                            <canvas id="convWaveCanvas" width="320" height="44"></canvas>
+                            <span id="cvRecTimer" class="cv-rec-timer">00:00</span>
+                        </div>
+
+                        <div class="gm-mic-area">
+                            <button type="button" id="cvMicBtn" class="mic-main-btn" onclick="toggleConvMic()" title="Tap to Speak Your Answer">
+                                <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                    <line x1="12" y1="19" x2="12" y2="22"/>
+                                    <line x1="8" y1="22" x2="16" y2="22"/>
+                                </svg>
+                            </button>
+                            <div id="cvMicStatus" class="record-status-label">Listen to the question, then tap the mic to answer</div>
+                            <button type="button" class="cv-type-toggle" onclick="toggleTypeReplyBox()">⌨️ Can't speak right now? Type your reply</button>
+                        </div>
+
+                        <div id="cvTypeBox" class="cv-type-box hidden">
+                            <textarea id="cvTypeInput" class="cv-type-input" rows="2" placeholder="Type your spoken reply here and click Assess..."></textarea>
+                            <button type="button" class="action-btn next-btn" onclick="submitTypedReply()">Assess Reply</button>
+                        </div>
+                    </div>
+
+                    <!-- Per-Turn Assessment Card (Relevance + Point A/B + Native Rewrite) -->
+                    <div id="cvAssessmentCard" class="cv-assessment-card hidden"></div>
+
+                    <!-- Turn Footer Actions -->
+                    <div class="gm-slide-footer">
+                        <button type="button" class="action-btn" onclick="retryCurrentTurn()">🔄 Try Again</button>
+                        <button type="button" id="cvNextTurnBtn" class="action-btn next-btn" onclick="advanceConvTurn()" disabled>Next Question (Q2) →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW C: End-of-Conversation Summary & Full Transcript Review -->
+            <section id="convSummaryView" class="cv-studio-shell hidden">
+                <div class="gm-slide">
+                    <div class="gm-slide-header">
+                        <span class="gm-step-pill">🎉 Conversation Complete</span>
+                        <span class="gm-weight-pill">Roleplay Summary</span>
+                    </div>
+
+                    <div class="gm-summary-hero">
+                        <div class="gm-score-circle">
+                            <span id="cvSumScore" class="gm-score-big">0%</span>
+                            <span class="gm-score-lbl">Overall</span>
+                        </div>
+                        <h3 id="cvSumHeadline" class="gm-lesson-title">Awesome Conversation!</h3>
+                        <p id="cvSumOverallText" class="cv-sum-overall"></p>
+                    </div>
+
+                    <div class="cv-sum-bars">
+                        <div class="gm-wb-card">
+                            <div class="gm-wb-top"><span>✅ Relevance (On-Topic Answers)</span><span id="cvSumRelVal" class="gm-wb-val">0%</span></div>
+                            <div class="gm-wb-track"><div id="cvSumRelBar" class="gm-wb-fill"></div></div>
+                        </div>
+                        <div class="gm-wb-card">
+                            <div class="gm-wb-top"><span>✨ Clarity &amp; Natural Phrasing</span><span id="cvSumNatVal" class="gm-wb-val">0%</span></div>
+                            <div class="gm-wb-track"><div id="cvSumNatBar" class="gm-wb-fill"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="gm-coaching-pair">
+                        <div class="gm-coach-card strength">
+                            <span class="gm-box-label">🌟 Key Strengths</span>
+                            <ul id="cvSumStrengths" class="cv-sum-list"></ul>
+                        </div>
+                        <div class="gm-coach-card tip">
+                            <span class="gm-box-label">💡 Top Improvements to Focus On</span>
+                            <ul id="cvSumImprovements" class="cv-sum-list"></ul>
+                        </div>
+                    </div>
+
+                    <details class="cv-review-details" open>
+                        <summary class="cv-review-summary">📝 Full Transcript Review (You Said vs. Native Rewrites)</summary>
+                        <div id="cvSumTranscriptList" class="cv-review-list"></div>
+                    </details>
+
+                    <div class="gm-slide-footer">
+                        <button type="button" class="action-btn" onclick="retryCurrentScenario()">🔄 Retry Scenario</button>
+                        <button type="button" class="action-btn" onclick="exitConvStudio()">💬 All Scenarios</button>
+                        <button type="button" id="cvSumNextBtn" class="action-btn next-btn">Next Scenario →</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer stacked-footer">
+            <div class="footer-line">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I.</strong></a></div>
+            <div class="footer-line footer-slogan">Advance Your Voice</div>
+            <div class="footer-line"><button type="button" class="footer-link" onclick="openAboutModal()">Mission and Credits</button></div>
+            <div class="footer-line">Free &amp; Open Source (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link">AGPL-3.0</a>)</div>
+            <div class="footer-line">Based on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato</strong></a> (RWTH Aachen)</div>
+        </footer>
+    </div>
+
+    <!-- Mobile Floating Bottom-Left Hamburger Menu -->
+    <button type="button" id="mobileMenuBtn" class="mobile-hamburger-fab" onclick="toggleMobileNav()" aria-label="Open Navigation Menu" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+        <span>Menu</span>
+    </button>
+    <div id="mobileNavBackdrop" class="mobile-drawer-backdrop" onclick="closeMobileNav()"></div>
+    <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation Menu">
+        <div class="mobile-drawer-header">
+            <span class="mobile-drawer-title">🎙️ TalkVance Menu</span>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close Menu">&times;</button>
+        </div>
+        <a href="/" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span>🎙️</span><span>Practice Arena</span></span></a>
+        <a href="/phonics" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span>🔤</span><span>Phonemes</span></span></a>
+        <a href="/grammar" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span>🧩</span><span>Grammar</span></span></a>
+        <a href="/conversations" class="mobile-drawer-item active"><span class="mobile-drawer-item-left"><span>💬</span><span>Roleplay</span></span></a>
+        <a href="/frameworks" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span>🧭</span><span>Frameworks</span></span></a>
+        <a href="/stories" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span>📚</span><span>Stories</span></span></a>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openIeltsModal();">
+            <span class="mobile-drawer-item-left"><span>🎯</span><span>IELTS</span></span>
+            <span class="nav-badge-soon">Soon</span>
+        </button>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();">
+            <span class="mobile-drawer-item-left"><span>✉️</span><span>Private Classes</span></span>
+        </button>
+    </nav>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal-backdrop hidden" onclick="closeAboutModal(event)">
+        <div class="modal-dialog" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-icon">🎙️</div>
+                    <div>
+                        <h3 class="modal-title">About TalkVance</h3>
+                        <p class="modal-subtitle">AI-Powered Speech Assessment for ESL Learners, IELTS students, and language enthusiasts.</p>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeAboutModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-creator-card">
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="modal-logo-wrap" title="TalkVance Official (Linktree)">
+                        <img src="/static/images/talkvance_logo_v2.png?v=3" alt="TalkVance Official Logo" class="modal-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance Official Logo" class="modal-logo-img logo-dark">
+                    </a>
+                    <div class="modal-creator-info">
+                        <h4 class="creator-title">TalkVance &bull; Advance Your Voice</h4>
+                        <div class="creator-attribution">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a> (Bayuaji Alghanny Istanto)</div>
+                        <div class="creator-role">Computer Science and IT Scholar &bull; Language Enthusiast &bull; English Educator: IELTS and TOEFL Tutor</div>
+                        <div class="reference-note">Free &amp; impact-oriented open-source project (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>AGPL-3.0</strong></a>), built directly on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato's ai-pronunciation-trainer</strong></a> (RWTH Aachen University).</div>
+                    </div>
+                </div>
+                <p>TalkVance's <strong>Real-Life Conversations Studio</strong> lets learners rehearse 16 everyday and workplace situations from A1 to B2 with voice transcription, relevance checks, and instant natural native rewrites.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn next-btn" onclick="closeAboutModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IELTS Coming Soon Modal -->
+    <div id="ieltsModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'ieltsModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">🎯</span>
+                    <div>
+                        <h3 class="modal-title">IELTS Speaking Coach</h3>
+                        <span class="badge-soon-pill">In Active Training &bull; Coming Soon</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeIeltsModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">Full IELTS Speaking modules powered by real-time phonemic scoring, fluency &amp; pause analytics, and Band 9 reference samples are coming soon.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn next-btn" onclick="closeIeltsModal()">Got it, thank you!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Private Classes Modal -->
+    <div id="privateCourseModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'privateCourseModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge">✉️</span>
+                    <div>
+                        <h3 class="modal-title">Private 1-on-1 Coaching</h3>
+                        <span class="modal-subheading">Personalized Training by Bayuaji A.I</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closePrivateCourseModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">Upgrade your spoken English for general English, public speaking, IELTS, executive presentations, overseas interviews, or native-level conversations with customized 1-on-1 coaching from me!</p>
+                <div class="contact-card">
+                    <div class="contact-label">Official Inquiries:</div>
+                    <div class="contact-email-row">
+                        <code class="contact-email-val">talkvance@gmail.com</code>
+                        <button class="action-btn copy-email-btn" onclick="copyPrivateEmail()"><span id="copyEmailBtnText">📋 Copy</span></button>
+                    </div>
+                </div>
+                <div class="private-modal-actions">
+                    <a href="https://wa.me/6287776943109" target="_blank" rel="noopener noreferrer" class="private-action-link wa-cta">
+                        <img src="/static/images/whatsapp_circle.png" alt="WhatsApp" class="wa-btn-icon">
+                        <span>Message me!</span>
+                    </a>
+                    <a href="mailto:talkvance@gmail.com?subject=TalkVance%20Private%20Course%20Inquiry" class="private-action-link primary-cta"><span>✉️ Send Email</span></a>
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="private-action-link"><span>ℹ️ More about TalkVance!</span></a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="control-btn" onclick="closePrivateCourseModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('talkvance_theme', next);
+            updateThemeUI(next);
+        }
+        function updateThemeUI(theme) {
+            const btn = document.getElementById('themeToggleBtn');
+            const lbl = document.getElementById('themeToggleLabel');
+            if (btn) btn.classList.toggle('dark-active', theme === 'dark');
+            if (lbl) lbl.innerText = theme === 'dark' ? 'Dark' : 'Light';
+        }
+        updateThemeUI(localStorage.getItem('talkvance_theme') || 'light');
+
+        function toggleMobileNav() {
+            const d = document.getElementById('mobileNavDrawer');
+            const b = document.getElementById('mobileNavBackdrop');
+            const btn = document.getElementById('mobileMenuBtn');
+            if (!d) return;
+            const open = !d.classList.contains('open');
+            d.classList.toggle('open', open);
+            if (b) b.classList.toggle('open', open);
+            if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        function closeMobileNav() {
+            const d = document.getElementById('mobileNavDrawer');
+            const b = document.getElementById('mobileNavBackdrop');
+            const btn = document.getElementById('mobileMenuBtn');
+            if (d) d.classList.remove('open');
+            if (b) b.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+        function openAboutModal() { document.getElementById('aboutModal')?.classList.remove('hidden'); }
+        function closeAboutModal(e) {
+            if (!e || e.target.id === 'aboutModal' || e.target.classList.contains('modal-close-btn') || e.target.classList.contains('next-btn')) {
+                document.getElementById('aboutModal')?.classList.add('hidden');
+            }
+        }
+        function openIeltsModal() { document.getElementById('ieltsModal')?.classList.remove('hidden'); }
+        function closeIeltsModal() { document.getElementById('ieltsModal')?.classList.add('hidden'); }
+        function openPrivateCourseModal() { document.getElementById('privateCourseModal')?.classList.remove('hidden'); }
+        function closePrivateCourseModal() { document.getElementById('privateCourseModal')?.classList.add('hidden'); }
+        function closeModalOnBackdrop(e, id) { if (e.target.id === id) document.getElementById(id)?.classList.add('hidden'); }
+        function copyPrivateEmail() {
+            navigator.clipboard?.writeText('talkvance@gmail.com').then(() => {
+                const t = document.getElementById('copyEmailBtnText');
+                if (t) { t.innerText = '✓ Copied!'; setTimeout(() => t.innerText = '📋 Copy', 2200); }
+            }).catch(() => {});
+        }
+    </script>
+    <script src="/static/javascript/talkvance-engine.js?v=4"></script>
+    <script src="/static/javascript/conversations.js?v=1"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>

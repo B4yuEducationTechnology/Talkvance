@@ -1,4 +1,4 @@
-const CACHE_NAME = "talkvance-v8";
+const CACHE_NAME = "talkvance-v9";
 const TTS_CACHE_NAME = "talkvance-tts-v1";
 const SHELL_ASSETS = [
   "/",
@@ -6,11 +6,13 @@ const SHELL_ASSETS = [
   "/stories",
   "/frameworks",
   "/grammar",
+  "/conversations",
   "/manifest.json",
-  "/static/css/style-new.css?v=11",
+  "/static/css/style-new.css?v=12",
   "/static/javascript/talkvance-engine.js?v=4",
   "/static/javascript/callbacks.js?v=10",
   "/static/javascript/grammar.js?v=1",
+  "/static/javascript/conversations.js?v=1",
   "/static/images/talkvance_logo_v2.png?v=3",
   "/static/images/talkvance_logo_v2_dark.png?v=3",
   "/static/images/whatsapp_circle.png",
@@ -19,7 +21,8 @@ const SHELL_ASSETS = [
   "/data/offline_az.json",
   "/data/stories_az.json",
   "/data/az_word_audio.json",
-  "/data/grammar_a1.json"
+  "/data/grammar_a1.json",
+  "/data/conversations_data.json"
 ];
 
 // Deduplicate concurrent fetches for the exact same audio URL so preload + tap never race
@@ -151,7 +154,8 @@ self.addEventListener("fetch", (event) => {
     url.pathname === "/phonics" ||
     url.pathname === "/stories" ||
     url.pathname === "/frameworks" ||
-    url.pathname === "/grammar";
+    url.pathname === "/grammar" ||
+    url.pathname === "/conversations";
 
   if (isHtmlNav) {
     event.respondWith(
