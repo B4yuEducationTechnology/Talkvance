@@ -4749,10 +4749,14 @@ button, a, select, input {
     .trans-controls-wrap {
         width: 100% !important;
         max-width: 100% !important;
-        display: flex !important;
+        display: flex;
         flex-wrap: wrap !important;
         align-items: center !important;
         gap: 6px !important;
+    }
+
+    .trans-controls-wrap.hidden {
+        display: none !important;
     }
 
     .trans-lang-select {
@@ -5124,4 +5128,115 @@ button, a, select, input {
 
 .welcome-cta-btn:active {
     transform: scale(0.97);
+}
+
+
+/* ==========================================================================
+   V9 Polish: Compact Arena Spacing, Clean Offline Card & RTL Support
+   ========================================================================== */
+.practice-card {
+    gap: 18px;
+    padding: 24px 30px;
+}
+
+.text-canvas {
+    padding: 6px 0 2px;
+    gap: 12px;
+}
+
+.google-trans-bar {
+    padding: 10px 14px;
+    gap: 8px;
+}
+
+.offline-trans-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.offline-sentence-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+}
+
+.offline-sentence-row .offline-english-main {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.offline-copy-btn {
+    flex-shrink: 0;
+}
+
+.word-inspector {
+    min-height: 0;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+
+.record-station {
+    gap: 10px;
+    padding-top: 2px;
+}
+
+.waveform-container {
+    max-height: 0;
+    height: 0;
+    opacity: 0;
+    border-width: 0;
+    margin: 0;
+    pointer-events: none;
+    transition: height 0.2s ease, max-height 0.2s ease, opacity 0.2s ease;
+}
+
+.waveform-container.active {
+    max-height: 54px;
+    height: 48px;
+    opacity: 1;
+    border-width: 1px;
+    margin-bottom: 4px;
+    pointer-events: auto;
+}
+
+#original_script[dir="rtl"] {
+    direction: rtl;
+    unicode-bidi: isolate;
+    line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+    .practice-card {
+        gap: 12px;
+        padding: 16px 14px;
+    }
+
+    .text-canvas {
+        padding: 2px 0 0;
+        gap: 10px;
+    }
+
+    .target-sentence {
+        font-size: clamp(1.38rem, 5.6vw, 1.85rem);
+        padding: 4px 6px;
+    }
+
+    .google-trans-bar {
+        padding: 9px 10px;
+        gap: 7px;
+    }
+
+    .record-station {
+        gap: 8px;
+        padding-top: 0;
+    }
+
+    .mic-main-btn {
+        width: 74px;
+        height: 74px;
+    }
 }

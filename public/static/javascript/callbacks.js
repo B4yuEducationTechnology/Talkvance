@@ -184,7 +184,12 @@ function speakWithSynthFallback(text, lang, onEndCallback = null) {
         'zh': 'zh-CN',
         'tr': 'tr-TR',
         'it': 'it-IT',
-        'ru': 'ru-RU'
+        'ru': 'ru-RU',
+        'fr': 'fr-FR',
+        'hi': 'hi-IN',
+        'ur': 'ur-PK',
+        'ja': 'ja-JP',
+        'ko': 'ko-KR'
     };
     utter.lang = langTagMap[lang] || 'en-US';
 
@@ -296,34 +301,34 @@ function selectLanguage(lang, fetchNew = true) {
     const flag = document.getElementById('currentLangFlag');
     const text = document.getElementById('currentLangText');
 
-    if (lang === 'en') {
-        flag.innerText = '🇬🇧';
-        text.innerText = 'English';
-    } else if (lang === 'de') {
-        flag.innerText = '🇩🇪';
-        text.innerText = 'German';
-    } else if (lang === 'az') {
-        flag.innerText = '🇦🇿';
-        text.innerText = 'Azerbaijani';
-    } else if (lang === 'id') {
-        flag.innerText = '🇮🇩';
-        text.innerText = 'Indonesian';
-    } else if (lang === 'es') {
-        flag.innerText = '🇪🇸';
-        text.innerText = 'Spanish';
-    } else if (lang === 'zh') {
-        flag.innerText = '🇨🇳';
-        text.innerText = 'Mandarin';
-    } else if (lang === 'tr') {
-        flag.innerText = '🇹🇷';
-        text.innerText = 'Turkish';
-    } else if (lang === 'it') {
-        flag.innerText = '🇮🇹';
-        text.innerText = 'Italian';
-    } else if (lang === 'ru') {
-        flag.innerText = '🇷🇺';
-        text.innerText = 'Russian';
+    const langLabels = {
+        en: ['🇬🇧', 'English'],
+        de: ['🇩🇪', 'German'],
+        az: ['🇦🇿', 'Azerbaijani'],
+        id: ['🇮🇩', 'Indonesian'],
+        es: ['🇪🇸', 'Spanish'],
+        zh: ['🇨🇳', 'Mandarin'],
+        tr: ['🇹🇷', 'Turkish'],
+        it: ['🇮🇹', 'Italian'],
+        ru: ['🇷🇺', 'Russian'],
+        fr: ['🇫🇷', 'French'],
+        hi: ['🇮🇳', 'Hindi'],
+        ur: ['🇵🇰', 'Urdu'],
+        ja: ['🇯🇵', 'Japanese'],
+        ko: ['🇰🇷', 'Korean'],
+    };
+    const [flagEmoji, labelText] = langLabels[lang] || ['🌐', lang.toUpperCase()];
+    if (flag) flag.innerText = flagEmoji;
+    if (text) text.innerText = labelText;
+
+    // Set RTL direction for Urdu
+    const scriptEl = document.getElementById('original_script');
+    if (scriptEl) {
+        scriptEl.setAttribute('dir', lang === 'ur' ? 'rtl' : 'ltr');
     }
+
+    // Update Offline pill label immediately (English -> Indonesian, all others -> English)
+    updateOfflineTargetLabels(lang);
 
     // Update active highlight in menu items
     const menu = document.getElementById('langMenu');
@@ -335,13 +340,14 @@ function selectLanguage(lang, fetchNew = true) {
         });
     }
 
-    // Auto-adjust translation target if matching current language
+    // Auto-adjust Google Translate target if matching current language
     const transSelect = document.getElementById('targetTransLang');
     if (transSelect) {
-        if ((lang === 'id' || lang === 'es') && transSelect.value === lang) {
-            transSelect.value = 'en';
-        } else if (lang === 'en' && transSelect.value === 'en') {
+        const curTarget = transSelect.value;
+        if (lang === 'en' && curTarget === 'en') {
             transSelect.value = 'id';
+        } else if (lang !== 'en' && (curTarget === lang || (lang === 'zh' && curTarget === 'zh-CN'))) {
+            transSelect.value = 'en';
         }
     }
 
@@ -351,6 +357,27 @@ function selectLanguage(lang, fetchNew = true) {
     if (fetchNew) {
         getNextSample();
     }
+}
+
+function updateOfflineTargetLabels(lang, targetName = null) {
+    const isEn = (lang || currentLanguage) === 'en';
+    const labelName = targetName || (isEn ? 'Indonesian' : 'English');
+    const pillLabel = document.getElementById('offlineModePillLabel');
+    if (pillLabel) pillLabel.innerText = `📖 ${labelName} (Offline)`;
+    const inspectLabel = document.getElementById('inspectMeaningLabel');
+    if (inspectLabel) inspectLabel.innerText = isEn ? 'Meaning (ID)' : 'Meaning (EN)';
+}
+
+function tokenizeDisplaySentence(sentence, lang) {
+    const clean = (sentence || '').trim();
+    if (!clean) return [];
+    if (lang === 'zh') {
+        return clean.match(/[\u4e00-\u9fff]|[A-Za-z0-9]+/g) || clean.split(/\s+/);
+    }
+    if (lang === 'ja') {
+        return clean.match(/[\u4e00-\u9fff]|[\u3040-\u309f]+|[\u30a0-\u30ff]+|[A-Za-z0-9]+/g) || clean.split(/\s+/);
+    }
+    return clean.split(/\s+/);
 }
 
 // Close dropdown on outside click
@@ -374,26 +401,28 @@ async function getNextSample() {
         currentSampleAudioUrl = data.audio_url || null;
         hasEvaluatedCurrentPhrase = false;
 
-        // Warm up native reference audio in background so clicking Reference plays in 0ms
+        // Warm up native reference audio & top words in background so clicks play in ~0ms
         preloadReferenceAudio(currentText, currentLanguage, currentSampleAudioUrl);
+        preloadSentenceWords(currentText, currentLanguage);
 
         renderInteractivePhrase(currentText, currentIpa);
         document.getElementById('ipa_script').innerText = currentIpa ? `/ ${currentIpa} /` : "";
 
         // Category Badge
-        const wordCount = currentText.trim().split(/\s+/).length;
+        const wordCount = tokenizeDisplaySentence(currentText, currentLanguage).length;
         let catName = 'Short Phrase';
         if (wordCount > 8 && wordCount <= 20) catName = 'Intermediate Sentence';
         if (wordCount > 20) catName = 'Advanced Passage';
         document.getElementById('categoryBadge').innerText = catName;
 
-        // Dual Translation: auto-select Offline English if pack exists for this language (e.g. Azerbaijani)
+        // Dual Translation: auto-select Offline translation whenever pack exists (all 14 languages!)
+        updateOfflineTargetLabels(currentLanguage, data.offline_translation && data.offline_translation.target_lang_name);
         if (data.offline_translation && data.offline_translation.available) {
             currentOfflineData = data.offline_translation;
             setTranslationMode('offline', true);
             renderOfflineTranslation(currentOfflineData);
         } else {
-            currentOfflineData = data.offline_translation || { available: false, english: '', words: [] };
+            currentOfflineData = data.offline_translation || { available: false, english: '', translation: '', words: [] };
             if (currentTranslationMode === 'offline') {
                 setTranslationMode('google', true);
             }
@@ -411,8 +440,12 @@ async function getNextSample() {
 function resetUserFeedback() {
     document.getElementById('userIpaRow').classList.add('hidden');
     document.getElementById('btnPlayRecorded').classList.add('disabled');
-    document.getElementById('inspectorDetails').classList.add('hidden');
-    document.querySelector('.inspector-prompt').classList.remove('hidden');
+    const inspector = document.getElementById('wordInspector');
+    if (inspector) inspector.classList.add('hidden');
+    const details = document.getElementById('inspectorDetails');
+    if (details) details.classList.add('hidden');
+    const cardEl = document.getElementById('offlineWordMeaningCard');
+    if (cardEl) cardEl.classList.add('hidden');
     document.getElementById('displayAccuracy').innerText = '-';
     document.getElementById('displayAccuracy').style.color = 'var(--accent-cyan)';
     recordedAudioPlayer = null;
@@ -459,13 +492,15 @@ function renderInteractivePhrase(sentence, ipaText = '') {
         return;
     }
 
-    wordsReal = cleanSentence.split(/\s+/);
+    wordsReal = tokenizeDisplaySentence(cleanSentence, currentLanguage);
     const ipaTokens = (ipaText || '').trim() ? (ipaText || '').trim().split(/\s+/) : [];
     wordsIpaReal = (ipaTokens.length === wordsReal.length) ? ipaTokens : [];
 
+    scriptElem.setAttribute('dir', currentLanguage === 'ur' ? 'rtl' : 'ltr');
+    const joiner = (currentLanguage === 'zh' || currentLanguage === 'ja') ? '' : ' ';
     scriptElem.innerHTML = wordsReal.map((word, idx) =>
         `<span class="word-badge pre-record" data-word-idx="${idx}" onclick="inspectPreRecordWord(${idx})" title="Tap to hear &amp; inspect word">${escapeHtmlStr(word)}</span>`
-    ).join(' ');
+    ).join(joiner);
 }
 
 function toggleScriptEditMode() {
@@ -531,19 +566,29 @@ function inspectPreRecordWord(wIdx) {
     // Play pronunciation immediately at selected Reference speed
     playSingleWord(word);
 
-    // Show inspector details (pre-record mode)
-    const inspectorPrompt = document.querySelector('.inspector-prompt');
+    const refIpa = wordsIpaReal[wIdx] || '';
+    const offlineMatch = findOfflineWordMeaning(word, wIdx);
+
+    // In Offline mode, show the sleek inline word meaning card inside the translation panel
+    // without duplicating it in #wordInspector (keeps the distance to mic button compact!)
+    if (currentTranslationMode === 'offline' && currentOfflineData && currentOfflineData.available) {
+        const inspector = document.getElementById('wordInspector');
+        if (inspector) inspector.classList.add('hidden');
+        showOfflineWordCard(word, offlineMatch, refIpa);
+        return;
+    }
+
+    // In Google Translate mode, show compact #wordInspector with Reference + IPA + Meaning
+    const inspector = document.getElementById('wordInspector');
     const details = document.getElementById('inspectorDetails');
-    if (inspectorPrompt) inspectorPrompt.classList.add('hidden');
+    if (inspector) inspector.classList.remove('hidden');
     if (details) details.classList.remove('hidden');
 
-    const refIpa = wordsIpaReal[wIdx] || '';
     const refEl = document.getElementById('inspectRefWord');
     if (refEl) {
         refEl.innerText = refIpa ? `${word} /${refIpa}/` : word;
     }
 
-    // Hide post-record comparison columns until user records
     const divEl = document.getElementById('inspectDivider');
     const spokenWrap = document.getElementById('inspectSpokenWrap');
     const btnUser = document.getElementById('btnInspectUserAudio');
@@ -551,19 +596,14 @@ function inspectPreRecordWord(wIdx) {
     if (spokenWrap) spokenWrap.classList.add('hidden');
     if (btnUser) btnUser.classList.add('hidden');
 
-    // Show offline English meaning if available (e.g. Azerbaijani pack)
     const meaningWrap = document.getElementById('inspectMeaningWrap');
     const meaningVal = document.getElementById('inspectWordMeaning');
     if (meaningWrap && meaningVal) {
-        const offlineMatch = findOfflineWordMeaning(word, wIdx);
         if (offlineMatch && offlineMatch.meaning) {
             meaningVal.innerText = offlineMatch.note
                 ? `${offlineMatch.meaning} (${offlineMatch.note})`
                 : offlineMatch.meaning;
             meaningWrap.classList.remove('hidden');
-            if (currentTranslationMode === 'offline') {
-                selectOfflineWord(wIdx, false);
-            }
         } else {
             meaningWrap.classList.add('hidden');
         }
@@ -591,13 +631,38 @@ function setReferenceSpeed(speed) {
 
 // --- Audio Playback & Preloading Engine ---
 let referenceAudioPlayer = null;
+let wordPreloadGen = 0;
+const preloadedAudioUrls = new Set();
 
 function preloadReferenceAudio(text, lang, staticUrl = null) {
     const url = staticUrl || (text ? `/api/tts?text=${encodeURIComponent(text.trim())}&lang=${encodeURIComponent(lang || 'en')}` : null);
-    if (!url) return;
-    fetch(url).catch(() => {});
+    if (!url || preloadedAudioUrls.has(url)) return;
+    preloadedAudioUrls.add(url);
+    fetch(url).catch(() => { preloadedAudioUrls.delete(url); });
 }
-function preloadSentenceWords() {}
+
+function preloadSentenceWords(text, lang) {
+    if (!text) return;
+    const gen = ++wordPreloadGen;
+    const rawTokens = tokenizeDisplaySentence(text, lang);
+    const cleaned = rawTokens
+        .map(w => w.trim().replace(/^[\s.,\/#!$%\^&\*;:{}=\-_`~()?"'«»—–…।؟،。、！？]+|[\s.,\/#!$%\^&\*;:{}=\-_`~()?"'«»—–…।؟،。、！？]+$/g, ''))
+        .filter(w => w.length > 0);
+    const uniqueTokens = [...new Set(cleaned)].slice(0, 6);
+
+    // Gently stagger pre-fetches (cancels automatically if user hits Next Phrase)
+    uniqueTokens.forEach((w, idx) => {
+        setTimeout(() => {
+            if (gen !== wordPreloadGen) return;
+            const url = (window.TalkVanceEngine && window.TalkVanceEngine.getWordAudioUrlSync)
+                ? window.TalkVanceEngine.getWordAudioUrlSync(w, lang)
+                : `/api/tts?text=${encodeURIComponent(w)}&lang=${encodeURIComponent(lang || 'en')}`;
+            if (!url || preloadedAudioUrls.has(url)) return;
+            preloadedAudioUrls.add(url);
+            fetch(url).catch(() => { preloadedAudioUrls.delete(url); });
+        }, 180 + idx * 160);
+    });
+}
 
 function playAudio() {
     const textToSpeak = (isEditingScript
@@ -652,7 +717,7 @@ const singleWordUrlCache = new Map();
 
 function playSingleWord(word) {
     if (!word) return;
-    const cleanWord = word.trim().replace(/^[\s.,\/#!$%\^&\*;:{}=\-_`~()?"'«»—–…]+|[\s.,\/#!$%\^&\*;:{}=\-_`~()?"'«»—–…]+$/g, '');
+    const cleanWord = word.trim().replace(/^[\s.,\/#!$%\^&\*;:{}=\-_`~()?"'«»—–…।؟،。、！？]+|[\s.,\/#!$%\^&\*;:{}=\-_`~()?"'«»—–…।؟،。、！？]+$/g, '');
     if (!cleanWord) return;
 
     if (activeSingleWordPlayer) {
@@ -769,6 +834,8 @@ async function startRecording() {
         document.getElementById('recordStatusLabel').innerText = 'Listening... click stop when done';
 
         // Start Timer & Waveform
+        const wfWrap = document.querySelector('.waveform-container');
+        if (wfWrap) wfWrap.classList.add('active');
         startRecordingTimer();
         startWaveformAnimation();
     } catch (err) {
@@ -847,6 +914,8 @@ function stopWaveformAnimation() {
     if (visualizerAnimationId) {
         cancelAnimationFrame(visualizerAnimationId);
     }
+    const wfWrap = document.querySelector('.waveform-container');
+    if (wfWrap) wfWrap.classList.remove('active');
     const canvas = document.getElementById('waveformCanvas');
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -916,7 +985,7 @@ function displayAccuracyResults(data, originalSentence) {
     document.getElementById('userIpaRow').classList.remove('hidden');
 
     // Parse Word Breakdown
-    wordsReal = originalSentence.split(/\s+/);
+    wordsReal = tokenizeDisplaySentence(originalSentence, currentLanguage);
     wordsIpaReal = (data.real_transcripts_ipa || '').split(/\s+/);
     wordsIpaSpoken = (data.matched_transcripts_ipa || '').split(/\s+/);
     wordsCategories = (data.pair_accuracy_category || '').split(/\s+/);
@@ -926,8 +995,8 @@ function displayAccuracyResults(data, originalSentence) {
     const lettersCorrect = (data.is_letter_correct_all_words || '').trim().split(/\s+/);
 
     // Format Words with Letter-Level Colors
-    let formattedHTML = '';
-    wordsReal.forEach((word, wIdx) => {
+    const joiner = (currentLanguage === 'zh' || currentLanguage === 'ja') ? '' : ' ';
+    const parts = wordsReal.map((word, wIdx) => {
         const wordLettersCorrect = lettersCorrect[wIdx] || '';
         let wordSpans = '';
 
@@ -935,7 +1004,7 @@ function displayAccuracyResults(data, originalSentence) {
             const char = word[lIdx];
             const isCorrect = wordLettersCorrect[lIdx] === '1';
             const className = isCorrect ? 'letter-correct' : 'letter-incorrect';
-            wordSpans += `<span class="${className}">${char}</span>`;
+            wordSpans += `<span class="${className}">${escapeHtmlStr(char)}</span>`;
         }
 
         const cat = parseInt(wordsCategories[wIdx]) || 0;
@@ -943,16 +1012,16 @@ function displayAccuracyResults(data, originalSentence) {
         if (cat === 1) badgeClass = 'ok';
         if (cat === 2) badgeClass = 'bad';
 
-        formattedHTML += `<span class="word-badge ${badgeClass}" onclick="inspectWord(${wIdx})">${wordSpans}</span> `;
+        return `<span class="word-badge ${badgeClass}" onclick="inspectWord(${wIdx})">${wordSpans}</span>`;
     });
 
-    document.getElementById('original_script').innerHTML = formattedHTML.trim();
-    document.getElementById('recordStatusLabel').innerText = `Completed! Score: ${accuracy}% - Click any word to inspect`;
+    document.getElementById('original_script').innerHTML = parts.join(joiner);
+    document.getElementById('recordStatusLabel').innerText = `Completed! Score: ${accuracy}% - Tap any word to inspect`;
 }
 
 // --- Inspect Specific Word ---
 function inspectWord(wIdx) {
-    const inspectorPrompt = document.querySelector('.inspector-prompt');
+    const inspector = document.getElementById('wordInspector');
     const details = document.getElementById('inspectorDetails');
 
     if (!wordsReal[wIdx]) return;
@@ -965,8 +1034,8 @@ function inspectWord(wIdx) {
     if (spokenWrap) spokenWrap.classList.remove('hidden');
     if (btnUser) btnUser.classList.remove('hidden');
 
-    inspectorPrompt.classList.add('hidden');
-    details.classList.remove('hidden');
+    if (inspector) inspector.classList.remove('hidden');
+    if (details) details.classList.remove('hidden');
 
     const refWord = wordsReal[wIdx];
     const spokenWord = wordsIpaSpoken[wIdx] || '-';
@@ -975,11 +1044,11 @@ function inspectWord(wIdx) {
     document.getElementById('inspectRefWord').innerText = `${refWord} /${refIpa}/`;
     document.getElementById('inspectSpokenWord').innerText = `/${spokenWord}/`;
 
-    // Show Offline Word Meaning in Word Inspector if available
+    // Show Offline Word Meaning in Word Inspector & inline card if available
     const meaningWrap = document.getElementById('inspectMeaningWrap');
     const meaningVal = document.getElementById('inspectWordMeaning');
+    const offlineMatch = findOfflineWordMeaning(refWord, wIdx);
     if (meaningWrap && meaningVal) {
-        const offlineMatch = findOfflineWordMeaning(refWord, wIdx);
         if (offlineMatch && offlineMatch.meaning) {
             meaningVal.innerText = offlineMatch.note
                 ? `${offlineMatch.meaning} (${offlineMatch.note})`
@@ -988,6 +1057,9 @@ function inspectWord(wIdx) {
         } else {
             meaningWrap.classList.add('hidden');
         }
+    }
+    if (currentTranslationMode === 'offline' && offlineMatch) {
+        showOfflineWordCard(refWord, offlineMatch, refIpa);
     }
 
     // Wire Up Word Audio Buttons
@@ -1020,10 +1092,10 @@ function closeAboutModal(e) {
     }
 }
 
-// --- Dual Translation Engine (Offline Native English + Google Translate) ---
+// --- Dual Translation Engine (Offline All 14 Languages + Google Translate) ---
 let translateDebounceTimer = null;
-let currentTranslationMode = 'google'; // 'offline' | 'google'
-let currentOfflineData = { available: false, english: '', words: [] };
+let currentTranslationMode = 'offline'; // 'offline' | 'google'
+let currentOfflineData = { available: false, english: '', translation: '', words: [] };
 
 function setTranslationMode(mode, skipFetch = false) {
     currentTranslationMode = mode === 'offline' ? 'offline' : 'google';
@@ -1031,16 +1103,16 @@ function setTranslationMode(mode, skipFetch = false) {
     const btnOffline = document.getElementById('btnTransOffline');
     const btnGoogle = document.getElementById('btnTransGoogle');
     const googleControls = document.getElementById('googleTransControls');
-    const offlineBadge = document.getElementById('offlineTransBadgeWrap');
     const googlePanel = document.getElementById('googleTransPanel');
     const offlinePanel = document.getElementById('offlineTransPanel');
 
     if (btnOffline) btnOffline.classList.toggle('active', currentTranslationMode === 'offline');
     if (btnGoogle) btnGoogle.classList.toggle('active', currentTranslationMode === 'google');
 
+    updateOfflineTargetLabels(currentLanguage, currentOfflineData && currentOfflineData.target_lang_name);
+
     if (currentTranslationMode === 'offline') {
         if (googleControls) googleControls.classList.add('hidden');
-        if (offlineBadge) offlineBadge.classList.remove('hidden');
         if (googlePanel) googlePanel.classList.add('hidden');
         if (offlinePanel) offlinePanel.classList.remove('hidden');
         if (!skipFetch) {
@@ -1048,7 +1120,6 @@ function setTranslationMode(mode, skipFetch = false) {
         }
     } else {
         if (googleControls) googleControls.classList.remove('hidden');
-        if (offlineBadge) offlineBadge.classList.add('hidden');
         if (googlePanel) googlePanel.classList.remove('hidden');
         if (offlinePanel) offlinePanel.classList.add('hidden');
         if (!skipFetch) {
@@ -1060,7 +1131,7 @@ function setTranslationMode(mode, skipFetch = false) {
 async function fetchOfflineTranslation() {
     const rawSentence = currentText ? currentText.trim() : document.getElementById('original_script').innerText.trim();
     if (!rawSentence) {
-        currentOfflineData = { available: false, english: '', words: [] };
+        currentOfflineData = { available: false, english: '', translation: '', words: [] };
         renderOfflineTranslation(currentOfflineData);
         return;
     }
@@ -1076,27 +1147,44 @@ async function fetchOfflineTranslation() {
 
 function renderOfflineTranslation(data) {
     const engEl = document.getElementById('offlineEnglishText');
-    const chipsEl = document.getElementById('offlineWordChips');
     const cardEl = document.getElementById('offlineWordMeaningCard');
-    if (!engEl || !chipsEl || !cardEl) return;
+    if (!engEl || !cardEl) return;
 
     cardEl.classList.add('hidden');
+    updateOfflineTargetLabels(currentLanguage, data && data.target_lang_name);
 
     if (!data || !data.available) {
-        engEl.innerText = 'Offline English dictionary is currently available for Azerbaijani (🇦🇿) — more languages coming soon! Switch to Google Translate for online translation.';
-        chipsEl.innerHTML = '';
+        engEl.innerText = 'Offline translation unavailable for this language. Switch to Google Translate for online translation.';
         return;
     }
 
-    engEl.innerText = data.english || 'Tap any word below to check its meaning.';
+    const translated = data.translation || data.english || '';
+    engEl.innerText = translated || 'Tap any word above to inspect its meaning.';
+}
 
-    const words = data.words || [];
-    chipsEl.innerHTML = words.map((w, idx) => {
-        const hasMeaning = Boolean(w.meaning);
-        const cls = hasMeaning ? 'offline-word-chip' : 'offline-word-chip unknown';
-        const tip = hasMeaning ? `${w.meaning}` : 'Not in offline dictionary yet';
-        return `<button type="button" class="${cls}" data-word-idx="${idx}" onclick="selectOfflineWord(${idx})" title="${tip.replace(/"/g, '&quot;')}">${w.word}</button>`;
-    }).join('');
+function showOfflineWordCard(word, matchObj, refIpa = '') {
+    const cardEl = document.getElementById('offlineWordMeaningCard');
+    const wordEl = document.getElementById('owcWord');
+    const meaningEl = document.getElementById('owcMeaning');
+    const noteEl = document.getElementById('owcNote');
+    const speakBtn = document.getElementById('owcSpeakBtn');
+    if (!cardEl) return;
+
+    if (wordEl) wordEl.innerText = word;
+    if (meaningEl) {
+        meaningEl.innerText = (matchObj && matchObj.meaning)
+            ? matchObj.meaning
+            : (refIpa ? `/${refIpa}/` : 'Tap Hear Word to listen');
+    }
+    const noteText = (matchObj && matchObj.note) ? matchObj.note : (matchObj && matchObj.meaning && refIpa ? `/${refIpa}/` : '');
+    if (noteEl) {
+        noteEl.innerText = noteText;
+        noteEl.classList.toggle('hidden', !noteText);
+    }
+    if (speakBtn) {
+        speakBtn.onclick = () => playSingleWord(word);
+    }
+    cardEl.classList.remove('hidden');
 }
 
 function selectOfflineWord(idx, speakWord = false) {
@@ -1104,26 +1192,7 @@ function selectOfflineWord(idx, speakWord = false) {
     const item = words[idx];
     if (!item) return;
 
-    document.querySelectorAll('.offline-word-chip').forEach((btn, i) => {
-        btn.classList.toggle('selected', i === idx);
-    });
-
-    const cardEl = document.getElementById('offlineWordMeaningCard');
-    const wordEl = document.getElementById('owcWord');
-    const meaningEl = document.getElementById('owcMeaning');
-    const noteEl = document.getElementById('owcNote');
-    const speakBtn = document.getElementById('owcSpeakBtn');
-
-    if (wordEl) wordEl.innerText = item.word;
-    if (meaningEl) meaningEl.innerText = item.meaning || 'Meaning not in offline lexicon yet';
-    if (noteEl) {
-        noteEl.innerText = item.note || '';
-        noteEl.classList.toggle('hidden', !item.note);
-    }
-    if (speakBtn) {
-        speakBtn.onclick = () => playSingleWord(item.word);
-    }
-    if (cardEl) cardEl.classList.remove('hidden');
+    showOfflineWordCard(item.word, item, wordsIpaReal[idx] || '');
     if (speakWord) {
         playSingleWord(item.word);
     }
@@ -1145,7 +1214,7 @@ function copyOfflineTranslation() {
     if (!text) return;
     navigator.clipboard.writeText(text).then(() => {
         const orig = el.innerText;
-        el.innerText = '✓ Copied offline English translation!';
+        el.innerText = '✓ Copied offline translation!';
         setTimeout(() => { el.innerText = orig; }, 1500);
     });
 }
@@ -1192,22 +1261,27 @@ async function translateCurrentPhrase() {
     }
 }
 
+let translatedAudioPlayer = null;
+
 function speakTranslatedPhrase() {
     const text = document.getElementById('translated_script').innerText.trim();
     if (!text || text.includes('Translating')) return;
 
     const select = document.getElementById('targetTransLang');
-    const targetLang = select ? select.value : 'id';
+    const rawTarget = select ? select.value : 'id';
+    const langCode = rawTarget === 'zh-CN' ? 'zh' : rawTarget;
 
-    if (synth) {
-        synth.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = targetLang;
-        utter.rate = 0.9;
-        const voices = synth.getVoices();
-        const matchedVoice = voices.find(v => v.lang.startsWith(targetLang));
-        if (matchedVoice) utter.voice = matchedVoice;
-        synth.speak(utter);
+    if (translatedAudioPlayer) {
+        try { translatedAudioPlayer.pause(); } catch (e) {}
+        translatedAudioPlayer = null;
+    }
+
+    const audioUrl = `/api/tts?text=${encodeURIComponent(text)}&lang=${encodeURIComponent(langCode)}`;
+    translatedAudioPlayer = new Audio(audioUrl);
+    translatedAudioPlayer.onerror = () => speakWithSynthFallback(text, langCode);
+    const p = translatedAudioPlayer.play();
+    if (p !== undefined) {
+        p.catch(() => speakWithSynthFallback(text, langCode));
     }
 }
 
@@ -1606,7 +1680,7 @@ async function evaluateShadowWithWhisper() {
 function initWelcomeOverlay() {
     const overlay = document.getElementById('welcomeOverlay');
     if (!overlay) return;
-    if (localStorage.getItem('talkvance_welcome_seen') !== '1') {
+    if (localStorage.getItem('talkvance_welcome_seen_v2') !== '1') {
         openWelcomeOverlay();
     }
 }
@@ -1659,7 +1733,7 @@ function welcomeNextSlide() {
 function finishWelcomeOverlay() {
     const overlay = document.getElementById('welcomeOverlay');
     const video = document.getElementById('welcomeVideo');
-    try { localStorage.setItem('talkvance_welcome_seen', '1'); } catch (e) {}
+    try { localStorage.setItem('talkvance_welcome_seen_v2', '1'); } catch (e) {}
     if (video) {
         try { video.pause(); } catch (e) {}
     }

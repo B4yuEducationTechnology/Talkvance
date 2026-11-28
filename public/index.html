@@ -50,7 +50,7 @@
         <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3cb1f5">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="stylesheet" href="/static/css/style-new.css?v=8">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=9">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
@@ -62,18 +62,14 @@
     <!-- First-Visit 2-Slide Welcome Guide Overlay -->
     <div id="welcomeOverlay" class="welcome-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeSlide1Heading">
         <div class="welcome-card" onclick="event.stopPropagation()">
-            <!-- Slide 1: Animation + Logo + Greeting -->
+            <!-- Slide 1: Animation + Greeting (Logo is in video, kept on Slide 2) -->
             <div id="welcomeSlide1" class="welcome-slide">
                 <div class="welcome-video-frame">
                     <video id="welcomeVideo" class="welcome-video" autoplay muted loop playsinline preload="auto">
-                        <source src="/static/videos/talkvance_welcome.mp4" type="video/mp4">
+                        <source src="/static/videos/talkvance_welcome.mp4?v=2" type="video/mp4">
                     </video>
                 </div>
                 <div class="welcome-brand-row">
-                    <div class="welcome-logo-box">
-                        <img src="/static/images/talkvance_logo_v2.png?v=3" alt="TalkVance Logo" class="welcome-logo-img logo-light">
-                        <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance Logo" class="welcome-logo-img logo-dark">
-                    </div>
                     <h2 id="welcomeSlide1Heading" class="welcome-heading">Welcome to TalkVance, glad to have you here</h2>
                     <p class="welcome-sub">Advance Your Voice &bull; Free AI Pronunciation &amp; Speaking Coach</p>
                 </div>
@@ -323,6 +319,21 @@
                                 <button class="dropdown-item" onclick="selectLanguage('ru', true)">
                                     <span>🇷🇺 Russian (Русский)</span>
                                 </button>
+                                <button class="dropdown-item" onclick="selectLanguage('fr', true)">
+                                    <span>🇫🇷 French (Français)</span>
+                                </button>
+                                <button class="dropdown-item" onclick="selectLanguage('hi', true)">
+                                    <span>🇮🇳 Hindi (हिन्दी)</span>
+                                </button>
+                                <button class="dropdown-item" onclick="selectLanguage('ur', true)">
+                                    <span>🇵🇰 Urdu (اردو)</span>
+                                </button>
+                                <button class="dropdown-item" onclick="selectLanguage('ja', true)">
+                                    <span>🇯🇵 Japanese (日本語)</span>
+                                </button>
+                                <button class="dropdown-item" onclick="selectLanguage('ko', true)">
+                                    <span>🇰🇷 Korean (한국어)</span>
+                                </button>
                             </div>
                         </div>
 
@@ -386,18 +397,18 @@
                         </div>
                     </div>
 
-                    <!-- Dual Translation Widget (Offline Native English + Google Translate) -->
+                    <!-- Dual Translation Widget (100% Offline All 14 Languages + Google Translate) -->
                     <div class="google-trans-bar" id="translationBar">
                         <div class="trans-top-row">
                             <div class="trans-mode-pills" role="tablist" aria-label="Translation Mode">
-                                <button type="button" id="btnTransOffline" class="trans-mode-pill" onclick="setTranslationMode('offline')" title="Native offline English translation & word-by-word meanings">
-                                    <span>📖 English (Offline)</span>
+                                <button type="button" id="btnTransOffline" class="trans-mode-pill active" onclick="setTranslationMode('offline')" title="Instant offline sentence & word-by-word meanings">
+                                    <span id="offlineModePillLabel">📖 Indonesian (Offline)</span>
                                 </button>
-                                <button type="button" id="btnTransGoogle" class="trans-mode-pill active" onclick="setTranslationMode('google')" title="Online Google Translate for other languages">
+                                <button type="button" id="btnTransGoogle" class="trans-mode-pill" onclick="setTranslationMode('google')" title="Online Google Translate for other languages">
                                     <span>🌐 Google Translate</span>
                                 </button>
                             </div>
-                            <div class="trans-controls-wrap" id="googleTransControls">
+                            <div class="trans-controls-wrap hidden" id="googleTransControls">
                                 <span class="trans-to-text">Translate to:</span>
                                 <select id="targetTransLang" class="trans-lang-select" onchange="translateCurrentPhrase()">
                                     <option value="id" selected>🇮🇩 Indonesian (Bahasa Indonesia)</option>
@@ -406,6 +417,8 @@
                                     <option value="fr">🇫🇷 French (Français)</option>
                                     <option value="de">🇩🇪 German (Deutsch)</option>
                                     <option value="en">🇬🇧 English</option>
+                                    <option value="hi">🇮🇳 Hindi (हिन्दी)</option>
+                                    <option value="ur">🇵🇰 Urdu (اردو)</option>
                                     <option value="ar">🇸🇦 Arabic (العربية)</option>
                                     <option value="ru">🇷🇺 Russian (Русский)</option>
                                     <option value="ko">🇰🇷 Korean (한국어)</option>
@@ -430,26 +443,24 @@
                                     </svg>
                                 </button>
                             </div>
-                            <div class="trans-controls-wrap hidden" id="offlineTransBadgeWrap">
-                                <span class="offline-ready-badge">⚡ 100% Offline &bull; Tap any word below for meaning</span>
-                                <button class="trans-mini-btn" title="Copy English Translation" onclick="copyOfflineTranslation()">
+                        </div>
+
+                        <!-- Online Google Translate Output -->
+                        <div class="trans-output-wrap hidden" id="googleTransPanel">
+                            <span id="translated_script" class="translation-text">Translating phrase with Google...</span>
+                        </div>
+
+                        <!-- Offline Sentence + On-Tap Word Meaning Panel -->
+                        <div class="offline-trans-panel" id="offlineTransPanel">
+                            <div class="offline-sentence-row">
+                                <div id="offlineEnglishText" class="translation-text offline-english-main"></div>
+                                <button type="button" class="trans-mini-btn offline-copy-btn" title="Copy Offline Translation" onclick="copyOfflineTranslation()">
                                     <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2">
                                         <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
                                         <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
                                     </svg>
                                 </button>
                             </div>
-                        </div>
-
-                        <!-- Online Google Translate Output -->
-                        <div class="trans-output-wrap" id="googleTransPanel">
-                            <span id="translated_script" class="translation-text">Translating phrase with Google...</span>
-                        </div>
-
-                        <!-- Offline Native English + Word-by-Word Meaning Panel -->
-                        <div class="offline-trans-panel hidden" id="offlineTransPanel">
-                            <div id="offlineEnglishText" class="translation-text offline-english-main"></div>
-                            <div id="offlineWordChips" class="offline-word-chips"></div>
                             <div id="offlineWordMeaningCard" class="offline-word-card hidden">
                                 <div class="owc-left">
                                     <span id="owcWord" class="owc-word"></span>
@@ -468,16 +479,8 @@
 
                 <!-- VIEW 1: Phonetic Accuracy Mode -->
                 <div id="accuracyView">
-                    <!-- Word Diagnostic Inspector Bar -->
-                    <div id="wordInspector" class="word-inspector">
-                        <div class="inspector-prompt">
-                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="12" y1="16" x2="12" y2="12"></line>
-                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                            </svg>
-                            <span>Tap any word above for sound comparison & phonetics</span>
-                        </div>
+                    <!-- Word Diagnostic Inspector Bar (Appears only when a word is tapped) -->
+                    <div id="wordInspector" class="word-inspector hidden">
                         <div id="inspectorDetails" class="inspector-details hidden">
                             <div class="inspector-word-pair">
                                 <span class="badge-label">Reference</span>
@@ -489,7 +492,7 @@
                                 <span id="inspectSpokenWord" class="inspect-val">-</span>
                             </div>
                             <div id="inspectMeaningWrap" class="inspector-word-pair hidden">
-                                <span class="badge-label">Meaning (EN)</span>
+                                <span id="inspectMeaningLabel" class="badge-label">Meaning</span>
                                 <span id="inspectWordMeaning" class="inspect-val inspect-meaning-val">-</span>
                             </div>
                             <div class="inspector-actions">
@@ -916,8 +919,8 @@
     </div>
 
     <!-- JavaScript Controller -->
-    <script src="/static/javascript/talkvance-engine.js?v=2"></script>
-    <script src="/static/javascript/callbacks.js?v=7"></script>
+    <script src="/static/javascript/talkvance-engine.js?v=4"></script>
+    <script src="/static/javascript/callbacks.js?v=9"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {

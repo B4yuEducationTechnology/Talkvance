@@ -6,18 +6,36 @@
 (function (global) {
   "use strict";
 
-  const PUNCT_RE = /[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~«»“”‘’—–…]/g;
+  const PUNCT_RE = /[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~«»“”‘’—–…।؟،。、！？]/g;
   const EDGE_PUNCT_RE = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
   const KEEP_WORD_CHARS_RE = /[^\p{L}\p{N}'-]+/gu;
   const CJK_TOKEN_RE = /[\u4e00-\u9fff]|[A-Za-z0-9]+/g;
+  const JA_TOKEN_RE = /[\u4e00-\u9fff]|[\u3040-\u309f]+|[\u30a0-\u30ff]+|[A-Za-z0-9]+/g;
 
   const sampleCache = new Map();
   let enIpaLexicon = null;
   let enIpaPromise = null;
-  let azOfflinePack = null;
-  let azOfflinePromise = null;
+  const offlinePackCache = new Map();
+  const offlinePackPromises = new Map();
   let azWordAudioMap = null;
   let azWordAudioPromise = null;
+
+  const OFFLINE_LANG_META = {
+    en: { name: "English", targetLang: "id", targetName: "Indonesian" },
+    de: { name: "German", targetLang: "en", targetName: "English" },
+    az: { name: "Azerbaijani", targetLang: "en", targetName: "English" },
+    id: { name: "Indonesian", targetLang: "en", targetName: "English" },
+    es: { name: "Spanish", targetLang: "en", targetName: "English" },
+    zh: { name: "Mandarin Chinese", targetLang: "en", targetName: "English" },
+    tr: { name: "Turkish", targetLang: "en", targetName: "English" },
+    it: { name: "Italian", targetLang: "en", targetName: "English" },
+    ru: { name: "Russian", targetLang: "en", targetName: "English" },
+    fr: { name: "French", targetLang: "en", targetName: "English" },
+    hi: { name: "Hindi", targetLang: "en", targetName: "English" },
+    ur: { name: "Urdu", targetLang: "en", targetName: "English" },
+    ja: { name: "Japanese", targetLang: "en", targetName: "English" },
+    ko: { name: "Korean", targetLang: "en", targetName: "English" },
+  };
 
   // =========================================================================
   // 1. Levenshtein Edit Distance & Exact Symmetric2 DTW Alignment
@@ -343,6 +361,152 @@
     return out;
   }
 
+  function frWordToIpa(word) {
+    let s = word.toLowerCase();
+    s = s
+      .replace(/eaux?$/g, "o")
+      .replace(/eau/g, "o")
+      .replace(/aux?$/g, "o")
+      .replace(/au/g, "o")
+      .replace(/ou|où/g, "u")
+      .replace(/oi/g, "wa")
+      .replace(/ch/g, "ʃ")
+      .replace(/gn/g, "ɲ")
+      .replace(/ph/g, "f")
+      .replace(/qu/g, "k")
+      .replace(/ai|ei|è|ê/g, "ɛ")
+      .replace(/é/g, "e")
+      .replace(/ç|c(?=[eiy])/g, "s")
+      .replace(/g(?=[eiy])/g, "ʒ")
+      .replace(/j/g, "ʒ")
+      .replace(/u/g, "y")
+      .replace(/r/g, "ʁ")
+      .replace(/h/g, "");
+    if (s.length > 2) s = s.replace(/[estdxz]$/, "");
+    return s;
+  }
+
+  function hiWordToIpa(word) {
+    const cons = {
+      क: "k", ख: "kʰ", ग: "ɡ", घ: "ɡʱ", ङ: "ŋ", च: "tʃ", छ: "tʃʰ", ज: "dʒ", झ: "dʒʱ", ञ: "ɲ",
+      ट: "ʈ", ठ: "ʈʰ", ड: "ɖ", ढ: "ɖʱ", ण: "ɳ", त: "t̪", थ: "t̪ʰ", द: "d̪", ध: "d̪ʱ", न: "n",
+      प: "p", फ: "pʰ", ब: "b", भ: "bʱ", म: "m", य: "j", र: "ɾ", ल: "l", व: "ʋ", श: "ʃ",
+      ष: "ʂ", स: "s", ह: "ɦ", ड़: "ɽ", ढ़: "ɽʱ",
+    };
+    const vowels = {
+      अ: "ə", आ: "aː", इ: "ɪ", ई: "iː", उ: "ʊ", ऊ: "uː", ऋ: "ɾɪ", ए: "eː", ऐ: "ɛː", ओ: "oː", औ: "ɔː",
+    };
+    const matras = {
+      "ा": "aː", "ि": "ɪ", "ी": "iː", "ु": "ʊ", "ू": "uː", "ृ": "ɾɪ", "े": "eː", "ै": "ɛː", "ो": "oː", "ौ": "ɔː",
+      "ं": "̃", "ँ": "̃", "ः": "h", "्": "",
+    };
+    const chars = [...word];
+    let out = "";
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (cons[ch]) {
+        const next = chars[i + 1];
+        if (next === "्") {
+          out += cons[ch];
+          i++;
+        } else if (next && matras[next] !== undefined) {
+          out += cons[ch] + matras[next];
+          i++;
+        } else {
+          out += cons[ch] + (i === chars.length - 1 ? "" : "ə");
+        }
+      } else if (vowels[ch]) {
+        out += vowels[ch];
+      } else if (matras[ch] !== undefined) {
+        out += matras[ch];
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
+
+  function urWordToIpa(word) {
+    const map = {
+      ا: "ɑː", آ: "ɑː", ب: "b", پ: "p", ت: "t̪", ٹ: "ʈ", ث: "s", ج: "dʒ", چ: "tʃ",
+      ح: "h", خ: "x", د: "d̪", ڈ: "ɖ", ذ: "z", ر: "ɾ", ڑ: "ɽ", ز: "z", ژ: "ʒ",
+      س: "s", ش: "ʃ", ص: "s", ض: "z", ط: "t̪", ظ: "z", ع: "ʔ", غ: "ɣ", ف: "f",
+      ق: "q", ک: "k", گ: "ɡ", ل: "l", م: "m", ن: "n", ں: "̃", و: "oː", ہ: "ɦ",
+      ھ: "ʰ", ء: "ʔ", ی: "iː", ے: "eː",
+    };
+    let out = "";
+    for (const ch of word) out += map[ch] !== undefined ? map[ch] : ch;
+    return out;
+  }
+
+  function jaWordToIpa(word) {
+    const di = {
+      きゃ: "kʲa", きゅ: "kʲɯ", きょ: "kʲo", しゃ: "ɕa", しゅ: "ɕɯ", しょ: "ɕo",
+      ちゃ: "tɕa", ちゅ: "tɕɯ", ちょ: "tɕo", にゃ: "ɲa", にゅ: "ɲɯ", にょ: "ɲo",
+      ひゃ: "ça", ひゅ: "çɯ", ひょ: "ço", みゃ: "mʲa", みゅ: "mʲɯ", みょ: "mʲo",
+      りゃ: "ɾʲa", りゅ: "ɾʲɯ", りょ: "ɾʲo", ぎゃ: "ɡʲa", ぎゅ: "ɡʲɯ", ぎょ: "ɡʲo",
+      じゃ: "dʑa", じゅ: "dʑɯ", じょ: "dʑo", びゃ: "bʲa", びゅ: "bʲɯ", びょ: "bʲo",
+      ぴゃ: "pʲa", ぴゅ: "pʲɯ", ぴょ: "pʲo",
+    };
+    const mono = {
+      あ: "a", い: "i", う: "ɯ", え: "e", お: "o",
+      か: "ka", き: "ki", く: "kɯ", け: "ke", こ: "ko",
+      さ: "sa", し: "ɕi", す: "sɯ", せ: "se", そ: "so",
+      た: "ta", ち: "tɕi", つ: "tsɯ", て: "te", と: "to",
+      な: "na", に: "ɲi", ぬ: "nɯ", ね: "ne", の: "no",
+      は: "ha", ひ: "çi", ふ: "ɸɯ", へ: "he", ほ: "ho",
+      ま: "ma", み: "mi", む: "mɯ", め: "me", も: "mo",
+      や: "ja", ゆ: "jɯ", よ: "jo",
+      ら: "ɾa", り: "ɾi", る: "ɾɯ", れ: "ɾe", ろ: "ɾo",
+      わ: "ɰa", を: "o", ん: "ɴ",
+      が: "ɡa", ぎ: "ɡi", ぐ: "ɡɯ", げ: "ɡe", ご: "ɡo",
+      ざ: "za", じ: "dʑi", ず: "zɯ", ぜ: "ze", ぞ: "zo",
+      だ: "da", ぢ: "dʑi", づ: "zɯ", で: "de", ど: "do",
+      ば: "ba", び: "bi", ぶ: "bɯ", べ: "be", ぼ: "bo",
+      ぱ: "pa", ぴ: "pi", ぷ: "pɯ", ぺ: "pe", ぽ: "po",
+      っ: "ʔ", ー: "ː",
+    };
+    // Convert Katakana to Hiragana
+    let hira = "";
+    for (const ch of word) {
+      const code = ch.charCodeAt(0);
+      hira += code >= 0x30a1 && code <= 0x30f6 ? String.fromCharCode(code - 0x60) : ch;
+    }
+    let out = "";
+    for (let i = 0; i < hira.length; i++) {
+      const pair = hira.slice(i, i + 2);
+      if (di[pair]) {
+        out += di[pair];
+        i++;
+      } else if (mono[hira[i]]) {
+        out += mono[hira[i]];
+      } else {
+        out += hira[i];
+      }
+    }
+    return out;
+  }
+
+  function koWordToIpa(word) {
+    const L = ["k", "k͈", "n", "t", "t͈", "ɾ", "m", "p", "p͈", "s", "s͈", "", "tɕ", "tɕ͈", "tɕʰ", "kʰ", "tʰ", "pʰ", "h"];
+    const V = ["a", "ɛ", "ja", "jɛ", "ʌ", "e", "jʌ", "je", "o", "wa", "wɛ", "ø", "jo", "u", "wʌ", "we", "wi", "ju", "ɯ", "ɰi", "i"];
+    const T = ["", "k̚", "k̚", "k̚", "n", "n", "n", "t̚", "l", "k̚", "m", "p̚", "l", "l", "p̚", "l", "m", "p̚", "p̚", "t̚", "t̚", "ŋ", "t̚", "t̚", "k̚", "t̚", "p̚", "t̚"];
+    let out = "";
+    for (const ch of word) {
+      const code = ch.charCodeAt(0);
+      if (code >= 0xac00 && code <= 0xd7a3) {
+        const sIdx = code - 0xac00;
+        const lIdx = Math.floor(sIdx / 588);
+        const vIdx = Math.floor((sIdx % 588) / 28);
+        const tIdx = sIdx % 28;
+        out += L[lIdx] + V[vIdx] + T[tIdx];
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
+
   function convertWordToIpa(word, lang, zhMap = null) {
     if (!word || word === "-") return "-";
     const clean = word.replace(EDGE_PUNCT_RE, "");
@@ -355,6 +519,11 @@
     if (lang === "tr") return trWordToIpa(clean);
     if (lang === "it") return itWordToIpa(clean);
     if (lang === "ru") return ruWordToIpa(clean);
+    if (lang === "fr") return frWordToIpa(clean);
+    if (lang === "hi") return hiWordToIpa(clean);
+    if (lang === "ur") return urWordToIpa(clean);
+    if (lang === "ja") return jaWordToIpa(clean);
+    if (lang === "ko") return koWordToIpa(clean);
     if (lang === "zh") {
       if (zhMap && zhMap[clean]) return zhMap[clean];
       return [...clean].map((c) => (zhMap && zhMap[c]) || c).join(" ");
@@ -366,6 +535,7 @@
     const clean = String(text || "").trim();
     if (!clean) return [];
     if (lang === "zh") return clean.match(CJK_TOKEN_RE) || [];
+    if (lang === "ja") return clean.match(JA_TOKEN_RE) || [];
     return clean.split(/\s+/);
   }
 
@@ -382,7 +552,7 @@
     return data;
   }
 
-  function cleanAzToken(tok) {
+  function cleanToken(tok) {
     return String(tok || "")
       .replace(/\u0130/g, "i")
       .toLowerCase()
@@ -399,69 +569,122 @@
       .replace(/\u0307/g, "");
   }
 
-  async function ensureAzOfflinePack() {
-    if (azOfflinePack) return azOfflinePack;
-    if (!azOfflinePromise) {
-      azOfflinePromise = Promise.all([
-        fetch("/data/offline_az.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-        fetch("/data/stories_az.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      ]).then(([offRaw, storiesRaw]) => {
+  async function ensureOfflinePack(lang) {
+    const l = (lang || "en").toLowerCase();
+    if (offlinePackCache.has(l)) return offlinePackCache.get(l);
+    if (!OFFLINE_LANG_META[l]) return null;
+    if (!offlinePackPromises.has(l)) {
+      const meta = OFFLINE_LANG_META[l];
+      const fetches = [
+        fetch(`/data/offline_${l}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      ];
+      if (l === "az") {
+        fetches.push(fetch("/data/stories_az.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+      }
+      const p = Promise.all(fetches).then(([offRaw, storiesRaw]) => {
+        if (!offRaw) {
+          offlinePackCache.set(l, null);
+          return null;
+        }
         const sentences = {};
         const lexicon = {};
         const rawSentences = offRaw.sentences || {};
         for (const [orig, entry] of Object.entries(rawSentences)) {
-          sentences[normSentence(orig)] = entry;
-          for (const w of entry.words || []) {
-            const k = cleanAzToken(w.word);
-            if (k && !lexicon[k]) {
-              lexicon[k] = { meaning: w.meaning || "", note: w.note || "" };
+          const nk = normSentence(orig);
+          if (typeof entry === "string") {
+            sentences[nk] = { trans: entry, words: [] };
+          } else if (entry && typeof entry === "object") {
+            const trans = entry.trans || entry.en || entry.id || "";
+            sentences[nk] = { trans, words: entry.words || [] };
+            for (const w of entry.words || []) {
+              const k = cleanToken(w.word);
+              if (k && !lexicon[k]) {
+                lexicon[k] = { meaning: w.meaning || "", note: w.note || "" };
+              }
             }
           }
         }
-        const storyLex = storiesRaw.lexicon || {};
-        for (const [wordKey, info] of Object.entries(storyLex)) {
-          const k = cleanAzToken(wordKey);
-          if (k && !lexicon[k]) {
+        const rawLex = offRaw.lexicon || {};
+        for (const [wordKey, info] of Object.entries(rawLex)) {
+          const k = cleanToken(wordKey);
+          if (!k || lexicon[k]) continue;
+          if (typeof info === "string") {
+            lexicon[k] = { meaning: info, note: "" };
+          } else if (info && typeof info === "object") {
             lexicon[k] = { meaning: info.meaning || "", note: info.note || "" };
           }
         }
-        azOfflinePack = {
-          language: "az",
-          language_name: "Azerbaijani",
+        if (storiesRaw && storiesRaw.lexicon) {
+          for (const [wordKey, info] of Object.entries(storiesRaw.lexicon)) {
+            const k = cleanToken(wordKey);
+            if (k && !lexicon[k]) {
+              lexicon[k] = { meaning: info.meaning || "", note: info.note || "" };
+            }
+          }
+        }
+        const pack = {
+          language: l,
+          language_name: offRaw.language_name || meta.name,
+          target_lang: offRaw.target_lang || meta.targetLang,
+          target_lang_name: offRaw.target_lang_name || meta.targetName,
           sentences,
           lexicon,
         };
-        return azOfflinePack;
+        offlinePackCache.set(l, pack);
+        return pack;
       });
+      offlinePackPromises.set(l, p);
     }
-    return azOfflinePromise;
+    return offlinePackPromises.get(l);
+  }
+
+  async function ensureAzOfflinePack() {
+    return ensureOfflinePack("az");
   }
 
   async function getOfflineTranslation(text, language) {
     const lang = (language || "en").toLowerCase();
-    if (lang !== "az") {
-      return { available: false, language: lang, english: "", words: [] };
+    const pack = await ensureOfflinePack(lang);
+    if (!pack) {
+      return {
+        available: false,
+        language: lang,
+        target_lang: lang === "en" ? "id" : "en",
+        target_lang_name: lang === "en" ? "Indonesian" : "English",
+        translation: "",
+        english: "",
+        words: [],
+      };
     }
-    const pack = await ensureAzOfflinePack();
+
     const cleanText = String(text || "").trim();
     if (!cleanText) {
-      return { available: true, language: "az", language_name: "Azerbaijani", english: "", words: [] };
+      return {
+        available: true,
+        language: lang,
+        language_name: pack.language_name,
+        target_lang: pack.target_lang,
+        target_lang_name: pack.target_lang_name,
+        translation: "",
+        english: "",
+        words: [],
+      };
     }
 
     const exact = pack.sentences[normSentence(cleanText)] || null;
     const sentMap = {};
-    if (exact) {
-      for (const item of exact.words || []) {
-        const k = cleanAzToken(item.word);
+    if (exact && Array.isArray(exact.words)) {
+      for (const item of exact.words) {
+        const k = cleanToken(item.word);
         if (k) sentMap[k] = item;
       }
     }
 
-    const tokens = cleanText.split(/\s+/);
+    const tokens = tokenize(cleanText, lang);
     const words = [];
     const glossParts = [];
     for (const tok of tokens) {
-      const key = cleanAzToken(tok);
+      const key = cleanToken(tok);
       let info = sentMap[key] || pack.lexicon[key] || null;
       if (!info && key.includes("-")) {
         const parts = key.split("-").filter(Boolean);
@@ -474,18 +697,22 @@
       words.push({ word: tok, clean: key, meaning, note });
     }
 
-    const english = exact
-      ? exact.en || ""
-      : words.some((w) => w.meaning)
-      ? `${glossParts.join(" ")} (word-by-word gloss)`
-      : "";
+    const translation =
+      exact && exact.trans
+        ? exact.trans
+        : words.some((w) => w.meaning)
+        ? `${glossParts.join(" ")} (word-by-word gloss)`
+        : "";
 
     return {
       available: true,
-      exact_match: Boolean(exact),
-      language: "az",
-      language_name: "Azerbaijani",
-      english,
+      exact_match: Boolean(exact && exact.trans),
+      language: lang,
+      language_name: pack.language_name,
+      target_lang: pack.target_lang,
+      target_lang_name: pack.target_lang_name,
+      translation,
+      english: translation,
       words,
     };
   }
@@ -493,8 +720,13 @@
   async function getNextSample(language, category) {
     const lang = (language || "en").toLowerCase();
     const cat = parseInt(category, 10) || 0;
-    const pack = await loadSamplePack(lang);
-    if (lang === "en") ensureEnIpaLexicon();
+
+    // Fetch sample pack & offline translation dictionary in parallel (2x faster language switching)
+    const [pack] = await Promise.all([
+      loadSamplePack(lang),
+      ensureOfflinePack(lang),
+      lang === "en" ? ensureEnIpaLexicon() : Promise.resolve(),
+    ]);
 
     const all = pack.samples || [];
     let bucket = cat === 0 ? all : all.filter((s) => s.cat === cat);
@@ -539,7 +771,7 @@
     if (!clean) return null;
     const lang = (language || "en").toLowerCase();
     if (lang === "az" && azWordAudioMap) {
-      const key = cleanAzToken(clean);
+      const key = cleanToken(clean);
       if (azWordAudioMap[key]) return azWordAudioMap[key];
     }
     return `/api/tts?text=${encodeURIComponent(clean)}&lang=${encodeURIComponent(lang)}`;
@@ -551,7 +783,7 @@
     const lang = (language || "en").toLowerCase();
     if (lang === "az") {
       const map = await ensureAzWordAudioMap();
-      const key = cleanAzToken(clean);
+      const key = cleanToken(clean);
       if (map[key]) return map[key];
     }
     return `/api/tts?text=${encodeURIComponent(clean)}&lang=${encodeURIComponent(lang)}`;
@@ -627,8 +859,9 @@
       }
 
       // Word accuracy (matches pronunciationTrainer.py)
-      const rCmp = (lang === "zh" ? rIpa.replace(/\s+/g, "") : realW).replace(PUNCT_RE, "").toLowerCase();
-      const eCmp = (lang === "zh" ? (estW === "-" ? "" : mIpa.replace(/\s+/g, "")) : estW)
+      const isCjk = lang === "zh" || lang === "ja";
+      const rCmp = (isCjk ? rIpa.replace(/\s+/g, "") : realW).replace(PUNCT_RE, "").toLowerCase();
+      const eCmp = (isCjk ? (estW === "-" ? "" : mIpa.replace(/\s+/g, "")) : estW)
         .replace(PUNCT_RE, "")
         .toLowerCase();
       const dist = editDistance(rCmp, eCmp);
@@ -917,8 +1150,9 @@
     };
   }
 
-  // Pre-warm lightweight dictionaries immediately so first tap/evaluation is synchronous & instant
+  // Pre-warm lightweight default dictionaries immediately so first load & tap are synchronous & instant
   ensureEnIpaLexicon();
+  ensureOfflinePack("en");
   ensureAzWordAudioMap();
 
   global.TalkVanceEngine = {
@@ -927,10 +1161,12 @@
     getWordAudioUrl,
     getWordAudioUrlSync,
     ensureAzWordAudioMap,
+    ensureOfflinePack,
     transcribeAudio,
     evaluatePronunciation,
     analyzeCommunication,
     loadSamplePack,
     ensureAzOfflinePack,
+    tokenize,
   };
 })(window);

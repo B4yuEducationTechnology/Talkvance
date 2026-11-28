@@ -1,10 +1,10 @@
 /**
  * TalkVance Netlify Function: High-Speed Groq Whisper Speech-to-Text Proxy
- * Supports all 9 languages (en, de, az, id, es, zh, tr, it, ru).
+ * Supports all 14 languages (en, de, az, id, es, zh, tr, it, ru, fr, hi, ur, ja, ko).
  * Uses temperature=0 greedy decoding and optional mode="fast" (omits word timestamps for Frameworks).
  */
 
-const ALLOWED_LANGS = new Set(["en", "de", "az", "id", "es", "zh", "tr", "it", "ru"]);
+const ALLOWED_LANGS = new Set(["en", "de", "az", "id", "es", "zh", "tr", "it", "ru", "fr", "hi", "ur", "ja", "ko"]);
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -99,13 +99,21 @@ export default async (req) => {
       upstreamForm.append("prompt", "以下是普通话的句子。");
     }
 
-    const groqRes = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${groqApiKey}`,
-      },
-      body: upstreamForm,
-    });
+    const groqCtrl = new AbortController();
+    const groqTimer = setTimeout(() => groqCtrl.abort(), 15000);
+    let groqRes;
+    try {
+      groqRes = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+        method: "POST",
+        signal: groqCtrl.signal,
+        headers: {
+          Authorization: `Bearer ${groqApiKey}`,
+        },
+        body: upstreamForm,
+      });
+    } finally {
+      clearTimeout(groqTimer);
+    }
 
     if (groqRes.status === 429) {
       return jsonResponse(
