@@ -1,6 +1,6 @@
 {
   "level": "C2",
-  "level_title": "Stage 6 — CEFR C2 Mastery & Rhetoric (Modules 57–61)",
+  "level_title": "Stage 6: CEFR C2 Mastery & Rhetoric (Modules 57–61)",
   "level_desc": "5 Native-Level Micro-Modules for Register Shifting, Pragmatics, Clause Compression & Discourse",
   "color_legend": [
     {
@@ -51,8 +51,8 @@
       "number": 57,
       "level": "C2",
       "title": "Register & Style Shifting",
-      "short_desc": "True C2 mastery isn't speaking like a dictionary all the time—it's matching your register (word choice, contractions, and...",
-      "what_it_is": "True C2 mastery isn't speaking like a dictionary all the time—it's matching your register (word choice, contractions, and directness) to the room. Shift effortlessly between Casual (contractions, phrasal verbs, direct warmth), Diplomatic Corporate (hedged, solution-oriented, polite modals), and Formal Academic (nominalized, objective, impersonal).",
+      "short_desc": "True C2 mastery isn't speaking like a dictionary all the time, it's matching your register (word choice, contractions, and...",
+      "what_it_is": "True C2 mastery isn't speaking like a dictionary all the time, it's matching your register (word choice, contractions, and directness) to the room. Shift effortlessly between Casual (contractions, phrasal verbs, direct warmth), Diplomatic Corporate (hedged, solution-oriented, polite modals), and Formal Academic (nominalized, objective, impersonal).",
       "formulas": [
         {
           "label": "Casual",
@@ -150,14 +150,14 @@
           ]
         }
       ],
-      "watch_out": "Avoid register clash —mixing slang and hyper-formal words in the same breath (\"Furthermore, this idea is super cool \"). Pick ONE lane for your audience and hold it cleanly from start to finish!",
+      "watch_out": "Avoid register clash, mixing slang and hyper-formal words in the same breath (\"Furthermore, this idea is super cool \"). Pick ONE lane for your audience and hold it cleanly from start to finish!",
       "visual_cue": {
-        "title": "Register & Style Shifting — Quick Reference",
+        "title": "Register & Style Shifting: Quick Reference",
         "diagram": "Core Meaning Casual (With Friends) Diplomatic Corporate (Client / Boss) Formal Academic (Seminar / Paper) The plan failed The plan totally fell apart. The rollout didn't quite meet expectations. The initiative failed to achieve its intended outcomes. I disagree No way, I don't bu"
       },
       "examples": [
         {
-          "text": "We 'll figure it out before the meeting — no stress!",
+          "text": "We 'll figure it out before the meeting, no stress!",
           "tokens": [
             {
               "role": "plain",
@@ -197,7 +197,7 @@
             },
             {
               "role": "op",
-              "text": "—"
+              "text": ", "
             },
             {
               "role": "helper",
@@ -384,7 +384,7 @@
         },
         {
           "text": "I appreciate the effort here, though we may need to rethink the scope before moving forward.",
-          "tip": "calm, collaborative tone—soften \"though\" so it invites dialogue."
+          "tip": "calm, collaborative tone, soften \"though\" so it invites dialogue."
         },
         {
           "text": "Consequently, the proposed framework requires substantial modification to remain viable.",
@@ -438,17 +438,17 @@
           "model": "In the long term, relying solely on fossil fuels is no longer economically viable."
         }
       ],
-      "free_prompt": "Take ONE single idea—'Our deadline is too tight and we need more time'—and deliver it 3 different ways out loud: (1) Casual to a close friend, (2) Diplomatic Corporate to a client or manager, and (3) Formal Academic in a project review!",
+      "free_prompt": "Take ONE single idea, 'Our deadline is too tight and we need more time', and deliver it 3 different ways out loud: (1) Casual to a close friend, (2) Diplomatic Corporate to a client or manager, and (3) Formal Academic in a project review!",
       "reference_answers": [
-        "There's no way we're finishing by Friday—we've got to push it back.",
+        "There's no way we're finishing by Friday, we've got to push it back.",
         "To make sure we deliver our best work, I'd recommend extending the timeline by a few days.",
         "The current schedule is overly compressed and necessitates a brief extension to preserve quality."
       ],
-      "rule_reminder": "Register & Style Shifting: Avoid register clash —mixing slang and hyper-formal words in the same breath (\"Furthermore, this idea is super cool \"). Pick ONE lane for your audience and hold it cleanly from start to finish!",
+      "rule_reminder": "Register & Style Shifting: Avoid register clash, mixing slang and hyper-formal words in the same breath (\"Furthermore, this idea is super cool \"). Pick ONE lane for your audience and hold it cleanly from start to finish!",
       "grading": {
         "must_check": "Distinct, consistent register across all 3 versions (vocabulary, contractions, directness) and zero register clash (e.g., no slang inside formal academic sentences, no stiff Latinate jargon in casual friend talk).",
         "ignore_rules": "Minor lexical preferences as long as the tone clearly matches the target audience.",
-        "sample_strength": "Seamless 3-tier shifting—your corporate version softened the pushback without losing clarity!",
+        "sample_strength": "Seamless 3-tier shifting, your corporate version softened the pushback without losing clarity!",
         "sample_tip": "Check for register clashes: swap 'a lot of' or 'pretty bad' for 'substantial' or 'suboptimal' in formal academic speech."
       }
     },
@@ -618,12 +618,12 @@
       ],
       "watch_out": "Feel the razor-sharp difference: \"I didn't need to bring my umbrella\" (I saw the sun, so I left it at home) vs. \"I needn't have brought my umbrella\" (I carried it all day, and it never rained!).",
       "visual_cue": {
-        "title": "Subtle Modality & Pragmatics — Key Pattern Shift",
+        "title": "Subtle Modality & Pragmatics: Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Subtle Modality & Pragmatics."
       },
       "examples": [
         {
-          "text": "You needn't have printed all those handouts — everyone has the PDF!",
+          "text": "You needn't have printed all those handouts, everyone has the PDF!",
           "tokens": [
             {
               "role": "subj",
@@ -652,7 +652,7 @@
             },
             {
               "role": "op",
-              "text": "—"
+              "text": ", "
             },
             {
               "role": "subj",
@@ -898,7 +898,7 @@
       },
       "read_aloud": [
         {
-          "text": "We needn't have rushed—the flight ended up being delayed by an hour.",
+          "text": "We needn't have rushed, the flight ended up being delayed by an hour.",
           "tip": "smooth \"needn't_have\" (/ˈniːdəntəv/) with wry, light tone."
         },
         {
@@ -907,7 +907,7 @@
         },
         {
           "text": "While the argument is not without merit, it overlooks a crucial financial risk.",
-          "tip": "measured, diplomatic pitch—zero hostility."
+          "tip": "measured, diplomatic pitch, zero hostility."
         }
       ],
       "guided_prompts": [
@@ -918,7 +918,7 @@
             "tr": "yapmana gerek yoktu"
           },
           "hint": "Use needn't have + V3 for something already done: \"I needn't have worried...\"",
-          "model": "I needn't have worried about the interview—it went smoothly."
+          "model": "I needn't have worried about the interview, it went smoothly."
         },
         {
           "word": "May well",
@@ -967,8 +967,8 @@
       "grading": {
         "must_check": "Accurate contextual distinction between needn't have + V3 (done unnecessarily) vs. didn't need to + V1, base V1 after may well / might as well, and genuine diplomatic softening rather than blunt negation.",
         "ignore_rules": "British vs. American preference for didn't have to in casual speech.",
-        "sample_strength": "Razor-sharp pragmatic nuance—'needn't have booked' captured the exact unspoken context!",
-        "sample_tip": "Double-negative understatement ('not uncommon', 'not without merit') works best in executive pushback—use it sparingly for maximum impact."
+        "sample_strength": "Razor-sharp pragmatic nuance, 'needn't have booked' captured the exact unspoken context!",
+        "sample_tip": "Double-negative understatement ('not uncommon', 'not without merit') works best in executive pushback, use it sparingly for maximum impact."
       }
     },
     {
@@ -1046,9 +1046,9 @@
           ]
         }
       ],
-      "watch_out": "In a Verbless Clause, the hidden subject MUST match the main clause subject (\"Though exhausted, she kept going\" — NOT \"Though exhausted, the report was finished\"). Only an Absolute Clause (which names its own noun, like Weather permitting) can introduce a different subject!",
+      "watch_out": "In a Verbless Clause, the hidden subject MUST match the main clause subject (\"Though exhausted, she kept going\", NOT \"Though exhausted, the report was finished\"). Only an Absolute Clause (which names its own noun, like Weather permitting) can introduce a different subject!",
       "visual_cue": {
-        "title": "Clause Compression (Verbless & Absolute Clauses) — Key Pattern Shift",
+        "title": "Clause Compression (Verbless & Absolute Clauses): Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Clause Compression (Verbless & Absolute Clauses)."
       },
       "examples": [
@@ -1178,7 +1178,7 @@
               "text": "outdoors."
             }
           ],
-          "note": "Absolute construction — own subject \"Weather\""
+          "note": "Absolute construction, own subject \"Weather\""
         },
         {
           "text": "All things considered, the pilot program was a resounding success.",
@@ -1285,7 +1285,7 @@
         },
         {
           "text": "Time permitting, I'd like to address two quick questions from the audience.",
-          "tip": "brisk, confident opener—no hesitation on \"Time permitting\"."
+          "tip": "brisk, confident opener, no hesitation on \"Time permitting\"."
         },
         {
           "text": "All things considered, moving the conference online proved to be the smartest choice.",
@@ -1345,11 +1345,11 @@
         "Budget allowing, we plan to expand our engineering team next quarter.",
         "AI accelerates drafting dramatically; that said, human editors remain indispensable."
       ],
-      "rule_reminder": "Clause Compression (Verbless & Absolute Clauses): In a Verbless Clause, the hidden subject MUST match the main clause subject (\"Though exhausted, she kept going\" — NOT \"Though exhausted, the report was finished\"). Only an Absolute Clause (which names its own noun, like Weather permitting) can introduce a different subject!",
+      "rule_reminder": "Clause Compression (Verbless & Absolute Clauses): In a Verbless Clause, the hidden subject MUST match the main clause subject (\"Though exhausted, she kept going\", NOT \"Though exhausted, the report was finished\"). Only an Absolute Clause (which names its own noun, like Weather permitting) can introduce a different subject!",
       "grading": {
         "must_check": "True omission of Subj + BE in verbless clauses, zero dangling modifiers (subject match verified), and accurate participle pairing in absolute constructions (Weather permitting, All things considered, never Weather permitted for future conditions).",
         "ignore_rules": "Spoken punctuation preferences (comma vs. semicolon before that said).",
-        "sample_strength": "Razor-clean compression—'Budget allowing' and 'While small in size' sound effortlessly native!",
+        "sample_strength": "Razor-clean compression, 'Budget allowing' and 'While small in size' sound effortlessly native!",
         "sample_tip": "Always double-check that the first noun after a verbless clause is the exact thing being described."
       }
     },
@@ -1370,7 +1370,7 @@
             },
             {
               "role": "op",
-              "text": "(Fixed word order—NEVER flip!)"
+              "text": "(Fixed word order, NEVER flip!)"
             }
           ]
         },
@@ -1437,9 +1437,9 @@
           ]
         }
       ],
-      "watch_out": "Two C2 traps: (1) NEVER reverse a fixed binomial—always \"trial and error\" (never \"error and trial\") and \"give and take\" (never \"take and give\"). (2) Don't force flashy idioms—one understated collocation like strike a balance scores higher than three forced clichés!",
+      "watch_out": "Two C2 traps: (1) NEVER reverse a fixed binomial, always \"trial and error\" (never \"error and trial\") and \"give and take\" (never \"take and give\"). (2) Don't force flashy idioms, one understated collocation like strike a balance scores higher than three forced clichés!",
       "visual_cue": {
-        "title": "Idiomatic Precision & Figurative Discourse — Quick Reference",
+        "title": "Idiomatic Precision & Figurative Discourse: Quick Reference",
         "diagram": "High-Value C2 Expression Exact Meaning Natural Spoken Context by and large generally / on the whole By and large, the transition went smoothly. trial and error learning through repeated attempts We refined the recipe through trial and error. give and take mutual compromise Every "
       },
       "examples": [
@@ -1683,11 +1683,11 @@
         "Investing in early childhood literacy lays the groundwork for a stronger economy.",
         "The sudden shift to mobile banking was a major turning point for financial inclusion."
       ],
-      "rule_reminder": "Idiomatic Precision & Figurative Discourse: Two C2 traps: (1) NEVER reverse a fixed binomial—always \"trial and error\" (never \"error and trial\") and \"give and take\" (never \"take and give\"). (2) Don't force flashy idioms—one understated collocation like strike a balance scores higher than three forced clichés!",
+      "rule_reminder": "Idiomatic Precision & Figurative Discourse: Two C2 traps: (1) NEVER reverse a fixed binomial, always \"trial and error\" (never \"error and trial\") and \"give and take\" (never \"take and give\"). (2) Don't force flashy idioms, one understated collocation like strike a balance scores higher than three forced clichés!",
       "grading": {
         "must_check": "Exact fixed word order in binomials, accurate verb-noun collocation pairing (strike a balance, not do/make a balance; bridge the gap, not close the bridge), and natural, context-appropriate figurative use (flagging forced or mismatched idioms).",
         "ignore_rules": "Choice of equally natural C2 collocations outside the table.",
-        "sample_strength": "Unforced, authentic idiomaticity—'lays the groundwork' and 'give and take' sounded 100% natural!",
+        "sample_strength": "Unforced, authentic idiomaticity, 'lays the groundwork' and 'give and take' sounded 100% natural!",
         "sample_tip": "Keep binomials locked in their native order: 'trial and error', 'pros and cons', 'by and large'."
       }
     },
@@ -1696,8 +1696,8 @@
       "number": 61,
       "level": "C2",
       "title": "Spontaneous Discourse Control",
-      "short_desc": "Native C2 speakers don't sound like robots who never pause or rethink —they manage live conversation flow seamlessly! Master three...",
-      "what_it_is": "Native C2 speakers don't sound like robots who never pause or rethink —they manage live conversation flow seamlessly! Master three elite rhetorical moves: (1) Conceding & Pivoting (Granted,...; nevertheless,...) to disarm counter-arguments, (2) Holding the Floor (To put that into perspective... / Which brings me to...) during extended answers, and (3) Smooth Mid-Sentence Self-Correction (or rather... / to put it more precisely...) without losing rhythm.",
+      "short_desc": "Native C2 speakers don't sound like robots who never pause or rethink, they manage live conversation flow seamlessly! Master three...",
+      "what_it_is": "Native C2 speakers don't sound like robots who never pause or rethink, they manage live conversation flow seamlessly! Master three elite rhetorical moves: (1) Conceding & Pivoting (Granted...; nevertheless...) to disarm counter-arguments, (2) Holding the Floor (To put that into perspective... / Which brings me to...) during extended answers, and (3) Smooth Mid-Sentence Self-Correction (or rather... / to put it more precisely...) without losing rhythm.",
       "formulas": [
         {
           "label": "Concede",
@@ -1763,7 +1763,7 @@
             },
             {
               "role": "op",
-              "text": "—"
+              "text": ", "
             },
             {
               "role": "adv",
@@ -1780,9 +1780,9 @@
           ]
         }
       ],
-      "watch_out": "When you misspeak mid-sentence, NEVER freeze or say \" sorry, wrong word \"! Native speakers pivot smoothly in under half a second using or rather or what I mean to say is —turning a slip into a display of precision!",
+      "watch_out": "When you misspeak mid-sentence, NEVER freeze or say \" sorry, wrong word \"! Native speakers pivot smoothly in under half a second using or rather or what I mean to say is, turning a slip into a display of precision!",
       "visual_cue": {
-        "title": "Spontaneous Discourse Control — Key Pattern Shift",
+        "title": "Spontaneous Discourse Control: Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Spontaneous Discourse Control."
       },
       "examples": [
@@ -1891,7 +1891,7 @@
           "note": "Holding the floor"
         },
         {
-          "text": "The policy failed — or rather, it fell short of its initial targets.",
+          "text": "The policy failed, or rather, it fell short of its initial targets.",
           "tokens": [
             {
               "role": "helper",
@@ -1907,7 +1907,7 @@
             },
             {
               "role": "op",
-              "text": "—"
+              "text": ", "
             },
             {
               "role": "adv",
@@ -1945,7 +1945,7 @@
           "note": "Seamless mid-sentence upgrade"
         },
         {
-          "text": "Awkward Recovery: The app is slow—uh, sorry, I mean not slow, just takes time to load. | Seamless C2: The app is slow — or rather, the initial loading time needs optimization.",
+          "text": "Awkward Recovery: The app is slow, uh, sorry, I mean not slow, just takes time to load. | Seamless C2: The app is slow, or rather, the initial loading time needs optimization.",
           "tokens": [
             {
               "role": "verb",
@@ -1953,7 +1953,7 @@
             },
             {
               "role": "plain",
-              "text": "The app is slow—uh, sorry, I mean not slow, just takes time to load. |"
+              "text": "The app is slow, uh, sorry, I mean not slow, just takes time to load. |"
             },
             {
               "role": "adj",
@@ -1977,7 +1977,7 @@
             },
             {
               "role": "op",
-              "text": "—"
+              "text": ", "
             },
             {
               "role": "adv",
@@ -2018,14 +2018,14 @@
       "read_aloud": [
         {
           "text": "Admittedly, the transition took longer than expected; however, the payoff has been undeniable.",
-          "tip": "steady, calm authority—don't rush past \"Admittedly\"."
+          "tip": "steady, calm authority, don't rush past \"Admittedly\"."
         },
         {
           "text": "Which brings me to a broader question: how do we measure real learning rather than memorization?",
           "tip": "pause half a second after \"question\" to pull the listener in."
         },
         {
-          "text": "Most people hate change—or rather, they resist change when they aren't consulted first.",
+          "text": "Most people hate change, or rather, they resist change when they aren't consulted first.",
           "tip": "crisp, unhurried pivot on \"or RA-ther\"."
         }
       ],
@@ -2045,8 +2045,8 @@
             "id": "atau lebih tepatnya",
             "tr": "daha doğrusu"
           },
-          "hint": "Refine your first phrasing smoothly: \"I don't dislike travel—or rather, I dislike...\"",
-          "model": "I don't hate public speaking—or rather, I hate speaking without preparing first."
+          "hint": "Refine your first phrasing smoothly: \"I don't dislike travel, or rather, I dislike...\"",
+          "model": "I don't hate public speaking, or rather, I hate speaking without preparing first."
         },
         {
           "word": "To put that into perspective",
@@ -2080,14 +2080,14 @@
       "reference_answers": [
         "Granted, standardized tests offer a quick benchmark; however, they rarely capture real-world creativity.",
         "To put that into perspective, a student can score 95% on a grammar test and still freeze in a five-minute interview.",
-        "Traditional schooling fails speakers—or rather, it prioritizes passive recognition over active spoken production."
+        "Traditional schooling fails speakers, or rather, it prioritizes passive recognition over active spoken production."
       ],
-      "rule_reminder": "Spontaneous Discourse Control: When you misspeak mid-sentence, NEVER freeze or say \" sorry, wrong word \"! Native speakers pivot smoothly in under half a second using or rather or what I mean to say is —turning a slip into a display of precision!",
+      "rule_reminder": "Spontaneous Discourse Control: When you misspeak mid-sentence, NEVER freeze or say \" sorry, wrong word \"! Native speakers pivot smoothly in under half a second using or rather or what I mean to say is, turning a slip into a display of precision!",
       "grading": {
         "must_check": "Complete two-sided concession-pivot logic (validating the counter-point before turning), genuine rhetorical framing that sustains momentum, and crisp mid-sentence self-refinement (or rather / to put it more accurately) without awkward apologizing.",
         "ignore_rules": "Natural brief thinking pauses that enhance rhetorical pacing rather than signaling hesitation.",
-        "sample_strength": "Band 9 discourse control—your concession-pivot and smooth 'or rather' refinement sounded completely effortless!",
-        "sample_tip": "Use 'or rather' anytime you want to sharpen a vague word in real time—it signals mastery, not error."
+        "sample_strength": "Band 9 discourse control, your concession-pivot and smooth 'or rather' refinement sounded completely effortless!",
+        "sample_tip": "Use 'or rather' anytime you want to sharpen a vague word in real time, it signals mastery, not error."
       }
     }
   ]

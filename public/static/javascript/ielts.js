@@ -1,37 +1,34 @@
 /**
- * TalkVance — IELTS Speaking Coach & 2026 Exam Studio
- * 7 Sections: What is IELTS? | Part 1 | Part 2 | Part 3 | IELTS 21 (2026) Mock Tests 1-4 | 32 Idioms | 32 Cohesive Agents
- * Works identically on Netlify Always-On (Groq Whisper + Llama) and Local Flask.
+ * TalkVance IELTS Speaking Coach & 2026 Exam Studio (v2)
+ * Dedicated Hub -> 7 Separate Sections: What is IELTS? | Part 1 | Part 2 | Part 3 | IELTS 21 (2026) Mock Tests 1-4 | 32 Idioms | 32 Cohesive Agents
+ * Uses TalkVanceAudio (anti-double-play + preloader) and TalkVanceSFX (gentle acoustic chimes).
  */
 (function () {
     'use strict';
 
     const IS_NETLIFY = typeof window.TalkVanceEngine !== 'undefined';
+    const DATA_VER = '15';
     const DEV_UNLOCK_KEY = 'talkvance_dev_unlock';
     const DEV_SECRET_CODE = '3333';
 
     let ieltsData = null;
-    let activeTab = 'overview';
+    let activeSection = 'hub'; // 'hub' | 'overview' | 'part1' | 'part2' | 'part3' | 'mock' | 'idioms' | 'cohesive'
     let selectedL1 = localStorage.getItem('talkvance_grammar_l1') || 'id';
 
-    // Sequential lesson state per part (Steps 1..N)
     const partState = {
         part1: { step: 1, maxUnlocked: 1, warmupIdx: 0, guidedIdx: 0, guidedAttempts: {}, freeIdx: 0, results: [] },
-        part2: { step: 1, maxUnlocked: 1, sprintSec: 60, sprintRunning: false, sprintNotes: ['', '', '', ''], selectedCardIdx: 0, phase: 'idle', timerSec: 0, results: [] },
+        part2: { step: 1, maxUnlocked: 1, sprintSec: 60, sprintNotes: ['', '', '', ''], selectedCardIdx: 0, results: [] },
         part3: { step: 1, maxUnlocked: 1, guidedIdx: 0, guidedAttempts: {}, freeIdx: 0, results: [] },
     };
 
-    // Mock Test runtime state
     let mockState = null;
 
-    // Idioms & Cohesive Agents state
+    // Idioms & Cohesive Agents: clean randomized single-card flow + optional "Others" picker drawer!
     const vocabState = {
-        idioms: { filter: 'all', idx: 0, attempts: {}, done: {}, lastRepeat: null, lastEval: null },
-        cohesive: { filter: 'all', idx: 0, attempts: {}, done: {}, lastRepeat: null, lastEval: null },
+        idioms: { filter: 'all', showOthers: false, currentId: null, bag: [], attempts: {}, done: {}, lastRepeat: null, lastEval: null },
+        cohesive: { filter: 'all', showOthers: false, currentId: null, bag: [], attempts: {}, done: {}, lastRepeat: null, lastEval: null },
     };
 
-    // Shared Audio / Timer / Mic runtime
-    let activeAudio = null;
     let activeInterval = null;
     let recTimerInterval = null;
     let recStartTime = 0;
@@ -42,7 +39,6 @@
     let activeMicHandler = null;
     let toastTimer = null;
 
-    // Crisp Blue Minimalist 2px Stroke SVG Icons (ZERO raw color emojis)
     const ICO = {
         mic: '<svg class="tv-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>',
         vol: '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
@@ -54,8 +50,23 @@
         eyeOff: '<svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
         eye: '<svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
         repeat: '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
-        target: '<svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+        target: '<svg class="tv-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
         chev: '<svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
+        info: '<svg class="tv-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+        chat: '<svg class="tv-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+        globe: '<svg class="tv-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+        link: '<svg class="tv-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+        list: '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+    };
+
+    const SECTION_META = {
+        overview: { badge: 'Guide', title: 'What is IELTS Speaking?' },
+        part1: { badge: 'Part 1 Studio', title: 'Part 1: Short Everyday Answers' },
+        part2: { badge: 'Part 2 Studio', title: 'Part 2: The 2-Minute Long Turn' },
+        part3: { badge: 'Part 3 Studio', title: 'Part 3: Abstract Two-Way Discussion' },
+        mock: { badge: '2026 Exam Simulation', title: 'IELTS 21 Academic 2026 Mock Tests' },
+        idioms: { badge: 'Vocabulary Studio', title: '32 Modern Idioms & Natural Phrases' },
+        cohesive: { badge: 'Fluency Studio', title: '32 Cohesive Agents & Linkers' },
     };
 
     function esc(str) {
@@ -99,72 +110,36 @@
     }
 
     function playChimeBeep() {
-        try {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return;
-            const ctx = new Ctx();
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(880, ctx.currentTime);
-            gain.gain.setValueAtTime(0.12, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + 0.36);
-        } catch (e) {}
+        if (window.TalkVanceSFX) window.TalkVanceSFX.playCue();
+    }
+
+    function playBandSfx(band) {
+        if (!window.TalkVanceSFX) return;
+        const b = Number(band) || 0;
+        if (b >= 7.0) window.TalkVanceSFX.playCorrect();
+        else if (b >= 6.0) window.TalkVanceSFX.playClose();
+        else window.TalkVanceSFX.playRetry();
     }
 
     function clearTimersAndMedia() {
         if (activeInterval) { clearInterval(activeInterval); activeInterval = null; }
         if (recTimerInterval) { clearInterval(recTimerInterval); recTimerInterval = null; }
         stopRecordingIfActive(true);
-        if (activeAudio) { try { activeAudio.pause(); } catch (e) {} activeAudio = null; }
-        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
-    }
-
-    // -------------------------------------------------------------------------
-    // Audio Playback (Netlify /api/tts -> Local /tts_stream -> SpeechSynthesis)
-    // -------------------------------------------------------------------------
-    function getTtsUrl(text) {
-        return IS_NETLIFY
-            ? `/api/tts?text=${encodeURIComponent(text)}&lang=en`
-            : `/tts_stream?text=${encodeURIComponent(text)}&lang=en&rate=+0%`;
-    }
-
-    function speakSynth(text, rate = 1.0, onEnd = null) {
-        const synth = window.speechSynthesis;
-        if (!synth || !text) { if (onEnd) onEnd(); return; }
-        try { if (synth.paused) synth.resume(); if (synth.speaking || synth.pending) synth.cancel(); } catch (e) {}
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US';
-        const v = (synth.getVoices() || []).find(x => x.lang && x.lang.toLowerCase().startsWith('en'));
-        if (v) u.voice = v;
-        u.rate = rate || 1.0;
-        window._activeIeltsUtter = u;
-        let done = false;
-        const finish = () => { if (!done) { done = true; if (onEnd) onEnd(); } };
-        u.onend = finish;
-        u.onerror = finish;
-        synth.speak(u);
+        if (window.TalkVanceAudio) window.TalkVanceAudio.stopAll();
     }
 
     window.playIeltsAudio = function (text, rate = 1.0, onEnd = null) {
         if (!text) return;
-        if (activeAudio) { try { activeAudio.pause(); } catch (e) {} activeAudio = null; }
-        if (navigator.onLine === false) { speakSynth(text, rate, onEnd); return; }
-        let fellBack = false;
-        const fallback = () => { if (!fellBack) { fellBack = true; speakSynth(text, rate, onEnd); } };
-        const player = new Audio(getTtsUrl(text));
-        activeAudio = player;
-        player.preservesPitch = true;
-        player.playbackRate = rate || 1.0;
-        player.onended = () => { if (onEnd) onEnd(); };
-        player.onerror = fallback;
-        const p = player.play();
-        if (p !== undefined) p.catch(fallback);
+        if (window.TalkVanceAudio) {
+            window.TalkVanceAudio.playText(text, 'en', rate, onEnd);
+        }
     };
+
+    function preloadIeltsAudio(text) {
+        if (text && window.TalkVanceAudio) {
+            window.TalkVanceAudio.preloadText(text, 'en');
+        }
+    }
 
     // -------------------------------------------------------------------------
     // Shared Mic Recording + Transcription Pipeline
@@ -225,6 +200,7 @@
             stopRecordingIfActive(false);
             return;
         }
+        if (window.TalkVanceAudio) window.TalkVanceAudio.stopAll();
         const btn = document.getElementById(btnId);
         const statusEl = document.getElementById(statusId);
         const timerEl = timerId ? document.getElementById(timerId) : null;
@@ -273,7 +249,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // Shared Renderers for Framework Bars & 4-Color AI Diagnostics
+    // Shared Renderers
     // -------------------------------------------------------------------------
     function renderFrameworkRow(label, blocks) {
         return `
@@ -320,7 +296,7 @@
                 ${data.band_up_rewrite ? `
                     <div class="ie-rewrite-box">
                         <div class="ie-rewrite-head">
-                            <strong>Band 7.5–8.0 Model Rewrite (Preserving Your Idea)</strong>
+                            <strong>Band 7.5 to 8.0 Model Rewrite (Preserving Your Idea)</strong>
                             <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(data.band_up_rewrite).replace(/"/g, '&quot;')})">${ICO.vol} Listen</button>
                         </div>
                         <p>${esc(data.band_up_rewrite)}</p>
@@ -331,10 +307,10 @@
     }
 
     // -------------------------------------------------------------------------
-    // App Initialization & Top-Level Tab Router
+    // App Initialization & Hub / Dedicated Section Router
     // -------------------------------------------------------------------------
     async function initIeltsApp() {
-        const url = IS_NETLIFY ? '/data/ielts_data.json' : '/api/ielts';
+        const url = IS_NETLIFY ? `/data/ielts_data.json?v=${DATA_VER}` : '/api/ielts';
         try {
             const res = await fetch(url);
             ieltsData = await res.json();
@@ -343,34 +319,141 @@
             if (st) st.innerHTML = '<div class="gm-empty-state">Could not load IELTS Speaking Studio data. Please refresh.</div>';
             return;
         }
-        selectIeltsTab('overview');
+        window.openIeltsHub();
     }
 
-    window.selectIeltsTab = function (tab) {
+    window.openIeltsHub = function () {
         clearTimersAndMedia();
-        activeTab = tab;
-        document.querySelectorAll('.ie-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-        if (!ieltsData) return;
-
-        if (tab === 'overview') renderOverviewTab();
-        else if (tab === 'part1') renderPart1Tab();
-        else if (tab === 'part2') renderPart2Tab();
-        else if (tab === 'part3') renderPart3Tab();
-        else if (tab === 'mock') renderMockTab();
-        else if (tab === 'idioms') renderVocabStudio('idioms');
-        else if (tab === 'cohesive') renderVocabStudio('cohesive');
+        activeSection = 'hub';
+        mockState = null;
+        document.getElementById('ieltsHubHero')?.classList.remove('hidden');
+        document.getElementById('ieltsSectionBar')?.classList.add('hidden');
+        renderIeltsHub();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
+    window.selectIeltsTab = function (section) {
+        clearTimersAndMedia();
+        activeSection = section;
+        if (!ieltsData) return;
+
+        if (section === 'hub') {
+            window.openIeltsHub();
+            return;
+        }
+
+        document.getElementById('ieltsHubHero')?.classList.add('hidden');
+        const bar = document.getElementById('ieltsSectionBar');
+        if (bar) bar.classList.remove('hidden');
+        const meta = SECTION_META[section] || { badge: 'IELTS', title: 'Studio' };
+        const bEl = document.getElementById('ieSecBarBadge');
+        const hEl = document.getElementById('ieSecBarHeading');
+        if (bEl) bEl.innerText = meta.badge;
+        if (hEl) hEl.innerText = meta.title;
+
+        if (section === 'overview') renderOverviewTab();
+        else if (section === 'part1') renderPart1Tab();
+        else if (section === 'part2') renderPart2Tab();
+        else if (section === 'part3') renderPart3Tab();
+        else if (section === 'mock') renderMockTab();
+        else if (section === 'idioms') renderVocabStudio('idioms');
+        else if (section === 'cohesive') renderVocabStudio('cohesive');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function renderIeltsHub() {
+        const stage = document.getElementById('ieltsStage');
+        const cards = [
+            {
+                id: 'overview',
+                icon: ICO.info,
+                tag: 'Start Here',
+                title: 'What is IELTS Speaking?',
+                desc: 'Test timing, 4 official grading criteria (25% each), full Band 0 to 9 descriptors, and a Band 5.5 vs. 7.5 voice warm-up.',
+                cta: 'Open Guide',
+            },
+            {
+                id: 'part1',
+                icon: ICO.chat,
+                tag: '6 Guided Steps',
+                title: 'IELTS Part 1 Practice',
+                desc: 'Master short everyday answers (15 to 25 seconds) with Mini-PREP, PPF frameworks, cohesive drills, and live AI Band-Up rewrites.',
+                cta: 'Practice Part 1',
+            },
+            {
+                id: 'part2',
+                icon: ICO.clock,
+                tag: '5 Guided Steps',
+                title: 'IELTS Part 2: 2-Minute Long Turn',
+                desc: 'Train 60-second keyword sprints (max 5 words per box), 45-second narrative bridges, and full 1:00 Prep + 2:00 Cue Card talks.',
+                cta: 'Practice Part 2',
+            },
+            {
+                id: 'part3',
+                icon: ICO.globe,
+                tag: '6 Guided Steps',
+                title: 'IELTS Part 3: Abstract Discussion',
+                desc: 'Zoom out from personal stories to society and trade-offs with our "I"-counter drill and 35 to 50 second analytical frameworks.',
+                cta: 'Practice Part 3',
+            },
+            {
+                id: 'mock',
+                icon: ICO.target,
+                tag: '4 Official-Style Tests',
+                title: 'IELTS 21 (2026) Mock Tests',
+                desc: 'Audio-first exam simulation (Tests 1 to 4): hidden-text examiner audio in Parts 1 & 3, Cue Card prep in Part 2, and full Official Band Report.',
+                cta: 'Start Mock Exam',
+                featured: true,
+            },
+            {
+                id: 'idioms',
+                icon: ICO.spark,
+                tag: '32 Modern Idioms',
+                title: 'Idioms & Natural Phrases',
+                desc: 'Speak-to-use mic loop with Indonesian & Turkish hints, fixed-phrase alerts, and 4-color AI pointers. Randomized or pick via Others.',
+                cta: 'Practice Idioms',
+            },
+            {
+                id: 'cohesive',
+                icon: ICO.link,
+                tag: '32 Connectors',
+                title: 'Cohesive Agents & Linkers',
+                desc: 'Master spoken connectors across 6 logical categories with live AI logic-mismatch detection, pause cues, and Band 7.5+ rewrites.',
+                cta: 'Practice Linkers',
+            },
+        ];
+
+        stage.innerHTML = `
+            <div class="ie-hub-grid">
+                ${cards.map(c => `
+                    <article class="ie-hub-card ${c.featured ? 'featured' : ''}" onclick="selectIeltsTab('${c.id}')">
+                        <div class="ie-hub-card-top">
+                            <span class="ie-hub-ico">${c.icon}</span>
+                            <span class="ie-pill-blue">${esc(c.tag)}</span>
+                        </div>
+                        <h3>${esc(c.title)}</h3>
+                        <p>${esc(c.desc)}</p>
+                        <div class="ie-hub-card-foot">
+                            <span class="gm-mod-cta">${esc(c.cta)} &rarr;</span>
+                        </div>
+                    </article>
+                `).join('')}
+            </div>
+        `;
+    }
+
     // =========================================================================
-    // TAB A: WHAT IS IELTS SPEAKING?
+    // SECTION A: WHAT IS IELTS SPEAKING?
     // =========================================================================
     function renderOverviewTab() {
         const ov = ieltsData.overview;
         const stage = document.getElementById('ieltsStage');
+        preloadIeltsAudio(ov.warmup_exercise.high_text);
         stage.innerHTML = `
             <div class="ie-card">
                 <span class="ie-sec-badge">Module 1 &bull; Complete Beginner's Guide</span>
-                <h2 class="ie-card-title">1. Test Overview &amp; Timing (11–14 Minutes Total)</h2>
+                <h2 class="ie-card-title">1. Test Overview &amp; Timing (11 to 14 Minutes Total)</h2>
                 <p class="ie-lead">${esc(ov.intro)}</p>
                 <div class="ie-table-wrap">
                     <table class="ie-table">
@@ -391,7 +474,7 @@
 
             <div class="ie-card">
                 <h2 class="ie-card-title">2. The 4 Official Grading Criteria (25% Each)</h2>
-                <p class="ie-muted">Tap any pillar below to explore how examiners score your voice — including why your native accent is NEVER penalized.</p>
+                <p class="ie-muted">Tap any pillar below to explore how examiners score your voice, including why your native accent is never penalized.</p>
                 <div class="ie-acc-list">
                     ${ov.criteria_cards.map((c, idx) => `
                         <div class="ie-acc-item ${idx === 0 ? 'open' : ''}" id="ieAcc_${c.id}">
@@ -419,7 +502,7 @@
             <div class="ie-card">
                 <div class="ie-card-head-row">
                     <h2 class="ie-card-title">3. Band Scores Explained (Quick Reference)</h2>
-                    <button type="button" class="action-btn" onclick="toggleOfficialDescriptors()">View Official Bands 0–9 Table</button>
+                    <button type="button" class="action-btn" onclick="toggleOfficialDescriptors()">View Official Bands 0 to 9 Table</button>
                 </div>
                 <div class="ie-band-ref-grid">
                     ${ov.band_quick_ref.map(b => `
@@ -470,7 +553,7 @@
                 <p class="ie-focus-line">${ICO.spark} <strong>AI Diagnostic Focus:</strong> ${esc(ov.warmup_exercise.focus_note)}</p>
                 <div class="ie-mic-bar">
                     <button type="button" id="ieOvMicBtn" class="ie-mic-btn" onclick="runOverviewWarmupMic()">${ICO.mic} <span>Read Band 7.5 Version Aloud</span></button>
-                    <span id="ieOvMicStatus" class="ie-mic-status">Listen first, then tap the mic to check clarity &amp; rhythm!</span>
+                    <span id="ieOvMicStatus" class="ie-mic-status">Listen first, then tap the mic to check clarity and rhythm!</span>
                 </div>
                 <div id="ieOvFeedback" class="hidden"></div>
                 <div class="ie-next-cta-row">
@@ -481,13 +564,8 @@
         `;
     }
 
-    window.toggleIeltsAcc = function (id) {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle('open');
-    };
-    window.toggleOfficialDescriptors = function () {
-        document.getElementById('ieOfficialDescWrap')?.classList.toggle('hidden');
-    };
+    window.toggleIeltsAcc = function (id) { document.getElementById(id)?.classList.toggle('open'); };
+    window.toggleOfficialDescriptors = function () { document.getElementById('ieOfficialDescWrap')?.classList.toggle('hidden'); };
     window.runOverviewWarmupMic = function () {
         const target = ieltsData.overview.warmup_exercise.high_text;
         toggleMic('ieOvMicBtn', 'ieOvMicStatus', null, async (blob) => {
@@ -496,6 +574,7 @@
             try {
                 const ev = await evalReadAloud(target, blob);
                 const acc = Math.max(0, Math.min(100, parseInt(ev.pronunciation_accuracy, 10) || 0));
+                if (window.TalkVanceSFX) window.TalkVanceSFX.playByScore(acc);
                 const words = target.split(/\s+/);
                 const cats = (ev.pair_accuracy_category || '').split(/\s+/);
                 const hl = words.map((w, i) => {
@@ -510,9 +589,9 @@
                         <div class="gm-heard-line">I heard: <em>"${esc(ev.real_transcript || '')}"</em></div>
                     </div>
                 `;
-                if (st) st.innerText = acc >= 80 ? 'Smooth & clear Band 7.5+ delivery!' : 'Good try! Focus on stressed words like "bustling", "frustrating", and "convenience".';
+                if (st) st.innerText = acc >= 80 ? 'Smooth and clear Band 7.5+ delivery!' : 'Good try! Focus on stressed words like "bustling", "frustrating", and "convenience".';
             } catch (e) {
-                if (st) st.innerText = 'Could not evaluate audio — please try speaking again.';
+                if (st) st.innerText = 'Could not evaluate audio. Please try speaking again.';
             }
         });
     };
@@ -556,7 +635,7 @@
     };
 
     // =========================================================================
-    // TAB B: IELTS PART 1 PRACTICE (6-Step Sequential Studio)
+    // SECTION B: IELTS PART 1 PRACTICE
     // =========================================================================
     function renderPart1Tab() {
         const p1 = ieltsData.part1;
@@ -568,7 +647,7 @@
         if (st.step === 1) {
             body = `
                 <div class="ie-card">
-                    <span class="ie-sec-badge">Part 1 &bull; Step 1 of 6 &bull; Target 15–25s per answer</span>
+                    <span class="ie-sec-badge">Part 1 &bull; Step 1 of 6 &bull; Target 15 to 25s per answer</span>
                     <h2 class="ie-card-title">${esc(p1.title)}</h2>
                     <p class="ie-lead">${esc(p1.rules)}</p>
                     <div class="ie-qtype-grid">
@@ -583,6 +662,7 @@
             `;
         } else if (st.step === 2) {
             const cmp = p1.comparison;
+            preloadIeltsAudio(cmp.high_text);
             body = `
                 <div class="ie-card">
                     <span class="ie-sec-badge">Part 1 &bull; Step 2 of 6 &bull; Visual Band Comparison</span>
@@ -608,6 +688,8 @@
             `;
         } else if (st.step === 3) {
             const item = p1.warmup_read_aloud[st.warmupIdx];
+            preloadIeltsAudio(item.text);
+            if (p1.warmup_read_aloud[st.warmupIdx + 1]) preloadIeltsAudio(p1.warmup_read_aloud[st.warmupIdx + 1].text);
             body = `
                 <div class="ie-card">
                     <span class="ie-sec-badge">Part 1 &bull; Step 3 of 6 &bull; Cohesive Warm-Up (${st.warmupIdx + 1}/${p1.warmup_read_aloud.length})</span>
@@ -631,9 +713,10 @@
         } else if (st.step === 4) {
             const item = p1.guided_prompts[st.guidedIdx];
             const tries = st.guidedAttempts[st.guidedIdx] || 0;
+            preloadIeltsAudio(item.question);
             body = `
                 <div class="ie-card">
-                    <span class="ie-sec-badge">Part 1 &bull; Step 4 of 6 &bull; Guided Mini-PREP (${st.guidedIdx + 1}/${p1.guided_prompts.length}) &bull; Target 15–25s</span>
+                    <span class="ie-sec-badge">Part 1 &bull; Step 4 of 6 &bull; Guided Mini-PREP (${st.guidedIdx + 1}/${p1.guided_prompts.length}) &bull; Target 15 to 25s</span>
                     <h2 class="ie-card-title">${esc(item.topic)}</h2>
                     <div class="ie-prompt-banner">
                         <span>"${esc(item.question)}"</span>
@@ -642,9 +725,9 @@
                     ${renderFrameworkRow('Mini-PREP', p1.frameworks[0].blocks)}
                     ${tries >= 1 ? `<div class="ie-hint-box"><strong>Starter Hint:</strong> ${esc(item.hint)}</div>` : ''}
                     <div class="ie-mic-bar">
-                        <button type="button" id="ieP1G4Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part1', 4)">${ICO.mic} <span>Record 15–25s Answer</span></button>
+                        <button type="button" id="ieP1G4Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part1', 4)">${ICO.mic} <span>Record 15 to 25s Answer</span></button>
                         <span id="ieP1G4Timer" class="ie-live-timer">0:00</span>
-                        <span id="ieP1G4Status" class="ie-mic-status">Aim for 2–4 connected sentences (15–25 seconds).</span>
+                        <span id="ieP1G4Status" class="ie-mic-status">Aim for 2 to 4 connected sentences (15 to 25 seconds).</span>
                     </div>
                     <div class="ie-model-toggle-row">
                         <button type="button" class="action-btn" onclick="document.getElementById('ieP1G4Model').classList.toggle('hidden')">Toggle Band 7.5 Model Answer</button>
@@ -662,11 +745,12 @@
             `;
         } else if (st.step === 5) {
             const item = p1.free_prompts[st.freeIdx];
+            preloadIeltsAudio(item.question);
             body = `
                 <div class="ie-card">
-                    <span class="ie-sec-badge">Part 1 &bull; Step 5 of 6 &bull; Unprompted Challenge (${st.freeIdx + 1}/${p1.free_prompts.length}) &bull; Target 15–25s</span>
+                    <span class="ie-sec-badge">Part 1 &bull; Step 5 of 6 &bull; Unprompted Challenge (${st.freeIdx + 1}/${p1.free_prompts.length}) &bull; Target 15 to 25s</span>
                     <h2 class="ie-card-title">${esc(item.topic)}</h2>
-                    <p class="ie-muted">Scaffolds hidden — answer naturally using your own framework and cohesive linkers!</p>
+                    <p class="ie-muted">Scaffolds hidden. Answer naturally using your own framework and cohesive linkers!</p>
                     <div class="ie-prompt-banner">
                         <span>"${esc(item.question)}"</span>
                         <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(item.question).replace(/"/g, '&quot;')})">${ICO.vol} Hear Question</button>
@@ -674,7 +758,7 @@
                     <div class="ie-mic-bar">
                         <button type="button" id="ieP1F5Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part1', 5)">${ICO.mic} <span>Record Unprompted Answer</span></button>
                         <span id="ieP1F5Timer" class="ie-live-timer">0:00</span>
-                        <span id="ieP1F5Status" class="ie-mic-status">Speak 15–25 seconds with 1 reason + 1 tiny detail.</span>
+                        <span id="ieP1F5Status" class="ie-mic-status">Speak 15 to 25 seconds with 1 reason and 1 tiny detail.</span>
                     </div>
                     <div id="ieP1F5Fb" class="hidden"></div>
                     <div class="ie-slide-nav">
@@ -697,6 +781,7 @@
             try {
                 const ev = await evalReadAloud(item.text, blob);
                 const acc = Math.max(0, Math.min(100, parseInt(ev.pronunciation_accuracy, 10) || 0));
+                if (window.TalkVanceSFX) window.TalkVanceSFX.playByScore(acc);
                 fb.classList.remove('hidden');
                 fb.innerHTML = `<div class="ie-diag-card" style="margin-top:12px;"><div class="gm-fb-head"><strong>Clarity Score</strong><span class="gm-fb-score">${acc}%</span></div><div class="gm-heard-line">I heard: <em>"${esc(ev.real_transcript || '')}"</em></div></div>`;
                 if (st) st.innerText = acc >= 75 ? 'Smooth rhythm! Tap Next Sentence to continue.' : 'Try once more focusing on natural stress and linking.';
@@ -720,7 +805,7 @@
     };
 
     // =========================================================================
-    // TAB C: IELTS PART 2 PRACTICE (5-Step Sequential Studio + Keyword Sprint + 1:00/2:00 Timer)
+    // SECTION C: IELTS PART 2 PRACTICE
     // =========================================================================
     function renderPart2Tab() {
         const p2 = ieltsData.part2;
@@ -748,6 +833,7 @@
             `;
         } else if (st.step === 2) {
             const dc = p2.demo_card;
+            preloadIeltsAudio(dc.excerpt_text);
             body = `
                 <div class="ie-card">
                     <span class="ie-sec-badge">Part 2 &bull; Step 2 of 5 &bull; Annotated Cue Card &amp; Keyword Note Demo</span>
@@ -757,7 +843,7 @@
                         <p class="ie-muted">You should say:</p>
                         <ul>${dc.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
                     </div>
-                    <h3 class="ie-sub-title">60-Second Keyword Scratchpad (Keywords Only — Never Full Sentences!)</h3>
+                    <h3 class="ie-sub-title">60-Second Keyword Scratchpad (Keywords Only, Never Full Sentences)</h3>
                     <div class="ie-scratch-grid">
                         ${dc.scratchpad.map(s => `<div class="ie-scratch-box"><strong>${esc(s.box)}</strong><p>${esc(s.notes)}</p></div>`).join('')}
                     </div>
@@ -779,8 +865,8 @@
             const labels = ['1. Hook (max 5 words)', '2. Size / Setting (max 5 words)', '3. Key Details (max 5 words)', '4. Why / Reflection (max 5 words)'];
             body = `
                 <div class="ie-card">
-                    <span class="ie-sec-badge">Part 2 &bull; Step 3 of 5 &bull; Task 1: 60s Keyword Sprint &amp; Task 2: 45s Bridge Drill</span>
-                    <h2 class="ie-card-title">Task 1 — 60-Second Keyword Sprint (No Full Sentences!)</h2>
+                    <span class="ie-sec-badge">Part 2 &bull; Step 3 of 5 &bull; 60s Keyword Sprint &amp; 45s Bridge Drill</span>
+                    <h2 class="ie-card-title">Task 1: 60-Second Keyword Sprint (No Full Sentences)</h2>
                     <div class="ie-cue-card compact">
                         <h3>${esc(dc.prompt)}</h3>
                         <ul>${dc.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
@@ -788,25 +874,25 @@
                     <div class="ie-sprint-bar">
                         <button type="button" class="action-btn next-btn" onclick="startKeywordSprint()">${ICO.clock} Start 60s Countdown</button>
                         <span id="ieSprintTimer" class="ie-live-timer">1:00</span>
-                        <span class="ie-muted">Each box strictly blocks &gt;5 words to build exam note discipline!</span>
+                        <span class="ie-muted">Each box strictly blocks over 5 words to build real exam note discipline.</span>
                     </div>
                     <div class="ie-sprint-grid">
                         ${labels.map((lbl, idx) => `
                             <div class="ie-sprint-field">
                                 <label for="ieSprintBox${idx}">${lbl}</label>
-                                <input type="text" id="ieSprintBox${idx}" class="ie-sprint-input" value="${esc(st.sprintNotes[idx])}" placeholder="Type 3–5 keywords..." oninput="enforceFiveWords(this, ${idx})">
+                                <input type="text" id="ieSprintBox${idx}" class="ie-sprint-input" value="${esc(st.sprintNotes[idx])}" placeholder="Type 3 to 5 keywords..." oninput="enforceFiveWords(this, ${idx})">
                                 <span id="ieSprintCount${idx}" class="ie-word-cap">0 / 5 words</span>
                             </div>
                         `).join('')}
                     </div>
 
                     <hr class="ie-divider">
-                    <h2 class="ie-card-title">Task 2 — 45-Second Narrative Bridge Mic Drill</h2>
-                    <p class="ie-muted">Using your notes above, speak ONLY the <strong>Core Details &rarr; Reflection</strong> half (40–50 seconds), weaving in at least 2 Orange linkers (<em>What really stood out was..., On top of that..., Looking back...</em>).</p>
+                    <h2 class="ie-card-title">Task 2: 45-Second Narrative Bridge Mic Drill</h2>
+                    <p class="ie-muted">Using your notes above, speak ONLY the <strong>Core Details &rarr; Reflection</strong> half (40 to 50 seconds), weaving in at least 2 Orange linkers (<em>What really stood out was..., On top of that..., Looking back...</em>).</p>
                     <div class="ie-mic-bar">
                         <button type="button" id="ieP2BridgeMic" class="ie-mic-btn" onclick="runPartPracticeMic('part2', 3)">${ICO.mic} <span>Record 45s Narrative Bridge</span></button>
                         <span id="ieP2BridgeTimer" class="ie-live-timer">0:00</span>
-                        <span id="ieP2BridgeStatus" class="ie-mic-status">Aim for 40–50s with 2+ narrative linkers.</span>
+                        <span id="ieP2BridgeStatus" class="ie-mic-status">Aim for 40 to 50s with 2+ narrative linkers.</span>
                     </div>
                     <div id="ieP2BridgeFb" class="hidden"></div>
                     <div class="ie-slide-nav">
@@ -837,16 +923,16 @@
                     </div>
                     <div class="ie-p2-exam-box">
                         <div class="ie-p2-timer-head">
-                            <span id="ieP2PhaseLabel" class="ie-phase-badge">Ready: 1:00 Prep &rarr; Beep &rarr; 2:00 Speaking</span>
+                            <span id="ieP2PhaseLabel" class="ie-phase-badge">Ready: 1:00 Prep &rarr; Chime &rarr; 2:00 Speaking</span>
                             <span id="ieP2Countdown" class="ie-live-timer lg">1:00</span>
                         </div>
-                        <textarea id="ieP2Scratchpad" class="ie-scratch-area" rows="3" placeholder="1-Minute Prep Scratchpad: jot down 6–10 keywords only..."></textarea>
+                        <textarea id="ieP2Scratchpad" class="ie-scratch-area" rows="3" placeholder="1-Minute Prep Scratchpad: jot down 6 to 10 keywords only..."></textarea>
                         <div class="ie-mic-bar">
                             <button type="button" id="ieP2StartPrepBtn" class="action-btn next-btn" onclick="startP2PrepPhase()">${ICO.clock} Start 1:00 Prep Timer</button>
                             <button type="button" id="ieP2SpeakMic" class="ie-mic-btn" onclick="runPartPracticeMic('part2', 4)">${ICO.mic} <span>Record 2-Minute Long Turn</span></button>
                             <span id="ieP2SpeakTimer" class="ie-live-timer">0:00</span>
                         </div>
-                        <span id="ieP2SpeakStatus" class="ie-mic-status">Start the 1:00 prep timer (beep cues speaking), or tap Record when ready!</span>
+                        <span id="ieP2SpeakStatus" class="ie-mic-status">Start the 1:00 prep timer (a gentle chime cues speaking), or tap Record when ready!</span>
                     </div>
                     <div id="ieP2FullFb" class="hidden"></div>
                     <div class="ie-slide-nav">
@@ -885,21 +971,17 @@
                 clearInterval(activeInterval);
                 activeInterval = null;
                 playChimeBeep();
-                showToast('Time is up! Now try Task 2 — speak your 45s narrative bridge!');
+                showToast('Time is up! Now try Task 2: speak your 45s narrative bridge.');
             }
         }, 1000);
     };
-    window.selectP2Card = function (idx) {
-        clearTimersAndMedia();
-        partState.part2.selectedCardIdx = idx;
-        renderPart2Tab();
-    };
+    window.selectP2Card = function (idx) { clearTimersAndMedia(); partState.part2.selectedCardIdx = idx; renderPart2Tab(); };
     window.startP2PrepPhase = function () {
         if (activeInterval) clearInterval(activeInterval);
         let left = 60;
         const lbl = document.getElementById('ieP2PhaseLabel');
         const cd = document.getElementById('ieP2Countdown');
-        if (lbl) lbl.innerText = 'PREP PHASE — Jot down keywords only!';
+        if (lbl) lbl.innerText = 'PREP PHASE: Jot down keywords only!';
         if (cd) cd.innerText = fmtSec(left);
         activeInterval = setInterval(() => {
             left--;
@@ -909,14 +991,14 @@
                 clearInterval(activeInterval);
                 activeInterval = null;
                 playChimeBeep();
-                if (lbl) lbl.innerText = 'SPEAK NOW — Target 1:45 to 2:00 uninterrupted!';
+                if (lbl) lbl.innerText = 'SPEAK NOW: Target 1:45 to 2:00 uninterrupted!';
                 showToast('Prep finished! Tap Record and speak for 2 minutes.');
             }
         }, 1000);
     };
 
     // =========================================================================
-    // TAB D: IELTS PART 3 PRACTICE (6-Step Sequential Studio + Zoom-Out Drill)
+    // SECTION D: IELTS PART 3 PRACTICE
     // =========================================================================
     function renderPart3Tab() {
         const p3 = ieltsData.part3;
@@ -928,7 +1010,7 @@
         if (st.step === 1) {
             body = `
                 <div class="ie-card">
-                    <span class="ie-sec-badge">Part 3 &bull; Step 1 of 6 &bull; Target 35–50s per answer</span>
+                    <span class="ie-sec-badge">Part 3 &bull; Step 1 of 6 &bull; Target 35 to 50s per answer</span>
                     <h2 class="ie-card-title">${esc(p3.title)}</h2>
                     <p class="ie-lead">${esc(p3.rules)}</p>
                     <div class="ie-tip-box highlight"><strong>The Golden Rule:</strong> ${esc(p3.golden_rule)}</div>
@@ -947,6 +1029,7 @@
             `;
         } else if (st.step === 2) {
             const cmp = p3.comparison;
+            preloadIeltsAudio(cmp.high_text);
             body = `
                 <div class="ie-card">
                     <span class="ie-sec-badge">Part 3 &bull; Step 2 of 6 &bull; Visual Band Comparison</span>
@@ -972,9 +1055,10 @@
             `;
         } else if (st.step === 3) {
             const zd = p3.zoom_out_drill;
+            preloadIeltsAudio(zd.prompt);
             body = `
                 <div class="ie-card">
-                    <span class="ie-sec-badge">Part 3 &bull; Step 3 of 6 &bull; "Zoom Out" Personal-to-Societal Drill (30–40s)</span>
+                    <span class="ie-sec-badge">Part 3 &bull; Step 3 of 6 &bull; "Zoom Out" Personal-to-Societal Drill (30 to 40s)</span>
                     <h2 class="ie-card-title">${esc(zd.source)}</h2>
                     <div class="ie-prompt-banner">
                         <span>"${esc(zd.prompt)}"</span>
@@ -982,9 +1066,9 @@
                     </div>
                     <div class="ie-watchout">${ICO.target} <div><strong>Challenge Rule:</strong> ${esc(zd.rule)}</div></div>
                     <div class="ie-mic-bar">
-                        <button type="button" id="ieP3Z3Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part3', 3)">${ICO.mic} <span>Record 30–40s Zoom-Out Answer</span></button>
+                        <button type="button" id="ieP3Z3Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part3', 3)">${ICO.mic} <span>Record 30 to 40s Zoom-Out Answer</span></button>
                         <span id="ieP3Z3Timer" class="ie-live-timer">0:00</span>
-                        <span id="ieP3Z3Status" class="ie-mic-status">Use "I" at most ONCE! Talk about parents, children &amp; society.</span>
+                        <span id="ieP3Z3Status" class="ie-mic-status">Use "I" at most ONCE. Talk about parents, children, and society.</span>
                     </div>
                     <div id="ieP3Z3Fb" class="hidden"></div>
                     <div class="ie-slide-nav">
@@ -995,9 +1079,10 @@
             `;
         } else if (st.step === 4) {
             const item = p3.guided_prompts[st.guidedIdx];
+            preloadIeltsAudio(item.question);
             body = `
                 <div class="ie-card">
-                    <span class="ie-sec-badge">Part 3 &bull; Step 4 of 6 &bull; Guided Framework (${st.guidedIdx + 1}/${p3.guided_prompts.length}) &bull; Target 35–50s</span>
+                    <span class="ie-sec-badge">Part 3 &bull; Step 4 of 6 &bull; Guided Framework (${st.guidedIdx + 1}/${p3.guided_prompts.length}) &bull; Target 35 to 50s</span>
                     <h2 class="ie-card-title">${esc(item.topic)}</h2>
                     <div class="ie-prompt-banner">
                         <span>"${esc(item.question)}"</span>
@@ -1005,9 +1090,9 @@
                     </div>
                     <div class="ie-hint-box"><strong>Assigned Framework:</strong> ${esc(item.framework)} &bull; <strong>Hint:</strong> ${esc(item.hint)}</div>
                     <div class="ie-mic-bar">
-                        <button type="button" id="ieP3G4Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part3', 4)">${ICO.mic} <span>Record 35–50s Answer</span></button>
+                        <button type="button" id="ieP3G4Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part3', 4)">${ICO.mic} <span>Record 35 to 50s Answer</span></button>
                         <span id="ieP3G4Timer" class="ie-live-timer">0:00</span>
-                        <span id="ieP3G4Status" class="ie-mic-status">Aim for 4–6 analytical sentences (35–50 seconds).</span>
+                        <span id="ieP3G4Status" class="ie-mic-status">Aim for 4 to 6 analytical sentences (35 to 50 seconds).</span>
                     </div>
                     <div class="ie-model-toggle-row">
                         <button type="button" class="action-btn" onclick="document.getElementById('ieP3G4Model').classList.toggle('hidden')">Toggle Band 7.5+ Model Answer</button>
@@ -1025,11 +1110,12 @@
             `;
         } else if (st.step === 5) {
             const item = p3.free_prompts[st.freeIdx];
+            preloadIeltsAudio(item.question);
             body = `
                 <div class="ie-card">
-                    <span class="ie-sec-badge">Part 3 &bull; Step 5 of 6 &bull; Free Depth Challenge (${st.freeIdx + 1}/${p3.free_prompts.length}) &bull; Target 35–50s</span>
+                    <span class="ie-sec-badge">Part 3 &bull; Step 5 of 6 &bull; Free Depth Challenge (${st.freeIdx + 1}/${p3.free_prompts.length}) &bull; Target 35 to 50s</span>
                     <h2 class="ie-card-title">${esc(item.topic)}</h2>
-                    <p class="ie-muted">No scaffolds — deliver a balanced, society-level answer in 35–50 seconds.</p>
+                    <p class="ie-muted">No scaffolds. Deliver a balanced, society-level answer in 35 to 50 seconds.</p>
                     <div class="ie-prompt-banner">
                         <span>"${esc(item.question)}"</span>
                         <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(item.question).replace(/"/g, '&quot;')})">${ICO.vol} Hear Question</button>
@@ -1037,7 +1123,7 @@
                     <div class="ie-mic-bar">
                         <button type="button" id="ieP3F5Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part3', 5)">${ICO.mic} <span>Record Unprompted Answer</span></button>
                         <span id="ieP3F5Timer" class="ie-live-timer">0:00</span>
-                        <span id="ieP3F5Status" class="ie-mic-status">Weigh both sides, hedge naturally, and explain causes/effects.</span>
+                        <span id="ieP3F5Status" class="ie-mic-status">Weigh both sides, hedge naturally, and explain causes and effects.</span>
                     </div>
                     <div id="ieP3F5Fb" class="hidden"></div>
                     <div class="ie-slide-nav">
@@ -1063,7 +1149,6 @@
         else goIeltsPartStep('part3', 6, true);
     };
 
-    // Shared Practice Mic Handler for Part 1, Part 2, and Part 3
     window.runPartPracticeMic = function (partKey, stepNum) {
         let btnId, statusId, timerId, fbId, payload = { mode: 'practice' };
         const st = partState[partKey];
@@ -1100,12 +1185,12 @@
         toggleMic(btnId, statusId, timerId, async (blob, durSec) => {
             const statusEl = document.getElementById(statusId);
             const fbEl = document.getElementById(fbId);
-            if (blob.size < 250) { if (statusEl) statusEl.innerText = 'Recording too short — speak clearly into the mic.'; return; }
+            if (blob.size < 250) { if (statusEl) statusEl.innerText = 'Recording too short. Please speak clearly into the mic.'; return; }
             try {
                 if (statusEl) statusEl.innerText = 'Transcribing and scoring with IELTS AI Coach...';
                 const asr = await transcribeEn(blob, false);
                 const transcript = String(asr.text || '').trim();
-                if (!transcript) { if (statusEl) statusEl.innerText = 'No clear speech detected — please try again.'; return; }
+                if (!transcript) { if (statusEl) statusEl.innerText = 'No clear speech detected. Please try again.'; return; }
 
                 const res = await fetch('/api/assess-ielts', {
                     method: 'POST',
@@ -1114,7 +1199,9 @@
                 });
                 const diag = await res.json();
                 diag._showICount = Boolean(payload.zoom_out_mode);
-                st.results.push({ question: payload.question, overall: diag.bands?.overall || 6.5, durSec });
+                const band = diag.bands?.overall || 6.5;
+                playBandSfx(band);
+                st.results.push({ question: payload.question, overall: band, durSec });
                 if (partKey === 'part1' && stepNum === 4) st.guidedAttempts[st.guidedIdx] = (st.guidedAttempts[st.guidedIdx] || 0) + 1;
 
                 if (fbEl) {
@@ -1146,7 +1233,7 @@
     }
 
     // =========================================================================
-    // TAB E: IELTS 21 ACADEMIC 2026 MOCK TESTS (Tests 1, 2, 3, 4 — AUDIO-FIRST!)
+    // SECTION E: IELTS 21 ACADEMIC 2026 MOCK TESTS (Tests 1-4, Audio-First)
     // =========================================================================
     function renderMockTab() {
         const stage = document.getElementById('ieltsStage');
@@ -1154,11 +1241,11 @@
             stage.innerHTML = `
                 <div class="ie-card">
                     <span class="ie-sec-badge">Official-Style Exam Simulation &bull; IELTS 21 Academic 2026</span>
-                    <h2 class="ie-card-title">Choose a 2026 Mock Test (Tests 1–4)</h2>
+                    <h2 class="ie-card-title">Choose a 2026 Mock Test (Tests 1 to 4)</h2>
                     <div class="ie-watchout" style="margin-bottom:16px;">
                         ${ICO.eyeOff}
                         <div>
-                            <strong>Real Exam Audio-First Simulation:</strong> In Part 1 &amp; Part 3, questions are <strong>audio-only first</strong> (text hidden). Tap <em>Repeat Audio</em> once if needed (still audio-only); tapping <em>Repeat &amp; Reveal Text</em> a second time replays and shows the written text. Part 2 displays the written Cue Card with an automatic <strong>1:00 Prep &rarr; 2:00 Speaking</strong> timer!
+                            <strong>Real Exam Audio-First Simulation:</strong> In Part 1 and Part 3, questions are <strong>audio-only first</strong> (text hidden). Tap <em>Repeat Audio</em> once if needed (still audio-only). Tapping <em>Repeat &amp; Reveal Text</em> a second time replays and shows the written text. Part 2 shows the written Cue Card with an automatic <strong>1:00 Prep &rarr; 2:00 Speaking</strong> timer.
                         </div>
                     </div>
                     <div class="ie-mock-grid">
@@ -1189,8 +1276,11 @@
                 ? test.part1.questions.map(q => ({ theme: test.part1.topic, text: q }))
                 : test.part3.themes.flatMap(th => th.questions.map(q => ({ theme: th.name, text: q })));
             const qObj = qList[mockState.qIdx];
+            // Silently preload next question so switching is instant!
+            if (qList[mockState.qIdx + 1]) preloadIeltsAudio(qList[mockState.qIdx + 1].text);
+
             const plays = mockState.playCount;
-            const revealed = plays >= 3; // Play #1 (hidden), Repeat #1 (plays=2, hidden), Repeat #2 (plays=3, revealed!)
+            const revealed = plays >= 3;
             const repeatLabel = plays === 0
                 ? 'Play Examiner Question (Audio Only)'
                 : plays === 1
@@ -1210,11 +1300,11 @@
                     <div class="ie-audio-gate ${revealed ? 'revealed' : ''}">
                         <div class="ie-gate-status">
                             ${revealed ? ICO.eye : ICO.eyeOff}
-                            <span>${revealed ? 'Question Text Revealed (Repeat #2)' : (plays === 0 ? 'Audio-First Mode: Tap Play to hear the examiner' : `Audio Play #${plays} — Question text hidden (real exam simulation)`)}</span>
+                            <span>${revealed ? 'Question Text Revealed (Repeat #2)' : (plays === 0 ? 'Audio-First Mode: Tap Play to hear the examiner' : `Audio Play #${plays}: Question text hidden (real exam simulation)`)}</span>
                         </div>
                         ${revealed
                             ? `<p class="ie-revealed-q">"${esc(qObj.text)}"</p>`
-                            : `<div class="ie-hidden-q-mask">Examiner question is spoken aloud only — listen carefully!</div>`
+                            : `<div class="ie-hidden-q-mask">Examiner question is spoken aloud only. Listen carefully!</div>`
                         }
                         <div class="ie-gate-actions">
                             <button type="button" class="action-btn next-btn" onclick="playMockQuestionAudio()">${plays === 0 ? ICO.vol : ICO.repeat} ${esc(repeatLabel)}</button>
@@ -1224,7 +1314,7 @@
                     <div class="ie-mic-bar" style="margin-top:16px;">
                         <button type="button" id="ieMockMicBtn" class="ie-mic-btn" onclick="recordMockAnswer()">${ICO.mic} <span>Record Your Spoken Answer</span></button>
                         <span id="ieMockTimer" class="ie-live-timer">0:00</span>
-                        <span id="ieMockStatus" class="ie-mic-status">${isP1 ? 'Target 15–25s (2–4 sentences).' : 'Target 35–50s (societal, balanced answer).'}</span>
+                        <span id="ieMockStatus" class="ie-mic-status">${isP1 ? 'Target 15 to 25s (2 to 4 sentences).' : 'Target 35 to 50s (societal, balanced answer).'}</span>
                     </div>
                     <div id="ieMockTranscriptPreview" class="${mockState.currentTranscript ? 'ie-heard-box' : 'hidden'}" style="margin-top:12px;">
                         ${mockState.currentTranscript ? `<strong>Recorded Answer (${mockState.currentDur}s):</strong> <em>"${esc(mockState.currentTranscript)}"</em>` : ''}
@@ -1239,9 +1329,10 @@
                     </div>
                 </div>
             `;
-            if (plays === 0 && !mockState.autoPlayedKey) {
-                mockState.autoPlayedKey = `${mockState.phase}_${mockState.qIdx}`;
-                setTimeout(() => window.playMockQuestionAudio(), 250);
+            const keyNow = `${mockState.phase}_${mockState.qIdx}`;
+            if (plays === 0 && mockState.autoPlayedKey !== keyNow) {
+                mockState.autoPlayedKey = keyNow;
+                window.playMockQuestionAudio();
             }
         } else if (mockState.phase === 'part2') {
             const c = test.part2;
@@ -1259,16 +1350,16 @@
                     </div>
                     <div class="ie-p2-exam-box">
                         <div class="ie-p2-timer-head">
-                            <span id="ieMockP2Phase" class="ie-phase-badge">1:00 Preparation Timer — Jot Keywords Below</span>
+                            <span id="ieMockP2Phase" class="ie-phase-badge">1:00 Preparation Timer: Jot Keywords Below</span>
                             <span id="ieMockP2Countdown" class="ie-live-timer lg">1:00</span>
                         </div>
-                        <textarea id="ieMockP2Notes" class="ie-scratch-area" rows="3" placeholder="Write 6–10 keywords only..."></textarea>
+                        <textarea id="ieMockP2Notes" class="ie-scratch-area" rows="3" placeholder="Write 6 to 10 keywords only..."></textarea>
                         <div class="ie-mic-bar">
                             <button type="button" class="action-btn" onclick="startMockP2Prep()">${ICO.clock} Start / Restart 1:00 Prep</button>
                             <button type="button" id="ieMockMicBtn" class="ie-mic-btn" onclick="recordMockAnswer()">${ICO.mic} <span>Record 2-Minute Speech</span></button>
                             <span id="ieMockTimer" class="ie-live-timer">0:00</span>
                         </div>
-                        <span id="ieMockStatus" class="ie-mic-status">Aim for 1:45–2:00 uninterrupted solo speaking!</span>
+                        <span id="ieMockStatus" class="ie-mic-status">Aim for 1:45 to 2:00 uninterrupted solo speaking!</span>
                     </div>
                     <div id="ieMockTranscriptPreview" class="${mockState.currentTranscript ? 'ie-heard-box' : 'hidden'}" style="margin-top:12px;">
                         ${mockState.currentTranscript ? `<strong>Recorded Part 2 (${mockState.currentDur}s):</strong> <em>"${esc(mockState.currentTranscript)}"</em>` : ''}
@@ -1284,8 +1375,12 @@
 
     window.startMockTest = function (idx) {
         clearTimersAndMedia();
+        const t = ieltsData.mock_tests[idx];
+        // Preload first 2 Part 1 questions right away for zero-delay audio!
+        if (t.part1.questions[0]) preloadIeltsAudio(t.part1.questions[0]);
+        if (t.part1.questions[1]) preloadIeltsAudio(t.part1.questions[1]);
         mockState = {
-            test: ieltsData.mock_tests[idx],
+            test: t,
             phase: 'part1',
             qIdx: 0,
             playCount: 0,
@@ -1299,11 +1394,7 @@
         };
         renderMockTab();
     };
-    window.exitMockTest = function () {
-        clearTimersAndMedia();
-        mockState = null;
-        renderMockTab();
-    };
+    window.exitMockTest = function () { clearTimersAndMedia(); mockState = null; renderMockTab(); };
     window.playMockQuestionAudio = function () {
         if (!mockState) return;
         const test = mockState.test;
@@ -1321,7 +1412,7 @@
         let left = 60;
         const ph = document.getElementById('ieMockP2Phase');
         const cd = document.getElementById('ieMockP2Countdown');
-        if (ph) ph.innerText = 'PREP PHASE — Make keyword notes...';
+        if (ph) ph.innerText = 'PREP PHASE: Make keyword notes...';
         if (cd) cd.innerText = fmtSec(left);
         activeInterval = setInterval(() => {
             left--;
@@ -1331,7 +1422,7 @@
                 clearInterval(activeInterval);
                 activeInterval = null;
                 playChimeBeep();
-                if (ph) ph.innerText = 'TIME UP — Tap Record & Speak for 2 Minutes!';
+                if (ph) ph.innerText = 'TIME UP: Tap Record and Speak for 2 Minutes!';
                 showToast('1 minute prep complete! Begin your 2-minute speech.');
             }
         }, 1000);
@@ -1341,12 +1432,13 @@
             const st = document.getElementById('ieMockStatus');
             const prev = document.getElementById('ieMockTranscriptPreview');
             const nextBtn = document.getElementById('ieMockNextBtn');
-            if (blob.size < 250) { if (st) st.innerText = 'Recording too short — please speak clearly.'; return; }
+            if (blob.size < 250) { if (st) st.innerText = 'Recording too short. Please speak clearly.'; return; }
             try {
                 if (st) st.innerText = 'Transcribing your response...';
                 const asr = await transcribeEn(blob, false);
                 const txt = String(asr.text || '').trim();
-                if (!txt) { if (st) st.innerText = 'No speech detected — tap mic to try again.'; return; }
+                if (!txt) { if (st) st.innerText = 'No speech detected. Tap mic to try again.'; return; }
+                if (window.TalkVanceSFX) window.TalkVanceSFX.playCorrect();
                 mockState.currentTranscript = txt;
                 mockState.currentDur = durSec;
                 if (prev) {
@@ -1356,7 +1448,7 @@
                 if (nextBtn) nextBtn.disabled = false;
                 if (st) st.innerText = 'Answer captured! You may re-record or proceed to the next question.';
             } catch (e) {
-                if (st) st.innerText = 'Transcription failed — please try recording again.';
+                if (st) st.innerText = 'Transcription failed. Please try recording again.';
             }
         });
     };
@@ -1380,12 +1472,8 @@
             mockState.currentDur = 0;
             mockState.playCount = 0;
             mockState.autoPlayedKey = '';
-            if (mockState.qIdx < test.part1.questions.length - 1) {
-                mockState.qIdx += 1;
-            } else {
-                mockState.phase = 'part2';
-                mockState.qIdx = 0;
-            }
+            if (mockState.qIdx < test.part1.questions.length - 1) mockState.qIdx += 1;
+            else { mockState.phase = 'part2'; mockState.qIdx = 0; }
             renderMockTab();
         } else if (mockState.phase === 'part2') {
             mockState.part2Answer = {
@@ -1402,6 +1490,8 @@
             mockState.autoPlayedKey = '';
             mockState.phase = 'part3';
             mockState.qIdx = 0;
+            const p3Qs = test.part3.themes.flatMap(th => th.questions);
+            if (p3Qs[0]) preloadIeltsAudio(p3Qs[0]);
             renderMockTab();
         } else if (mockState.phase === 'part3') {
             const p3Qs = test.part3.themes.flatMap(th => th.questions);
@@ -1444,6 +1534,9 @@
                 }),
             });
             mockState.report = await res.json();
+            if (mockState.report && mockState.report.overall_band) {
+                playBandSfx(mockState.report.overall_band);
+            }
         } catch (e) {
             mockState.report = { error: 'Could not generate report.' };
         }
@@ -1462,7 +1555,7 @@
             { key: 'fluency', title: 'Fluency & Coherence (25%)' },
             { key: 'lexical', title: 'Lexical Resource (25%)' },
             { key: 'grammar', title: 'Grammatical Range & Accuracy (25%)' },
-            { key: 'pronunciation', title: 'Pronunciation — Articulation, NOT Accent (25%)' },
+            { key: 'pronunciation', title: 'Pronunciation: Articulation, NOT Accent (25%)' },
         ];
         stage.innerHTML = `
             <div class="ie-card">
@@ -1499,7 +1592,7 @@
                         <div class="ie-linker-bank" style="margin:6px 0 0;">
                             ${(rep.cohesive_devices_used && rep.cohesive_devices_used.length)
                                 ? rep.cohesive_devices_used.map(l => `<span class="ie-orange-hl">${esc(l)}</span>`).join(' ')
-                                : '<span class="ie-muted">None detected — practice our 32 Cohesive Agents tab!</span>'}
+                                : '<span class="ie-muted">None detected. Practice our 32 Cohesive Agents studio!</span>'}
                         </div>
                     </div>
                 </div>
@@ -1515,7 +1608,8 @@
     }
 
     // =========================================================================
-    // TAB F (32 IDIOMS) & TAB G (32 COHESIVE AGENTS) — 4-STEP SPEAK-TO-USE LOOP!
+    // SECTION F (32 IDIOMS) & SECTION G (32 COHESIVE AGENTS)
+    // Clean Single-Card Randomized Mode + Collapsible "Others" Manual Picker!
     // =========================================================================
     function getFilteredVocab(kind) {
         const st = vocabState[kind];
@@ -1525,63 +1619,91 @@
         return all.filter(x => (kind === 'idioms' ? x.theme : x.category) === st.filter);
     }
 
+    function refillShuffleBag(kind) {
+        const all = kind === 'idioms' ? ieltsData.idioms : ieltsData.cohesive_agents;
+        const ids = all.map(x => x.id);
+        for (let i = ids.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [ids[i], ids[j]] = [ids[j], ids[i]];
+        }
+        vocabState[kind].bag = ids;
+    }
+
+    function pickNextRandomId(kind) {
+        const st = vocabState[kind];
+        if (!st.bag || st.bag.length === 0) refillShuffleBag(kind);
+        let nextId = st.bag.pop();
+        if (nextId === st.currentId && st.bag.length > 0) {
+            st.bag.unshift(nextId);
+            nextId = st.bag.pop();
+        }
+        st.currentId = nextId;
+        return nextId;
+    }
+
     function renderVocabStudio(kind) {
         const isIdiom = kind === 'idioms';
         const st = vocabState[kind];
+        const all = isIdiom ? ieltsData.idioms : ieltsData.cohesive_agents;
         const groups = isIdiom ? ieltsData.idioms_themes : ieltsData.cohesive_categories;
-        const list = getFilteredVocab(kind);
-        if (st.idx >= list.length) st.idx = 0;
-        const item = list[st.idx];
+
+        if (!st.currentId) pickNextRandomId(kind);
+        const item = all.find(x => x.id === st.currentId) || all[0];
         const label = isIdiom ? item.phrase : item.connector;
         const attempts = st.attempts[item.id] || 0;
+        const doneCount = Object.keys(st.done).length;
         const groupMeta = groups.find(g => g.id === (isIdiom ? item.theme : item.category));
-        const stage = document.getElementById('ieltsStage');
+        const filteredList = getFilteredVocab(kind);
 
+        // Preload current example audio silently so playback is instant!
+        preloadIeltsAudio(item.example);
+
+        const stage = document.getElementById('ieltsStage');
         stage.innerHTML = `
             <div class="ie-card">
                 <div class="ie-vocab-toolbar">
                     <div>
-                        <span class="ie-sec-badge">${isIdiom ? '32 Modern Idioms & Natural Phrases' : '32 Cohesive Agents & Conjunctive Adverbs'}</span>
+                        <span class="ie-sec-badge">${isIdiom ? '32 Modern Idioms' : '32 Cohesive Agents'} &bull; ${doneCount}/32 Practiced</span>
                         <h2 class="ie-card-title">${isIdiom ? 'Idioms Speak-to-Use Studio' : 'Cohesive Agents Speak-to-Use Studio'}</h2>
                     </div>
-                    <div class="gm-l1-picker">
-                        <label for="ieL1Sel">L1 Hint:</label>
-                        <select id="ieL1Sel" class="gm-l1-select" onchange="changeIeltsL1(this.value)">
-                            <option value="id" ${selectedL1 === 'id' ? 'selected' : ''}>[ID] Indonesian</option>
-                            <option value="tr" ${selectedL1 === 'tr' ? 'selected' : ''}>[TR] Turkish</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="ie-watchout" style="margin-bottom:14px;">
-                    ${ICO.spark}
-                    <div>
-                        ${isIdiom
-                            ? `<strong>Golden Rule:</strong> ${esc(ieltsData.idioms_golden_rule)}`
-                            : `<strong>3 Golden Rules:</strong> ${ieltsData.cohesive_golden_rules.map((r, i) => `(${i + 1}) ${esc(r)}`).join(' ')}`}
-                    </div>
-                </div>
-
-                <!-- Filter Pills -->
-                <div class="ie-filter-row">
-                    <button type="button" class="ie-pill-tab ${st.filter === 'all' ? 'active' : ''}" onclick="setVocabFilter('${kind}', 'all')">All 32</button>
-                    <button type="button" class="ie-pill-tab ${st.filter === 'featured' ? 'active' : ''}" onclick="setVocabFilter('${kind}', 'featured')">Featured 10 Challenges</button>
-                    ${groups.map(g => `<button type="button" class="ie-pill-tab ${st.filter === g.id ? 'active' : ''}" onclick="setVocabFilter('${kind}', '${g.id}')">${esc(g.name.split('—')[0].trim())}</button>`).join('')}
-                </div>
-
-                <!-- Item Selector Strip -->
-                <div class="ie-item-strip">
-                    ${list.map((it, idx) => `
-                        <button type="button" class="ie-item-chip ${idx === st.idx ? 'active' : ''} ${st.done[it.id] ? 'done' : ''}" onclick="selectVocabItem('${kind}', ${idx})">
-                            ${st.done[it.id] ? ICO.check : ''} ${esc(isIdiom ? it.phrase : it.connector)}
+                    <div class="ie-vocab-actions">
+                        <div class="gm-l1-picker">
+                            <label for="ieL1Sel">L1 Hint:</label>
+                            <select id="ieL1Sel" class="gm-l1-select" onchange="changeIeltsL1(this.value)">
+                                <option value="id" ${selectedL1 === 'id' ? 'selected' : ''}>[ID] Indonesian</option>
+                                <option value="tr" ${selectedL1 === 'tr' ? 'selected' : ''}>[TR] Turkish</option>
+                            </select>
+                        </div>
+                        <button type="button" class="action-btn ${st.showOthers ? 'next-btn' : ''}" onclick="toggleVocabOthers('${kind}')">
+                            ${ICO.list} <span>${st.showOthers ? 'Hide Others' : 'Others (Choose from 32)'}</span>
                         </button>
-                    `).join('')}
+                    </div>
+                </div>
+
+                <!-- Collapsible "Others" Manual Picker (Hidden by Default to Keep Screen Clean!) -->
+                <div class="ie-others-drawer ${st.showOthers ? '' : 'hidden'}">
+                    <div class="ie-others-head">
+                        <strong>Choose Any ${isIdiom ? 'Idiom' : 'Cohesive Agent'} Manually</strong>
+                        <span class="ie-muted">Filter by ${isIdiom ? 'theme' : 'category'} or pick one directly.</span>
+                    </div>
+                    <div class="ie-filter-row">
+                        <button type="button" class="ie-pill-tab ${st.filter === 'all' ? 'active' : ''}" onclick="setVocabFilter('${kind}', 'all')">All 32</button>
+                        <button type="button" class="ie-pill-tab ${st.filter === 'featured' ? 'active' : ''}" onclick="setVocabFilter('${kind}', 'featured')">Featured 10</button>
+                        ${groups.map(g => `<button type="button" class="ie-pill-tab ${st.filter === g.id ? 'active' : ''}" onclick="setVocabFilter('${kind}', '${g.id}')">${esc(g.name.split(':')[0].split('-')[0].trim())}</button>`).join('')}
+                    </div>
+                    <div class="ie-item-strip">
+                        ${filteredList.map(it => `
+                            <button type="button" class="ie-item-chip ${it.id === item.id ? 'active' : ''} ${st.done[it.id] ? 'done' : ''}" onclick="selectVocabById('${kind}', ${it.id})">
+                                ${st.done[it.id] ? ICO.check : ''} ${esc(isIdiom ? it.phrase : it.connector)}
+                            </button>
+                        `).join('')}
+                    </div>
                 </div>
 
                 <!-- Active 4-Step Speak-to-Use Loop -->
                 <div class="ie-loop-box">
                     <div class="ie-loop-step">
-                        <span class="ie-step-tag">Step 1 &bull; Quick Teaching Card (${st.idx + 1} of ${list.length})</span>
+                        <span class="ie-step-tag">Step 1 &bull; Quick Teaching Card (#${item.id} of 32)</span>
                         <div class="ie-teach-head">
                             <h3 class="ie-target-phrase">${esc(label)}</h3>
                             <span class="ie-pill-blue">${esc(item.register)}</span>
@@ -1598,7 +1720,7 @@
                         <div class="ie-mic-bar">
                             <button type="button" class="action-btn" onclick="playIeltsAudio(${JSON.stringify(item.example).replace(/"/g, '&quot;')})">${ICO.vol} Listen to Model</button>
                             <button type="button" id="ieVocRepeatMic" class="ie-mic-btn compact" onclick="runVocabRepeatMic('${kind}')">${ICO.mic} <span>Repeat Sentence into Mic</span></button>
-                            <span id="ieVocRepeatStatus" class="ie-mic-status">Lock in rhythm &amp; natural stress first!</span>
+                            <span id="ieVocRepeatStatus" class="ie-mic-status">Lock in rhythm and natural stress first.</span>
                         </div>
                         <div id="ieVocRepeatFb" class="${st.lastRepeat ? '' : 'hidden'}">${st.lastRepeat || ''}</div>
                     </div>
@@ -1615,14 +1737,14 @@
                         ` : ''}
                         <div class="ie-mic-bar">
                             <button type="button" id="ieVocUseMic" class="ie-mic-btn" onclick="runVocabUseMic('${kind}')">${ICO.mic} <span>Speak Your Own Sentence</span></button>
-                            <span id="ieVocUseStatus" class="ie-mic-status">TalkVance will check logic, phrasing &amp; give 4-color pointers!</span>
+                            <span id="ieVocUseStatus" class="ie-mic-status">TalkVance checks logic, phrasing, and gives 4-color pointers!</span>
                         </div>
                         <div id="ieVocUseFb" class="${st.lastEval ? '' : 'hidden'}">${st.lastEval || ''}</div>
                     </div>
 
                     <div class="ie-slide-nav">
                         <button type="button" class="action-btn" onclick="retryVocabItem('${kind}')">${ICO.repeat} Retry This ${isIdiom ? 'Idiom' : 'Agent'}</button>
-                        <button type="button" class="action-btn next-btn" onclick="nextVocabItem('${kind}')">Next ${isIdiom ? 'Idiom' : 'Cohesive Agent'} &rarr;</button>
+                        <button type="button" class="action-btn next-btn" onclick="nextVocabItem('${kind}')">Next Random ${isIdiom ? 'Idiom' : 'Agent'} &rarr;</button>
                     </div>
                 </div>
             </div>
@@ -1632,17 +1754,20 @@
     window.changeIeltsL1 = function (code) {
         selectedL1 = code || 'id';
         try { localStorage.setItem('talkvance_grammar_l1', selectedL1); } catch (e) {}
-        if (activeTab === 'idioms' || activeTab === 'cohesive') renderVocabStudio(activeTab);
+        if (activeSection === 'idioms' || activeSection === 'cohesive') renderVocabStudio(activeSection);
+    };
+    window.toggleVocabOthers = function (kind) {
+        vocabState[kind].showOthers = !vocabState[kind].showOthers;
+        renderVocabStudio(kind);
     };
     window.setVocabFilter = function (kind, f) {
         vocabState[kind].filter = f;
-        vocabState[kind].idx = 0;
-        vocabState[kind].lastRepeat = null;
-        vocabState[kind].lastEval = null;
         renderVocabStudio(kind);
     };
-    window.selectVocabItem = function (kind, idx) {
-        vocabState[kind].idx = idx;
+    window.selectVocabById = function (kind, id) {
+        clearTimersAndMedia();
+        vocabState[kind].currentId = id;
+        vocabState[kind].showOthers = false; // Auto-collapse drawer once chosen!
         vocabState[kind].lastRepeat = null;
         vocabState[kind].lastEval = null;
         renderVocabStudio(kind);
@@ -1653,46 +1778,47 @@
         renderVocabStudio(kind);
     };
     window.nextVocabItem = function (kind) {
-        const list = getFilteredVocab(kind);
-        vocabState[kind].idx = (vocabState[kind].idx + 1) % list.length;
+        clearTimersAndMedia();
+        pickNextRandomId(kind);
         vocabState[kind].lastRepeat = null;
         vocabState[kind].lastEval = null;
         renderVocabStudio(kind);
     };
 
     window.runVocabRepeatMic = function (kind) {
-        const list = getFilteredVocab(kind);
-        const item = list[vocabState[kind].idx];
+        const all = kind === 'idioms' ? ieltsData.idioms : ieltsData.cohesive_agents;
+        const item = all.find(x => x.id === vocabState[kind].currentId) || all[0];
         toggleMic('ieVocRepeatMic', 'ieVocRepeatStatus', null, async (blob) => {
             const st = document.getElementById('ieVocRepeatStatus');
             const fb = document.getElementById('ieVocRepeatFb');
             try {
                 const ev = await evalReadAloud(item.example, blob);
                 const acc = Math.max(0, Math.min(100, parseInt(ev.pronunciation_accuracy, 10) || 0));
+                if (window.TalkVanceSFX) window.TalkVanceSFX.playByScore(acc);
                 const html = `<div class="ie-heard-box" style="margin-top:8px;"><strong>Repeat Clarity: ${acc}%</strong> &bull; I heard: <em>"${esc(ev.real_transcript || '')}"</em></div>`;
                 vocabState[kind].lastRepeat = html;
                 if (fb) { fb.classList.remove('hidden'); fb.innerHTML = html; }
-                if (st) st.innerText = acc >= 75 ? 'Smooth delivery! Now build your own sentence in Step 3.' : 'Good try — listen again and match the natural rhythm.';
-            } catch (e) { if (st) st.innerText = 'Could not check audio — please try again.'; }
+                if (st) st.innerText = acc >= 75 ? 'Smooth delivery! Now build your own sentence in Step 3.' : 'Good try. Listen again and match the natural rhythm.';
+            } catch (e) { if (st) st.innerText = 'Could not check audio. Please try again.'; }
         });
     };
 
     window.runVocabUseMic = function (kind) {
         const isIdiom = kind === 'idioms';
         const stObj = vocabState[kind];
-        const list = getFilteredVocab(kind);
-        const item = list[stObj.idx];
+        const all = isIdiom ? ieltsData.idioms : ieltsData.cohesive_agents;
+        const item = all.find(x => x.id === stObj.currentId) || all[0];
         const groups = isIdiom ? ieltsData.idioms_themes : ieltsData.cohesive_categories;
         const gMeta = groups.find(g => g.id === (isIdiom ? item.theme : item.category));
 
         toggleMic('ieVocUseMic', 'ieVocUseStatus', null, async (blob) => {
             const statusEl = document.getElementById('ieVocUseStatus');
-            if (blob.size < 250) { if (statusEl) statusEl.innerText = 'Recording too short — speak a full sentence.'; return; }
+            if (blob.size < 250) { if (statusEl) statusEl.innerText = 'Recording too short. Speak a full sentence.'; return; }
             try {
-                if (statusEl) statusEl.innerText = 'Analyzing logic, phrasing & register with AI...';
+                if (statusEl) statusEl.innerText = 'Analyzing logic, phrasing, and register with AI...';
                 const asr = await transcribeEn(blob, false);
                 const transcript = String(asr.text || '').trim();
-                if (!transcript) { if (statusEl) statusEl.innerText = 'No clear speech detected — please try again.'; return; }
+                if (!transcript) { if (statusEl) statusEl.innerText = 'No clear speech detected. Please try again.'; return; }
 
                 const body = isIdiom
                     ? { mode: 'idiom', phrase: item.phrase, meaning: item.meaning, alert: item.alert, register: item.register, model_answer: item.model, transcript }
@@ -1707,8 +1833,13 @@
                 const pts = data.pointers || {};
                 if (data.passed) {
                     stObj.done[item.id] = true;
+                    if (window.TalkVanceSFX) window.TalkVanceSFX.playCorrect();
                 } else {
                     stObj.attempts[item.id] = (stObj.attempts[item.id] || 0) + 1;
+                    if (window.TalkVanceSFX) {
+                        if ((data.score || 0) >= 50) window.TalkVanceSFX.playClose();
+                        else window.TalkVanceSFX.playRetry();
+                    }
                 }
 
                 stObj.lastEval = `
@@ -1721,14 +1852,14 @@
                         <div class="ie-4color-grid">
                             <div class="ie-ptr ie-ptr-green"><strong>Logic &amp; Meaning</strong><p>${esc(pts.green_logic || '')}</p></div>
                             <div class="ie-ptr ie-ptr-orange"><strong>${isIdiom ? 'Fixed Phrasing & Flow' : 'Placement, Syntax & Pause'}</strong><p>${esc(isIdiom ? pts.orange_phrasing : pts.orange_placement)}</p></div>
-                            <div class="ie-ptr ie-ptr-red"><strong>Fix Needed</strong><p>${esc(pts.red_fix || 'None — clean delivery!')}</p></div>
+                            <div class="ie-ptr ie-ptr-red"><strong>Fix Needed</strong><p>${esc(pts.red_fix || 'None. Clean delivery!')}</p></div>
                             <div class="ie-ptr ie-ptr-blue"><strong>Register &amp; Band-Up Rewrite</strong><p>${esc(pts.blue_rewrite || data.band_up_rewrite || transcript)}</p></div>
                         </div>
                     </div>
                 `;
                 renderVocabStudio(kind);
             } catch (e) {
-                if (statusEl) statusEl.innerText = 'Could not evaluate sentence — please try again.';
+                if (statusEl) statusEl.innerText = 'Could not evaluate sentence. Please try again.';
             }
         });
     };

@@ -24,7 +24,7 @@
         <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3cb1f5">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="stylesheet" href="/static/css/style-new.css?v=14">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=15">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
@@ -429,8 +429,7 @@
             border: 1px solid rgba(16, 185, 129, 0.35);
         }
 
-        .pause-status-pill.moderate,
-        .pause-status-pill.rushed {
+        .pause-status-pill.moderate.pause-status-pill.rushed {
             background: rgba(245, 158, 11, 0.14);
             color: #d97706;
             border: 1px solid rgba(245, 158, 11, 0.35);
@@ -938,10 +937,9 @@
         <a href="/stories" class="mobile-drawer-item">
             <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Stories</span></span>
         </a>
-        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openIeltsModal();">
+        <a href="/ielts" class="mobile-drawer-item">
             <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span>IELTS</span></span>
-            <span class="nav-badge-soon">Soon</span>
-        </button>
+        </a>
         <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();">
             <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span>Private Classes</span></span>
         </button>
@@ -1003,11 +1001,11 @@
                 <div class="about-unique-grid">
                     <div class="about-unique-card">
                         <div class="about-unique-head"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg> <strong>Real Implementative Spoken Grammar</strong></div>
-                        <p>Most apps trap learners in passive theory and multiple-choice worksheets. TalkVance teaches grammar through a sequential 6-step speaking path &mdash; visual color-coded Lego formulas, listen-then-read muscle-memory drills, bilingual guided word prompts, and unprompted spoken sentence creation with instant AI coaching &mdash; so grammar becomes automatic spoken reflex.</p>
+                        <p>Most apps trap learners in passive theory and multiple-choice worksheets. TalkVance teaches grammar through a sequential 6-step speaking path, visual color-coded Lego formulas, listen-then-read muscle-memory drills, bilingual guided word prompts, and unprompted spoken sentence creation with instant AI coaching, so grammar becomes automatic spoken reflex.</p>
                     </div>
                     <div class="about-unique-card">
                         <div class="about-unique-head"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg> <strong>Guided Real-Life Roleplay Simulations (A1&ndash;B2)</strong></div>
-                        <p>Step into 16 realistic everyday and workplace conversations &mdash; from ordering at caf&eacute;s and visiting clinics to job interviews, workflow pitches, and client recovery calls. Every turn verifies relevance to the partner's exact question, highlights clear Point A/B improvements, and gives native audio rewrites you can shadow immediately.</p>
+                        <p>Step into 16 realistic everyday and workplace conversations, from ordering at caf&eacute;s and visiting clinics to job interviews, workflow pitches, and client recovery calls. Every turn verifies relevance to the partner's exact question, highlights clear Point A/B improvements, and gives native audio rewrites you can shadow immediately.</p>
                     </div>
                 </div>
 
@@ -1060,23 +1058,23 @@
                     Full IELTS Speaking modules powered by real-time phonemic scoring, fluency &amp; pause analytics, and Band 9 reference samples are coming soon. Preview the upcoming modules below:
                 </p>
                 <div class="ielts-options-grid">
-                    <button type="button" class="ielts-option-btn" data-label="What is IELTS Speaking?" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent=''+this.dataset.label+' — Complete guide to test format & Band descriptors (Coming Soon).'; n.classList.remove('hidden');">
+                    <button type="button" class="ielts-option-btn" data-label="What is IELTS Speaking?" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent=''+this.dataset.label+': Complete guide to test format & Band descriptors (Coming Soon).'; n.classList.remove('hidden');">
                         <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> What is IELTS Speaking?</span>
                         <span class="ielts-option-tag">Soon</span>
                     </button>
-                    <button type="button" class="ielts-option-btn" data-label="Part 1 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent=''+this.dataset.label+' — Everyday interview Q&A drills with instant pronunciation feedback (Coming Soon).'; n.classList.remove('hidden');">
+                    <button type="button" class="ielts-option-btn" data-label="Part 1 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent=''+this.dataset.label+': Everyday interview Q&A drills with instant pronunciation feedback (Coming Soon).'; n.classList.remove('hidden');">
                         <span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg> Part 1 Practice</span>
                         <span class="ielts-option-tag">Soon</span>
                     </button>
-                    <button type="button" class="ielts-option-btn" data-label="Part 2 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent=''+this.dataset.label+' — 1-minute prep & 2-minute cue-card long-turn coach (Coming Soon).'; n.classList.remove('hidden');">
+                    <button type="button" class="ielts-option-btn" data-label="Part 2 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent=''+this.dataset.label+': 1-minute prep & 2-minute cue-card long-turn coach (Coming Soon).'; n.classList.remove('hidden');">
                         <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Part 2 Practice</span>
                         <span class="ielts-option-tag">Soon</span>
                     </button>
-                    <button type="button" class="ielts-option-btn" data-label="Part 3 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent=''+this.dataset.label+' — Deep abstract discussion & structured opinion prompts (Coming Soon).'; n.classList.remove('hidden');">
+                    <button type="button" class="ielts-option-btn" data-label="Part 3 Practice" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent=''+this.dataset.label+': Deep abstract discussion & structured opinion prompts (Coming Soon).'; n.classList.remove('hidden');">
                         <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04Z"/></svg> Part 3 Practice</span>
                         <span class="ielts-option-tag">Soon</span>
                     </button>
-                    <button type="button" class="ielts-option-btn" data-label="Mock Test" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent=''+this.dataset.label+' — Full end-to-end timed IELTS Speaking simulation with Band feedback (Coming Soon).'; n.classList.remove('hidden');">
+                    <button type="button" class="ielts-option-btn" data-label="Mock Test" onclick="const n=this.closest('.modal-body').querySelector('.ielts-preview-notice'); n.textContent=''+this.dataset.label+': Full end-to-end timed IELTS Speaking simulation with Band feedback (Coming Soon).'; n.classList.remove('hidden');">
                         <span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Mock Test</span>
                         <span class="ielts-option-tag">Soon</span>
                     </button>
@@ -1144,6 +1142,7 @@
         </div>
     </div>
 
+    <script src="/static/javascript/talkvance-audio.js?v=1"></script>
     <script src="/static/javascript/talkvance-engine.js?v=5"></script>
     <!-- Frameworks Database (150 Prompts from TalkVance Study Guide) & Engine -->
     <script>
@@ -1664,7 +1663,7 @@
 
             if (pauses.length === 0) {
                 bar.innerHTML = '';
-                chips.innerHTML = '<span style="color:var(--score-good); font-size:0.82rem; font-weight:600;">✓ Continuous flow — no pauses over 0.4s detected inside your speech.</span>';
+                chips.innerHTML = '<span style="color:var(--score-good); font-size:0.82rem; font-weight:600;">✓ Continuous flow, no pauses over 0.4s detected inside your speech.</span>';
                 return;
             }
 
@@ -1672,7 +1671,7 @@
                 const leftPct = Math.min(99, (p.start_sec / duration) * 100);
                 const widthPct = Math.max(1.2, (p.duration_sec / duration) * 100);
                 const label = p.type === 'long' ? 'Long hesitation' : 'Strategic pause';
-                return `<div class="pause-segment ${p.type}" style="left:${leftPct.toFixed(2)}%; width:${widthPct.toFixed(2)}%;" title="${label} at ${formatTimestamp(p.start_sec)} (${p.duration_sec}s) — click to replay" onclick="jumpToPausePlayback(${p.start_sec})"></div>`;
+                return `<div class="pause-segment ${p.type}" style="left:${leftPct.toFixed(2)}%; width:${widthPct.toFixed(2)}%;" title="${label} at ${formatTimestamp(p.start_sec)} (${p.duration_sec}s), click to replay" onclick="jumpToPausePlayback(${p.start_sec})"></div>`;
             }).join('');
 
             chips.innerHTML = pauses.map(p => {

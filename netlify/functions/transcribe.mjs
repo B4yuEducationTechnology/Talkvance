@@ -43,7 +43,7 @@ export default async (req) => {
     let audioBlob = null;
     let fileName = "recording.webm";
     let language = "en";
-    let mode = "words"; // "words" (Practice Arena) | "fast" (Frameworks — no word timestamp overhead)
+    let mode = "words"; // "words" (Practice Arena) | "fast" (Frameworks, no word timestamp overhead)
 
     if (contentType.includes("multipart/form-data")) {
       const form = await req.formData();

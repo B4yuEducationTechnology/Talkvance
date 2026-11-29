@@ -1,4 +1,4 @@
-const CACHE_NAME = "talkvance-v11";
+const CACHE_NAME = "talkvance-v12";
 const TTS_CACHE_NAME = "talkvance-tts-v1";
 const SHELL_ASSETS = [
   "/",
@@ -9,13 +9,14 @@ const SHELL_ASSETS = [
   "/conversations",
   "/ielts",
   "/manifest.json",
-  "/static/css/style-new.css?v=14",
+  "/static/css/style-new.css?v=15",
+  "/static/javascript/talkvance-audio.js?v=1",
   "/static/javascript/talkvance-engine.js?v=5",
   "/static/javascript/phoneme-diagnostics.js?v=1",
-  "/static/javascript/callbacks.js?v=11",
-  "/static/javascript/grammar.js?v=3",
-  "/static/javascript/conversations.js?v=2",
-  "/static/javascript/ielts.js?v=1",
+  "/static/javascript/callbacks.js?v=12",
+  "/static/javascript/grammar.js?v=4",
+  "/static/javascript/conversations.js?v=3",
+  "/static/javascript/ielts.js?v=2",
   "/static/images/talkvance_logo_v2.png?v=3",
   "/static/images/talkvance_logo_v2_dark.png?v=3",
   "/static/images/whatsapp_circle.png",
@@ -24,14 +25,9 @@ const SHELL_ASSETS = [
   "/data/offline_az.json",
   "/data/stories_az.json",
   "/data/az_word_audio.json",
-  "/data/grammar_a1.json",
-  "/data/grammar_a2.json",
-  "/data/grammar_b1.json",
-  "/data/grammar_b2.json",
-  "/data/grammar_c1.json",
-  "/data/grammar_c2.json",
-  "/data/conversations_data.json",
-  "/data/ielts_data.json"
+  "/data/grammar_a1.json?v=15",
+  "/data/conversations_data.json?v=15",
+  "/data/ielts_data.json?v=15"
 ];
 
 // Deduplicate concurrent fetches for the exact same audio URL so preload + tap never race
@@ -168,23 +164,54 @@ self.addEventListener("fetch", (event) => {
     url.pathname === "/ielts";
 
   if (isHtmlNav) {
+    // Stale-While-Revalidate: instant <5ms navigation from cache + silent background refresh!
     event.respondWith(
-      fetch(req, { cache: "no-cache" })
-        .then((res) => {
-          if (res && res.status === 200 && res.type === "basic") {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(req).then((cached) => {
+          const networkPromise = fetch(req, { cache: "no-cache" })
+            .then((res) => {
+              if (res && res.status === 200 && res.type === "basic") {
+                cache.put(req, res.clone()).catch(() => {});
+              }
+              return res;
+            })
+            .catch(() => null);
+          if (cached) {
+            event.waitUntil(networkPromise);
+            return cached;
           }
-          return res;
+          return networkPromise.then((res) => res || cache.match("/") || new Response("Offline", { status: 503 }));
         })
-        .catch(() =>
-          caches.match(req).then((cached) => cached || caches.match("/") || new Response("Offline", { status: 503 }))
-        )
+      )
     );
     return;
   }
 
-  // 4. Versioned static assets (CSS, JS, images, data packs): cache-first with clean offline fallback
+  // 4. Data packs (/data/*): Stale-While-Revalidate so curriculum updates never get stuck!
+  if (url.pathname.startsWith("/data/")) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(req).then((cached) => {
+          const networkPromise = fetch(req)
+            .then((res) => {
+              if (res && res.status === 200 && res.type === "basic") {
+                cache.put(req, res.clone()).catch(() => {});
+              }
+              return res;
+            })
+            .catch(() => null);
+          if (cached) {
+            event.waitUntil(networkPromise);
+            return cached;
+          }
+          return networkPromise.then((res) => res || new Response("", { status: 503 }));
+        })
+      )
+    );
+    return;
+  }
+
+  // 5. Versioned static assets (CSS, JS, images): cache-first with clean offline fallback
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;

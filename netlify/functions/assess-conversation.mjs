@@ -26,7 +26,7 @@ function deterministicTurnFallback(body) {
       relevant: "no",
       relevance_note: "Your response was too short to answer the question.",
       score: 15,
-      encouragement: "Good start — let's try giving a full spoken answer!",
+      encouragement: "Good start, let's try giving a full spoken answer!",
       improvements: [
         {
           label: "Point A",
@@ -62,14 +62,14 @@ function deterministicTurnFallback(body) {
       label: `Point ${String.fromCharCode(65 + improvements.length)}`,
       tip: `"all I want" sounds abrupt when finishing an order. Use a warmer closing like "That's all, thank you."`,
     });
-    rewrite = rewrite.replace(/,?\s*(one\s+\w+\s+)?all i want\.?/i, (m, p1) => (p1 ? `, ${p1.trim()}. That's all, thank you.` : ". That's all, thank you."));
+    rewrite = rewrite.replace(/?\s*(one\s+\w+\s+)?all i want\.?/i, (m, p1) => (p1 ? `, ${p1.trim()}. That's all, thank you.` : ". That's all, thank you."));
     score -= 10;
   }
 
   if (/\bi\s+from\b/i.test(low)) {
     improvements.push({
       label: `Point ${String.fromCharCode(65 + improvements.length)}`,
-      tip: `Include the verb "am" before "from" — say "I am from..." or "I'm from...".`,
+      tip: `Include the verb "am" before "from", say "I am from..." or "I'm from...".`,
     });
     rewrite = rewrite.replace(/\bi\s+from\b/i, "I'm from");
     score -= 12;
@@ -78,7 +78,7 @@ function deterministicTurnFallback(body) {
   if (/\bsince\s+\d+\s+(day|days|week|weeks|hour|hours|month|months)\b/i.test(low) || /\bsince\s+(two|three|four|five)\s+(days|weeks)\b/i.test(low)) {
     improvements.push({
       label: `Point ${String.fromCharCode(65 + improvements.length)}`,
-      tip: `Use "... ago" for when something started (e.g. "two days ago"), or "for two days" for duration — not "since two days".`,
+      tip: `Use "... ago" for when something started (e.g. "two days ago"), or "for two days" for duration, not "since two days".`,
     });
     rewrite = rewrite.replace(/\bsince\s+(\w+\s+(?:days?|weeks?|hours?|months?))\b/i, "$1 ago");
     score -= 12;
@@ -87,7 +87,7 @@ function deterministicTurnFallback(body) {
   if (/\bwhere\s+(?:the|a)\s+[a-z]+\s+is\b/i.test(low)) {
     improvements.push({
       label: `Point ${String.fromCharCode(65 + improvements.length)}`,
-      tip: `In direct questions, put "is" before the noun — e.g. "Where is the pharmacy?" instead of "Where the pharmacy is?"`,
+      tip: `In direct questions, put "is" before the noun, e.g. "Where is the pharmacy?" instead of "Where the pharmacy is?"`,
     });
     score -= 10;
   }
@@ -267,7 +267,7 @@ export default async (req) => {
               content:
                 "You are a warm, practical English speaking coach summarizing a completed real-life roleplay conversation. " +
                 "Analyze all turns to spot strengths and recurring patterns to improve (grammar, natural phrasing, politeness, or relevance). " +
-                "Return ONLY valid JSON: {\"overall_feedback\": string (1-2 upbeat sentences), \"strengths\": [string, string], \"top_improvements\": [string, ... (2 to 3 concrete, plain-English action points)]}.",
+                "Return ONLY valid JSON: {\"overall_feedback\": string (1-2 upbeat sentences), \"strengths\": [string, string], \"top_improvements\": [string... (2 to 3 concrete, plain-English action points)]}.",
             },
             {
               role: "user",
@@ -318,11 +318,11 @@ export default async (req) => {
     const systemPrompt =
       "You are TalkVance's friendly, practical English conversation coach assessing ONE spoken turn in a real-life roleplay. " +
       "Remember the input comes from voice transcription, so ignore missing punctuation/capitalization or minor STT spelling quirks. " +
-      "Step 1 — RELEVANCE CHECK: First verify whether the learner's reply actually answers the partner's exact question: " +
+      "Step 1: RELEVANCE CHECK: First verify whether the learner's reply actually answers the partner's exact question: " +
       "- 'yes': clearly answers the question. " +
       "- 'partial': answers only part of a multi-part question or is slightly vague. " +
       "- 'no': completely off-topic, unrelated, or nonsense. " +
-      "Step 2 — ENCOURAGING FEEDBACK & SPECIFIC POINTS: " +
+      "Step 2: ENCOURAGING FEEDBACK & SPECIFIC POINTS: " +
       "Write a warm 1-sentence `encouragement` (e.g., 'You did a good attempt! We can understand what you wanted to say, but you can improve by:'). " +
       "Provide 0 to 2 crisp `improvements` items (`Point A`, `Point B`) in plain English explaining grammar/phrasing fixes (for example: '\"want\" is followed by an infinitive when paired with a verb, so use \"to order\" instead of \"order\"'). " +
       "If the answer is already natural and accurate for the CEFR level, return an empty `improvements` array `[]` and score 90–100. " +
@@ -383,8 +383,8 @@ export default async (req) => {
             (rel === "yes"
               ? "On-topic! Your answer directly responds to the question."
               : rel === "partial"
-              ? "Partially relevant — try answering every part of the question."
-              : "Off-topic — try answering what your partner just asked.")
+              ? "Partially relevant, try answering every part of the question."
+              : "Off-topic, try answering what your partner just asked.")
         ).trim(),
         score,
         encouragement: String(

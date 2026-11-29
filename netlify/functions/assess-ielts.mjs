@@ -93,7 +93,7 @@ function fallbackPractice(body) {
   const targetMax = Number(body.target_max || (part === 1 ? 25 : part === 2 ? 120 : 50));
 
   let timingStatus = "green";
-  let timingNote = `Great pacing (${dur || Math.round(wc / 2.2)}s — right inside the ${targetMin}–${targetMax}s target zone!).`;
+  let timingNote = `Great pacing (${dur || Math.round(wc / 2.2)}s, right inside the ${targetMin}–${targetMax}s target zone!).`;
   const effDur = dur > 0 ? dur : Math.round(wc / 2.2);
   if (effDur < Math.max(8, targetMin - 5)) {
     timingStatus = "short";
@@ -120,7 +120,7 @@ function fallbackPractice(body) {
     : "Watch tense consistency and tighten any repetitive filler words to push toward Band 7.5+.";
 
   if (body.zoom_out_mode && iCount > 1) {
-    redTip = `You used "I" ${iCount} times — in Part 3, zoom out to "parents", "children", and "society" (max 1 "I")!`;
+    redTip = `You used "I" ${iCount} times, in Part 3, zoom out to "parents", "children", and "society" (max 1 "I")!`;
   }
 
   return {
@@ -132,7 +132,7 @@ function fallbackPractice(body) {
     pointers: {
       green: wc >= 15
         ? `Clear, on-topic response (${wc} words) with an easy-to-follow core point.`
-        : "Good direct start — now expand your point with a reason and example.",
+        : "Good direct start, now expand your point with a reason and example.",
       orange: linkers.length
         ? `Cohesive linkers spotted: ${linkers.slice(0, 4).join(", ")}.`
         : "Try weaving in an Orange bridge like 'Honestly,', 'Mainly because', or 'On the other hand,'.",
@@ -162,7 +162,7 @@ function fallbackIdiom(body) {
       pointers: {
         green_logic: "Speak a full context sentence so we can verify the idiom's meaning.",
         orange_phrasing: `Target idiom: "${body.phrase}".`,
-        red_fix: "Your recording was too short — build a complete sentence (6+ words) using the idiom naturally.",
+        red_fix: "Your recording was too short, build a complete sentence (6+ words) using the idiom naturally.",
         blue_rewrite: body.model_answer || "",
       },
       band_up_rewrite: body.model_answer || "",
@@ -175,7 +175,7 @@ function fallbackIdiom(body) {
     return {
       passed: false, score: 50,
       pointers: {
-        green_logic: "Good meaning — you used it for something easy!",
+        green_logic: "Good meaning, you used it for something easy!",
         orange_phrasing: "Almost right, but one locked word changed.",
         red_fix: "Always say 'a piece of cake', never 'a slice of cake'.",
         blue_rewrite: transcript.replace(/slice of cake/gi, "piece of cake"),
@@ -235,7 +235,7 @@ function fallbackIdiom(body) {
     pointers: {
       green_logic: `Nice! Your context fits the figurative meaning of "${body.phrase}".`,
       orange_phrasing: `Fixed phrasing detected cleanly inside your sentence (${body.register || "Natural"}).`,
-      red_fix: "No major errors detected — keep your delivery relaxed and natural.",
+      red_fix: "No major errors detected, keep your delivery relaxed and natural.",
       blue_rewrite: transcript,
     },
     band_up_rewrite: transcript,
@@ -255,7 +255,7 @@ function fallbackCohesive(body) {
       passed: false,
       score: 25,
       pointers: {
-        green_logic: "A cohesive agent connects TWO ideas — speak a full two-clause sentence.",
+        green_logic: "A cohesive agent connects TWO ideas, speak a full two-clause sentence.",
         orange_placement: `Target connector: "${body.connector}".`,
         red_fix: "Give both Clause 1 and Clause 2 linked cleanly by the target connector.",
         blue_rewrite: body.model_answer || "",
@@ -272,10 +272,10 @@ function fallbackCohesive(body) {
       pointers: {
         green_logic: "Good concession logic!",
         orange_placement: "Double-linking detected (Although/Even though + but).",
-        red_fix: "NEVER combine 'Although / Even though' with 'but' in the same sentence — drop 'but'!",
-        blue_rewrite: transcript.replace(/,?\s*\bbut\b\s+/i, ", "),
+        red_fix: "NEVER combine 'Although / Even though' with 'but' in the same sentence, drop 'but'!",
+        blue_rewrite: transcript.replace(/?\s*\bbut\b\s+/i, ", "),
       },
-      band_up_rewrite: transcript.replace(/,?\s*\bbut\b\s+/i, ", "),
+      band_up_rewrite: transcript.replace(/?\s*\bbut\b\s+/i, ", "),
       ai_used: false,
     };
   }
@@ -297,7 +297,7 @@ function fallbackCohesive(body) {
     return {
       passed: false, score: 40,
       pointers: {
-        green_logic: "Logic mismatch! Coffee is bitter, so preferring coffee contrasts with disliking bitter things — it is NOT a logical result.",
+        green_logic: "Logic mismatch! Coffee is bitter, so preferring coffee contrasts with disliking bitter things, it is NOT a logical result.",
         orange_placement: "Your placement of 'therefore' is fine, but the logical relationship is contrast, not cause-and-effect.",
         red_fix: "Switch to 'however' ('...however, I still love coffee') OR change the result ('...therefore, I prefer sweet tea').",
         blue_rewrite: "I don't like bitter things; therefore, I prefer sweet tea.",
@@ -328,7 +328,7 @@ function fallbackCohesive(body) {
     score: 90,
     pointers: {
       green_logic: `Logical connection matches ${body.category_name || "the target category"} cleanly!`,
-      orange_placement: `"${body.connector}" is placed naturally — remember a crisp half-second pause around conjunctive adverbs.`,
+      orange_placement: `"${body.connector}" is placed naturally, remember a crisp half-second pause around conjunctive adverbs.`,
       red_fix: "No double-linking or syntax traps detected.",
       blue_rewrite: transcript,
     },
@@ -343,8 +343,7 @@ function fallbackMockReport(body) {
   const p3 = Array.isArray(body.part3_answers) ? body.part3_answers : [];
   const allTexts = [
     ...p1.map((x) => x.transcript || ""),
-    p2.transcript || "",
-    ...p3.map((x) => x.transcript || ""),
+    p2.transcript || ""...p3.map((x) => x.transcript || ""),
   ].filter(Boolean);
 
   const combined = allTexts.join(" ");
@@ -397,7 +396,7 @@ function fallbackMockReport(body) {
       },
       pronunciation: {
         band: pronunciation,
-        strength: `Estimated articulation clarity: ${pronClarity}% (graded strictly on sound clarity, word stress & intelligibility — never your native accent).`,
+        strength: `Estimated articulation clarity: ${pronClarity}% (graded strictly on sound clarity, word stress & intelligibility, never your native accent).`,
         how_to_band_up: (body.phoneme_summary?.weak_sounds?.length)
           ? `Focus articulation drills on these sounds spotted in your session: ${body.phoneme_summary.weak_sounds.slice(0, 4).join(", ")}.`
           : "Keep crisp final consonants and natural rising/falling intonation on contrast linkers like 'however' and 'although'.",
@@ -554,7 +553,7 @@ export default async (req) => {
             role: "system",
             content:
               "You are a senior Certified IELTS Speaking Examiner scoring a full IELTS 21 Academic 2026 Mock Test (Part 1, Part 2 Cue Card, and Part 3 Discussion) strictly according to the Official IELTS Speaking Band Descriptors (0–9, 0.5 increments). " +
-              "Assess ALL 4 equal criteria (25% each): fluency (Fluency & Coherence), lexical (Lexical Resource), grammar (Grammatical Range & Accuracy), and pronunciation (Articulation, phoneme clarity, stress & intelligibility — NEVER penalize native accent!). " +
+              "Assess ALL 4 equal criteria (25% each): fluency (Fluency & Coherence), lexical (Lexical Resource), grammar (Grammatical Range & Accuracy), and pronunciation (Articulation, phoneme clarity, stress & intelligibility, NEVER penalize native accent!). " +
               "Also evaluate Speaking Frameworks used (PREP, PPF, Story-PPF, What-SoWhat-NowWhat) and Cohesive Agents. " +
               "Return ONLY valid JSON: " +
               "{\"overall_band\":number,\"criteria\":{\"fluency\":{\"band\":number,\"strength\":string,\"how_to_band_up\":string}," +

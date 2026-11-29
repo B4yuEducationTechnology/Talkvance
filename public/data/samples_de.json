@@ -1,1 +1,1595 @@
-{"language":"de","samples":[{"text":"Auf der Blume sitzt ein Schmetterling.","ipa":"aʊ̯f dɛːr bluːmɛː zɪt͡st aɪ̯n ʃmɛtɛːrlɪŋ.","cat":1},{"text":"Das Pferd kann sprechen.","ipa":"daːs p͡fɛːrd kan sprɛçɛːn.","cat":1},{"text":"Mach das Beste aus deiner Zeit.","ipa":"max daːs bɛstɛː aʊ̯s daɪ̯nɛːr t͡saɪ̯t.","cat":1},{"text":"Sein Haus ist in der Nähe der U-Bahn-Haltestelle.","ipa":"zaɪ̯n haʊ̯s ɪst iːn dɛːr nɛːɛː dɛːr uː-baːn-haltɛstɛlɛː.","cat":1},{"text":"Tom erhielt die amerikanische Staatsbürgerschaft.","ipa":"toːm ɛːrhilt diː aːmɛːriːkaːnɪʃɛː statsbyːrɡɛːrʃaft.","cat":1},{"text":"Magdalena und Ania sind beide aus Polen.","ipa":"maɡdaːlɛːnaː ʊnd aːniːaː zɪnd baɪ̯dɛː aʊ̯s poːlɛːn.","cat":1},{"text":"Sie macht meinen Tag so viel heller.","ipa":"ziː maxt maɪ̯nɛːn taːɡ zoː fiːl hɛlɛːr.","cat":1},{"text":"Schneeschippen ist harte Arbeit.","ipa":"ʃneːʃɪpɛːn ɪst haːrtɛː aːrbaɪ̯t.","cat":1},{"text":"Es ist auf natürliche Weise dazu gekommen.","ipa":"ɛːs ɪst aʊ̯f naːtyːrlɪçɛː vaɪ̯zɛː daːt͡suː ɡɛːkɔmɛːn.","cat":1},{"text":"Tom stand sehr nahe bei Maria.","ipa":"toːm stand zeːr naːɛː baɪ̯ maːriːaː.","cat":1},{"text":"Maria will Serbisch lernen.","ipa":"maːriːaː vɪl zɛːrbɪʃ lɛːrnɛːn.","cat":1},{"text":"Du bist dran mit singen.","ipa":"duː bɪst draːn miːt zɪŋɛːn.","cat":1},{"text":"Mach das Radio aus.","ipa":"max daːs raːdiːoː aʊ̯s.","cat":1},{"text":"Was ist das Schlimmste, das passieren könnte?","ipa":"vaːs ɪst daːs ʃlɪmstɛː, daːs paziːrɛːn kœntɛː?","cat":1},{"text":"Wo ist Maria?“ – Die arbeitet heute nicht.“","ipa":"voː ɪst maːriːaː?“ – diː aːrbaɪ̯tɛːt hɔɪ̯tɛː nɪçt.“","cat":1},{"text":"Dr. Seuss hatte gar keinen Doktortitel.","ipa":"dr. zɔɪ̯s hatɛː ɡaːr kaɪ̯nɛːn dɔktoːrtiːtɛːl.","cat":1},{"text":"Bald kann ich Koreanisch.","ipa":"bald kan ɪç koːrɛːaːnɪʃ.","cat":1},{"text":"Tun Sie Tom bitte nichts!","ipa":"tuːn ziː toːm bɪtɛː nɪçts!","cat":1},{"text":"Was hofftet ihr zu erreichen?","ipa":"vaːs hɔftɛːt iːr t͡suː ɛraɪ̯çɛːn?","cat":1},{"text":"Das ist eine interessante Behauptung.","ipa":"daːs ɪst aɪ̯nɛː ɪntɛːrɛzantɛː beːaʊ̯ptʊŋ.","cat":1},{"text":"Tom ärgerte Maria allzugern.","ipa":"toːm ɛːrɡɛːrtɛː maːriːaː alt͡suːɡɛːrn.","cat":1},{"text":"Der kanadische Weizenpreis soll fallen.","ipa":"dɛːr kaːnaːdɪʃɛː vaɪ̯t͡sɛnpraɪ̯s zɔl falɛːn.","cat":1},{"text":"Schon klar, du bist kein Morgenmensch.","ipa":"ʃoːn klaːr, duː bɪst kaɪ̯n moːrɡɛnmɛnʃ.","cat":1},{"text":"Tom spricht heute Abend mit euch.","ipa":"toːm sprɪçt hɔɪ̯tɛː aːbɛnd miːt ɔɪ̯ç.","cat":1},{"text":"Hat Tom einen gültigen Führerschein?","ipa":"haːt toːm aɪ̯nɛːn ɡ̈ltiːɡɛːn fyːrɛːrʃaɪ̯n?","cat":1},{"text":"Was sollen wir tun?","ipa":"vaːs zɔlɛːn viːr tuːn?","cat":1},{"text":"Sie ist in meinem Alter.","ipa":"ziː ɪst iːn maɪ̯nɛːm altɛːr.","cat":1},{"text":"Gestern habe ich mit einem neuen Buch angefangen.","ipa":"ɡəstɛːrn haːbɛː ɪç miːt aɪ̯nɛːm nɔɪ̯ɛːn bʊx aŋɛːfaŋɛːn.","cat":1},{"text":"Morgen wird es regnen.","ipa":"moːrɡɛːn viːrd ɛːs rɛnjɛːn.","cat":1},{"text":"Tom konnte sein Glück nicht fassen.","ipa":"toːm kɔntɛː zaɪ̯n ɡlyːk nɪçt fazɛːn.","cat":1},{"text":"Eine Malierin hat Neunlinge zur Welt gebracht.","ipa":"aɪ̯nɛː maːliːriːn haːt nɔɪ̯nlɪŋɛː t͡suːr vɛlt ɡɛːbraxt.","cat":1},{"text":"Das Ganze belief sich auf zehn Dollar.","ipa":"daːs ɡaːnt͡sɛː bɛːliːf zɪç aʊ̯f t͡seːn dɔlaːr.","cat":1},{"text":"Maria sagte, sie glaube, Tom sei enttäuscht.","ipa":"maːriːaː zaɡtɛː, ziː ɡlaʊ̯bɛː, toːm zaɪ̯ ɛntɔɪ̯ʃt.","cat":1},{"text":"Das ist sein Geschäft.","ipa":"daːs ɪst zaɪ̯n ɡɛʃɛft.","cat":1},{"text":"Wonach soll ich suchen?","ipa":"voːnax zɔl ɪç zʊxɛːn?","cat":1},{"text":"Bitte übermittle ihm meine besten Grüße.","ipa":"bɪtɛː yːbɛːrmɪtlɛː iːm maɪ̯nɛː bɛstɛːn ɡryːsɛː.","cat":1},{"text":"Marie leidet an Hashimoto-Thyreoiditis.","ipa":"maːriː laɪ̯dɛːt aːn haːshiːmoːtoː-tyːrɛːɔɪ̯diːtiːs.","cat":1},{"text":"Tom wurde stark abgelenkt.","ipa":"toːm vuːrdɛː staːrk abɡɛːlɛŋkt.","cat":1},{"text":"Tom sollte einen Entschuldigungsbrief schicken.","ipa":"toːm zɔltɛː aɪ̯nɛːn ɛntʃʊldɪɡŋsbriːf ʃiːkɛːn.","cat":1},{"text":"Sehen Sie, in diesem Baum ist ein Taubennest.","ipa":"zeːɛːn ziː, iːn diːzɛːm baʊ̯m ɪst aɪ̯n taʊ̯bɛnɛst.","cat":1},{"text":"Tom war früher einmal ein berühmter Sänger.","ipa":"toːm vaːr fryːɛːr aɪ̯nmaːl aɪ̯n bɛːrymtɛːr zɛŋɛːr.","cat":1},{"text":"Tom wohnte zum erstenmal allein.","ipa":"toːm vontɛː t͡suːm ɛːrstɛnmaːl alaɪ̯n.","cat":1},{"text":"Blumen sind immer gut.","ipa":"bluːmɛːn zɪnd ɪmɛːr ɡt.","cat":1},{"text":"Tom leidet unter Gedächtnisverlust.","ipa":"toːm laɪ̯dɛːt ʊntɛːr ɡɛːdɛçtnɪsfɛːrlʊst.","cat":1},{"text":"Regeln Sie das ein für alle Mal.","ipa":"rɛːɡɛln ziː daːs aɪ̯n fyːr alɛː maːl.","cat":1},{"text":"Nehmt ihr an dem Wettbewerb teil?","ipa":"nemt iːr aːn dɛːm vɛtbjuːɛːrb taɪ̯l?","cat":1},{"text":"Tom beklagte sich über das Essen.","ipa":"toːm bɛklaɡtɛː zɪç yːbɛːr daːs ɛzɛːn.","cat":1},{"text":"Hol dem Hund mal was zu fressen.","ipa":"hoːl dɛːm hʊnd maːl vaːs t͡suː frɛzɛːn.","cat":1},{"text":"Tom ermahnte Maria, sich mehr Mühe zu geben.","ipa":"toːm ɛːrmantɛː maːriːaː, zɪç meːr myːɛː t͡suː ɡɛːbɛːn.","cat":1},{"text":"Sei des Todes eingedenk.","ipa":"zaɪ̯ dɛːs toːdɛːs aɪ̯ŋɛːdɛŋk.","cat":1},{"text":"Der Kapitän gibt den Befehl zum Entern.","ipa":"dɛːr kaːpiːtɛːn ɡɪbt dɛːn bɛːfeːl t͡suːm ɛntɛːrn.","cat":1},{"text":"Die Geschichte handelt von einer Katze.","ipa":"diː ɡɛʃɪçtɛː handɛlt foːn aɪ̯nɛːr kaːt͡sɛː.","cat":1},{"text":"Sie haben uns nichts erzählt.","ipa":"ziː haːbɛːn ʊns nɪçts ɛːrt͡sɛːhlt.","cat":1},{"text":"Wie seid ihr an diese seltenen Bücher gekommen?","ipa":"viː zaɪ̯d iːr aːn diːzɛː zɛltɛːnɛːn bʏçɛːr ɡɛːkɔmɛːn?","cat":1},{"text":"Wann werden wir uns wiedersehen?","ipa":"van vɛːrdɛːn viːr ʊns viːdɛːrzeːɛːn?","cat":1},{"text":"Er hielt eine Rede über die Alzheimersche Krankheit.","ipa":"ɛɐ̯ hilt aɪ̯nɛː rɛːdɛː yːbɛːr diː aːlt͡shaɪ̯mɛːrʃɛː kraŋkhaɪ̯t.","cat":1},{"text":"Novial ist eine schöne Sprache.","ipa":"noːfiːaːl ɪst aɪ̯nɛː ʃøːnɛː spraxɛː.","cat":1},{"text":"Wir brauchen eine Säge.","ipa":"viːr braʊ̯xɛːn aɪ̯nɛː zɛːɡɛː.","cat":1},{"text":"Yanni ist ein algerischer Wirtschaftswissenschaftler.","ipa":"yːaniː ɪst aɪ̯n alɡɛːrɪʃɛːr viːrtʃaftsvɪzɛnʃaftlɛːr.","cat":1},{"text":"Kannst du mit der linken Hand schreiben?","ipa":"kanst duː miːt dɛːr lɪŋkɛːn hand ʃraɪ̯bɛːn?","cat":1},{"text":"Tom stand unter der Dusche.","ipa":"toːm stand ʊntɛːr dɛːr dʊʃɛː.","cat":1},{"text":"Seine Hütte ist am Strand.","ipa":"zaɪ̯nɛː hʏtɛː ɪst aːm strand.","cat":1},{"text":"Tom kam kurz vor Morgengrauen nach Hause.","ipa":"toːm kaːm kuːrt͡s foːr moːrɡɛŋraʊ̯ɛːn nax haʊ̯zɛː.","cat":1},{"text":"Du und Tom seid füreinander geschaffen.","ipa":"duː ʊnd toːm zaɪ̯d fyːraɪ̯nandɛːr ɡɛʃafɛːn.","cat":1},{"text":"Da erkannte ich, dass ich Hilfe brauchte.","ipa":"daː ɛːrkantɛː ɪç, das ɪç hɪlfɛː braʊ̯xtɛː.","cat":1},{"text":"Er glaubt an Gott.","ipa":"ɛɐ̯ ɡlaʊ̯bt aːn ɡɔt.","cat":1},{"text":"Bei Tom fand ein wüstes Gelage statt.","ipa":"baɪ̯ toːm fand aɪ̯n vʏstɛːs ɡɛːlaːɡɛː stat.","cat":1},{"text":"Wo ist die Bushaltestelle?","ipa":"voː ɪst diː buːshaltɛstɛlɛː?","cat":1},{"text":"Tom weiß nicht, was ich mache.","ipa":"toːm vaɪ̯s nɪçt, vaːs ɪç maxɛː.","cat":1},{"text":"Was hast du da hingelegt?","ipa":"vaːs hast duː daː hɪŋɛːlɛɡt?","cat":1},{"text":"Tom rasiert sich den Bart.","ipa":"toːm raːziːrt zɪç dɛːn baːrt.","cat":1},{"text":"Das Baby plantschte in der Badewanne.","ipa":"daːs baːbyː plantʃtɛː iːn dɛːr badjuːanɛː.","cat":1},{"text":"Wir haben Tom darum gebeten.","ipa":"viːr haːbɛːn toːm daːruːm ɡɛːbɛːtɛːn.","cat":1},{"text":"Gestern war es bewölkt.","ipa":"ɡəstɛːrn vaːr ɛːs bjuːœlkt.","cat":1},{"text":"Bring Teller aus der Küche mit!","ipa":"brɪŋ tɛlɛːr aʊ̯s dɛːr kʏçɛː miːt!","cat":1},{"text":"Tom reservierte einen Sitzplatz.","ipa":"toːm rɛːzɛːrfiːrtɛː aɪ̯nɛːn zɪt͡splaːt͡s.","cat":1},{"text":"Er erwarb eine Fahrkarte nach Paris.","ipa":"ɛɐ̯ ɛːrvaːrb aɪ̯nɛː faːrkaːrtɛː nax paːriːs.","cat":1},{"text":"Tom trägt dasselbe wie gestern.","ipa":"toːm trɛɡt dazɛlbɛː viː ɡɛstɛːrn.","cat":1},{"text":"Wir freuen uns alle auf das Konzert.","ipa":"viːr frɔɪ̯ɛːn ʊns alɛː aʊ̯f daːs koːnt͡sɛːrt.","cat":1},{"text":"Maria gewann einen Preis beim Buchstabierwettbewerb.","ipa":"maːriːaː ɡjuːan aɪ̯nɛːn praɪ̯s baɪ̯m bʊkstaːbiːrvɛtbjuːɛːrb.","cat":1},{"text":"Gute Musik kommt nie aus der Mode.","ipa":"ɡtɛː muːziːk kɔmt niː aʊ̯s dɛːr moːdɛː.","cat":1},{"text":"Wir haben den Museums- und Ausstellungskomplex besucht.","ipa":"viːr haːbɛːn dɛːn muːzɔɪ̯ms- ʊnd aʊ̯stɛlʊŋskɔmplɛks bɛːzʊxt.","cat":1},{"text":"Halte dich von meiner Tochter fern!","ipa":"haltɛː dɪç foːn maɪ̯nɛːr tɔxtɛːr fɛːrn!","cat":1},{"text":"Tom bemerkte Marias besorgten Gesichtsausdruck.","ipa":"toːm bɛːmɛːrktɛː maːriːaːs bɛːzoːrɡtɛːn ɡɛːzɪçtzaʊ̯sdruːk.","cat":1},{"text":"Sie hat ihm etwas zu essen gegeben.","ipa":"ziː haːt iːm ɛtvaːs t͡suː ɛzɛːn ɡɛːɡɛːbɛːn.","cat":1},{"text":"Tom wusch sich die Ohren.","ipa":"toːm vʊʃ zɪç diː oːrɛːn.","cat":1},{"text":"Hast du heute Abend dienstfrei?","ipa":"hast duː hɔɪ̯tɛː aːbɛnd dinstfraɪ̯?","cat":1},{"text":"Beweise, dass Tom existiert!","ipa":"bjuːaɪ̯zɛː, das toːm ɛksɪstiːrt!","cat":1},{"text":"Er war außer sich.","ipa":"ɛɐ̯ vaːr aʊ̯sɛːr zɪç.","cat":1},{"text":"Tom liegt völlig daneben.","ipa":"toːm liɡt fœliːɡ daːnɛːbɛːn.","cat":1},{"text":"Sie rief um Hilfe.","ipa":"ziː riːf uːm hɪlfɛː.","cat":1},{"text":"Tom ist wie ich Künstler.","ipa":"toːm ɪst viː ɪç kʏnstlɛːr.","cat":1},{"text":"Tom hoffte, den ersten Preis zu gewinnen.","ipa":"toːm hɔftɛː, dɛːn ɛːrstɛːn praɪ̯s t͡suː ɡjuːɪnɛːn.","cat":1},{"text":"Er sagte, es tue ihm leid.","ipa":"ɛɐ̯ zaɡtɛː, ɛːs tyː iːm laɪ̯d.","cat":1},{"text":"Wir sind auf dem falschen Weg.","ipa":"viːr zɪnd aʊ̯f dɛːm falʃɛːn vɛːɡ.","cat":1},{"text":"Tom hat uns nicht gefunden.","ipa":"toːm haːt ʊns nɪçt ɡɛːfʊndɛːn.","cat":1},{"text":"Keiner will, dass ihr das tut.","ipa":"kaɪ̯nɛːr vɪl, das iːr daːs tuːt.","cat":1},{"text":"Er scheint reich zu sein.","ipa":"ɛɐ̯ ʃaɪ̯nt raɪ̯ç t͡suː zaɪ̯n.","cat":1},{"text":"Sie hätte beinahe das Bewusstsein verloren.","ipa":"ziː hɛtɛː baɪ̯naːɛː daːs bjuːʊstzaɪ̯n fɛːrloːrɛːn.","cat":1},{"text":"Schauen Sie nicht durch das Schlüsselloch.","ipa":"ʃaʊ̯ɛːn ziː nɪçt duːrx daːs ʃlʏzɛlɔx.","cat":1},{"text":"Toms einziger Ausweichplan im Falle eines Scheiterns bestand darin, einen Herzinfarkt vorzutäuschen.","ipa":"tɔms aɪ̯nt͡siːɡɛːr aʊ̯svaɪ̯çplaːn iːm falɛː aɪ̯nɛːs ʃaɪ̯tɛːrns bɛstand daːriːn, aɪ̯nɛːn hɛːrt͡sɪnfaːrkt foːrt͡suːtɔɪ̯ʃɛːn.","cat":2},{"text":"Wann werden wir in Sapporo ankommen, wenn wir diesen Flug nehmen?","ipa":"van vɛːrdɛːn viːr iːn zapoːroː aŋkɔmɛːn, vɛn viːr diːzɛːn fluːɡ neːmɛːn?","cat":2},{"text":"Horus ist ein Roboter, aber das heißt nicht, dass er keine Gefühle hat.","ipa":"hoːruːs ɪst aɪ̯n roːboːtɛːr, aːbɛːr daːs haɪ̯st nɪçt, das ɛːr kaɪ̯nɛː ɡɛːfyːlɛː haːt.","cat":2},{"text":"Wie lange dauert es noch, bis wir unser Ziel erreichen?","ipa":"viː laŋɛː daʊ̯ɛːrt ɛːs nɔx, biːs viːr ʊnzɛːr t͡siːl ɛraɪ̯çɛːn?","cat":2},{"text":"Es begab sich, dass wir zu der Zeit in London waren.","ipa":"ɛːs bɛːɡaːb zɪç, das viːr t͡suː dɛːr t͡saɪ̯t iːn lɔndoːn vaːrɛːn.","cat":2},{"text":"Tom ging in die Küche, um sich eine Tasse Kaffee zu holen.","ipa":"toːm ɡɪŋ iːn diː kʏçɛː, uːm zɪç aɪ̯nɛː tazɛː kafeː t͡suː hoːlɛːn.","cat":2},{"text":"Tom ist der Einzige, der weiß, was vor sich geht.","ipa":"toːm ɪst dɛːr aɪ̯nt͡siːɡɛː, dɛːr vaɪ̯s, vaːs foːr zɪç ɡeːt.","cat":2},{"text":"Es gibt viele ethnische Gruppen, die traditionellerweise als Hochzeitsgeschenk Geld verschenken.","ipa":"ɛːs ɡɪbt fiːlɛː ɛtnɪʃɛː ɡrʊpɛːn, diː traːdiːtiːoːnɛlɛːrvaɪ̯zɛː als hɔxt͡saɪ̯tsɡɛʃɛŋk ɡɛld fɛːrʃɛŋkɛːn.","cat":2},{"text":"Man kann nicht sprinten, wenn die Hungeranzeige weniger als drei Keulen hat.","ipa":"maːn kan nɪçt sprɪntɛːn, vɛn diː hʊŋɛːraːnt͡saɪ̯ɡɛː vɛːniːɡɛːr als draɪ̯ kɔɪ̯lɛːn haːt.","cat":2},{"text":"Nein, du darfst das Küchensieb nicht aufsetzen; du kannst ein Astronaut sein, nachdem ich die Nudeln abgegossen habe.","ipa":"naɪ̯n, duː daːrfst daːs kʏçɛnziːb nɪçt aʊ̯fzɛːt͡sɛːn; duː kanst aɪ̯n astroːnaʊ̯t zaɪ̯n, naxdɛːm ɪç diː nuːdɛln abɡɛːɡɔzɛːn haːbɛː.","cat":2},{"text":"Tom feuerte Mary, da sie oft zu spät zu Arbeit erschien.","ipa":"toːm fɔɪ̯ɛːrtɛː maːryː, daː ziː ɔft t͡suː spɛːt t͡suː aːrbaɪ̯t ɛːrʃiːn.","cat":2},{"text":"Tom ging im Schlafanzug und in Schlappen über den Hof zur Scheune.","ipa":"toːm ɡɪŋ iːm ʃlaːfaːnt͡suːɡ ʊnd iːn ʃlapɛːn yːbɛːr dɛːn hoːf t͡suːr ʃɔɪ̯nɛː.","cat":2},{"text":"Wir haben unseren Hund gestern Nacht drinnen schlafen lassen.","ipa":"viːr haːbɛːn ʊnzɛːrɛːn hʊnd ɡɛstɛːrn naxt drɪnɛːn ʃlaːfɛːn lazɛːn.","cat":2},{"text":"Als der Chef erfuhr, wie Tom mit Maria umgesprungen war, warf er ihn raus.","ipa":"als dɛːr xɛːf ɛːrfuːhr, viː toːm miːt maːriːaː ʊmɡɛsprʊŋɛːn vaːr, vaːrf ɛːr iːn raʊ̯s.","cat":2},{"text":"Tom ist nicht hier, um dir, sondern um mir zu helfen.","ipa":"toːm ɪst nɪçt hiːr, uːm diːr, zɔndɛːrn uːm miːr t͡suː hɛlfɛːn.","cat":2},{"text":"Hans aus dem Elsass hat eine schöne Frau, aber hässliche Kinder.","ipa":"hans aʊ̯s dɛːm ɛlzas haːt aɪ̯nɛː ʃøːnɛː fraʊ̯, aːbɛːr hɛslɪçɛː kɪndɛːr.","cat":2},{"text":"Meine Erziehung machte mich zu dem, was ich bin.","ipa":"maɪ̯nɛː ɛːrt͡siːʊŋ maxtɛː mɪç t͡suː dɛːm, vaːs ɪç biːn.","cat":2},{"text":"Seine Muttersprache ist Esperanto, und er schwimmt gern im Mittelmeer.","ipa":"zaɪ̯nɛː mʊtɛːrspraxɛː ɪst ɛspɛːrantoː, ʊnd ɛːr ʃvɪmt ɡɛːrn iːm mɪtɛlmeːr.","cat":2},{"text":"Wenn du meine Hilfe brauchst, so bin ich für dich da.","ipa":"vɛn duː maɪ̯nɛː hɪlfɛː braʊ̯kst, zoː biːn ɪç fyːr dɪç daː.","cat":2},{"text":"Seine Lähmung schreitet fort, und bald wird er nicht mehr aufstehen können.","ipa":"zaɪ̯nɛː lɛːhmʊŋ ʃraɪ̯tɛːt foːrt, ʊnd bald viːrd ɛːr nɪçt meːr aʊ̯fsteːɛːn kœnɛːn.","cat":2},{"text":"Man kann darin Wörter suchen und erhält Übersetzungen, aber es ist kein gewöhnliches Wörterbuch.","ipa":"maːn kan daːriːn vøːrtɛːr zʊxɛːn ʊnd ɛːrhɛlt yːbɛːrzɛːt͡sʊŋɛːn, aːbɛːr ɛːs ɪst kaɪ̯n ɡjuːønlɪçɛːs vøːrtɛːrbʊx.","cat":2},{"text":"Ballet ist nicht nur für Mädchen, sondern auch für Jungen.","ipa":"balɛːt ɪst nɪçt nuːr fyːr mɛdxɛːn, zɔndɛːrn aʊ̯x fyːr jʊŋɛːn.","cat":2},{"text":"Ehrlichkeit ist das erste Kapitel im Buch der Weisheit.","ipa":"eːrlɪçkaɪ̯t ɪst daːs ɛːrstɛː kaːpiːtɛːl iːm bʊx dɛːr vaɪ̯shaɪ̯t.","cat":2},{"text":"Haben Tom und Maria jemanden gefunden, der auf Johannes aufpassen kann?","ipa":"haːbɛːn toːm ʊnd maːriːaː jɛːmandɛːn ɡɛːfʊndɛːn, dɛːr aʊ̯f joːanɛːs aʊ̯fpazɛːn kan?","cat":2},{"text":"Dieses Geld soll dir nur helfen, über die Runden zu kommen.","ipa":"diːzɛːs ɡɛld zɔl diːr nuːr hɛlfɛːn, yːbɛːr diː rʊndɛːn t͡suː kɔmɛːn.","cat":2},{"text":"Mehrere Leute kamen Tom zu Hilfe, als er von ein paar Straßenräubern angegriffen wurde.","ipa":"meːrɛːrɛː lɔɪ̯tɛː kaːmɛːn toːm t͡suː hɪlfɛː, als ɛːr foːn aɪ̯n paːr straːsɛːnrɔɪ̯bɛːrn aŋɛːɡrɪfɛːn vuːrdɛː.","cat":2},{"text":"Wir fuhren mit dem Bus von Brüssel nach Paris.","ipa":"viːr fuːhrɛːn miːt dɛːm buːs foːn brʏzɛːl nax paːriːs.","cat":2},{"text":"Um verärgerte Kunden kümmert sich in der Regel Tom.","ipa":"uːm fɛːrɛːrɡɛːrtɛː kʊndɛːn kʏmɛːrt zɪç iːn dɛːr rɛːɡɛːl toːm.","cat":2},{"text":"Sie ist nicht zu Hause, sondern in der Schule.","ipa":"ziː ɪst nɪçt t͡suː haʊ̯zɛː, zɔndɛːrn iːn dɛːr ʃuːlɛː.","cat":2},{"text":"Tom möchte wissen, warum ihr ihn nicht zurückgerufen habt.","ipa":"toːm mœçtɛː vɪzɛːn, vaːruːm iːr iːn nɪçt t͡suːrʏkɡɛːruːfɛːn habt.","cat":2},{"text":"Der Junge sammelte eine Handvoll Erdnüsse und legte sie in eine kleine Schachtel.","ipa":"dɛːr jʊŋɛː zamɛltɛː aɪ̯nɛː handfɔl ɛːrdnʏzɛː ʊnd lɛɡtɛː ziː iːn aɪ̯nɛː klaɪ̯nɛː ʃaxtɛːl.","cat":2},{"text":"Sie hat in der letzten Zeit große Fortschritte gemacht.","ipa":"ziː haːt iːn dɛːr lɛt͡stɛːn t͡saɪ̯t ɡroːsɛː foːrtʃrɪtɛː ɡɛːmaxt.","cat":2},{"text":"Wie lange hast du dafür gebraucht?“ – Nur eine halbe Stunde.“","ipa":"viː laŋɛː hast duː daːfyːr ɡɛːbraʊ̯xt?“ – nuːr aɪ̯nɛː halbɛː stʊndɛː.“","cat":2},{"text":"Wann hast du dieses Messer das letzte Mal geschärft?","ipa":"van hast duː diːzɛːs mɛzɛːr daːs lɛt͡stɛː maːl ɡɛʃɛːrft?","cat":2},{"text":"Das war der Moment, als ich anfing, Tom zu hassen.","ipa":"daːs vaːr dɛːr moːmɛnt, als ɪç anfɪŋ, toːm t͡suː hazɛːn.","cat":2},{"text":"Es muss mich jemand drücken und mir sagen, dass alles gut wird.","ipa":"ɛːs mʊs mɪç jɛːmand dryːkɛːn ʊnd miːr zaːɡɛːn, das alɛːs ɡt viːrd.","cat":2},{"text":"Man zeigt nicht mit dem nackten Finger auf angezogene Leute.","ipa":"maːn t͡saɪ̯ɡt nɪçt miːt dɛːm naktɛːn fɪŋɛːr aʊ̯f aŋɛːt͡soːɡɛːnɛː lɔɪ̯tɛː.","cat":2},{"text":"Möchten Sie sich lieber von einem Pfleger untersuchen lassen?","ipa":"mœçtɛːn ziː zɪç liːbɛːr foːn aɪ̯nɛːm p͡flɛːɡɛːr ʊntɛːrzʊxɛːn lazɛːn?","cat":2},{"text":"Es liegt mir auf der Zunge, aber ich komm’ nicht drauf.","ipa":"ɛːs liɡt miːr aʊ̯f dɛːr t͡sʊŋɛː, aːbɛːr ɪç kɔm’ nɪçt draʊ̯f.","cat":2},{"text":"Das kann ich so oft sehen, wie ich will: es bringt mich immer noch zum Lachen.","ipa":"daːs kan ɪç zoː ɔft zeːɛːn, viː ɪç vɪl: ɛːs brɪŋt mɪç ɪmɛːr nɔx t͡suːm laxɛːn.","cat":2},{"text":"Eben weil ich sie liebte, wollte ich sie heiraten.","ipa":"ɛːbɛːn vaɪ̯l ɪç ziː libtɛː, vɔltɛː ɪç ziː haɪ̯raːtɛːn.","cat":2},{"text":"Um so ein teurer Wein zu sein, müsste er wirklich besser schmecken als dieser da.","ipa":"uːm zoː aɪ̯n tɔɪ̯rɛːr vaɪ̯n t͡suː zaɪ̯n, mʏstɛː ɛːr viːrklɪç bɛzɛːr ʃmɛːkɛːn als diːzɛːr daː.","cat":2},{"text":"Holen Sie es bitte in einer halben Stunde ab.","ipa":"hoːlɛːn ziː ɛːs bɪtɛː iːn aɪ̯nɛːr halbɛːn stʊndɛː aːb.","cat":2},{"text":"Der Kunde hat immer recht, selbst wenn er im Unrecht ist.","ipa":"dɛːr kʊndɛː haːt ɪmɛːr rɛçt, zɛlbst vɛn ɛːr iːm uːnrɛçt ɪst.","cat":2},{"text":"Tom ist wegen ihrer Äußerungen betreffend seine Familie wütend auf Maria.","ipa":"toːm ɪst vɛːɡɛːn iːrɛːr ɔɪ̯sɛːrʊŋɛːn bɛːtrɛfɛnd zaɪ̯nɛː faːmiːliː vyːtɛnd aʊ̯f maːriːaː.","cat":2},{"text":"Sie sieht noch genauso wie in der Schule aus.","ipa":"ziː ziːt nɔx ɡɛːnaʊ̯zoː viː iːn dɛːr ʃuːlɛː aʊ̯s.","cat":2},{"text":"Wie auch immer, das ist jedoch nur etwas für hübsche Männer.","ipa":"viː aʊ̯x ɪmɛːr, daːs ɪst jɛːdɔx nuːr ɛtvaːs fyːr hybʃɛː mɛnɛːr.","cat":2},{"text":"Es macht mir nichts aus, durch den Regen zu gehen.","ipa":"ɛːs maxt miːr nɪçts aʊ̯s, duːrx dɛːn rɛːɡɛːn t͡suː ɡeːɛːn.","cat":2},{"text":"Zu Tische saßen ein Mann, eine Frau und ein Mädchen.","ipa":"t͡suː tɪʃɛː zaːsɛːn aɪ̯n man, aɪ̯nɛː fraʊ̯ ʊnd aɪ̯n mɛdxɛːn.","cat":2},{"text":"Du musst deinen Mantel mitnehmen, falls es kalt werden sollte.","ipa":"duː mʊst daɪ̯nɛːn mantɛːl mɪtneːmɛːn, fals ɛːs kalt vɛːrdɛːn zɔltɛː.","cat":2},{"text":"Dieser Satz hat einen Reim. So gelingt’s mir oft sehr fein.","ipa":"diːzɛːr zaːt͡s haːt aɪ̯nɛːn raɪ̯m. zoː ɡɛːlɪŋt’s miːr ɔft zeːr faɪ̯n.","cat":2},{"text":"Tom ist einer der wenigen, denen ich vertrauen kann.","ipa":"toːm ɪst aɪ̯nɛːr dɛːr vɛːniːɡɛːn, dɛːnɛːn ɪç fɛːrtraʊ̯ɛːn kan.","cat":2},{"text":"Können Sie uns etwas über die natürlichen Gegebenheiten dieses Gebiets sagen?","ipa":"kœnɛːn ziː ʊns ɛtvaːs yːbɛːr diː naːtyːrlɪçɛːn ɡɛːɡɛːbɛːnhaɪ̯tɛːn diːzɛːs ɡɛːbits zaːɡɛːn?","cat":2},{"text":"Es spielt keine Rolle, wer damit angefangen hat oder was der Anlass war.","ipa":"ɛːs spilt kaɪ̯nɛː rɔlɛː, vɛːr daːmiːt aŋɛːfaŋɛːn haːt oːdɛːr vaːs dɛːr anlas vaːr.","cat":2},{"text":"Wenn du in der Schule gute Noten bekommst, lasse ich dich nächsten Sommer nach Boston fahren.","ipa":"vɛn duː iːn dɛːr ʃuːlɛː ɡtɛː noːtɛːn bɛːkɔmst, lazɛː ɪç dɪç nɛçstɛːn zɔmɛːr nax bɔstoːn faːrɛːn.","cat":2},{"text":"Achte mal darauf, wie der Spieler seine Ellbogen einsetzt.","ipa":"axtɛː maːl daːraʊ̯f, viː dɛːr spiːlɛːr zaɪ̯nɛː ɛlboːɡɛːn aɪ̯nzɛt͡st.","cat":2},{"text":"Mein Bruder ist schon immer verschwenderisch mit seinem Geld umgegangen.","ipa":"maɪ̯n bruːdɛːr ɪst ʃoːn ɪmɛːr fɛːrʃvɛndɛːrɪʃ miːt zaɪ̯nɛːm ɡɛld ʊmɡɛːɡaŋɛːn.","cat":2},{"text":"Darwin verändert die Art, wie wir die Welt sehen.","ipa":"daːrviːn fɛːrɛndɛːrt diː aːrt, viː viːr diː vɛlt zeːɛːn.","cat":2},{"text":"Mit zu viel Sauce ist Salat nicht mehr gesund.","ipa":"miːt t͡suː fiːl zaʊ̯kɛː ɪst zaːlaːt nɪçt meːr ɡɛːzʊnd.","cat":2},{"text":"Alex konnte sich nicht entscheiden, auf welche Toilette er gehen sollte.","ipa":"aːlɛks kɔntɛː zɪç nɪçt ɛntʃaɪ̯dɛːn, aʊ̯f vɛlxɛː tɔɪ̯lɛtɛː ɛːr ɡeːɛːn zɔltɛː.","cat":2},{"text":"Tom wollte dich retten, und du hast nichts anderes getan, als dich ihm zu widersetzen.","ipa":"toːm vɔltɛː dɪç rɛtɛːn, ʊnd duː hast nɪçts andɛːrɛːs ɡɛːtaːn, als dɪç iːm t͡suː viːdɛːrzɛːt͡sɛːn.","cat":2},{"text":"Niemand erinnert sich daran, wie das Ganze begonnen hat.","ipa":"niːmand ɛːrɪnɛːrt zɪç daːraːn, viː daːs ɡaːnt͡sɛː bɛːɡɔnɛːn haːt.","cat":2},{"text":"Eine der Funktionen des Genitivs auf Russisch ist die Bezeichnung des Besitzes.","ipa":"aɪ̯nɛː dɛːr fʊŋktiːoːnɛːn dɛːs ɡɛːniːtɪfs aʊ̯f rʊzɪʃ ɪst diː bɛːt͡saɪ̯çnʊŋ dɛːs bɛːziːt͡sɛːs.","cat":2},{"text":"Nachdem sie die traurige Nachricht hörte, brach sie in Tränen aus.","ipa":"naxdɛːm ziː diː traʊ̯riːɡɛː naxrɪçt høːrtɛː, brax ziː iːn trɛːnɛːn aʊ̯s.","cat":2},{"text":"Gib einem Armen keine Fische — lehre ihn das Fischen!","ipa":"ɡiːb aɪ̯nɛːm aːrmɛːn kaɪ̯nɛː fɪʃɛː — leːrɛː iːn daːs fɪʃɛːn!","cat":2},{"text":"Meine Mutter hat wegen ihrer Krankheit drei Tage nicht geschlafen.","ipa":"maɪ̯nɛː mʊtɛːr haːt vɛːɡɛːn iːrɛːr kraŋkhaɪ̯t draɪ̯ taːɡɛː nɪçt ɡɛʃlaːfɛːn.","cat":2},{"text":"Guten Tag! Du bist doch Tom, oder? Wie lange haben wir uns nicht gesehen!","ipa":"ɡtɛːn taːɡ! duː bɪst dɔx toːm, oːdɛːr? viː laŋɛː haːbɛːn viːr ʊns nɪçt ɡɛːzeːɛːn!","cat":2},{"text":"Nur weil sich niemand beschwert, kann man noch lange nicht schlussfolgern, dass die Kunden zufrieden sind.","ipa":"nuːr vaɪ̯l zɪç niːmand bɛʃvɛːrt, kan maːn nɔx laŋɛː nɪçt ʃlʊsfɔlɡɛːrn, das diː kʊndɛːn t͡suːfriːdɛːn zɪnd.","cat":2},{"text":"Die Katzen sind von dieser letzten Wendung der Ereignisse fasziniert.","ipa":"diː kaːt͡sɛːn zɪnd foːn diːzɛːr lɛt͡stɛːn vɛndʊŋ dɛːr ɛːraɪ̯njɪzɛː faːst͡siːniːrt.","cat":2},{"text":"Tom weiß nicht, wo auf Mary zu warten ist.","ipa":"toːm vaɪ̯s nɪçt, voː aʊ̯f maːryː t͡suː vaːrtɛːn ɪst.","cat":2},{"text":"Tom ist nur glücklich, wenn er bei Maria ist.","ipa":"toːm ɪst nuːr ɡlʏklɪç, vɛn ɛːr baɪ̯ maːriːaː ɪst.","cat":2},{"text":"Es wird reichlich Elektrizität benötigt, um den Energiebedarf eines Landes zu decken.","ipa":"ɛːs viːrd raɪ̯çlɪç ɛːlɛktriːt͡siːtɛːt bɛːnøːtɪɡt, uːm dɛːn ɛːnɛːrɡiːbɛːdaːrf aɪ̯nɛːs landɛːs t͡suː dɛːkɛːn.","cat":2},{"text":"Aber man kann nicht sagen, wo es herkommt oder wo es sich hinbewegt.","ipa":"aːbɛːr maːn kan nɪçt zaːɡɛːn, voː ɛːs hɛːrkɔmt oːdɛːr voː ɛːs zɪç hɪnbjuːɛɡt.","cat":2},{"text":"Je höher er gesellschaftlich aufstieg, umso bescheidener wurde er.","ipa":"jɛː høːɛːr ɛːr ɡɛːzɛlʃaftlɪç aʊ̯fstiːɡ, ʊmzoː bɛʃaɪ̯dɛːnɛːr vuːrdɛː ɛːr.","cat":2},{"text":"Tom rief Maria an, um zu fragen, ob alles in Ordnung sei.","ipa":"toːm riːf maːriːaː aːn, uːm t͡suː fraːɡɛːn, oːb alɛːs iːn oːrdnʊŋ zaɪ̯.","cat":2},{"text":"Das ist das Haus, in dem ich geboren wurde.","ipa":"daːs ɪst daːs haʊ̯s, iːn dɛːm ɪç ɡɛːboːrɛːn vuːrdɛː.","cat":2},{"text":"Der Satz ist schon wieder etwas lang geraten.“ – Dann nimm doch ein paar der Nebensätze heraus.“","ipa":"dɛːr zaːt͡s ɪst ʃoːn viːdɛːr ɛtvaːs laŋ ɡɛːraːtɛːn.“ – dan nɪm dɔx aɪ̯n paːr dɛːr nɛːbɛnzɛːt͡sɛː hɛːraʊ̯s.“","cat":2},{"text":"Giordano Bruno war zugleich ein Wahnsinniger und ein Genie.","ipa":"ɡiːoːrdaːnoː bruːnoː vaːr t͡sʊɡlaɪ̯ç aɪ̯n vanzɪniːɡɛːr ʊnd aɪ̯n ɡɛːniː.","cat":2},{"text":"Die meisten Reiter, denen es ernst ist, besitzen einen eigenen Sattel.","ipa":"diː maɪ̯stɛːn raɪ̯tɛːr, dɛːnɛːn ɛːs ɛːrnst ɪst, bɛːziːt͡sɛːn aɪ̯nɛːn aɪ̯ɡɛːnɛːn zatɛːl.","cat":2},{"text":"Zwei Monate sind es nun schon, seit er nach Frankreich gezogen ist.","ipa":"t͡svaɪ̯ moːnaːtɛː zɪnd ɛːs nuːn ʃoːn, zaɪ̯t ɛːr nax fraŋkraɪ̯ç ɡɛːt͡soːɡɛːn ɪst.","cat":2},{"text":"Nicht alles, was einem Feinde schadet, ist gut für einen selbst.","ipa":"nɪçt alɛːs, vaːs aɪ̯nɛːm faɪ̯ndɛː ʃaːdɛːt, ɪst ɡt fyːr aɪ̯nɛːn zɛlbst.","cat":2},{"text":"Rufen Sie den Arzt an, damit er den Termin bestätigt.","ipa":"ruːfɛːn ziː dɛːn aːrt͡st aːn, daːmiːt ɛːr dɛːn tɛːrmiːn bɛstɛːtɪɡt.","cat":2},{"text":"Tom hat schon fast die Hälfte seines Lottogewinns ausgegeben.","ipa":"toːm haːt ʃoːn fast diː hɛlftɛː zaɪ̯nɛːs lɔtɔɡjuːɪns aʊ̯sɡɛːɡɛːbɛːn.","cat":2},{"text":"Es stört mich nicht, dass Tom mit seiner neuen Freundin kommt.","ipa":"ɛːs støːrt mɪç nɪçt, das toːm miːt zaɪ̯nɛːr nɔɪ̯ɛːn frɔɪ̯ndiːn kɔmt.","cat":2},{"text":"Der Kapitän des Schiffes entschied sich den Kurs zu ändern.","ipa":"dɛːr kaːpiːtɛːn dɛːs ʃɪfɛːs ɛntʃiːd zɪç dɛːn kuːrs t͡suː ɛndɛːrn.","cat":2},{"text":"Als Kind wollte ich immer ein Held sein“, verriet Heinrich. Als Erwachsener war ich dann ein Niemand.“","ipa":"als kɪnd vɔltɛː ɪç ɪmɛːr aɪ̯n hɛld zaɪ̯n“, fɛriːt haɪ̯nrɪç. als ɛːrvakzɛːnɛːr vaːr ɪç dan aɪ̯n niːmand.“","cat":2},{"text":"Mein Onkel ist schlank, aber meine Tante ist dick.","ipa":"maɪ̯n ɔŋkɛːl ɪst ʃlaŋk, aːbɛːr maɪ̯nɛː tantɛː ɪst diːk.","cat":2},{"text":"Es gelang mir, dem Lehrer meinen Gedanken zu erläutern.","ipa":"ɛːs ɡɛːlaŋ miːr, dɛːm leːrɛːr maɪ̯nɛːn ɡɛːdaŋkɛːn t͡suː ɛːrlɔɪ̯tɛːrn.","cat":2},{"text":"Es ist schwer für mich, die Frage zu beantworten.","ipa":"ɛːs ɪst ʃvɛːr fyːr mɪç, diː fraːɡɛː t͡suː bɛːantvoːrtɛːn.","cat":2},{"text":"Es ist schon zwei Monate her, seit du in Tōkyō angekommen bist.","ipa":"ɛːs ɪst ʃoːn t͡svaɪ̯ moːnaːtɛː hɛːr, zaɪ̯t duː iːn toː̄kyːoː̄ aŋɛːkɔmɛːn bɪst.","cat":2},{"text":"Tom hat für seine Eintrittskarte mehr bezahlt als ich für meine.","ipa":"toːm haːt fyːr zaɪ̯nɛː aɪ̯ntrɪtskaːrtɛː meːr bɛːt͡salt als ɪç fyːr maɪ̯nɛː.","cat":2},{"text":"Egal ob du schnell oder langsam fährst, fahr vorsichtig.","ipa":"ɛːɡaːl oːb duː ʃnɛl oːdɛːr laŋzaːm fɛːhrst, faːr foːrzɪçtiːɡ.","cat":2},{"text":"Er wird mein Stellvertreter sein, während ich weg bin.","ipa":"ɛɐ̯ viːrd maɪ̯n stɛlfɛːrtrɛːtɛːr zaɪ̯n, vɛːhrɛnd ɪç vɛːɡ biːn.","cat":2},{"text":"Tom sagte Maria, sie solle sich nicht in seine privaten Angelegenheiten einmischen.","ipa":"toːm zaɡtɛː maːriːaː, ziː zɔlɛː zɪç nɪçt iːn zaɪ̯nɛː priːfaːtɛːn aŋɛːlɛːɡɛːnhaɪ̯tɛːn aɪ̯nmɪʃɛːn.","cat":2},{"text":"Als er von den Nebenwirkungen der Arznei erfuhr, begann Tom sich Sorgen zu machen.","ipa":"als ɛːr foːn dɛːn nɛːbɛnviːrkʊŋɛːn dɛːr aːrt͡snaɪ̯ ɛːrfuːhr, bɛːɡan toːm zɪç zoːrɡɛːn t͡suː maxɛːn.","cat":2},{"text":"Was waren wir, und was ist aus uns geworden?","ipa":"vaːs vaːrɛːn viːr, ʊnd vaːs ɪst aʊ̯s ʊns ɡjuːoːrdɛːn?","cat":2},{"text":"Schlechte Menschen stimmen manchmal etwas Gutem aus dem falschen Grunde zu.","ipa":"ʃlɛçtɛː mɛnʃɛːn stɪmɛːn manxmaːl ɛtvaːs ɡtɛːm aʊ̯s dɛːm falʃɛːn ɡrʊndɛː t͡suː.","cat":2},{"text":"Du solltest eigentlich wissen, dass man einen derart gefährlichen Ort besser nicht aufsucht.","ipa":"duː zɔltɛst aɪ̯ɡɛntlɪç vɪzɛːn, das maːn aɪ̯nɛːn dɛːraːrt ɡɛːfɛːhrlɪçɛːn oːrt bɛzɛːr nɪçt aʊ̯fzʊxt.","cat":2},{"text":"Der Adler fliegt über uns hinweg, taucht ab und fängt mit seinen Krallen ein kleines Tier und kehrt dann in den Himmel zurück.","ipa":"dɛːr adlɛːr fliɡt yːbɛːr ʊns hɪnvɛːɡ, taʊ̯xt aːb ʊnd fɛŋt miːt zaɪ̯nɛːn kralɛːn aɪ̯n klaɪ̯nɛːs tiːr ʊnd keːrt dan iːn dɛːn hɪmɛːl t͡suːryːk.","cat":3},{"text":"Diana kam in 𝑖ℎ𝑟𝑒𝑚 zweitbesten Kleid vorbei und sah genauso aus, wie es sich ziemt, wenn man zum Tee geladen wird.","ipa":"diːaːnaː kaːm iːn 𝑖ℎ𝑟𝑒𝑚 t͡svaɪ̯tbɛstɛːn klaɪ̯d foːrbaɪ̯ ʊnd zaː ɡɛːnaʊ̯zoː aʊ̯s, viː ɛːs zɪç t͡simt, vɛn maːn t͡suːm teː ɡɛːlaːdɛːn viːrd.","cat":3},{"text":"Die Flut lässt den Strandspaziergängern normalerweise nur einen schmalen Streifen Sand, auf welchem sie gehen können, ohne sich nasse Füße zu holen.","ipa":"diː fluːt lɛst dɛːn strandspaːt͡siːrɡɛŋɛːrn noːrmaːlɛːrvaɪ̯zɛː nuːr aɪ̯nɛːn ʃmaːlɛːn straɪ̯fɛːn zand, aʊ̯f vɛlxɛːm ziː ɡeːɛːn kœnɛːn, oːnɛː zɪç nazɛː fyːsɛː t͡suː hoːlɛːn.","cat":3},{"text":"Je mehr ich sie ansehe, desto hübscher kommt sie mir vor.“ – Dann geh doch mal mit ihr aus!“ – Aber das geht doch nicht!“","ipa":"jɛː meːr ɪç ziː anzeːɛː, dɛstoː hybʃɛːr kɔmt ziː miːr foːr.“ – dan ɡeː dɔx maːl miːt iːr aʊ̯s!“ – aːbɛːr daːs ɡeːt dɔx nɪçt!“","cat":3},{"text":"Wenn ich von der Unübersetzbarkeit irgendeiner Sprache höre, spüre ich einen unwiderstehlichen Drang, wieder an meinen Schreibtisch zu gehen und noch einen Roman zu übersetzen.","ipa":"vɛn ɪç foːn dɛːr uːnyːbɛːrzɛt͡sbaːrkaɪ̯t iːrɡɛndaɪ̯nɛːr spraxɛː høːrɛː, spyːrɛː ɪç aɪ̯nɛːn ʊnviːdɛːrsteːlɪçɛːn draŋ, viːdɛːr aːn maɪ̯nɛːn ʃraɪ̯btɪʃ t͡suː ɡeːɛːn ʊnd nɔx aɪ̯nɛːn roːmaːn t͡suː yːbɛːrzɛːt͡sɛːn.","cat":3},{"text":"Als Plato einen Menschen als zweibeiniges Tier ohne Federn definiert hatte, rupfte Diogenes einen Hahn, brachte ihn in die Akademie und sagte Das ist Platos Mensch,“, weswegen dieser Zusatz zur Definition hinzugefügt wurde: Mit breiten, flachen Nägeln.“","ipa":"als plaːtoː aɪ̯nɛːn mɛnʃɛːn als t͡svaɪ̯baɪ̯niːɡɛːs tiːr oːnɛː fɛːdɛːrn dɛːfiːniːrt hatɛː, rʊp͡ftɛː diːoːɡɛːnɛːs aɪ̯nɛːn haːn, braxtɛː iːn iːn diː aːkaːdɛːmiː ʊnd zaɡtɛː daːs ɪst plaːtoːs mɛnʃ,“, vɛsvɛːɡɛːn diːzɛːr t͡suːzaːt͡s t͡suːr dɛːfiːniːtiːoːn hiːnt͡suːɡɛːfʏɡt vuːrdɛː: miːt braɪ̯tɛːn, flaxɛːn nɛːɡɛln.“","cat":3},{"text":"Ray war bereit, Garys Geschichte zu bestätigen, aber die Polizei war immer noch nicht überzeugt, dass einer von den beiden die Wahrheit erzählte.","ipa":"raɪ̯ vaːr bɛːraɪ̯t, ɡaːryːs ɡɛʃɪçtɛː t͡suː bɛstɛːtiːɡɛːn, aːbɛːr diː poːliːt͡saɪ̯ vaːr ɪmɛːr nɔx nɪçt yːbɛːrt͡sɔɪ̯ɡt, das aɪ̯nɛːr foːn dɛːn baɪ̯dɛːn diː vaːrhaɪ̯t ɛːrt͡sɛːhltɛː.","cat":3},{"text":"Dann aber hörte ich, wie eines der Mädchen zu den Polizisten sprach: Diese Musik ist schön. Warum sind die so verärgert?“","ipa":"dan aːbɛːr høːrtɛː ɪç, viː aɪ̯nɛːs dɛːr mɛdxɛːn t͡suː dɛːn poːliːt͡sɪstɛːn sprax: diːzɛː muːziːk ɪst ʃøːn. vaːruːm zɪnd diː zoː fɛːrɛːrɡɛːrt?“","cat":3},{"text":"Letztes Jahr kehrte ich nach Hause zurück und war überrascht, dass sowohl das Dorf als auch die Leute sich völlig verändert hatten.","ipa":"lɛt͡stɛːs jaːr keːrtɛː ɪç nax haʊ̯zɛː t͡suːryːk ʊnd vaːr yːbɛraʃt, das zoːoːl daːs doːrf als aʊ̯x diː lɔɪ̯tɛː zɪç fœliːɡ fɛːrɛndɛːrt hatɛːn.","cat":3},{"text":"Sein neuer Besitzer führte ihn auf eine hohe Klippe, die das Meer überragte, hing ihm einen Stein um den Hals, band ihm ein Seil an einen seiner Hinterläufe und gab ihm einen Stoß, dass er ins Wasser geschleudert wurde.","ipa":"zaɪ̯n nɔɪ̯ɛːr bɛːziːt͡sɛːr fyːrtɛː iːn aʊ̯f aɪ̯nɛː hoːɛː klɪpɛː, diː daːs meːr yːbɛraɡtɛː, hɪŋ iːm aɪ̯nɛːn staɪ̯n uːm dɛːn hals, band iːm aɪ̯n zaɪ̯l aːn aɪ̯nɛːn zaɪ̯nɛːr hɪntɛːrlɔɪ̯fɛː ʊnd ɡaːb iːm aɪ̯nɛːn stoːs, das ɛːr ɪns vazɛːr ɡɛʃlɔɪ̯dɛːrt vuːrdɛː.","cat":3},{"text":"Seneca ermahnt uns: Nicht weil es schwer ist, wagen wir es nicht, sondern weil wir es nicht wagen, ist es schwer.","ipa":"zɛːnɛːkaː ɛːrmant ʊns: nɪçt vaɪ̯l ɛːs ʃvɛːr ɪst, vaːɡɛːn viːr ɛːs nɪçt, zɔndɛːrn vaɪ̯l viːr ɛːs nɪçt vaːɡɛːn, ɪst ɛːs ʃvɛːr.","cat":3},{"text":"Und ich richtete mein Herz, zu suchen und zu forschen weislich alles, was man unter dem Himmel tut. Solche unselige Mühe hat Gott den Menschenkindern gegeben, dass sie sich darin müssen quälen.","ipa":"ʊnd ɪç rɪçtɛːtɛː maɪ̯n hɛːrt͡s, t͡suː zʊxɛːn ʊnd t͡suː foːrʃɛːn vaɪ̯slɪç alɛːs, vaːs maːn ʊntɛːr dɛːm hɪmɛːl tuːt. zolxɛː ʊnzɛːliːɡɛː myːɛː haːt ɡɔt dɛːn mɛnʃɛŋkɪndɛːrn ɡɛːɡɛːbɛːn, das ziː zɪç daːriːn mʏzɛːn kvɛːlɛːn.","cat":3},{"text":"Wird die Bedeutung einer Königin geringer sein als die eines Königs? Warum wird der Mann, den sie heiratet, dadurch nicht König?","ipa":"viːrd diː bɛːdɔɪ̯tʊŋ aɪ̯nɛːr køːniːɡiːn ɡɛːrɪŋɛːr zaɪ̯n als diː aɪ̯nɛːs køːnɪɡs? vaːruːm viːrd dɛːr man, dɛːn ziː haɪ̯raːtɛːt, daːduːrx nɪçt køːniːɡ?","cat":3},{"text":"Willst du damit sagen, dass ich dich nicht anrufen soll?“ – Aber nein! Bitte ruf mich an, wann immer du willst!“","ipa":"vɪlst duː daːmiːt zaːɡɛːn, das ɪç dɪç nɪçt aːnruːfɛːn zɔl?“ – aːbɛːr naɪ̯n! bɪtɛː ruːf mɪç aːn, van ɪmɛːr duː vɪlst!“","cat":3},{"text":"Oft waren meine Kameraden so versessen auf Geschichten, dass ich ihnen mitten in einer Geschichte einschlief, mitten im Satz, zwischen den Silben.","ipa":"ɔft vaːrɛːn maɪ̯nɛː kaːmɛːraːdɛːn zoː fɛːrzɛsɛːn aʊ̯f ɡɛʃɪçtɛːn, das ɪç iːnɛːn mɪtɛːn iːn aɪ̯nɛːr ɡɛʃɪçtɛː aɪ̯nʃliːf, mɪtɛːn iːm zaːt͡s, t͡svɪʃɛːn dɛːn zɪlbɛːn.","cat":3},{"text":"Er war zu jener Zeit mein Gefährte, und meinen Gefährten beleidigt, ob nun zu Recht oder zu Unrecht, niemand, wenn ich zugegen bin!","ipa":"ɛɐ̯ vaːr t͡suː jɛːnɛːr t͡saɪ̯t maɪ̯n ɡɛːfɛːhrtɛː, ʊnd maɪ̯nɛːn ɡɛːfɛːhrtɛːn bɛːlaɪ̯dɪɡt, oːb nuːn t͡suː rɛçt oːdɛːr t͡suː uːnrɛçt, niːmand, vɛn ɪç t͡suːɡɛːɡɛːn biːn!","cat":3},{"text":"Die gesamte Entwicklung der Erde und des Lebens auf der Erde ist so eng mit dem Mond verzahnt, dass wir ihm wirklich schon fast magische Kräfte zuordnen können.","ipa":"diː ɡɛːzamtɛː ɛntvɪklʊŋ dɛːr ɛːrdɛː ʊnd dɛːs lɛːbɛns aʊ̯f dɛːr ɛːrdɛː ɪst zoː ɛŋ miːt dɛːm mɔnd fɛːrt͡sant, das viːr iːm viːrklɪç ʃoːn fast maːɡɪʃɛː krɛftɛː t͡suːoːrdnɛːn kœnɛːn.","cat":3},{"text":"Wenn Maria als Spionin zu erkennen gewesen wäre, hätte sie ihre Arbeit nicht sehr gut gemacht. Selbst ihr Ehemann hatte keine Ahnung.","ipa":"vɛn maːriːaː als spiːoːniːn t͡suː ɛːrkɛnɛːn ɡjuːɛːzɛːn vɛːrɛː, hɛtɛː ziː iːrɛː aːrbaɪ̯t nɪçt zeːr ɡt ɡɛːmaxt. zɛlbst iːr eːɛːman hatɛː kaɪ̯nɛː aːnʊŋ.","cat":3},{"text":"Es braucht nur ein Wort, um ein Herz zu brechen, aber weder eine Entschuldigung noch ein ganzes Leben reichen, um es wieder ganz zu machen.","ipa":"ɛːs braʊ̯xt nuːr aɪ̯n voːrt, uːm aɪ̯n hɛːrt͡s t͡suː brɛçɛːn, aːbɛːr vɛːdɛːr aɪ̯nɛː ɛntʃʊldɪɡŋ nɔx aɪ̯n ɡaːnt͡sɛːs lɛːbɛːn raɪ̯çɛːn, uːm ɛːs viːdɛːr ɡaːnt͡s t͡suː maxɛːn.","cat":3},{"text":"Es ist schwer eine Frau zu sein. Man muss wie ein Mann denken, sich wie eine Dame benehmen, wie ein Mädchen aussehen und wie ein Pferd arbeiten.","ipa":"ɛːs ɪst ʃvɛːr aɪ̯nɛː fraʊ̯ t͡suː zaɪ̯n. maːn mʊs viː aɪ̯n man dɛŋkɛːn, zɪç viː aɪ̯nɛː daːmɛː bɛːneːmɛːn, viː aɪ̯n mɛdxɛːn aʊ̯zeːɛːn ʊnd viː aɪ̯n p͡fɛːrd aːrbaɪ̯tɛːn.","cat":3},{"text":"Die Dame hat die Fähigkeit, sich so viel zu bewegen, als wäre sie ein Turm, dh über Reihen und Spalten, als wäre sie ein Läufer, dh über Diagonalen.","ipa":"diː daːmɛː haːt diː fɛːɪɡkaɪ̯t, zɪç zoː fiːl t͡suː bjuːɛːɡɛːn, als vɛːrɛː ziː aɪ̯n tuːrm, dh yːbɛːr raɪ̯ɛːn ʊnd spaltɛːn, als vɛːrɛː ziː aɪ̯n lɔɪ̯fɛːr, dh yːbɛːr diːaːɡoːnaːlɛːn.","cat":3},{"text":"Die kleineren den Jupiter umkreisenden Planeten erinnerten ihn an die Leibwachen, die den König begleiteten, wenn er sich im Freien bewegte, und Kepler nannte sie Satelliten.","ipa":"diː klaɪ̯nɛːrɛːn dɛːn juːpiːtɛːr ʊmkraɪ̯zɛndɛːn plaːnɛːtɛːn ɛːrɪnɛːrtɛːn iːn aːn diː laɪ̯bvaxɛːn, diː dɛːn køːniːɡ bɛɡlaɪ̯tɛːtɛːn, vɛn ɛːr zɪç iːm fraɪ̯ɛːn bjuːɛɡtɛː, ʊnd kɛplɛːr nantɛː ziː zaːtɛliːtɛːn.","cat":3},{"text":"Sowie Tom die Eingangstür hinter sich zugemacht hatte, fiel ihm ein, dass seine Hausschlüssel auf der Bank drinnen in der Wohnung lagen.","ipa":"zoːiː toːm diː aɪ̯ŋaŋstyːr hɪntɛːr zɪç t͡suːɡɛːmaxt hatɛː, fiːl iːm aɪ̯n, das zaɪ̯nɛː haʊ̯sxlʏzɛːl aʊ̯f dɛːr baŋk drɪnɛːn iːn dɛːr voːnʊŋ laːɡɛːn.","cat":3},{"text":"Es war einmal ein Mädchen, das trat auf einen Laib Brot, um sich nicht die Schuhe schmutzig zu machen, und die Missgeschicke, die ihm in der Folge widerfuhren, die sind gar wohlbekannt.","ipa":"ɛːs vaːr aɪ̯nmaːl aɪ̯n mɛdxɛːn, daːs traːt aʊ̯f aɪ̯nɛːn laɪ̯b broːt, uːm zɪç nɪçt diː ʃuːɛː ʃmuːt͡siːɡ t͡suː maxɛːn, ʊnd diː mɪsɡɛʃiːkɛː, diː iːm iːn dɛːr fɔlɡɛː viːdɛːrfuːhrɛːn, diː zɪnd ɡaːr volbɛːkant.","cat":3},{"text":"Ein vier Jahre alter amerikanischer Tourist war enttäuscht zu begreifen, dass die Provinz Szechuan nicht ganz aus scharf gewürztem Fleisch besteht, trotz seiner berühmten pikanten Küche.","ipa":"aɪ̯n fiːr jaːrɛː altɛːr aːmɛːriːkaːnɪʃɛːr tuːrɪst vaːr ɛntɔɪ̯ʃt t͡suː bɛːɡraɪ̯fɛːn, das diː proːfiːnt͡s st͡sɛçuːaːn nɪçt ɡaːnt͡s aʊ̯s ʃaːrf ɡjuːyːrt͡stɛːm flaɪ̯ʃ bɛsteːt, troːt͡s zaɪ̯nɛːr bɛːrymtɛːn piːkantɛːn kʏçɛː.","cat":3},{"text":"Es lässt sich nicht in Worte fassen, wie glücklich ich gerade bin!“ – So ist es aber ganz gut in Worte gefasst.“","ipa":"ɛːs lɛst zɪç nɪçt iːn voːrtɛː fazɛːn, viː ɡlʏklɪç ɪç ɡɛːraːdɛː biːn!“ – zoː ɪst ɛːs aːbɛːr ɡaːnt͡s ɡt iːn voːrtɛː ɡɛːfast.“","cat":3},{"text":"Beth Jensen erlitt mit nur acht Jahren einen Schlaganfall, und obzwar sie überlebte, war sie daraufhin fast vollständig gelähmt und konnte nicht sprechen.","ipa":"bət jɛnzɛːn ɛːrlɪt miːt nuːr axt jaːrɛːn aɪ̯nɛːn ʃlaːɡanfal, ʊnd oːbt͡svaːr ziː yːbɛːrlɛbtɛː, vaːr ziː daːraʊ̯fhiːn fast fɔlstɛndiːɡ ɡɛːlɛːhmt ʊnd kɔntɛː nɪçt sprɛçɛːn.","cat":3},{"text":"Als sie gerade beim Mahle waren, dabei jedoch begieriger, sich zu küssen, als zu speisen, erspähten sie ein Fischerboot, das an der Küste entlangfuhr.","ipa":"als ziː ɡɛːraːdɛː baɪ̯m maːlɛː vaːrɛːn, daːbaɪ̯ jɛːdɔx bɛːɡiːriːɡɛːr, zɪç t͡suː kʏzɛːn, als t͡suː spaɪ̯zɛːn, ɛːrspɛːhtɛːn ziː aɪ̯n fɪʃɛːrboːt, daːs aːn dɛːr kʏstɛː ɛntlaŋfuːhr.","cat":3},{"text":"Zamenhof schrieb einmal, man dürfe ihn zwar einen Sohn Polens“ nennen, nicht aber einen Polen“. Wenn man über seine Nationalität spreche, solle man stattdessen sagen, er bezeichne sich als russländischen Hebräer“.","ipa":"t͡saːmɛːnhoːf ʃriːb aɪ̯nmaːl, maːn dyːrfɛː iːn t͡svaːr aɪ̯nɛːn zoːn poːlɛns“ nɛnɛːn, nɪçt aːbɛːr aɪ̯nɛːn poːlɛːn“. vɛn maːn yːbɛːr zaɪ̯nɛː naːtiːoːnaːliːtɛːt sprɛçɛː, zɔlɛː maːn statdɛzɛːn zaːɡɛːn, ɛːr bɛːt͡saɪ̯çnɛː zɪç als rʊslɛndɪʃɛːn hɛːbrɛːɛːr“.","cat":3},{"text":"Wenn ich acht Stunden hätte, um einen Baum zu fällen, so verbrächte ich die ersten sechs Stunden damit, die Axt zu schärfen.","ipa":"vɛn ɪç axt stʊndɛːn hɛtɛː, uːm aɪ̯nɛːn baʊ̯m t͡suː fɛlɛːn, zoː fɛːrbrɛçtɛː ɪç diː ɛːrstɛːn zɛçs stʊndɛːn daːmiːt, diː akst t͡suː ʃɛːrfɛːn.","cat":3},{"text":"Es ist besser, dass man schweige und für einen Narren gehalten werde, als dass man spreche und allen Zweifel aus dem Wege räume.","ipa":"ɛːs ɪst bɛzɛːr, das maːn ʃvaɪ̯ɡɛː ʊnd fyːr aɪ̯nɛːn narɛːn ɡeːaltɛːn vɛːrdɛː, als das maːn sprɛçɛː ʊnd alɛːn t͡svaɪ̯fɛːl aʊ̯s dɛːm vɛːɡɛː rɔɪ̯mɛː.","cat":3},{"text":"Als nur ein Beispiel dafür, wie Automatisierung der Menschheit zugute kommen kann, nehme man eine Roboterhand, mit deren Hilfe man unreine oder gefährliche Arbeiten verrichten kann.","ipa":"als nuːr aɪ̯n baɪ̯spiːl daːfyːr, viː aʊ̯toːmaːtiːziːrʊŋ dɛːr mɛnʃhaɪ̯t t͡sʊɡtɛː kɔmɛːn kan, neːmɛː maːn aɪ̯nɛː roːboːtɛːrhand, miːt dɛːrɛːn hɪlfɛː maːn uːnraɪ̯nɛː oːdɛːr ɡɛːfɛːhrlɪçɛː aːrbaɪ̯tɛːn fɛrɪçtɛːn kan.","cat":3},{"text":"Tom hat absichtlich ein falsches Gerücht in den Gesellschaftsklatsch der Stadt eingestreut, nur um zu sehen, wie schnell es sich verbreiten würde.","ipa":"toːm haːt abzɪçtlɪç aɪ̯n falʃɛːs ɡɛːrʏçt iːn dɛːn ɡɛːzɛlʃaftsklatʃ dɛːr staːt aɪ̯ŋɛstrɔɪ̯t, nuːr uːm t͡suː zeːɛːn, viː ʃnɛl ɛːs zɪç fɛːrbraɪ̯tɛːn vyːrdɛː.","cat":3},{"text":"Egal, welches Musikinstrument du lernen willst, das Wichtigste ist, von Anfang an keine Fehler zu machen, denn Fehler prägen sich immer besser ein als alles, was du richtig gemacht hast.","ipa":"ɛːɡaːl, vɛlxɛːs muːziːkɪnstruːmɛnt duː lɛːrnɛːn vɪlst, daːs vɪçtɪɡstɛː ɪst, foːn anfaŋ aːn kaɪ̯nɛː feːlɛːr t͡suː maxɛːn, dɛn feːlɛːr prɛːɡɛːn zɪç ɪmɛːr bɛzɛːr aɪ̯n als alɛːs, vaːs duː rɪçtiːɡ ɡɛːmaxt hast.","cat":3},{"text":"Es besagte, dass die Leute zukünftig nicht mehr Fußball spielen dürften und dass jeder, der dieses Gesetz brechen würde, ins Gefängnis käme.","ipa":"ɛːs bɛːzaɡtɛː, das diː lɔɪ̯tɛː t͡suːkʏnftiːɡ nɪçt meːr fuːsbal spiːlɛːn dyːrftɛːn ʊnd das jɛːdɛːr, dɛːr diːzɛːs ɡɛːzɛːt͡s brɛçɛːn vyːrdɛː, ɪns ɡɛːfɛnnjiːs kɛːmɛː.","cat":3},{"text":"Wie auch in der christlichen und muslimischen Schrift steht in der Tora manches, was auf den heutigen Leser befremdlich wirken muss.","ipa":"viː aʊ̯x iːn dɛːr xrɪstlɪçɛːn ʊnd mʊsliːmɪʃɛːn ʃrɪft steːt iːn dɛːr toːraː manxɛːs, vaːs aʊ̯f dɛːn hɔɪ̯tiːɡɛːn lɛːzɛːr bɛːfrɛmdlɪç viːrkɛːn mʊs.","cat":3},{"text":"Als ich im Bauch meiner Mutter war, schaute ich durch ihren Bauchnabel auf das Haus, in dem ich geboren werden würde und dachte: Dorthin werde ich keinesfalls gehen.“","ipa":"als ɪç iːm baʊ̯x maɪ̯nɛːr mʊtɛːr vaːr, ʃaʊ̯tɛː ɪç duːrx iːrɛːn baʊ̯xnaːbɛːl aʊ̯f daːs haʊ̯s, iːn dɛːm ɪç ɡɛːboːrɛːn vɛːrdɛːn vyːrdɛː ʊnd daxtɛː: doːrtiːn vɛːrdɛː ɪç kaɪ̯nɛsfals ɡeːɛːn.“","cat":3},{"text":"Warum nimmst du denn an Pädagogikkursen teil? Willst du Lehrer werden?“ – Nein, ich eigne mir das nicht aus beruflicher Überlegung an, sondern für das Leben.“","ipa":"vaːruːm nɪmst duː dɛn aːn pɛːdaːɡoːɡɪkuːrzɛːn taɪ̯l? vɪlst duː leːrɛːr vɛːrdɛːn?“ – naɪ̯n, ɪç aɪ̯njɛː miːr daːs nɪçt aʊ̯s bɛːrʊflɪçɛːr yːbɛːrlɛɡŋ aːn, zɔndɛːrn fyːr daːs lɛːbɛːn.“","cat":3},{"text":"Clientseitig sollten zeitaufwändige Operationen asynchron ausgeführt werden, um zu vermeiden, dass der Browser nicht mehr reagiert. Das beste Beispiel ist die Funktionsweise von Ajax.","ipa":"klintzaɪ̯tiːɡ zɔltɛːn t͡saɪ̯taʊ̯fvɛndiːɡɛː oːpɛːraːtiːoːnɛːn aːzynxroːn aʊ̯sɡɛːfyːrt vɛːrdɛːn, uːm t͡suː fɛːrmaɪ̯dɛːn, das dɛːr broːzɛːr nɪçt meːr rɛːaːɡiːrt. daːs bɛstɛː baɪ̯spiːl ɪst diː fʊŋktiːɔnsvaɪ̯zɛː foːn aːjaks.","cat":3},{"text":"Unsinn!“ lachte Anne fröhlich. Das ist kein Opfer; denn nichts wäre schlimmer, als Green Gables aufzugeben – nichts könnte mir größeren Schmerz bereiten!“","ipa":"ʊnzɪn!“ laxtɛː anɛː frøːlɪç. daːs ɪst kaɪ̯n ɔp͡fɛːr; dɛn nɪçts vɛːrɛː ʃlɪmɛːr, als ɡreːn ɡablɛːs aʊ̯ft͡suːɡɛːbɛːn – nɪçts kœntɛː miːr ɡrøːsɛːrɛːn ʃmɛːrt͡s bɛːraɪ̯tɛːn!“","cat":3},{"text":"Die Menschen in jener alten Zeit hatten Überzeugungen, wir Neueren haben nur Meinungen, und es gehört etwas mehr als eine bloße Meinung dazu, um so einen gotischen Dom aufzurichten.","ipa":"diː mɛnʃɛːn iːn jɛːnɛːr altɛːn t͡saɪ̯t hatɛːn yːbɛːrt͡sɔɪ̯ɡŋɛːn, viːr nɔɪ̯ɛːrɛːn haːbɛːn nuːr maɪ̯nʊŋɛːn, ʊnd ɛːs ɡeːøːrt ɛtvaːs meːr als aɪ̯nɛː bloːsɛː maɪ̯nʊŋ daːt͡suː, uːm zoː aɪ̯nɛːn ɡoːtɪʃɛːn doːm aʊ̯ft͡suːrɪçtɛːn.","cat":3},{"text":"Laut Rafael Leitão ist es für einen professionellen Schachspieler sehr schwierig, in Brasilien eine Patenschaft zu bekommen, da Schach in unserem Land nicht beliebt ist.","ipa":"laʊ̯t raːfɛːl laɪ̯taː̃oː ɪst ɛːs fyːr aɪ̯nɛːn proːfɛziːoːnɛlɛːn ʃakspiːlɛːr zeːr ʃviːriːɡ, iːn braːziːliːn aɪ̯nɛː paːtɛnʃaft t͡suː bɛːkɔmɛːn, daː ʃax iːn ʊnzɛːrɛːm land nɪçt bɛːlibt ɪst.","cat":3},{"text":"Es gibt immer jemanden, der mehr oder weniger weiß als man selbst. Die Welt ist zu groß, als dass es anders sein könnte.","ipa":"ɛːs ɡɪbt ɪmɛːr jɛːmandɛːn, dɛːr meːr oːdɛːr vɛːniːɡɛːr vaɪ̯s als maːn zɛlbst. diː vɛlt ɪst t͡suː ɡroːs, als das ɛːs andɛːrs zaɪ̯n kœntɛː.","cat":3},{"text":"Die Höhlenbewohner sagten Brücke, als einer von ihnen einen Fluss überquerte und auf dem Stamm eines hohen Baumes ging, der zufällig dort gefallen war. Leider kennt jedoch niemand dieses Wort.","ipa":"diː høːlɛnbjuːoːnɛːr zaɡtɛːn bryːkɛː, als aɪ̯nɛːr foːn iːnɛːn aɪ̯nɛːn flʊs yːbɛːrkvɛːrtɛː ʊnd aʊ̯f dɛːm stam aɪ̯nɛːs hoːɛːn baʊ̯mɛːs ɡɪŋ, dɛːr t͡suːfɛliːɡ doːrt ɡɛːfalɛːn vaːr. laɪ̯dɛːr kɛnt jɛːdɔx niːmand diːzɛːs voːrt.","cat":3},{"text":"Da fehlt ein Apostroph. Es gibt einen Unterschied zwischen ‚it’s‘ und ‚its‘.“ – Das weiß ich ja. Das war nur ein Tippfehler.“","ipa":"daː felt aɪ̯n aːpɔstroːf. ɛːs ɡɪbt aɪ̯nɛːn ʊntɛːrʃiːd t͡svɪʃɛːn ‚iːt’s‘ ʊnd ‚ɪts‘.“ – daːs vaɪ̯s ɪç jaː. daːs vaːr nuːr aɪ̯n tɪpfeːlɛːr.“","cat":3},{"text":"Die ungarische Schachspielerin Judit Polgár gilt als die spielstärkste Frau der Schachgeschichte. Auch ihre beiden Schwestern Zsófia und Zsuzsa sind sehr starke Spielerinnen.","ipa":"diː ʊŋaːrɪʃɛː ʃakspiːlɛːriːn juːdiːt pɔlɡaː́r ɡɪlt als diː spilstɛːrkstɛː fraʊ̯ dɛːr ʃaxɡɛʃɪçtɛː. aʊ̯x iːrɛː baɪ̯dɛːn ʃvɛstɛːrn t͡szoː́fiːaː ʊnd t͡szuːt͡szaː zɪnd zeːr staːrkɛː spiːlɛːrɪnɛːn.","cat":3},{"text":"Meteoroiden verbrennen gewöhnlich in der Atmosphäre und erreichen nie den Boden. Ein Meteorit ist ein Bruchstück von Material, welches den Boden doch erreicht.","ipa":"mɛːtɛːoːrɔɪ̯dɛːn fɛːrbrɛnɛːn ɡjuːønlɪç iːn dɛːr atmɔsfɛːrɛː ʊnd ɛraɪ̯çɛːn niː dɛːn boːdɛːn. aɪ̯n mɛːtɛːoːriːt ɪst aɪ̯n brʊkstyːk foːn maːtɛːriːaːl, vɛlxɛːs dɛːn boːdɛːn dɔx ɛraɪ̯çt.","cat":3},{"text":"Die Jahrhundertflut diese Woche in Australien hatte auch eine unerwartete Folge, denn es wurden massenweise Spinnen, darunter auch eine der tödlichsten Arten der Welt, aus ihrem eigentlichen Lebensraum in die Häuser und Gärten getrieben.","ipa":"diː jaːrhʊndɛːrtfluːt diːzɛː vɔxɛː iːn aʊ̯straːliːn hatɛː aʊ̯x aɪ̯nɛː uːnɛːrvaːrtɛːtɛː fɔlɡɛː, dɛn ɛːs vuːrdɛːn mazɛnvaɪ̯zɛː spɪnɛːn, daːrʊntɛːr aʊ̯x aɪ̯nɛː dɛːr tœdlɪçstɛːn aːrtɛːn dɛːr vɛlt, aʊ̯s iːrɛːm aɪ̯ɡɛntlɪçɛːn lɛːbɛnsraʊ̯m iːn diː hɔɪ̯zɛːr ʊnd ɡɛːrtɛːn ɡɛːtriːbɛːn.","cat":3},{"text":"Es gibt einen schmalen Grat zwischen hilfreichen und zerstörerischen Ängsten. Aber es gibt einen solchen Grat, und unsere Aufgabe ist es, ihn zu finden und auf ihm zu gehen.","ipa":"ɛːs ɡɪbt aɪ̯nɛːn ʃmaːlɛːn ɡraːt t͡svɪʃɛːn hɪlfraɪ̯çɛːn ʊnd t͡sɛːrstøːrɛːrɪʃɛːn ɛŋstɛːn. aːbɛːr ɛːs ɡɪbt aɪ̯nɛːn zolxɛːn ɡraːt, ʊnd ʊnzɛːrɛː aʊ̯fɡaːbɛː ɪst ɛːs, iːn t͡suː fɪndɛːn ʊnd aʊ̯f iːm t͡suː ɡeːɛːn.","cat":3},{"text":"Wenn man einräumt, daß nichts gewiß ist, so muß man, denke ich, auch einräumen, daß manches weit näher daran ist, gewiß zu sein, als anderes.","ipa":"vɛn maːn aɪ̯nrɔɪ̯mt, daːs nɪçts ɡjuːiːs ɪst, zoː muːs maːn, dɛŋkɛː ɪç, aʊ̯x aɪ̯nrɔɪ̯mɛːn, daːs manxɛːs vaɪ̯t nɛːɛːr daːraːn ɪst, ɡjuːiːs t͡suː zaɪ̯n, als andɛːrɛːs.","cat":3},{"text":"Gleich nachdem die drei Ärzte das Zimmer verlassen hatten, kam die Fee an Pinocchios Bett, berührte ihn an der Stirn und stellte fest, dass er glühendes Fieber hatte.","ipa":"ɡlaɪ̯ç naxdɛːm diː draɪ̯ ɛːrt͡stɛː daːs t͡sɪmɛːr fɛːrlazɛːn hatɛːn, kaːm diː feː aːn piːnɔkiːoːs bɛt, bɛːryːrtɛː iːn aːn dɛːr stiːrn ʊnd stɛltɛː fɛst, das ɛːr ɡlyːɛndɛːs fiːbɛːr hatɛː.","cat":3},{"text":"Es gibt natürlich einen Klassenkampf, doch es ist meine Klasse, die Klasse der Reichen, die ihn führt, und wir sind dabei, ihn zu gewinnen.","ipa":"ɛːs ɡɪbt naːtyːrlɪç aɪ̯nɛːn klazɛŋkamp͡f, dɔx ɛːs ɪst maɪ̯nɛː klazɛː, diː klazɛː dɛːr raɪ̯çɛːn, diː iːn fyːrt, ʊnd viːr zɪnd daːbaɪ̯, iːn t͡suː ɡjuːɪnɛːn.","cat":3},{"text":"Als ich auf dem Lande lebte, konnte ich des Nachts Millionen von Sternen sehen, doch ich hatte niemanden, mit dem ich ihre Pracht teilen konnte.","ipa":"als ɪç aʊ̯f dɛːm landɛː lɛbtɛː, kɔntɛː ɪç dɛːs naxts mɪliːoːnɛːn foːn stɛːrnɛːn zeːɛːn, dɔx ɪç hatɛː niːmandɛːn, miːt dɛːm ɪç iːrɛː praxt taɪ̯lɛːn kɔntɛː.","cat":3},{"text":"Dann warf sich das Monster mit einem letzten, schrecklichen Aufschrei vom Berg hinunter, um auf den Felsen unten zu Tode zu kommen.","ipa":"dan vaːrf zɪç daːs mɔnstɛːr miːt aɪ̯nɛːm lɛt͡stɛːn, ʃrɛklɪçɛːn aʊ̯fʃraɪ̯ foːm bɛːrɡ hiːnʊntɛːr, uːm aʊ̯f dɛːn fɛlzɛːn ʊntɛːn t͡suː toːdɛː t͡suː kɔmɛːn.","cat":3},{"text":"Wären englische Sätze mit Leuten, welche die Pronomen they/them“ verwenden, zu verwirrend für jemanden, der Englisch lernt, dessen Muttersprache geschlechtsneutrale Pronomen aber nicht kennt?","ipa":"vɛːrɛːn ɛŋlɪʃɛː zɛːt͡sɛː miːt lɔɪ̯tɛːn, vɛlxɛː diː proːnoːmɛːn taɪ̯/tɛːm“ fɛːrvɛndɛːn, t͡suː fɛːrvɪrɛnd fyːr jɛːmandɛːn, dɛːr ɛŋlɪʃ lɛːrnt, dɛzɛːn mʊtɛːrspraxɛː ɡɛʃlɛçtsnɔɪ̯traːlɛː proːnoːmɛːn aːbɛːr nɪçt kɛnt?","cat":3},{"text":"Geschieht auch etwas, davon man sagen möchte: Siehe, das ist neu? Es ist zuvor auch geschehen in den langen Zeiten, die vor uns gewesen sind.","ipa":"ɡəʃiːt aʊ̯x ɛtvaːs, daːfoːn maːn zaːɡɛːn mœçtɛː: ziːɛː, daːs ɪst nɔɪ̯? ɛːs ɪst t͡suːfoːr aʊ̯x ɡɛʃeːɛːn iːn dɛːn laŋɛːn t͡saɪ̯tɛːn, diː foːr ʊns ɡjuːɛːzɛːn zɪnd.","cat":3},{"text":"Dies ist eine Zeit im Jahr, wenn Menschen mit Familie und Freunden zusammenkommen, um Passah zu begehen und Ostern zu feiern.","ipa":"diːs ɪst aɪ̯nɛː t͡saɪ̯t iːm jaːr, vɛn mɛnʃɛːn miːt faːmiːliː ʊnd frɔɪ̯ndɛːn t͡suːzamɛŋkɔmɛːn, uːm pazaː t͡suː bɛːɡeːɛːn ʊnd ɔstɛːrn t͡suː faɪ̯ɛːrn.","cat":3},{"text":"Eine am Mittwoch veröffentlichte Studie zeigt, dass nahezu alle Gletscher der Welt in den letzten Jahren immer schneller dahinschmelzen, was für den Anstieg des Meerespiegels in den letzten beiden Jahrzehnten verantwortlich ist.","ipa":"aɪ̯nɛː aːm mɪtvɔx fɛːrœfɛntlɪçtɛː stuːdiː t͡saɪ̯ɡt, das naːɛːt͡suː alɛː ɡlɛtʃɛːr dɛːr vɛlt iːn dɛːn lɛt͡stɛːn jaːrɛːn ɪmɛːr ʃnɛlɛːr daːinʃmɛːlt͡sɛːn, vaːs fyːr dɛːn anstiːɡ dɛːs meːrɛspiːɡɛls iːn dɛːn lɛt͡stɛːn baɪ̯dɛːn jaːrt͡sentɛːn fɛːrantvoːrtlɪç ɪst.","cat":3},{"text":"Ebendeshalb haben wir eine Bewegung von Frauen und Männern ins Leben gerufen, um gegen sexuelle Übergriffe auf dem Campus vorzugehen: weil es an uns allen ist, dem ein Ende zu bereiten!","ipa":"ɛːbɛndɛːshalb haːbɛːn viːr aɪ̯nɛː bjuːɛɡŋ foːn fraʊ̯ɛːn ʊnd mɛnɛːrn ɪns lɛːbɛːn ɡɛːruːfɛːn, uːm ɡɛːɡɛːn zɛksʏlɛː yːbɛːrɡrɪfɛː aʊ̯f dɛːm kampuːs foːrt͡suːɡeːɛːn: vaɪ̯l ɛːs aːn ʊns alɛːn ɪst, dɛːm aɪ̯n ɛndɛː t͡suː bɛːraɪ̯tɛːn!","cat":3},{"text":"Obwohl Biden ab und zu die Übersicht verliert, was in seinem Alter normal ist, wird seine Regierung eine stabile sein, denn er wird Experten um sich scharen und auf deren Rat hören.","ipa":"ɔbvoːl biːdɛːn aːb ʊnd t͡suː diː yːbɛːrzɪçt fɛːrliːrt, vaːs iːn zaɪ̯nɛːm altɛːr noːrmaːl ɪst, viːrd zaɪ̯nɛː rɛːɡiːrʊŋ aɪ̯nɛː staːbiːlɛː zaɪ̯n, dɛn ɛːr viːrd ɛkspɛːrtɛːn uːm zɪç ʃaːrɛːn ʊnd aʊ̯f dɛːrɛːn raːt høːrɛːn.","cat":3},{"text":"Die Pandemie ist eine Gesundheitskrise, wie sie nur einmal in hundert Jahren vorkommt und deren Folgen noch in Jahrzehnten zu spüren sein werden“, sagte Tedros.","ipa":"diː pandɛːmiː ɪst aɪ̯nɛː ɡɛːzʊndhaɪ̯tskriːzɛː, viː ziː nuːr aɪ̯nmaːl iːn hʊndɛːrt jaːrɛːn foːrkɔmt ʊnd dɛːrɛːn fɔlɡɛːn nɔx iːn jaːrt͡sentɛːn t͡suː spyːrɛːn zaɪ̯n vɛːrdɛːn“, zaɡtɛː tɛːdroːs.","cat":3},{"text":"Der Prinz sagt, dass die Welt von der Schönheit gerettet werden wird! Und ich behaupte, dass er solche verspielten Gedanken hegt, weil er sich verliebt hat.","ipa":"dɛːr priːnt͡s zaɡt, das diː vɛlt foːn dɛːr ʃøːnhaɪ̯t ɡɛːrɛtɛːt vɛːrdɛːn viːrd! ʊnd ɪç beːaʊ̯ptɛː, das ɛːr zolxɛː fɛːrspiltɛːn ɡɛːdaŋkɛːn hɛɡt, vaɪ̯l ɛːr zɪç fɛːrlibt haːt.","cat":3},{"text":"Es nahm viel weniger Zeit in Anspruch, meinen Deutschen Schäferhund zur Stubenreinheit zu erziehen, als das bei meinem anderen Hund der Fall war.","ipa":"ɛːs naːm fiːl vɛːniːɡɛːr t͡saɪ̯t iːn ansprʊx, maɪ̯nɛːn dɔɪ̯tʃɛːn ʃɛːfɛːrhʊnd t͡suːr stuːbɛːnraɪ̯nhaɪ̯t t͡suː ɛːrt͡siːɛːn, als daːs baɪ̯ maɪ̯nɛːm andɛːrɛːn hʊnd dɛːr fal vaːr.","cat":3},{"text":"Als der Kuchen so weit war, dass er gebacken werden konnte, legten sie ihn auf das Feuer und bedeckten ihn mit heißer Asche, bis er durchgegart war.","ipa":"als dɛːr kʊxɛːn zoː vaɪ̯t vaːr, das ɛːr ɡɛːbaːkɛːn vɛːrdɛːn kɔntɛː, lɛɡtɛːn ziː iːn aʊ̯f daːs fɔɪ̯ɛːr ʊnd bɛːdɛktɛːn iːn miːt haɪ̯sɛːr aʃɛː, biːs ɛːr duːrxɡɛːɡaːrt vaːr.","cat":3},{"text":"Ein Wunder ist ein Ereignis, das von Leuten beschrieben wird, denen es erzählt wurde von Leuten, die es nicht gesehen haben.","ipa":"aɪ̯n vʊndɛːr ɪst aɪ̯n ɛːraɪ̯njiːs, daːs foːn lɔɪ̯tɛːn bɛʃriːbɛːn viːrd, dɛːnɛːn ɛːs ɛːrt͡sɛːhlt vuːrdɛː foːn lɔɪ̯tɛːn, diː ɛːs nɪçt ɡɛːzeːɛːn haːbɛːn.","cat":3},{"text":"Windräder vor der Küste sind viel effizienter, weil die Windgeschwindigkeiten in der Regel höher und beständiger denn an Land sind und selbst eine kleine Zunahme zu einem großen Gewinn bei der Energieerzeugung führt.","ipa":"vɪndrɛːdɛːr foːr dɛːr kʏstɛː zɪnd fiːl ɛfiːt͡sintɛːr, vaɪ̯l diː vɪndɡɛʃvɪndɪɡkaɪ̯tɛːn iːn dɛːr rɛːɡɛːl høːɛːr ʊnd bɛstɛndiːɡɛːr dɛn aːn land zɪnd ʊnd zɛlbst aɪ̯nɛː klaɪ̯nɛː t͡suːnaːmɛː t͡suː aɪ̯nɛːm ɡroːsɛːn ɡjuːɪn baɪ̯ dɛːr ɛːnɛːrɡiːɛːrt͡sɔɪ̯ɡŋ fyːrt.","cat":3},{"text":"Als der Mond zur Erde kam, erfuhr sie eine sehr starke Abbremsung. Diese Abbremsung hat letzten Endes dazu geführt, dass wir einen angenehmen Tag und angenehmes Wetter haben.","ipa":"als dɛːr mɔnd t͡suːr ɛːrdɛː kaːm, ɛːrfuːhr ziː aɪ̯nɛː zeːr staːrkɛː aːbrɛmzʊŋ. diːzɛː aːbrɛmzʊŋ haːt lɛt͡stɛːn ɛndɛːs daːt͡suː ɡɛːfyːrt, das viːr aɪ̯nɛːn aŋɛːneːmɛːn taːɡ ʊnd aŋɛːneːmɛːs vɛtɛːr haːbɛːn.","cat":3},{"text":"Jedes Jahr organisiert die Organisation eine Reihe von Treffen Freiwilliger, die von Tür zu Tür gehen, um friesische Bücher zu verkaufen.","ipa":"jɛːdɛːs jaːr oːrɡaːniːziːrt diː oːrɡaːniːzaːtiːoːn aɪ̯nɛː raɪ̯ɛː foːn trɛfɛːn fraɪ̯vɪliːɡɛːr, diː foːn tyːr t͡suː tyːr ɡeːɛːn, uːm friːzɪʃɛː bʏçɛːr t͡suː fɛːrkaʊ̯fɛːn.","cat":3},{"text":"Jemand der vor nicht allzu langer Zeit dachte er hätte Kontrolle über etwas, liegt plötzlich regungslos in einer Holzkiste. Und wenn alle um ihn herum sehen, dass solch eine Person keinen Nutzen mehr hat, verbrennen sie ihn in einem Ofen.","ipa":"jɛːmand dɛːr foːr nɪçt alt͡suː laŋɛːr t͡saɪ̯t daxtɛː ɛːr hɛtɛː kɔntrɔlɛː yːbɛːr ɛtvaːs, liɡt plœt͡slɪç rɛɡŋsloːs iːn aɪ̯nɛːr hoːlt͡skɪstɛː. ʊnd vɛn alɛː uːm iːn hɛːruːm zeːɛːn, das zolx aɪ̯nɛː pɛːrzoːn kaɪ̯nɛːn nuːt͡sɛːn meːr haːt, fɛːrbrɛnɛːn ziː iːn iːn aɪ̯nɛːm oːfɛːn.","cat":3},{"text":"Tom las sich erst einmal genau jede Zeile der Nutzungsbedingungen und der Datenschutzerklärung des Netzplatzes durch, ehe er ins Auge fasste, ob er wirklich ein Zugangskonto anlegen wollte.","ipa":"toːm laːs zɪç ɛːrst aɪ̯nmaːl ɡɛːnaʊ̯ jɛːdɛː t͡saɪ̯lɛː dɛːr nuːt͡sʊŋsbɛːdɪŋŋɛːn ʊnd dɛːr daːtɛnʃuːt͡sɛːrklɛːrʊŋ dɛːs nɛt͡splaːt͡sɛːs duːrx, eːɛː ɛːr ɪns aʊ̯ɡɛː fastɛː, oːb ɛːr viːrklɪç aɪ̯n t͡suːɡaŋskɔntoː anlɛːɡɛːn vɔltɛː.","cat":3},{"text":"Tom und Maria hatten ein Zimmer mit zwei Betten gebucht; als sie aber im Hotel ankamen, war nur ein Bett vorhanden.","ipa":"toːm ʊnd maːriːaː hatɛːn aɪ̯n t͡sɪmɛːr miːt t͡svaɪ̯ bɛtɛːn ɡɛːbʊxt; als ziː aːbɛːr iːm hoːtɛːl aŋkaːmɛːn, vaːr nuːr aɪ̯n bɛt foːrhandɛːn.","cat":3},{"text":"Neulich kam ich auf dem Nachhauseweg von der Schule an einem Antiquariat vorbei und fand dort ein Buch, nach dem ich schon lange gesucht hatte.","ipa":"nɔɪ̯lɪç kaːm ɪç aʊ̯f dɛːm naxhaʊ̯sjuːɛːɡ foːn dɛːr ʃuːlɛː aːn aɪ̯nɛːm antɪkvaːriːaːt foːrbaɪ̯ ʊnd fand doːrt aɪ̯n bʊx, nax dɛːm ɪç ʃoːn laŋɛː ɡɛːzʊxt hatɛː.","cat":3},{"text":"An sich ist Müßiggang nicht Wurzel allen Übels, sondern ist, im Gegenteil, ein geradezu göttliches Leben, solange man sich nicht langweilt.","ipa":"aːn zɪç ɪst myːsɪɡaŋ nɪçt vuːrt͡sɛːl alɛːn yːbɛls, zɔndɛːrn ɪst, iːm ɡɛːɡɛntaɪ̯l, aɪ̯n ɡɛːraːdɛːt͡suː ɡœtlɪçɛːs lɛːbɛːn, zoːlaŋɛː maːn zɪç nɪçt laŋvaɪ̯lt.","cat":3},{"text":"Wenn wir die Geschichte der großen Spiele und großen Turniere kennen, sind wir mehr daran interessiert, das faszinierende Schachspiel zu verstehen.","ipa":"vɛn viːr diː ɡɛʃɪçtɛː dɛːr ɡroːsɛːn spiːlɛː ʊnd ɡroːsɛːn tuːrniːrɛː kɛnɛːn, zɪnd viːr meːr daːraːn ɪntɛːrɛziːrt, daːs faːst͡siːniːrɛndɛː ʃakspiːl t͡suː fɛːrsteːɛːn.","cat":3},{"text":"Christoph Columbus war berüchtigt dafür, wiederholt die Schlummerfunktion seines Weckers mit der Faust zu schlagen. Nur leider war sein Wecker für gewöhnlich sein erster Offizier.","ipa":"xrɪstoːf koːlʊmbuːs vaːr bɛːrʏçtɪɡt daːfyːr, viːdɛːrhɔlt diː ʃlʊmɛːrfʊŋktiːoːn zaɪ̯nɛːs vɛːkɛːrs miːt dɛːr faʊ̯st t͡suː ʃlaːɡɛːn. nuːr laɪ̯dɛːr vaːr zaɪ̯n vɛːkɛːr fyːr ɡjuːønlɪç zaɪ̯n ɛːrstɛːr ɔfiːt͡siːr.","cat":3},{"text":"Wenn die Leute aufhören, einem Komplimente zu machen, wie gut man doch Französisch spreche, kann man sicher sein, dass es wirklich gut ist.","ipa":"vɛn diː lɔɪ̯tɛː aʊ̯fhøːrɛːn, aɪ̯nɛːm kɔmpliːmɛntɛː t͡suː maxɛːn, viː ɡt maːn dɔx fraːnt͡søːzɪʃ sprɛçɛː, kan maːn zɪçɛːr zaɪ̯n, das ɛːs viːrklɪç ɡt ɪst.","cat":3},{"text":"Wenn ich dich frage, sagst du, du seiest beschäftigt, aber wenn deine Freundin dich fragt, bist du plötzlich für alles zu haben.","ipa":"vɛn ɪç dɪç fraːɡɛː, zaɡst duː, duː zaɪ̯ɛst bɛʃɛftɪɡt, aːbɛːr vɛn daɪ̯nɛː frɔɪ̯ndiːn dɪç fraɡt, bɪst duː plœt͡slɪç fyːr alɛːs t͡suː haːbɛːn.","cat":3},{"text":"Die Kinder sangen: “Rain, rain, go away. Come again another day”, das heißt auf deutsch: Regen, Regen, fort mit dir! Andern Tags sei wieder hier.“","ipa":"diː kɪndɛːr zaŋɛːn: “raɪ̯n, raɪ̯n, ɡoː aːvaɪ̯. koːmɛː aːɡaɪ̯n aːnoːtɛːr daɪ̯”, daːs haɪ̯st aʊ̯f dɔɪ̯tʃ: rɛːɡɛːn, rɛːɡɛːn, foːrt miːt diːr! andɛːrn taɡs zaɪ̯ viːdɛːr hiːr.“","cat":3},{"text":"Können Leute wirklich so doof sein, zu glauben, dass die gesamte Bevölkerung Georgiens, die eine kaukasische Sprache spricht, die keinen Laut oder Buchstaben mit Englisch gemein hat, plötzlich innerhalb von zwei Jahren fließend Englisch sprechen kann?","ipa":"kœnɛːn lɔɪ̯tɛː viːrklɪç zoː doːf zaɪ̯n, t͡suː ɡlaʊ̯bɛːn, das diː ɡɛːzamtɛː bɛːfœlkɛːrʊŋ ɡɛːoːrɡins, diː aɪ̯nɛː kaʊ̯kaːzɪʃɛː spraxɛː sprɪçt, diː kaɪ̯nɛːn laʊ̯t oːdɛːr bʊkstaːbɛːn miːt ɛŋlɪʃ ɡɛːmaɪ̯n haːt, plœt͡slɪç ɪnɛːrhalb foːn t͡svaɪ̯ jaːrɛːn fliːsɛnd ɛŋlɪʃ sprɛçɛːn kan?","cat":3},{"text":"Schachspielerinnen sind die idealen Frauen: Sie können Stunden in der Stille verbringen, die Manöver gut verfolgen und viele interessante Positionen lernen.","ipa":"ʃakspiːlɛːrɪnɛːn zɪnd diː iːdɛːaːlɛːn fraʊ̯ɛːn: ziː kœnɛːn stʊndɛːn iːn dɛːr stɪlɛː fɛːrbrɪŋɛːn, diː maːnøːfɛːr ɡt fɛːrfɔlɡɛːn ʊnd fiːlɛː ɪntɛːrɛzantɛː poːziːtiːoːnɛːn lɛːrnɛːn.","cat":3},{"text":"Die Pandemie hat bewiesen, dass eine Gesundheitskrise nicht nur eine Gesundheitskrise, sondern auch eine gesellschaftliche, wirtschaftliche, politische und humanitäre Krise ist.","ipa":"diː pandɛːmiː haːt bjuːiːzɛːn, das aɪ̯nɛː ɡɛːzʊndhaɪ̯tskriːzɛː nɪçt nuːr aɪ̯nɛː ɡɛːzʊndhaɪ̯tskriːzɛː, zɔndɛːrn aʊ̯x aɪ̯nɛː ɡɛːzɛlʃaftlɪçɛː, viːrtʃaftlɪçɛː, poːliːtɪʃɛː ʊnd huːmaːniːtɛːrɛː kriːzɛː ɪst.","cat":3},{"text":"Wir sagen unseren Kindern nicht, dass wir sie liebhaben, sondern drücken unsere Zuneigung zum Beispiel dadurch aus, dass wir sie zu besseren Leistungen in der Schule anspornen.“ – Das ist das Asiatischste, was ich je gehört habe, Yumi.“","ipa":"viːr zaːɡɛːn ʊnzɛːrɛːn kɪndɛːrn nɪçt, das viːr ziː liːbhaːbɛːn, zɔndɛːrn dryːkɛːn ʊnzɛːrɛː t͡suːnaɪ̯ɡŋ t͡suːm baɪ̯spiːl daːduːrx aʊ̯s, das viːr ziː t͡suː bɛzɛːrɛːn laɪ̯stʊŋɛːn iːn dɛːr ʃuːlɛː anspoːrnɛːn.“ – daːs ɪst daːs aːziːaːtɪʃstɛː, vaːs ɪç jɛː ɡeːøːrt haːbɛː, yːuːmiː.“","cat":3},{"text":"Die Gründerväter haben eine große Leistung vollbracht; das heißt aber nicht, dass alles, was sie sagten oder taten, auch richtig war.","ipa":"diː ɡrʏndɛːrfɛːtɛːr haːbɛːn aɪ̯nɛː ɡroːsɛː laɪ̯stʊŋ fɔlbraxt; daːs haɪ̯st aːbɛːr nɪçt, das alɛːs, vaːs ziː zaɡtɛːn oːdɛːr taːtɛːn, aʊ̯x rɪçtiːɡ vaːr.","cat":3},{"text":"Als der König ihr die Flügel streichelte, verwandelte sie sich in eine wunderschöne Frau, und er erkannte in ihr seine liebe Gemahlin.","ipa":"als dɛːr køːniːɡ iːr diː flyːɡɛːl straɪ̯çɛltɛː, fɛːrvandɛltɛː ziː zɪç iːn aɪ̯nɛː vʊndɛːrʃøːnɛː fraʊ̯, ʊnd ɛːr ɛːrkantɛː iːn iːr zaɪ̯nɛː liːbɛː ɡɛːmaːliːn.","cat":3},{"text":"Er ist Euer Augapfel gewesen bisher, nun aber: ärgert dich dein Auge, sagt die Schrift, so reiß es aus. Es ist besser, einäugig gen Himmel als mit zwei Augen in die Hölle.","ipa":"ɛɐ̯ ɪst ɔɪ̯ɛːr aʊ̯ɡap͡fɛːl ɡjuːɛːzɛːn biːshɛːr, nuːn aːbɛːr: ɛːrɡɛːrt dɪç daɪ̯n aʊ̯ɡɛː, zaɡt diː ʃrɪft, zoː raɪ̯s ɛːs aʊ̯s. ɛːs ɪst bɛzɛːr, aɪ̯nɔɪ̯ɡiːɡ ɡɛːn hɪmɛːl als miːt t͡svaɪ̯ aʊ̯ɡɛːn iːn diː hœlɛː.","cat":3},{"text":"Man lernt viel, wenn man versucht, Schachprobleme zu lösen, zum Beispiel, wie Weiß in einer bestimmten Position in drei Zügen ein Matt herbeiführt.","ipa":"maːn lɛːrnt fiːl, vɛn maːn fɛːrzʊxt, ʃaxprɔblɛːmɛː t͡suː løːzɛːn, t͡suːm baɪ̯spiːl, viː vaɪ̯s iːn aɪ̯nɛːr bɛstɪmtɛːn poːziːtiːoːn iːn draɪ̯ t͡syːɡɛːn aɪ̯n mat hɛːrbaɪ̯fyːrt.","cat":3},{"text":"Herkules, ein Held der griechischen Antike, der wegen seiner übermenschlichen Kraft gefeiert wurde, wurde Zeit seines Lebens vom Hass Junos, der Göttin der Geburt, der Ehe und der Fürsorge, von den Römern als Königin der Götter verehrt, verfolgt.","ipa":"hɛːrkuːlɛːs, aɪ̯n hɛld dɛːr ɡriːçɪʃɛːn antiːkɛː, dɛːr vɛːɡɛːn zaɪ̯nɛːr yːbɛːrmɛnʃlɪçɛːn kraft ɡɛːfaɪ̯ɛːrt vuːrdɛː, vuːrdɛː t͡saɪ̯t zaɪ̯nɛːs lɛːbɛns foːm has juːnoːs, dɛːr ɡœtiːn dɛːr ɡɛːbuːrt, dɛːr eːɛː ʊnd dɛːr fyːrzoːrɡɛː, foːn dɛːn røːmɛːrn als køːniːɡiːn dɛːr ɡœtɛːr fɛːreːrt, fɛːrfɔlɡt.","cat":3},{"text":"Tom ging nur zu Maria, weil die beiden zusammen Hausaufgaben machen wollten; als dann aber draußen ein Sturm zu toben kam, beschlossen seine Eltern, ihn dort übernachten zu lassen.","ipa":"toːm ɡɪŋ nuːr t͡suː maːriːaː, vaɪ̯l diː baɪ̯dɛːn t͡suːzamɛːn haʊ̯zaʊ̯fɡaːbɛːn maxɛːn vɔltɛːn; als dan aːbɛːr draʊ̯sɛːn aɪ̯n stuːrm t͡suː toːbɛːn kaːm, bɛʃlɔzɛːn zaɪ̯nɛː ɛltɛːrn, iːn doːrt yːbɛːrnaxtɛːn t͡suː lazɛːn.","cat":3},{"text":"Wissenschaftlern zufolge deutet die Rekordhitze in Europa, aber auch in Nordamerika und Teilen Asiens auf den Einfluss des vom Menschen verursachten Klimawandels hin und könnte in Zukunft durchaus üblicher werden.","ipa":"vɪzɛnʃaftlɛːrn t͡suːfɔlɡɛː dɔɪ̯tɛːt diː rɛːkoːrdhiːt͡sɛː iːn ɔɪ̯roːpaː, aːbɛːr aʊ̯x iːn noːrdaːmɛːriːkaː ʊnd taɪ̯lɛːn aːzins aʊ̯f dɛːn aɪ̯nflʊs dɛːs foːm mɛnʃɛːn fɛːruːrzaxtɛːn kliːmaːvandɛls hiːn ʊnd kœntɛː iːn t͡suːkʊnft duːrxaʊ̯s ʏblɪçɛːr vɛːrdɛːn.","cat":3},{"text":"Seit er sich in einem billigen Restaurant einmal eine Lebensmittelvergiftung zugezogen hat, überlegt sich Tom immer zweimal, wohin er essen geht.","ipa":"zaɪ̯t ɛːr zɪç iːn aɪ̯nɛːm bɪliːɡɛːn rɛstaʊ̯rant aɪ̯nmaːl aɪ̯nɛː lɛːbɛnsmɪtɛlfɛːrɡɪftʊŋ t͡suːɡɛːt͡soːɡɛːn haːt, yːbɛːrlɛɡt zɪç toːm ɪmɛːr t͡svaɪ̯maːl, voːiːn ɛːr ɛzɛːn ɡeːt.","cat":3},{"text":"Übersetzer neigen oft dazu - ob bewusst oder nicht - einen Text zu erklären, ihn logischer zu machen als das Original.","ipa":"yːbɛːrzɛːt͡sɛːr naɪ̯ɡɛːn ɔft daːt͡suː - oːb bjuːʊst oːdɛːr nɪçt - aɪ̯nɛːn tɛkst t͡suː ɛːrklɛːrɛːn, iːn loːɡɪʃɛːr t͡suː maxɛːn als daːs oːriːɡiːnaːl.","cat":3},{"text":"Derzeit verfügen Schachspieler über fortschrittliche Computerprogramme wie Alpha Zero, Deep Mind und Stockfish, um jede Position in einem Schachspiel zu analysieren.","ipa":"dɛːrt͡saɪ̯t fɛːrfyːɡɛːn ʃakspiːlɛːr yːbɛːr foːrtʃrɪtlɪçɛː kɔmpuːtɛːrproːɡramɛː viː alfaː t͡sɛːroː, deːp mɪnd ʊnd stɔkfiːsh, uːm jɛːdɛː poːziːtiːoːn iːn aɪ̯nɛːm ʃakspiːl t͡suː aːnaːlyːziːrɛːn.","cat":3},{"text":"Menschen, die sich zu Tode hungern und sich eine Maske aufsetzen, um dem zu entsprechen, was die Gesellschaft für schön“ erachtet, schaden sich nur selbst.","ipa":"mɛnʃɛːn, diː zɪç t͡suː toːdɛː hʊŋɛːrn ʊnd zɪç aɪ̯nɛː maskɛː aʊ̯fzɛːt͡sɛːn, uːm dɛːm t͡suː ɛntsprɛçɛːn, vaːs diː ɡɛːzɛlʃaft fyːr ʃøːn“ ɛːraxtɛːt, ʃaːdɛːn zɪç nuːr zɛlbst.","cat":3},{"text":"Als Maria aufwachte, stand auf ihrem Nachttisch ein Geschenk mit einer schönen Schleife. Das kann nur von Tom sein!“ dachte sie, aber es war nicht von Tom!","ipa":"als maːriːaː aʊ̯fvaxtɛː, stand aʊ̯f iːrɛːm naxtɪʃ aɪ̯n ɡɛʃɛŋk miːt aɪ̯nɛːr ʃøːnɛːn ʃlaɪ̯fɛː. daːs kan nuːr foːn toːm zaɪ̯n!“ daxtɛː ziː, aːbɛːr ɛːs vaːr nɪçt foːn toːm!","cat":3},{"text":"Obwohl er von sich behauptet hat, Französischmuttersprachler zu sein, ist er sich seiner Fähigkeiten anscheinend so unsicher, dass er sich, wenn er mich zugegen weiß, grundsätzlich nicht traut, auch nur einen einzigen Satz zu schreiben.","ipa":"ɔbvoːl ɛːr foːn zɪç beːaʊ̯ptɛːt haːt, fraːnt͡søːzɪʃmʊtɛːrspraxlɛːr t͡suː zaɪ̯n, ɪst ɛːr zɪç zaɪ̯nɛːr fɛːɪɡkaɪ̯tɛːn anʃaɪ̯nɛnd zoː ʊnzɪçɛːr, das ɛːr zɪç, vɛn ɛːr mɪç t͡suːɡɛːɡɛːn vaɪ̯s, ɡrʊndzɛt͡slɪç nɪçt traʊ̯t, aʊ̯x nuːr aɪ̯nɛːn aɪ̯nt͡siːɡɛːn zaːt͡s t͡suː ʃraɪ̯bɛːn.","cat":3},{"text":"Als die Polizei anrückte, sah ich aus dem Fenster und hörte, wie man den Kindern Ruhestörung vorwarf. Die Nachbarn seien verärgert.","ipa":"als diː poːliːt͡saɪ̯ aːnrʏktɛː, zaː ɪç aʊ̯s dɛːm fɛnstɛːr ʊnd høːrtɛː, viː maːn dɛːn kɪndɛːrn ruːɛstøːrʊŋ foːrvaːrf. diː naxbaːrn zaɪ̯ɛːn fɛːrɛːrɡɛːrt.","cat":3},{"text":"Charon gilt als Trabant des (Zwerg-)Planeten Pluto. Dieweil sein Durchmesser jedoch mehr als halb so groß ist wie der des Pluto selbst, kann er in der Tat als gleichberechtigter Begleiter und Pluto zusammen mit Charon als Doppelplanet betrachtet werden.","ipa":"xaːroːn ɡɪlt als traːbant dɛːs (t͡svɛːrɡ-)plaːnɛːtɛːn pluːtoː. diːvaɪ̯l zaɪ̯n duːrxmɛzɛːr jɛːdɔx meːr als halb zoː ɡroːs ɪst viː dɛːr dɛːs pluːtoː zɛlbst, kan ɛːr iːn dɛːr taːt als ɡlaɪ̯çbɛːrɛçtɪɡtɛːr bɛɡlaɪ̯tɛːr ʊnd pluːtoː t͡suːzamɛːn miːt xaːroːn als dɔpɛlplaːnɛːt bɛːtraxtɛːt vɛːrdɛːn.","cat":3},{"text":"Es kommt mir so vor, als wäre die Musik, die mir gefällt, die allerbeste, während alles andere geschmacklos oder schlicht und ergreifend schlecht ist.","ipa":"ɛːs kɔmt miːr zoː foːr, als vɛːrɛː diː muːziːk, diː miːr ɡɛːfɛlt, diː alɛːrbɛstɛː, vɛːhrɛnd alɛːs andɛːrɛː ɡɛʃmakloːs oːdɛːr ʃlɪçt ʊnd ɛːrɡraɪ̯fɛnd ʃlɛçt ɪst.","cat":3},{"text":"Marias Ausspracheschwierigkeiten nahmen deutlich zu, wenn sie wütend war. Tom fand das immer so niedlich, dass er lächeln musste, aber das verschlimmerte in der Regel alles.","ipa":"maːriːaːs aʊ̯spraxɛʃviːrɪɡkaɪ̯tɛːn naːmɛːn dɔɪ̯tlɪç t͡suː, vɛn ziː vyːtɛnd vaːr. toːm fand daːs ɪmɛːr zoː nidlɪç, das ɛːr lɛçɛln mʊstɛː, aːbɛːr daːs fɛːrʃlɪmɛːrtɛː iːn dɛːr rɛːɡɛːl alɛːs.","cat":3},{"text":"Wer auf dem Pfad der Weisheit wandeln will, darf keine Angst vor dem Misserfolg haben, denn wenn er auch noch so weit vorankommt, bleibt sein Ziel doch in unerreichbarer Ferne.","ipa":"vɛːr aʊ̯f dɛːm p͡faːd dɛːr vaɪ̯shaɪ̯t vandɛln vɪl, daːrf kaɪ̯nɛː aŋst foːr dɛːm mɪzɛːrfɔlɡ haːbɛːn, dɛn vɛn ɛːr aʊ̯x nɔx zoː vaɪ̯t foːraŋkɔmt, blaɪ̯bt zaɪ̯n t͡siːl dɔx iːn uːnɛraɪ̯çbaːrɛːr fɛːrnɛː.","cat":3},{"text":"Ich spreche täglich zwanzig Minuten laut Deutsch.","ipa":"ɪç sprɛçɛː tɛɡlɪç t͡svaːnt͡siːɡ miːnuːtɛːn laʊ̯t dɔɪ̯tʃ.","cat":1},{"text":"Frische Brötchen und heißer Kaffee duften wunderbar.","ipa":"frɪʃɛː brøːt͡ʃɛːn ʊnd haɪ̯sɛːr kafeː dʊftɛːn vʊndɛːrbaːr.","cat":1},{"text":"Fünf grüne Frösche hüpfen über die Brücke.","ipa":"fʏnf ɡryːnɛː frœʃɛː hʏp͡fɛːn yːbɛːr diː bryːkɛː.","cat":1},{"text":"Der Zug fährt pünktlich um acht Uhr ab.","ipa":"dɛːr t͡suːɡ fɛːhrt pʏŋktlɪç uːm axt uːhr aːb.","cat":1},{"text":"Schöne Bücher öffnen Türen zu neuen Welten.","ipa":"ʃøːnɛː bʏçɛːr œfnɛːn tyːrɛːn t͡suː nɔɪ̯ɛːn vɛltɛːn.","cat":1},{"text":"Ein kleiner Apfel fällt leise ins weiche Gras.","ipa":"aɪ̯n klaɪ̯nɛːr ap͡fɛːl fɛlt laɪ̯zɛː ɪns vaɪ̯çɛː ɡraːs.","cat":1},{"text":"Am Wochenende wandern wir durch den kühlen Schwarzwald.","ipa":"aːm vɔxɛːnɛndɛː vandɛːrn viːr duːrx dɛːn kyːlɛːn ʃvaːrt͡svald.","cat":1},{"text":"Bitte sprechen Sie etwas langsamer und deutlicher.","ipa":"bɪtɛː sprɛçɛːn ziː ɛtvaːs laŋzaːmɛːr ʊnd dɔɪ̯tlɪçɛːr.","cat":1},{"text":"Der Koch kocht eine köstliche Suppe für die Gäste.","ipa":"dɛːr kɔx kɔxt aɪ̯nɛː kœstlɪçɛː zʊpɛː fyːr diː ɡɛstɛː.","cat":2},{"text":"Zwischen zwei hohen Bäumen zwitschern fröhliche Vögel.","ipa":"t͡svɪʃɛːn t͡svaɪ̯ hoːɛːn bɔɪ̯mɛːn t͡svitʃɛːrn frøːlɪçɛː føːɡɛːl.","cat":1},{"text":"Die richtige Aussprache der Umlaute ä, ö und ü macht gesprochenes Deutsch sofort viel klarer und natürlicher.","ipa":"diː rɪçtiːɡɛː aʊ̯spraxɛː dɛːr ʊmlaʊ̯tɛː ɛː, øː ʊnd yː maxt ɡɛsprɔxɛːnɛːs dɔɪ̯tʃ zoːfoːrt fiːl klaːrɛːr ʊnd naːtyːrlɪçɛːr.","cat":2},{"text":"Im Deutschen unterscheidet man genau zwischen dem weichen Ich-Laut und dem hinteren Ach-Laut nach dunklen Vokalen.","ipa":"iːm dɔɪ̯tʃɛːn ʊntɛːrʃaɪ̯dɛːt maːn ɡɛːnaʊ̯ t͡svɪʃɛːn dɛːm vaɪ̯çɛːn ɪç-laʊ̯t ʊnd dɛːm hɪntɛːrɛːn ax-laʊ̯t nax dʊŋklɛːn foːkaːlɛːn.","cat":2},{"text":"Wer jeden Morgen kurze Texte laut vorliest, trainiert gleichzeitig Atmung, Betonung, Satzmelodie und flüssige Artikulation.","ipa":"vɛːr jɛːdɛːn moːrɡɛːn kuːrt͡sɛː tɛkstɛː laʊ̯t foːrlist, traɪ̯niːrt ɡlaɪ̯çt͡saɪ̯tiːɡ atmʊŋ, bɛːtoːnʊŋ, zat͡smɛːloːdiː ʊnd flʏziːɡɛː aːrtiːkuːlaːtiːoːn.","cat":2},{"text":"Bei einem Vorstellungsgespräch überzeugen klare Beispiele aus früheren Projekten deutlich mehr als allgemeine Behauptungen.","ipa":"baɪ̯ aɪ̯nɛːm foːrstɛlʊŋsɡɛsprɛç yːbɛːrt͡sɔɪ̯ɡɛːn klaːrɛː baɪ̯spiːlɛː aʊ̯s fryːɛːrɛːn proːjɛktɛːn dɔɪ̯tlɪç meːr als alɡɛːmaɪ̯nɛː beːaʊ̯ptʊŋɛːn.","cat":2},{"text":"Im Restaurant sollte man mögliche Lebensmittelallergien am besten direkt bei der Bestellung freundlich erwähnen.","ipa":"iːm rɛstaʊ̯rant zɔltɛː maːn mœɡlɪçɛː lɛːbɛnsmɪtɛːlalɛːrɡiːn aːm bɛstɛːn diːrɛkt baɪ̯ dɛːr bɛstɛlʊŋ frɔɪ̯ndlɪç ɛːrvɛːhnɛːn.","cat":2},{"text":"Wenn eine Lieferung unerwartet verzögert ist, helfen offene Kommunikation, klare Verantwortung und ein realistischer Zeitplan.","ipa":"vɛn aɪ̯nɛː liːfɛːrʊŋ uːnɛːrvaːrtɛːt fɛːrt͡søːɡɛːrt ɪst, hɛlfɛːn ɔfɛːnɛː kɔmuːniːkaːtiːoːn, klaːrɛː fɛːrantvoːrtʊŋ ʊnd aɪ̯n rɛːaːlɪstɪʃɛːr t͡saɪ̯tplaːn.","cat":2},{"text":"Regelmäßige Pausen, erholsamer Schlaf und bewusste Ausspracheübungen beschleunigen den Erwerb jeder Fremdsprache spürbar.","ipa":"rɛːɡɛlmɛːsiːɡɛː paʊ̯zɛːn, ɛːrhɔlzaːmɛːr ʃlaːf ʊnd bjuːʊstɛː aʊ̯spraxɔɪ̯̈bʊŋɛːn bɛʃlɔɪ̯niːɡɛːn dɛːn ɛːrvɛːrb jɛːdɛːr frɛmdspraxɛː spyːrbaːr.","cat":2},{"text":"Eine strukturierte Präsentation beginnt mit dem konkreten Problem, nennt messbare Vorteile und schlägt einen kleinen Test vor.","ipa":"aɪ̯nɛː strʊktuːriːrtɛː prɛːzɛntaːtiːoːn bɛːɡɪnt miːt dɛːm kɔŋkrɛːtɛːn prɔblɛːm, nɛnt mɛsbaːrɛː foːrtaɪ̯lɛː ʊnd ʃlɛɡt aɪ̯nɛːn klaɪ̯nɛːn tɛst foːr.","cat":2},{"text":"Wer beim Sprechen mutig Fehler zulässt und direkt aus dem Feedback lernt, gewinnt innerhalb weniger Wochen spürbar mehr Sicherheit und Ausdruckskraft in alltäglichen Gesprächen.","ipa":"vɛːr baɪ̯m sprɛçɛːn muːtiːɡ feːlɛːr t͡suːlɛst ʊnd diːrɛkt aʊ̯s dɛːm fedbaːk lɛːrnt, ɡjuːɪnt ɪnɛːrhalb vɛːniːɡɛːr vɔxɛːn spyːrbaːr meːr zɪçɛːrhaɪ̯t ʊnd aʊ̯sdrʊkskraft iːn altɛɡlɪçɛːn ɡɛsprɛçɛːn.","cat":3},{"text":"Die Kombination aus visueller Grammatik, gezieltem Phonemtraining und realistischen Rollenspielen verwandelt theoretisches Sprachwissen schnell in souveräne mündliche Kommunikationsfähigkeit.","ipa":"diː kɔmbiːnaːtiːoːn aʊ̯s fiːzʏlɛːr ɡramaːtiːk, ɡɛːt͡siltɛːm foːnɛmtraɪ̯nɪŋ ʊnd rɛːaːlɪstɪʃɛːn rɔlɛnspiːlɛːn fɛːrvandɛlt tɛːoːrɛːtɪʃɛːs spraxvɪzɛːn ʃnɛl iːn zuːfɛːrɛːnɛː mʏndlɪçɛː kɔmuːniːkaːtiːɔnsfɛːɪɡkaɪ̯t.","cat":2}]}
+{
+  "language": "de",
+  "samples": [
+    {
+      "text": "Auf der Blume sitzt ein Schmetterling.",
+      "ipa": "aʊ̯f dɛːr bluːmɛː zɪt͡st aɪ̯n ʃmɛtɛːrlɪŋ.",
+      "cat": 1
+    },
+    {
+      "text": "Das Pferd kann sprechen.",
+      "ipa": "daːs p͡fɛːrd kan sprɛçɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Mach das Beste aus deiner Zeit.",
+      "ipa": "max daːs bɛstɛː aʊ̯s daɪ̯nɛːr t͡saɪ̯t.",
+      "cat": 1
+    },
+    {
+      "text": "Sein Haus ist in der Nähe der U-Bahn-Haltestelle.",
+      "ipa": "zaɪ̯n haʊ̯s ɪst iːn dɛːr nɛːɛː dɛːr uː-baːn-haltɛstɛlɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Tom erhielt die amerikanische Staatsbürgerschaft.",
+      "ipa": "toːm ɛːrhilt diː aːmɛːriːkaːnɪʃɛː statsbyːrɡɛːrʃaft.",
+      "cat": 1
+    },
+    {
+      "text": "Magdalena und Ania sind beide aus Polen.",
+      "ipa": "maɡdaːlɛːnaː ʊnd aːniːaː zɪnd baɪ̯dɛː aʊ̯s poːlɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Sie macht meinen Tag so viel heller.",
+      "ipa": "ziː maxt maɪ̯nɛːn taːɡ zoː fiːl hɛlɛːr.",
+      "cat": 1
+    },
+    {
+      "text": "Schneeschippen ist harte Arbeit.",
+      "ipa": "ʃneːʃɪpɛːn ɪst haːrtɛː aːrbaɪ̯t.",
+      "cat": 1
+    },
+    {
+      "text": "Es ist auf natürliche Weise dazu gekommen.",
+      "ipa": "ɛːs ɪst aʊ̯f naːtyːrlɪçɛː vaɪ̯zɛː daːt͡suː ɡɛːkɔmɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Tom stand sehr nahe bei Maria.",
+      "ipa": "toːm stand zeːr naːɛː baɪ̯ maːriːaː.",
+      "cat": 1
+    },
+    {
+      "text": "Maria will Serbisch lernen.",
+      "ipa": "maːriːaː vɪl zɛːrbɪʃ lɛːrnɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Du bist dran mit singen.",
+      "ipa": "duː bɪst draːn miːt zɪŋɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Mach das Radio aus.",
+      "ipa": "max daːs raːdiːoː aʊ̯s.",
+      "cat": 1
+    },
+    {
+      "text": "Was ist das Schlimmste, das passieren könnte?",
+      "ipa": "vaːs ɪst daːs ʃlɪmstɛː, daːs paziːrɛːn kœntɛː?",
+      "cat": 1
+    },
+    {
+      "text": "Wo ist Maria?“ – Die arbeitet heute nicht.“",
+      "ipa": "voː ɪst maːriːaː?“ – diː aːrbaɪ̯tɛːt hɔɪ̯tɛː nɪçt.“",
+      "cat": 1
+    },
+    {
+      "text": "Dr. Seuss hatte gar keinen Doktortitel.",
+      "ipa": "dr. zɔɪ̯s hatɛː ɡaːr kaɪ̯nɛːn dɔktoːrtiːtɛːl.",
+      "cat": 1
+    },
+    {
+      "text": "Bald kann ich Koreanisch.",
+      "ipa": "bald kan ɪç koːrɛːaːnɪʃ.",
+      "cat": 1
+    },
+    {
+      "text": "Tun Sie Tom bitte nichts!",
+      "ipa": "tuːn ziː toːm bɪtɛː nɪçts!",
+      "cat": 1
+    },
+    {
+      "text": "Was hofftet ihr zu erreichen?",
+      "ipa": "vaːs hɔftɛːt iːr t͡suː ɛraɪ̯çɛːn?",
+      "cat": 1
+    },
+    {
+      "text": "Das ist eine interessante Behauptung.",
+      "ipa": "daːs ɪst aɪ̯nɛː ɪntɛːrɛzantɛː beːaʊ̯ptʊŋ.",
+      "cat": 1
+    },
+    {
+      "text": "Tom ärgerte Maria allzugern.",
+      "ipa": "toːm ɛːrɡɛːrtɛː maːriːaː alt͡suːɡɛːrn.",
+      "cat": 1
+    },
+    {
+      "text": "Der kanadische Weizenpreis soll fallen.",
+      "ipa": "dɛːr kaːnaːdɪʃɛː vaɪ̯t͡sɛnpraɪ̯s zɔl falɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Schon klar, du bist kein Morgenmensch.",
+      "ipa": "ʃoːn klaːr, duː bɪst kaɪ̯n moːrɡɛnmɛnʃ.",
+      "cat": 1
+    },
+    {
+      "text": "Tom spricht heute Abend mit euch.",
+      "ipa": "toːm sprɪçt hɔɪ̯tɛː aːbɛnd miːt ɔɪ̯ç.",
+      "cat": 1
+    },
+    {
+      "text": "Hat Tom einen gültigen Führerschein?",
+      "ipa": "haːt toːm aɪ̯nɛːn ɡ̈ltiːɡɛːn fyːrɛːrʃaɪ̯n?",
+      "cat": 1
+    },
+    {
+      "text": "Was sollen wir tun?",
+      "ipa": "vaːs zɔlɛːn viːr tuːn?",
+      "cat": 1
+    },
+    {
+      "text": "Sie ist in meinem Alter.",
+      "ipa": "ziː ɪst iːn maɪ̯nɛːm altɛːr.",
+      "cat": 1
+    },
+    {
+      "text": "Gestern habe ich mit einem neuen Buch angefangen.",
+      "ipa": "ɡəstɛːrn haːbɛː ɪç miːt aɪ̯nɛːm nɔɪ̯ɛːn bʊx aŋɛːfaŋɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Morgen wird es regnen.",
+      "ipa": "moːrɡɛːn viːrd ɛːs rɛnjɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Tom konnte sein Glück nicht fassen.",
+      "ipa": "toːm kɔntɛː zaɪ̯n ɡlyːk nɪçt fazɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Eine Malierin hat Neunlinge zur Welt gebracht.",
+      "ipa": "aɪ̯nɛː maːliːriːn haːt nɔɪ̯nlɪŋɛː t͡suːr vɛlt ɡɛːbraxt.",
+      "cat": 1
+    },
+    {
+      "text": "Das Ganze belief sich auf zehn Dollar.",
+      "ipa": "daːs ɡaːnt͡sɛː bɛːliːf zɪç aʊ̯f t͡seːn dɔlaːr.",
+      "cat": 1
+    },
+    {
+      "text": "Maria sagte, sie glaube, Tom sei enttäuscht.",
+      "ipa": "maːriːaː zaɡtɛː, ziː ɡlaʊ̯bɛː, toːm zaɪ̯ ɛntɔɪ̯ʃt.",
+      "cat": 1
+    },
+    {
+      "text": "Das ist sein Geschäft.",
+      "ipa": "daːs ɪst zaɪ̯n ɡɛʃɛft.",
+      "cat": 1
+    },
+    {
+      "text": "Wonach soll ich suchen?",
+      "ipa": "voːnax zɔl ɪç zʊxɛːn?",
+      "cat": 1
+    },
+    {
+      "text": "Bitte übermittle ihm meine besten Grüße.",
+      "ipa": "bɪtɛː yːbɛːrmɪtlɛː iːm maɪ̯nɛː bɛstɛːn ɡryːsɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Marie leidet an Hashimoto-Thyreoiditis.",
+      "ipa": "maːriː laɪ̯dɛːt aːn haːshiːmoːtoː-tyːrɛːɔɪ̯diːtiːs.",
+      "cat": 1
+    },
+    {
+      "text": "Tom wurde stark abgelenkt.",
+      "ipa": "toːm vuːrdɛː staːrk abɡɛːlɛŋkt.",
+      "cat": 1
+    },
+    {
+      "text": "Tom sollte einen Entschuldigungsbrief schicken.",
+      "ipa": "toːm zɔltɛː aɪ̯nɛːn ɛntʃʊldɪɡŋsbriːf ʃiːkɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Sehen Sie, in diesem Baum ist ein Taubennest.",
+      "ipa": "zeːɛːn ziː, iːn diːzɛːm baʊ̯m ɪst aɪ̯n taʊ̯bɛnɛst.",
+      "cat": 1
+    },
+    {
+      "text": "Tom war früher einmal ein berühmter Sänger.",
+      "ipa": "toːm vaːr fryːɛːr aɪ̯nmaːl aɪ̯n bɛːrymtɛːr zɛŋɛːr.",
+      "cat": 1
+    },
+    {
+      "text": "Tom wohnte zum erstenmal allein.",
+      "ipa": "toːm vontɛː t͡suːm ɛːrstɛnmaːl alaɪ̯n.",
+      "cat": 1
+    },
+    {
+      "text": "Blumen sind immer gut.",
+      "ipa": "bluːmɛːn zɪnd ɪmɛːr ɡt.",
+      "cat": 1
+    },
+    {
+      "text": "Tom leidet unter Gedächtnisverlust.",
+      "ipa": "toːm laɪ̯dɛːt ʊntɛːr ɡɛːdɛçtnɪsfɛːrlʊst.",
+      "cat": 1
+    },
+    {
+      "text": "Regeln Sie das ein für alle Mal.",
+      "ipa": "rɛːɡɛln ziː daːs aɪ̯n fyːr alɛː maːl.",
+      "cat": 1
+    },
+    {
+      "text": "Nehmt ihr an dem Wettbewerb teil?",
+      "ipa": "nemt iːr aːn dɛːm vɛtbjuːɛːrb taɪ̯l?",
+      "cat": 1
+    },
+    {
+      "text": "Tom beklagte sich über das Essen.",
+      "ipa": "toːm bɛklaɡtɛː zɪç yːbɛːr daːs ɛzɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Hol dem Hund mal was zu fressen.",
+      "ipa": "hoːl dɛːm hʊnd maːl vaːs t͡suː frɛzɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Tom ermahnte Maria, sich mehr Mühe zu geben.",
+      "ipa": "toːm ɛːrmantɛː maːriːaː, zɪç meːr myːɛː t͡suː ɡɛːbɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Sei des Todes eingedenk.",
+      "ipa": "zaɪ̯ dɛːs toːdɛːs aɪ̯ŋɛːdɛŋk.",
+      "cat": 1
+    },
+    {
+      "text": "Der Kapitän gibt den Befehl zum Entern.",
+      "ipa": "dɛːr kaːpiːtɛːn ɡɪbt dɛːn bɛːfeːl t͡suːm ɛntɛːrn.",
+      "cat": 1
+    },
+    {
+      "text": "Die Geschichte handelt von einer Katze.",
+      "ipa": "diː ɡɛʃɪçtɛː handɛlt foːn aɪ̯nɛːr kaːt͡sɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Sie haben uns nichts erzählt.",
+      "ipa": "ziː haːbɛːn ʊns nɪçts ɛːrt͡sɛːhlt.",
+      "cat": 1
+    },
+    {
+      "text": "Wie seid ihr an diese seltenen Bücher gekommen?",
+      "ipa": "viː zaɪ̯d iːr aːn diːzɛː zɛltɛːnɛːn bʏçɛːr ɡɛːkɔmɛːn?",
+      "cat": 1
+    },
+    {
+      "text": "Wann werden wir uns wiedersehen?",
+      "ipa": "van vɛːrdɛːn viːr ʊns viːdɛːrzeːɛːn?",
+      "cat": 1
+    },
+    {
+      "text": "Er hielt eine Rede über die Alzheimersche Krankheit.",
+      "ipa": "ɛɐ̯ hilt aɪ̯nɛː rɛːdɛː yːbɛːr diː aːlt͡shaɪ̯mɛːrʃɛː kraŋkhaɪ̯t.",
+      "cat": 1
+    },
+    {
+      "text": "Novial ist eine schöne Sprache.",
+      "ipa": "noːfiːaːl ɪst aɪ̯nɛː ʃøːnɛː spraxɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Wir brauchen eine Säge.",
+      "ipa": "viːr braʊ̯xɛːn aɪ̯nɛː zɛːɡɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Yanni ist ein algerischer Wirtschaftswissenschaftler.",
+      "ipa": "yːaniː ɪst aɪ̯n alɡɛːrɪʃɛːr viːrtʃaftsvɪzɛnʃaftlɛːr.",
+      "cat": 1
+    },
+    {
+      "text": "Kannst du mit der linken Hand schreiben?",
+      "ipa": "kanst duː miːt dɛːr lɪŋkɛːn hand ʃraɪ̯bɛːn?",
+      "cat": 1
+    },
+    {
+      "text": "Tom stand unter der Dusche.",
+      "ipa": "toːm stand ʊntɛːr dɛːr dʊʃɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Seine Hütte ist am Strand.",
+      "ipa": "zaɪ̯nɛː hʏtɛː ɪst aːm strand.",
+      "cat": 1
+    },
+    {
+      "text": "Tom kam kurz vor Morgengrauen nach Hause.",
+      "ipa": "toːm kaːm kuːrt͡s foːr moːrɡɛŋraʊ̯ɛːn nax haʊ̯zɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Du und Tom seid füreinander geschaffen.",
+      "ipa": "duː ʊnd toːm zaɪ̯d fyːraɪ̯nandɛːr ɡɛʃafɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Da erkannte ich, dass ich Hilfe brauchte.",
+      "ipa": "daː ɛːrkantɛː ɪç, das ɪç hɪlfɛː braʊ̯xtɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Er glaubt an Gott.",
+      "ipa": "ɛɐ̯ ɡlaʊ̯bt aːn ɡɔt.",
+      "cat": 1
+    },
+    {
+      "text": "Bei Tom fand ein wüstes Gelage statt.",
+      "ipa": "baɪ̯ toːm fand aɪ̯n vʏstɛːs ɡɛːlaːɡɛː stat.",
+      "cat": 1
+    },
+    {
+      "text": "Wo ist die Bushaltestelle?",
+      "ipa": "voː ɪst diː buːshaltɛstɛlɛː?",
+      "cat": 1
+    },
+    {
+      "text": "Tom weiß nicht, was ich mache.",
+      "ipa": "toːm vaɪ̯s nɪçt, vaːs ɪç maxɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Was hast du da hingelegt?",
+      "ipa": "vaːs hast duː daː hɪŋɛːlɛɡt?",
+      "cat": 1
+    },
+    {
+      "text": "Tom rasiert sich den Bart.",
+      "ipa": "toːm raːziːrt zɪç dɛːn baːrt.",
+      "cat": 1
+    },
+    {
+      "text": "Das Baby plantschte in der Badewanne.",
+      "ipa": "daːs baːbyː plantʃtɛː iːn dɛːr badjuːanɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Wir haben Tom darum gebeten.",
+      "ipa": "viːr haːbɛːn toːm daːruːm ɡɛːbɛːtɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Gestern war es bewölkt.",
+      "ipa": "ɡəstɛːrn vaːr ɛːs bjuːœlkt.",
+      "cat": 1
+    },
+    {
+      "text": "Bring Teller aus der Küche mit!",
+      "ipa": "brɪŋ tɛlɛːr aʊ̯s dɛːr kʏçɛː miːt!",
+      "cat": 1
+    },
+    {
+      "text": "Tom reservierte einen Sitzplatz.",
+      "ipa": "toːm rɛːzɛːrfiːrtɛː aɪ̯nɛːn zɪt͡splaːt͡s.",
+      "cat": 1
+    },
+    {
+      "text": "Er erwarb eine Fahrkarte nach Paris.",
+      "ipa": "ɛɐ̯ ɛːrvaːrb aɪ̯nɛː faːrkaːrtɛː nax paːriːs.",
+      "cat": 1
+    },
+    {
+      "text": "Tom trägt dasselbe wie gestern.",
+      "ipa": "toːm trɛɡt dazɛlbɛː viː ɡɛstɛːrn.",
+      "cat": 1
+    },
+    {
+      "text": "Wir freuen uns alle auf das Konzert.",
+      "ipa": "viːr frɔɪ̯ɛːn ʊns alɛː aʊ̯f daːs koːnt͡sɛːrt.",
+      "cat": 1
+    },
+    {
+      "text": "Maria gewann einen Preis beim Buchstabierwettbewerb.",
+      "ipa": "maːriːaː ɡjuːan aɪ̯nɛːn praɪ̯s baɪ̯m bʊkstaːbiːrvɛtbjuːɛːrb.",
+      "cat": 1
+    },
+    {
+      "text": "Gute Musik kommt nie aus der Mode.",
+      "ipa": "ɡtɛː muːziːk kɔmt niː aʊ̯s dɛːr moːdɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Wir haben den Museums- und Ausstellungskomplex besucht.",
+      "ipa": "viːr haːbɛːn dɛːn muːzɔɪ̯ms- ʊnd aʊ̯stɛlʊŋskɔmplɛks bɛːzʊxt.",
+      "cat": 1
+    },
+    {
+      "text": "Halte dich von meiner Tochter fern!",
+      "ipa": "haltɛː dɪç foːn maɪ̯nɛːr tɔxtɛːr fɛːrn!",
+      "cat": 1
+    },
+    {
+      "text": "Tom bemerkte Marias besorgten Gesichtsausdruck.",
+      "ipa": "toːm bɛːmɛːrktɛː maːriːaːs bɛːzoːrɡtɛːn ɡɛːzɪçtzaʊ̯sdruːk.",
+      "cat": 1
+    },
+    {
+      "text": "Sie hat ihm etwas zu essen gegeben.",
+      "ipa": "ziː haːt iːm ɛtvaːs t͡suː ɛzɛːn ɡɛːɡɛːbɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Tom wusch sich die Ohren.",
+      "ipa": "toːm vʊʃ zɪç diː oːrɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Hast du heute Abend dienstfrei?",
+      "ipa": "hast duː hɔɪ̯tɛː aːbɛnd dinstfraɪ̯?",
+      "cat": 1
+    },
+    {
+      "text": "Beweise, dass Tom existiert!",
+      "ipa": "bjuːaɪ̯zɛː, das toːm ɛksɪstiːrt!",
+      "cat": 1
+    },
+    {
+      "text": "Er war außer sich.",
+      "ipa": "ɛɐ̯ vaːr aʊ̯sɛːr zɪç.",
+      "cat": 1
+    },
+    {
+      "text": "Tom liegt völlig daneben.",
+      "ipa": "toːm liɡt fœliːɡ daːnɛːbɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Sie rief um Hilfe.",
+      "ipa": "ziː riːf uːm hɪlfɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Tom ist wie ich Künstler.",
+      "ipa": "toːm ɪst viː ɪç kʏnstlɛːr.",
+      "cat": 1
+    },
+    {
+      "text": "Tom hoffte, den ersten Preis zu gewinnen.",
+      "ipa": "toːm hɔftɛː, dɛːn ɛːrstɛːn praɪ̯s t͡suː ɡjuːɪnɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Er sagte, es tue ihm leid.",
+      "ipa": "ɛɐ̯ zaɡtɛː, ɛːs tyː iːm laɪ̯d.",
+      "cat": 1
+    },
+    {
+      "text": "Wir sind auf dem falschen Weg.",
+      "ipa": "viːr zɪnd aʊ̯f dɛːm falʃɛːn vɛːɡ.",
+      "cat": 1
+    },
+    {
+      "text": "Tom hat uns nicht gefunden.",
+      "ipa": "toːm haːt ʊns nɪçt ɡɛːfʊndɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Keiner will, dass ihr das tut.",
+      "ipa": "kaɪ̯nɛːr vɪl, das iːr daːs tuːt.",
+      "cat": 1
+    },
+    {
+      "text": "Er scheint reich zu sein.",
+      "ipa": "ɛɐ̯ ʃaɪ̯nt raɪ̯ç t͡suː zaɪ̯n.",
+      "cat": 1
+    },
+    {
+      "text": "Sie hätte beinahe das Bewusstsein verloren.",
+      "ipa": "ziː hɛtɛː baɪ̯naːɛː daːs bjuːʊstzaɪ̯n fɛːrloːrɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Schauen Sie nicht durch das Schlüsselloch.",
+      "ipa": "ʃaʊ̯ɛːn ziː nɪçt duːrx daːs ʃlʏzɛlɔx.",
+      "cat": 1
+    },
+    {
+      "text": "Toms einziger Ausweichplan im Falle eines Scheiterns bestand darin, einen Herzinfarkt vorzutäuschen.",
+      "ipa": "tɔms aɪ̯nt͡siːɡɛːr aʊ̯svaɪ̯çplaːn iːm falɛː aɪ̯nɛːs ʃaɪ̯tɛːrns bɛstand daːriːn, aɪ̯nɛːn hɛːrt͡sɪnfaːrkt foːrt͡suːtɔɪ̯ʃɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Wann werden wir in Sapporo ankommen, wenn wir diesen Flug nehmen?",
+      "ipa": "van vɛːrdɛːn viːr iːn zapoːroː aŋkɔmɛːn, vɛn viːr diːzɛːn fluːɡ neːmɛːn?",
+      "cat": 2
+    },
+    {
+      "text": "Horus ist ein Roboter, aber das heißt nicht, dass er keine Gefühle hat.",
+      "ipa": "hoːruːs ɪst aɪ̯n roːboːtɛːr, aːbɛːr daːs haɪ̯st nɪçt, das ɛːr kaɪ̯nɛː ɡɛːfyːlɛː haːt.",
+      "cat": 2
+    },
+    {
+      "text": "Wie lange dauert es noch, bis wir unser Ziel erreichen?",
+      "ipa": "viː laŋɛː daʊ̯ɛːrt ɛːs nɔx, biːs viːr ʊnzɛːr t͡siːl ɛraɪ̯çɛːn?",
+      "cat": 2
+    },
+    {
+      "text": "Es begab sich, dass wir zu der Zeit in London waren.",
+      "ipa": "ɛːs bɛːɡaːb zɪç, das viːr t͡suː dɛːr t͡saɪ̯t iːn lɔndoːn vaːrɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Tom ging in die Küche, um sich eine Tasse Kaffee zu holen.",
+      "ipa": "toːm ɡɪŋ iːn diː kʏçɛː, uːm zɪç aɪ̯nɛː tazɛː kafeː t͡suː hoːlɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Tom ist der Einzige, der weiß, was vor sich geht.",
+      "ipa": "toːm ɪst dɛːr aɪ̯nt͡siːɡɛː, dɛːr vaɪ̯s, vaːs foːr zɪç ɡeːt.",
+      "cat": 2
+    },
+    {
+      "text": "Es gibt viele ethnische Gruppen, die traditionellerweise als Hochzeitsgeschenk Geld verschenken.",
+      "ipa": "ɛːs ɡɪbt fiːlɛː ɛtnɪʃɛː ɡrʊpɛːn, diː traːdiːtiːoːnɛlɛːrvaɪ̯zɛː als hɔxt͡saɪ̯tsɡɛʃɛŋk ɡɛld fɛːrʃɛŋkɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Man kann nicht sprinten, wenn die Hungeranzeige weniger als drei Keulen hat.",
+      "ipa": "maːn kan nɪçt sprɪntɛːn, vɛn diː hʊŋɛːraːnt͡saɪ̯ɡɛː vɛːniːɡɛːr als draɪ̯ kɔɪ̯lɛːn haːt.",
+      "cat": 2
+    },
+    {
+      "text": "Nein, du darfst das Küchensieb nicht aufsetzen; du kannst ein Astronaut sein, nachdem ich die Nudeln abgegossen habe.",
+      "ipa": "naɪ̯n, duː daːrfst daːs kʏçɛnziːb nɪçt aʊ̯fzɛːt͡sɛːn; duː kanst aɪ̯n astroːnaʊ̯t zaɪ̯n, naxdɛːm ɪç diː nuːdɛln abɡɛːɡɔzɛːn haːbɛː.",
+      "cat": 2
+    },
+    {
+      "text": "Tom feuerte Mary, da sie oft zu spät zu Arbeit erschien.",
+      "ipa": "toːm fɔɪ̯ɛːrtɛː maːryː, daː ziː ɔft t͡suː spɛːt t͡suː aːrbaɪ̯t ɛːrʃiːn.",
+      "cat": 2
+    },
+    {
+      "text": "Tom ging im Schlafanzug und in Schlappen über den Hof zur Scheune.",
+      "ipa": "toːm ɡɪŋ iːm ʃlaːfaːnt͡suːɡ ʊnd iːn ʃlapɛːn yːbɛːr dɛːn hoːf t͡suːr ʃɔɪ̯nɛː.",
+      "cat": 2
+    },
+    {
+      "text": "Wir haben unseren Hund gestern Nacht drinnen schlafen lassen.",
+      "ipa": "viːr haːbɛːn ʊnzɛːrɛːn hʊnd ɡɛstɛːrn naxt drɪnɛːn ʃlaːfɛːn lazɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Als der Chef erfuhr, wie Tom mit Maria umgesprungen war, warf er ihn raus.",
+      "ipa": "als dɛːr xɛːf ɛːrfuːhr, viː toːm miːt maːriːaː ʊmɡɛsprʊŋɛːn vaːr, vaːrf ɛːr iːn raʊ̯s.",
+      "cat": 2
+    },
+    {
+      "text": "Tom ist nicht hier, um dir, sondern um mir zu helfen.",
+      "ipa": "toːm ɪst nɪçt hiːr, uːm diːr, zɔndɛːrn uːm miːr t͡suː hɛlfɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Hans aus dem Elsass hat eine schöne Frau, aber hässliche Kinder.",
+      "ipa": "hans aʊ̯s dɛːm ɛlzas haːt aɪ̯nɛː ʃøːnɛː fraʊ̯, aːbɛːr hɛslɪçɛː kɪndɛːr.",
+      "cat": 2
+    },
+    {
+      "text": "Meine Erziehung machte mich zu dem, was ich bin.",
+      "ipa": "maɪ̯nɛː ɛːrt͡siːʊŋ maxtɛː mɪç t͡suː dɛːm, vaːs ɪç biːn.",
+      "cat": 2
+    },
+    {
+      "text": "Seine Muttersprache ist Esperanto, und er schwimmt gern im Mittelmeer.",
+      "ipa": "zaɪ̯nɛː mʊtɛːrspraxɛː ɪst ɛspɛːrantoː, ʊnd ɛːr ʃvɪmt ɡɛːrn iːm mɪtɛlmeːr.",
+      "cat": 2
+    },
+    {
+      "text": "Wenn du meine Hilfe brauchst, so bin ich für dich da.",
+      "ipa": "vɛn duː maɪ̯nɛː hɪlfɛː braʊ̯kst, zoː biːn ɪç fyːr dɪç daː.",
+      "cat": 2
+    },
+    {
+      "text": "Seine Lähmung schreitet fort, und bald wird er nicht mehr aufstehen können.",
+      "ipa": "zaɪ̯nɛː lɛːhmʊŋ ʃraɪ̯tɛːt foːrt, ʊnd bald viːrd ɛːr nɪçt meːr aʊ̯fsteːɛːn kœnɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Man kann darin Wörter suchen und erhält Übersetzungen, aber es ist kein gewöhnliches Wörterbuch.",
+      "ipa": "maːn kan daːriːn vøːrtɛːr zʊxɛːn ʊnd ɛːrhɛlt yːbɛːrzɛːt͡sʊŋɛːn, aːbɛːr ɛːs ɪst kaɪ̯n ɡjuːønlɪçɛːs vøːrtɛːrbʊx.",
+      "cat": 2
+    },
+    {
+      "text": "Ballet ist nicht nur für Mädchen, sondern auch für Jungen.",
+      "ipa": "balɛːt ɪst nɪçt nuːr fyːr mɛdxɛːn, zɔndɛːrn aʊ̯x fyːr jʊŋɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Ehrlichkeit ist das erste Kapitel im Buch der Weisheit.",
+      "ipa": "eːrlɪçkaɪ̯t ɪst daːs ɛːrstɛː kaːpiːtɛːl iːm bʊx dɛːr vaɪ̯shaɪ̯t.",
+      "cat": 2
+    },
+    {
+      "text": "Haben Tom und Maria jemanden gefunden, der auf Johannes aufpassen kann?",
+      "ipa": "haːbɛːn toːm ʊnd maːriːaː jɛːmandɛːn ɡɛːfʊndɛːn, dɛːr aʊ̯f joːanɛːs aʊ̯fpazɛːn kan?",
+      "cat": 2
+    },
+    {
+      "text": "Dieses Geld soll dir nur helfen, über die Runden zu kommen.",
+      "ipa": "diːzɛːs ɡɛld zɔl diːr nuːr hɛlfɛːn, yːbɛːr diː rʊndɛːn t͡suː kɔmɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Mehrere Leute kamen Tom zu Hilfe, als er von ein paar Straßenräubern angegriffen wurde.",
+      "ipa": "meːrɛːrɛː lɔɪ̯tɛː kaːmɛːn toːm t͡suː hɪlfɛː, als ɛːr foːn aɪ̯n paːr straːsɛːnrɔɪ̯bɛːrn aŋɛːɡrɪfɛːn vuːrdɛː.",
+      "cat": 2
+    },
+    {
+      "text": "Wir fuhren mit dem Bus von Brüssel nach Paris.",
+      "ipa": "viːr fuːhrɛːn miːt dɛːm buːs foːn brʏzɛːl nax paːriːs.",
+      "cat": 2
+    },
+    {
+      "text": "Um verärgerte Kunden kümmert sich in der Regel Tom.",
+      "ipa": "uːm fɛːrɛːrɡɛːrtɛː kʊndɛːn kʏmɛːrt zɪç iːn dɛːr rɛːɡɛːl toːm.",
+      "cat": 2
+    },
+    {
+      "text": "Sie ist nicht zu Hause, sondern in der Schule.",
+      "ipa": "ziː ɪst nɪçt t͡suː haʊ̯zɛː, zɔndɛːrn iːn dɛːr ʃuːlɛː.",
+      "cat": 2
+    },
+    {
+      "text": "Tom möchte wissen, warum ihr ihn nicht zurückgerufen habt.",
+      "ipa": "toːm mœçtɛː vɪzɛːn, vaːruːm iːr iːn nɪçt t͡suːrʏkɡɛːruːfɛːn habt.",
+      "cat": 2
+    },
+    {
+      "text": "Der Junge sammelte eine Handvoll Erdnüsse und legte sie in eine kleine Schachtel.",
+      "ipa": "dɛːr jʊŋɛː zamɛltɛː aɪ̯nɛː handfɔl ɛːrdnʏzɛː ʊnd lɛɡtɛː ziː iːn aɪ̯nɛː klaɪ̯nɛː ʃaxtɛːl.",
+      "cat": 2
+    },
+    {
+      "text": "Sie hat in der letzten Zeit große Fortschritte gemacht.",
+      "ipa": "ziː haːt iːn dɛːr lɛt͡stɛːn t͡saɪ̯t ɡroːsɛː foːrtʃrɪtɛː ɡɛːmaxt.",
+      "cat": 2
+    },
+    {
+      "text": "Wie lange hast du dafür gebraucht?“ – Nur eine halbe Stunde.“",
+      "ipa": "viː laŋɛː hast duː daːfyːr ɡɛːbraʊ̯xt?“ – nuːr aɪ̯nɛː halbɛː stʊndɛː.“",
+      "cat": 2
+    },
+    {
+      "text": "Wann hast du dieses Messer das letzte Mal geschärft?",
+      "ipa": "van hast duː diːzɛːs mɛzɛːr daːs lɛt͡stɛː maːl ɡɛʃɛːrft?",
+      "cat": 2
+    },
+    {
+      "text": "Das war der Moment, als ich anfing, Tom zu hassen.",
+      "ipa": "daːs vaːr dɛːr moːmɛnt, als ɪç anfɪŋ, toːm t͡suː hazɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Es muss mich jemand drücken und mir sagen, dass alles gut wird.",
+      "ipa": "ɛːs mʊs mɪç jɛːmand dryːkɛːn ʊnd miːr zaːɡɛːn, das alɛːs ɡt viːrd.",
+      "cat": 2
+    },
+    {
+      "text": "Man zeigt nicht mit dem nackten Finger auf angezogene Leute.",
+      "ipa": "maːn t͡saɪ̯ɡt nɪçt miːt dɛːm naktɛːn fɪŋɛːr aʊ̯f aŋɛːt͡soːɡɛːnɛː lɔɪ̯tɛː.",
+      "cat": 2
+    },
+    {
+      "text": "Möchten Sie sich lieber von einem Pfleger untersuchen lassen?",
+      "ipa": "mœçtɛːn ziː zɪç liːbɛːr foːn aɪ̯nɛːm p͡flɛːɡɛːr ʊntɛːrzʊxɛːn lazɛːn?",
+      "cat": 2
+    },
+    {
+      "text": "Es liegt mir auf der Zunge, aber ich komm’ nicht drauf.",
+      "ipa": "ɛːs liɡt miːr aʊ̯f dɛːr t͡sʊŋɛː, aːbɛːr ɪç kɔm’ nɪçt draʊ̯f.",
+      "cat": 2
+    },
+    {
+      "text": "Das kann ich so oft sehen, wie ich will: es bringt mich immer noch zum Lachen.",
+      "ipa": "daːs kan ɪç zoː ɔft zeːɛːn, viː ɪç vɪl: ɛːs brɪŋt mɪç ɪmɛːr nɔx t͡suːm laxɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Eben weil ich sie liebte, wollte ich sie heiraten.",
+      "ipa": "ɛːbɛːn vaɪ̯l ɪç ziː libtɛː, vɔltɛː ɪç ziː haɪ̯raːtɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Um so ein teurer Wein zu sein, müsste er wirklich besser schmecken als dieser da.",
+      "ipa": "uːm zoː aɪ̯n tɔɪ̯rɛːr vaɪ̯n t͡suː zaɪ̯n, mʏstɛː ɛːr viːrklɪç bɛzɛːr ʃmɛːkɛːn als diːzɛːr daː.",
+      "cat": 2
+    },
+    {
+      "text": "Holen Sie es bitte in einer halben Stunde ab.",
+      "ipa": "hoːlɛːn ziː ɛːs bɪtɛː iːn aɪ̯nɛːr halbɛːn stʊndɛː aːb.",
+      "cat": 2
+    },
+    {
+      "text": "Der Kunde hat immer recht, selbst wenn er im Unrecht ist.",
+      "ipa": "dɛːr kʊndɛː haːt ɪmɛːr rɛçt, zɛlbst vɛn ɛːr iːm uːnrɛçt ɪst.",
+      "cat": 2
+    },
+    {
+      "text": "Tom ist wegen ihrer Äußerungen betreffend seine Familie wütend auf Maria.",
+      "ipa": "toːm ɪst vɛːɡɛːn iːrɛːr ɔɪ̯sɛːrʊŋɛːn bɛːtrɛfɛnd zaɪ̯nɛː faːmiːliː vyːtɛnd aʊ̯f maːriːaː.",
+      "cat": 2
+    },
+    {
+      "text": "Sie sieht noch genauso wie in der Schule aus.",
+      "ipa": "ziː ziːt nɔx ɡɛːnaʊ̯zoː viː iːn dɛːr ʃuːlɛː aʊ̯s.",
+      "cat": 2
+    },
+    {
+      "text": "Wie auch immer, das ist jedoch nur etwas für hübsche Männer.",
+      "ipa": "viː aʊ̯x ɪmɛːr, daːs ɪst jɛːdɔx nuːr ɛtvaːs fyːr hybʃɛː mɛnɛːr.",
+      "cat": 2
+    },
+    {
+      "text": "Es macht mir nichts aus, durch den Regen zu gehen.",
+      "ipa": "ɛːs maxt miːr nɪçts aʊ̯s, duːrx dɛːn rɛːɡɛːn t͡suː ɡeːɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Zu Tische saßen ein Mann, eine Frau und ein Mädchen.",
+      "ipa": "t͡suː tɪʃɛː zaːsɛːn aɪ̯n man, aɪ̯nɛː fraʊ̯ ʊnd aɪ̯n mɛdxɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Du musst deinen Mantel mitnehmen, falls es kalt werden sollte.",
+      "ipa": "duː mʊst daɪ̯nɛːn mantɛːl mɪtneːmɛːn, fals ɛːs kalt vɛːrdɛːn zɔltɛː.",
+      "cat": 2
+    },
+    {
+      "text": "Dieser Satz hat einen Reim. So gelingt’s mir oft sehr fein.",
+      "ipa": "diːzɛːr zaːt͡s haːt aɪ̯nɛːn raɪ̯m. zoː ɡɛːlɪŋt’s miːr ɔft zeːr faɪ̯n.",
+      "cat": 2
+    },
+    {
+      "text": "Tom ist einer der wenigen, denen ich vertrauen kann.",
+      "ipa": "toːm ɪst aɪ̯nɛːr dɛːr vɛːniːɡɛːn, dɛːnɛːn ɪç fɛːrtraʊ̯ɛːn kan.",
+      "cat": 2
+    },
+    {
+      "text": "Können Sie uns etwas über die natürlichen Gegebenheiten dieses Gebiets sagen?",
+      "ipa": "kœnɛːn ziː ʊns ɛtvaːs yːbɛːr diː naːtyːrlɪçɛːn ɡɛːɡɛːbɛːnhaɪ̯tɛːn diːzɛːs ɡɛːbits zaːɡɛːn?",
+      "cat": 2
+    },
+    {
+      "text": "Es spielt keine Rolle, wer damit angefangen hat oder was der Anlass war.",
+      "ipa": "ɛːs spilt kaɪ̯nɛː rɔlɛː, vɛːr daːmiːt aŋɛːfaŋɛːn haːt oːdɛːr vaːs dɛːr anlas vaːr.",
+      "cat": 2
+    },
+    {
+      "text": "Wenn du in der Schule gute Noten bekommst, lasse ich dich nächsten Sommer nach Boston fahren.",
+      "ipa": "vɛn duː iːn dɛːr ʃuːlɛː ɡtɛː noːtɛːn bɛːkɔmst, lazɛː ɪç dɪç nɛçstɛːn zɔmɛːr nax bɔstoːn faːrɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Achte mal darauf, wie der Spieler seine Ellbogen einsetzt.",
+      "ipa": "axtɛː maːl daːraʊ̯f, viː dɛːr spiːlɛːr zaɪ̯nɛː ɛlboːɡɛːn aɪ̯nzɛt͡st.",
+      "cat": 2
+    },
+    {
+      "text": "Mein Bruder ist schon immer verschwenderisch mit seinem Geld umgegangen.",
+      "ipa": "maɪ̯n bruːdɛːr ɪst ʃoːn ɪmɛːr fɛːrʃvɛndɛːrɪʃ miːt zaɪ̯nɛːm ɡɛld ʊmɡɛːɡaŋɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Darwin verändert die Art, wie wir die Welt sehen.",
+      "ipa": "daːrviːn fɛːrɛndɛːrt diː aːrt, viː viːr diː vɛlt zeːɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Mit zu viel Sauce ist Salat nicht mehr gesund.",
+      "ipa": "miːt t͡suː fiːl zaʊ̯kɛː ɪst zaːlaːt nɪçt meːr ɡɛːzʊnd.",
+      "cat": 2
+    },
+    {
+      "text": "Alex konnte sich nicht entscheiden, auf welche Toilette er gehen sollte.",
+      "ipa": "aːlɛks kɔntɛː zɪç nɪçt ɛntʃaɪ̯dɛːn, aʊ̯f vɛlxɛː tɔɪ̯lɛtɛː ɛːr ɡeːɛːn zɔltɛː.",
+      "cat": 2
+    },
+    {
+      "text": "Tom wollte dich retten, und du hast nichts anderes getan, als dich ihm zu widersetzen.",
+      "ipa": "toːm vɔltɛː dɪç rɛtɛːn, ʊnd duː hast nɪçts andɛːrɛːs ɡɛːtaːn, als dɪç iːm t͡suː viːdɛːrzɛːt͡sɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Niemand erinnert sich daran, wie das Ganze begonnen hat.",
+      "ipa": "niːmand ɛːrɪnɛːrt zɪç daːraːn, viː daːs ɡaːnt͡sɛː bɛːɡɔnɛːn haːt.",
+      "cat": 2
+    },
+    {
+      "text": "Eine der Funktionen des Genitivs auf Russisch ist die Bezeichnung des Besitzes.",
+      "ipa": "aɪ̯nɛː dɛːr fʊŋktiːoːnɛːn dɛːs ɡɛːniːtɪfs aʊ̯f rʊzɪʃ ɪst diː bɛːt͡saɪ̯çnʊŋ dɛːs bɛːziːt͡sɛːs.",
+      "cat": 2
+    },
+    {
+      "text": "Nachdem sie die traurige Nachricht hörte, brach sie in Tränen aus.",
+      "ipa": "naxdɛːm ziː diː traʊ̯riːɡɛː naxrɪçt høːrtɛː, brax ziː iːn trɛːnɛːn aʊ̯s.",
+      "cat": 2
+    },
+    {
+      "text": "Gib einem Armen keine Fische, lehre ihn das Fischen!",
+      "ipa": "ɡiːb aɪ̯nɛːm aːrmɛːn kaɪ̯nɛː fɪʃɛː, leːrɛː iːn daːs fɪʃɛːn!",
+      "cat": 2
+    },
+    {
+      "text": "Meine Mutter hat wegen ihrer Krankheit drei Tage nicht geschlafen.",
+      "ipa": "maɪ̯nɛː mʊtɛːr haːt vɛːɡɛːn iːrɛːr kraŋkhaɪ̯t draɪ̯ taːɡɛː nɪçt ɡɛʃlaːfɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Guten Tag! Du bist doch Tom, oder? Wie lange haben wir uns nicht gesehen!",
+      "ipa": "ɡtɛːn taːɡ! duː bɪst dɔx toːm, oːdɛːr? viː laŋɛː haːbɛːn viːr ʊns nɪçt ɡɛːzeːɛːn!",
+      "cat": 2
+    },
+    {
+      "text": "Nur weil sich niemand beschwert, kann man noch lange nicht schlussfolgern, dass die Kunden zufrieden sind.",
+      "ipa": "nuːr vaɪ̯l zɪç niːmand bɛʃvɛːrt, kan maːn nɔx laŋɛː nɪçt ʃlʊsfɔlɡɛːrn, das diː kʊndɛːn t͡suːfriːdɛːn zɪnd.",
+      "cat": 2
+    },
+    {
+      "text": "Die Katzen sind von dieser letzten Wendung der Ereignisse fasziniert.",
+      "ipa": "diː kaːt͡sɛːn zɪnd foːn diːzɛːr lɛt͡stɛːn vɛndʊŋ dɛːr ɛːraɪ̯njɪzɛː faːst͡siːniːrt.",
+      "cat": 2
+    },
+    {
+      "text": "Tom weiß nicht, wo auf Mary zu warten ist.",
+      "ipa": "toːm vaɪ̯s nɪçt, voː aʊ̯f maːryː t͡suː vaːrtɛːn ɪst.",
+      "cat": 2
+    },
+    {
+      "text": "Tom ist nur glücklich, wenn er bei Maria ist.",
+      "ipa": "toːm ɪst nuːr ɡlʏklɪç, vɛn ɛːr baɪ̯ maːriːaː ɪst.",
+      "cat": 2
+    },
+    {
+      "text": "Es wird reichlich Elektrizität benötigt, um den Energiebedarf eines Landes zu decken.",
+      "ipa": "ɛːs viːrd raɪ̯çlɪç ɛːlɛktriːt͡siːtɛːt bɛːnøːtɪɡt, uːm dɛːn ɛːnɛːrɡiːbɛːdaːrf aɪ̯nɛːs landɛːs t͡suː dɛːkɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Aber man kann nicht sagen, wo es herkommt oder wo es sich hinbewegt.",
+      "ipa": "aːbɛːr maːn kan nɪçt zaːɡɛːn, voː ɛːs hɛːrkɔmt oːdɛːr voː ɛːs zɪç hɪnbjuːɛɡt.",
+      "cat": 2
+    },
+    {
+      "text": "Je höher er gesellschaftlich aufstieg, umso bescheidener wurde er.",
+      "ipa": "jɛː høːɛːr ɛːr ɡɛːzɛlʃaftlɪç aʊ̯fstiːɡ, ʊmzoː bɛʃaɪ̯dɛːnɛːr vuːrdɛː ɛːr.",
+      "cat": 2
+    },
+    {
+      "text": "Tom rief Maria an, um zu fragen, ob alles in Ordnung sei.",
+      "ipa": "toːm riːf maːriːaː aːn, uːm t͡suː fraːɡɛːn, oːb alɛːs iːn oːrdnʊŋ zaɪ̯.",
+      "cat": 2
+    },
+    {
+      "text": "Das ist das Haus, in dem ich geboren wurde.",
+      "ipa": "daːs ɪst daːs haʊ̯s, iːn dɛːm ɪç ɡɛːboːrɛːn vuːrdɛː.",
+      "cat": 2
+    },
+    {
+      "text": "Der Satz ist schon wieder etwas lang geraten.“ – Dann nimm doch ein paar der Nebensätze heraus.“",
+      "ipa": "dɛːr zaːt͡s ɪst ʃoːn viːdɛːr ɛtvaːs laŋ ɡɛːraːtɛːn.“ – dan nɪm dɔx aɪ̯n paːr dɛːr nɛːbɛnzɛːt͡sɛː hɛːraʊ̯s.“",
+      "cat": 2
+    },
+    {
+      "text": "Giordano Bruno war zugleich ein Wahnsinniger und ein Genie.",
+      "ipa": "ɡiːoːrdaːnoː bruːnoː vaːr t͡sʊɡlaɪ̯ç aɪ̯n vanzɪniːɡɛːr ʊnd aɪ̯n ɡɛːniː.",
+      "cat": 2
+    },
+    {
+      "text": "Die meisten Reiter, denen es ernst ist, besitzen einen eigenen Sattel.",
+      "ipa": "diː maɪ̯stɛːn raɪ̯tɛːr, dɛːnɛːn ɛːs ɛːrnst ɪst, bɛːziːt͡sɛːn aɪ̯nɛːn aɪ̯ɡɛːnɛːn zatɛːl.",
+      "cat": 2
+    },
+    {
+      "text": "Zwei Monate sind es nun schon, seit er nach Frankreich gezogen ist.",
+      "ipa": "t͡svaɪ̯ moːnaːtɛː zɪnd ɛːs nuːn ʃoːn, zaɪ̯t ɛːr nax fraŋkraɪ̯ç ɡɛːt͡soːɡɛːn ɪst.",
+      "cat": 2
+    },
+    {
+      "text": "Nicht alles, was einem Feinde schadet, ist gut für einen selbst.",
+      "ipa": "nɪçt alɛːs, vaːs aɪ̯nɛːm faɪ̯ndɛː ʃaːdɛːt, ɪst ɡt fyːr aɪ̯nɛːn zɛlbst.",
+      "cat": 2
+    },
+    {
+      "text": "Rufen Sie den Arzt an, damit er den Termin bestätigt.",
+      "ipa": "ruːfɛːn ziː dɛːn aːrt͡st aːn, daːmiːt ɛːr dɛːn tɛːrmiːn bɛstɛːtɪɡt.",
+      "cat": 2
+    },
+    {
+      "text": "Tom hat schon fast die Hälfte seines Lottogewinns ausgegeben.",
+      "ipa": "toːm haːt ʃoːn fast diː hɛlftɛː zaɪ̯nɛːs lɔtɔɡjuːɪns aʊ̯sɡɛːɡɛːbɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Es stört mich nicht, dass Tom mit seiner neuen Freundin kommt.",
+      "ipa": "ɛːs støːrt mɪç nɪçt, das toːm miːt zaɪ̯nɛːr nɔɪ̯ɛːn frɔɪ̯ndiːn kɔmt.",
+      "cat": 2
+    },
+    {
+      "text": "Der Kapitän des Schiffes entschied sich den Kurs zu ändern.",
+      "ipa": "dɛːr kaːpiːtɛːn dɛːs ʃɪfɛːs ɛntʃiːd zɪç dɛːn kuːrs t͡suː ɛndɛːrn.",
+      "cat": 2
+    },
+    {
+      "text": "Als Kind wollte ich immer ein Held sein“, verriet Heinrich. Als Erwachsener war ich dann ein Niemand.“",
+      "ipa": "als kɪnd vɔltɛː ɪç ɪmɛːr aɪ̯n hɛld zaɪ̯n“, fɛriːt haɪ̯nrɪç. als ɛːrvakzɛːnɛːr vaːr ɪç dan aɪ̯n niːmand.“",
+      "cat": 2
+    },
+    {
+      "text": "Mein Onkel ist schlank, aber meine Tante ist dick.",
+      "ipa": "maɪ̯n ɔŋkɛːl ɪst ʃlaŋk, aːbɛːr maɪ̯nɛː tantɛː ɪst diːk.",
+      "cat": 2
+    },
+    {
+      "text": "Es gelang mir, dem Lehrer meinen Gedanken zu erläutern.",
+      "ipa": "ɛːs ɡɛːlaŋ miːr, dɛːm leːrɛːr maɪ̯nɛːn ɡɛːdaŋkɛːn t͡suː ɛːrlɔɪ̯tɛːrn.",
+      "cat": 2
+    },
+    {
+      "text": "Es ist schwer für mich, die Frage zu beantworten.",
+      "ipa": "ɛːs ɪst ʃvɛːr fyːr mɪç, diː fraːɡɛː t͡suː bɛːantvoːrtɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Es ist schon zwei Monate her, seit du in Tōkyō angekommen bist.",
+      "ipa": "ɛːs ɪst ʃoːn t͡svaɪ̯ moːnaːtɛː hɛːr, zaɪ̯t duː iːn toː̄kyːoː̄ aŋɛːkɔmɛːn bɪst.",
+      "cat": 2
+    },
+    {
+      "text": "Tom hat für seine Eintrittskarte mehr bezahlt als ich für meine.",
+      "ipa": "toːm haːt fyːr zaɪ̯nɛː aɪ̯ntrɪtskaːrtɛː meːr bɛːt͡salt als ɪç fyːr maɪ̯nɛː.",
+      "cat": 2
+    },
+    {
+      "text": "Egal ob du schnell oder langsam fährst, fahr vorsichtig.",
+      "ipa": "ɛːɡaːl oːb duː ʃnɛl oːdɛːr laŋzaːm fɛːhrst, faːr foːrzɪçtiːɡ.",
+      "cat": 2
+    },
+    {
+      "text": "Er wird mein Stellvertreter sein, während ich weg bin.",
+      "ipa": "ɛɐ̯ viːrd maɪ̯n stɛlfɛːrtrɛːtɛːr zaɪ̯n, vɛːhrɛnd ɪç vɛːɡ biːn.",
+      "cat": 2
+    },
+    {
+      "text": "Tom sagte Maria, sie solle sich nicht in seine privaten Angelegenheiten einmischen.",
+      "ipa": "toːm zaɡtɛː maːriːaː, ziː zɔlɛː zɪç nɪçt iːn zaɪ̯nɛː priːfaːtɛːn aŋɛːlɛːɡɛːnhaɪ̯tɛːn aɪ̯nmɪʃɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Als er von den Nebenwirkungen der Arznei erfuhr, begann Tom sich Sorgen zu machen.",
+      "ipa": "als ɛːr foːn dɛːn nɛːbɛnviːrkʊŋɛːn dɛːr aːrt͡snaɪ̯ ɛːrfuːhr, bɛːɡan toːm zɪç zoːrɡɛːn t͡suː maxɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Was waren wir, und was ist aus uns geworden?",
+      "ipa": "vaːs vaːrɛːn viːr, ʊnd vaːs ɪst aʊ̯s ʊns ɡjuːoːrdɛːn?",
+      "cat": 2
+    },
+    {
+      "text": "Schlechte Menschen stimmen manchmal etwas Gutem aus dem falschen Grunde zu.",
+      "ipa": "ʃlɛçtɛː mɛnʃɛːn stɪmɛːn manxmaːl ɛtvaːs ɡtɛːm aʊ̯s dɛːm falʃɛːn ɡrʊndɛː t͡suː.",
+      "cat": 2
+    },
+    {
+      "text": "Du solltest eigentlich wissen, dass man einen derart gefährlichen Ort besser nicht aufsucht.",
+      "ipa": "duː zɔltɛst aɪ̯ɡɛntlɪç vɪzɛːn, das maːn aɪ̯nɛːn dɛːraːrt ɡɛːfɛːhrlɪçɛːn oːrt bɛzɛːr nɪçt aʊ̯fzʊxt.",
+      "cat": 2
+    },
+    {
+      "text": "Der Adler fliegt über uns hinweg, taucht ab und fängt mit seinen Krallen ein kleines Tier und kehrt dann in den Himmel zurück.",
+      "ipa": "dɛːr adlɛːr fliɡt yːbɛːr ʊns hɪnvɛːɡ, taʊ̯xt aːb ʊnd fɛŋt miːt zaɪ̯nɛːn kralɛːn aɪ̯n klaɪ̯nɛːs tiːr ʊnd keːrt dan iːn dɛːn hɪmɛːl t͡suːryːk.",
+      "cat": 3
+    },
+    {
+      "text": "Diana kam in 𝑖ℎ𝑟𝑒𝑚 zweitbesten Kleid vorbei und sah genauso aus, wie es sich ziemt, wenn man zum Tee geladen wird.",
+      "ipa": "diːaːnaː kaːm iːn 𝑖ℎ𝑟𝑒𝑚 t͡svaɪ̯tbɛstɛːn klaɪ̯d foːrbaɪ̯ ʊnd zaː ɡɛːnaʊ̯zoː aʊ̯s, viː ɛːs zɪç t͡simt, vɛn maːn t͡suːm teː ɡɛːlaːdɛːn viːrd.",
+      "cat": 3
+    },
+    {
+      "text": "Die Flut lässt den Strandspaziergängern normalerweise nur einen schmalen Streifen Sand, auf welchem sie gehen können, ohne sich nasse Füße zu holen.",
+      "ipa": "diː fluːt lɛst dɛːn strandspaːt͡siːrɡɛŋɛːrn noːrmaːlɛːrvaɪ̯zɛː nuːr aɪ̯nɛːn ʃmaːlɛːn straɪ̯fɛːn zand, aʊ̯f vɛlxɛːm ziː ɡeːɛːn kœnɛːn, oːnɛː zɪç nazɛː fyːsɛː t͡suː hoːlɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Je mehr ich sie ansehe, desto hübscher kommt sie mir vor.“ – Dann geh doch mal mit ihr aus!“ – Aber das geht doch nicht!“",
+      "ipa": "jɛː meːr ɪç ziː anzeːɛː, dɛstoː hybʃɛːr kɔmt ziː miːr foːr.“ – dan ɡeː dɔx maːl miːt iːr aʊ̯s!“ – aːbɛːr daːs ɡeːt dɔx nɪçt!“",
+      "cat": 3
+    },
+    {
+      "text": "Wenn ich von der Unübersetzbarkeit irgendeiner Sprache höre, spüre ich einen unwiderstehlichen Drang, wieder an meinen Schreibtisch zu gehen und noch einen Roman zu übersetzen.",
+      "ipa": "vɛn ɪç foːn dɛːr uːnyːbɛːrzɛt͡sbaːrkaɪ̯t iːrɡɛndaɪ̯nɛːr spraxɛː høːrɛː, spyːrɛː ɪç aɪ̯nɛːn ʊnviːdɛːrsteːlɪçɛːn draŋ, viːdɛːr aːn maɪ̯nɛːn ʃraɪ̯btɪʃ t͡suː ɡeːɛːn ʊnd nɔx aɪ̯nɛːn roːmaːn t͡suː yːbɛːrzɛːt͡sɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Als Plato einen Menschen als zweibeiniges Tier ohne Federn definiert hatte, rupfte Diogenes einen Hahn, brachte ihn in die Akademie und sagte Das ist Platos Mensch,“, weswegen dieser Zusatz zur Definition hinzugefügt wurde: Mit breiten, flachen Nägeln.“",
+      "ipa": "als plaːtoː aɪ̯nɛːn mɛnʃɛːn als t͡svaɪ̯baɪ̯niːɡɛːs tiːr oːnɛː fɛːdɛːrn dɛːfiːniːrt hatɛː, rʊp͡ftɛː diːoːɡɛːnɛːs aɪ̯nɛːn haːn, braxtɛː iːn iːn diː aːkaːdɛːmiː ʊnd zaɡtɛː daːs ɪst plaːtoːs mɛnʃ,“, vɛsvɛːɡɛːn diːzɛːr t͡suːzaːt͡s t͡suːr dɛːfiːniːtiːoːn hiːnt͡suːɡɛːfʏɡt vuːrdɛː: miːt braɪ̯tɛːn, flaxɛːn nɛːɡɛln.“",
+      "cat": 3
+    },
+    {
+      "text": "Ray war bereit, Garys Geschichte zu bestätigen, aber die Polizei war immer noch nicht überzeugt, dass einer von den beiden die Wahrheit erzählte.",
+      "ipa": "raɪ̯ vaːr bɛːraɪ̯t, ɡaːryːs ɡɛʃɪçtɛː t͡suː bɛstɛːtiːɡɛːn, aːbɛːr diː poːliːt͡saɪ̯ vaːr ɪmɛːr nɔx nɪçt yːbɛːrt͡sɔɪ̯ɡt, das aɪ̯nɛːr foːn dɛːn baɪ̯dɛːn diː vaːrhaɪ̯t ɛːrt͡sɛːhltɛː.",
+      "cat": 3
+    },
+    {
+      "text": "Dann aber hörte ich, wie eines der Mädchen zu den Polizisten sprach: Diese Musik ist schön. Warum sind die so verärgert?“",
+      "ipa": "dan aːbɛːr høːrtɛː ɪç, viː aɪ̯nɛːs dɛːr mɛdxɛːn t͡suː dɛːn poːliːt͡sɪstɛːn sprax: diːzɛː muːziːk ɪst ʃøːn. vaːruːm zɪnd diː zoː fɛːrɛːrɡɛːrt?“",
+      "cat": 3
+    },
+    {
+      "text": "Letztes Jahr kehrte ich nach Hause zurück und war überrascht, dass sowohl das Dorf als auch die Leute sich völlig verändert hatten.",
+      "ipa": "lɛt͡stɛːs jaːr keːrtɛː ɪç nax haʊ̯zɛː t͡suːryːk ʊnd vaːr yːbɛraʃt, das zoːoːl daːs doːrf als aʊ̯x diː lɔɪ̯tɛː zɪç fœliːɡ fɛːrɛndɛːrt hatɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Sein neuer Besitzer führte ihn auf eine hohe Klippe, die das Meer überragte, hing ihm einen Stein um den Hals, band ihm ein Seil an einen seiner Hinterläufe und gab ihm einen Stoß, dass er ins Wasser geschleudert wurde.",
+      "ipa": "zaɪ̯n nɔɪ̯ɛːr bɛːziːt͡sɛːr fyːrtɛː iːn aʊ̯f aɪ̯nɛː hoːɛː klɪpɛː, diː daːs meːr yːbɛraɡtɛː, hɪŋ iːm aɪ̯nɛːn staɪ̯n uːm dɛːn hals, band iːm aɪ̯n zaɪ̯l aːn aɪ̯nɛːn zaɪ̯nɛːr hɪntɛːrlɔɪ̯fɛː ʊnd ɡaːb iːm aɪ̯nɛːn stoːs, das ɛːr ɪns vazɛːr ɡɛʃlɔɪ̯dɛːrt vuːrdɛː.",
+      "cat": 3
+    },
+    {
+      "text": "Seneca ermahnt uns: Nicht weil es schwer ist, wagen wir es nicht, sondern weil wir es nicht wagen, ist es schwer.",
+      "ipa": "zɛːnɛːkaː ɛːrmant ʊns: nɪçt vaɪ̯l ɛːs ʃvɛːr ɪst, vaːɡɛːn viːr ɛːs nɪçt, zɔndɛːrn vaɪ̯l viːr ɛːs nɪçt vaːɡɛːn, ɪst ɛːs ʃvɛːr.",
+      "cat": 3
+    },
+    {
+      "text": "Und ich richtete mein Herz, zu suchen und zu forschen weislich alles, was man unter dem Himmel tut. Solche unselige Mühe hat Gott den Menschenkindern gegeben, dass sie sich darin müssen quälen.",
+      "ipa": "ʊnd ɪç rɪçtɛːtɛː maɪ̯n hɛːrt͡s, t͡suː zʊxɛːn ʊnd t͡suː foːrʃɛːn vaɪ̯slɪç alɛːs, vaːs maːn ʊntɛːr dɛːm hɪmɛːl tuːt. zolxɛː ʊnzɛːliːɡɛː myːɛː haːt ɡɔt dɛːn mɛnʃɛŋkɪndɛːrn ɡɛːɡɛːbɛːn, das ziː zɪç daːriːn mʏzɛːn kvɛːlɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Wird die Bedeutung einer Königin geringer sein als die eines Königs? Warum wird der Mann, den sie heiratet, dadurch nicht König?",
+      "ipa": "viːrd diː bɛːdɔɪ̯tʊŋ aɪ̯nɛːr køːniːɡiːn ɡɛːrɪŋɛːr zaɪ̯n als diː aɪ̯nɛːs køːnɪɡs? vaːruːm viːrd dɛːr man, dɛːn ziː haɪ̯raːtɛːt, daːduːrx nɪçt køːniːɡ?",
+      "cat": 3
+    },
+    {
+      "text": "Willst du damit sagen, dass ich dich nicht anrufen soll?“ – Aber nein! Bitte ruf mich an, wann immer du willst!“",
+      "ipa": "vɪlst duː daːmiːt zaːɡɛːn, das ɪç dɪç nɪçt aːnruːfɛːn zɔl?“ – aːbɛːr naɪ̯n! bɪtɛː ruːf mɪç aːn, van ɪmɛːr duː vɪlst!“",
+      "cat": 3
+    },
+    {
+      "text": "Oft waren meine Kameraden so versessen auf Geschichten, dass ich ihnen mitten in einer Geschichte einschlief, mitten im Satz, zwischen den Silben.",
+      "ipa": "ɔft vaːrɛːn maɪ̯nɛː kaːmɛːraːdɛːn zoː fɛːrzɛsɛːn aʊ̯f ɡɛʃɪçtɛːn, das ɪç iːnɛːn mɪtɛːn iːn aɪ̯nɛːr ɡɛʃɪçtɛː aɪ̯nʃliːf, mɪtɛːn iːm zaːt͡s, t͡svɪʃɛːn dɛːn zɪlbɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Er war zu jener Zeit mein Gefährte, und meinen Gefährten beleidigt, ob nun zu Recht oder zu Unrecht, niemand, wenn ich zugegen bin!",
+      "ipa": "ɛɐ̯ vaːr t͡suː jɛːnɛːr t͡saɪ̯t maɪ̯n ɡɛːfɛːhrtɛː, ʊnd maɪ̯nɛːn ɡɛːfɛːhrtɛːn bɛːlaɪ̯dɪɡt, oːb nuːn t͡suː rɛçt oːdɛːr t͡suː uːnrɛçt, niːmand, vɛn ɪç t͡suːɡɛːɡɛːn biːn!",
+      "cat": 3
+    },
+    {
+      "text": "Die gesamte Entwicklung der Erde und des Lebens auf der Erde ist so eng mit dem Mond verzahnt, dass wir ihm wirklich schon fast magische Kräfte zuordnen können.",
+      "ipa": "diː ɡɛːzamtɛː ɛntvɪklʊŋ dɛːr ɛːrdɛː ʊnd dɛːs lɛːbɛns aʊ̯f dɛːr ɛːrdɛː ɪst zoː ɛŋ miːt dɛːm mɔnd fɛːrt͡sant, das viːr iːm viːrklɪç ʃoːn fast maːɡɪʃɛː krɛftɛː t͡suːoːrdnɛːn kœnɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Wenn Maria als Spionin zu erkennen gewesen wäre, hätte sie ihre Arbeit nicht sehr gut gemacht. Selbst ihr Ehemann hatte keine Ahnung.",
+      "ipa": "vɛn maːriːaː als spiːoːniːn t͡suː ɛːrkɛnɛːn ɡjuːɛːzɛːn vɛːrɛː, hɛtɛː ziː iːrɛː aːrbaɪ̯t nɪçt zeːr ɡt ɡɛːmaxt. zɛlbst iːr eːɛːman hatɛː kaɪ̯nɛː aːnʊŋ.",
+      "cat": 3
+    },
+    {
+      "text": "Es braucht nur ein Wort, um ein Herz zu brechen, aber weder eine Entschuldigung noch ein ganzes Leben reichen, um es wieder ganz zu machen.",
+      "ipa": "ɛːs braʊ̯xt nuːr aɪ̯n voːrt, uːm aɪ̯n hɛːrt͡s t͡suː brɛçɛːn, aːbɛːr vɛːdɛːr aɪ̯nɛː ɛntʃʊldɪɡŋ nɔx aɪ̯n ɡaːnt͡sɛːs lɛːbɛːn raɪ̯çɛːn, uːm ɛːs viːdɛːr ɡaːnt͡s t͡suː maxɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Es ist schwer eine Frau zu sein. Man muss wie ein Mann denken, sich wie eine Dame benehmen, wie ein Mädchen aussehen und wie ein Pferd arbeiten.",
+      "ipa": "ɛːs ɪst ʃvɛːr aɪ̯nɛː fraʊ̯ t͡suː zaɪ̯n. maːn mʊs viː aɪ̯n man dɛŋkɛːn, zɪç viː aɪ̯nɛː daːmɛː bɛːneːmɛːn, viː aɪ̯n mɛdxɛːn aʊ̯zeːɛːn ʊnd viː aɪ̯n p͡fɛːrd aːrbaɪ̯tɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Die Dame hat die Fähigkeit, sich so viel zu bewegen, als wäre sie ein Turm, dh über Reihen und Spalten, als wäre sie ein Läufer, dh über Diagonalen.",
+      "ipa": "diː daːmɛː haːt diː fɛːɪɡkaɪ̯t, zɪç zoː fiːl t͡suː bjuːɛːɡɛːn, als vɛːrɛː ziː aɪ̯n tuːrm, dh yːbɛːr raɪ̯ɛːn ʊnd spaltɛːn, als vɛːrɛː ziː aɪ̯n lɔɪ̯fɛːr, dh yːbɛːr diːaːɡoːnaːlɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Die kleineren den Jupiter umkreisenden Planeten erinnerten ihn an die Leibwachen, die den König begleiteten, wenn er sich im Freien bewegte, und Kepler nannte sie Satelliten.",
+      "ipa": "diː klaɪ̯nɛːrɛːn dɛːn juːpiːtɛːr ʊmkraɪ̯zɛndɛːn plaːnɛːtɛːn ɛːrɪnɛːrtɛːn iːn aːn diː laɪ̯bvaxɛːn, diː dɛːn køːniːɡ bɛɡlaɪ̯tɛːtɛːn, vɛn ɛːr zɪç iːm fraɪ̯ɛːn bjuːɛɡtɛː, ʊnd kɛplɛːr nantɛː ziː zaːtɛliːtɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Sowie Tom die Eingangstür hinter sich zugemacht hatte, fiel ihm ein, dass seine Hausschlüssel auf der Bank drinnen in der Wohnung lagen.",
+      "ipa": "zoːiː toːm diː aɪ̯ŋaŋstyːr hɪntɛːr zɪç t͡suːɡɛːmaxt hatɛː, fiːl iːm aɪ̯n, das zaɪ̯nɛː haʊ̯sxlʏzɛːl aʊ̯f dɛːr baŋk drɪnɛːn iːn dɛːr voːnʊŋ laːɡɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Es war einmal ein Mädchen, das trat auf einen Laib Brot, um sich nicht die Schuhe schmutzig zu machen, und die Missgeschicke, die ihm in der Folge widerfuhren, die sind gar wohlbekannt.",
+      "ipa": "ɛːs vaːr aɪ̯nmaːl aɪ̯n mɛdxɛːn, daːs traːt aʊ̯f aɪ̯nɛːn laɪ̯b broːt, uːm zɪç nɪçt diː ʃuːɛː ʃmuːt͡siːɡ t͡suː maxɛːn, ʊnd diː mɪsɡɛʃiːkɛː, diː iːm iːn dɛːr fɔlɡɛː viːdɛːrfuːhrɛːn, diː zɪnd ɡaːr volbɛːkant.",
+      "cat": 3
+    },
+    {
+      "text": "Ein vier Jahre alter amerikanischer Tourist war enttäuscht zu begreifen, dass die Provinz Szechuan nicht ganz aus scharf gewürztem Fleisch besteht, trotz seiner berühmten pikanten Küche.",
+      "ipa": "aɪ̯n fiːr jaːrɛː altɛːr aːmɛːriːkaːnɪʃɛːr tuːrɪst vaːr ɛntɔɪ̯ʃt t͡suː bɛːɡraɪ̯fɛːn, das diː proːfiːnt͡s st͡sɛçuːaːn nɪçt ɡaːnt͡s aʊ̯s ʃaːrf ɡjuːyːrt͡stɛːm flaɪ̯ʃ bɛsteːt, troːt͡s zaɪ̯nɛːr bɛːrymtɛːn piːkantɛːn kʏçɛː.",
+      "cat": 3
+    },
+    {
+      "text": "Es lässt sich nicht in Worte fassen, wie glücklich ich gerade bin!“ – So ist es aber ganz gut in Worte gefasst.“",
+      "ipa": "ɛːs lɛst zɪç nɪçt iːn voːrtɛː fazɛːn, viː ɡlʏklɪç ɪç ɡɛːraːdɛː biːn!“ – zoː ɪst ɛːs aːbɛːr ɡaːnt͡s ɡt iːn voːrtɛː ɡɛːfast.“",
+      "cat": 3
+    },
+    {
+      "text": "Beth Jensen erlitt mit nur acht Jahren einen Schlaganfall, und obzwar sie überlebte, war sie daraufhin fast vollständig gelähmt und konnte nicht sprechen.",
+      "ipa": "bət jɛnzɛːn ɛːrlɪt miːt nuːr axt jaːrɛːn aɪ̯nɛːn ʃlaːɡanfal, ʊnd oːbt͡svaːr ziː yːbɛːrlɛbtɛː, vaːr ziː daːraʊ̯fhiːn fast fɔlstɛndiːɡ ɡɛːlɛːhmt ʊnd kɔntɛː nɪçt sprɛçɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Als sie gerade beim Mahle waren, dabei jedoch begieriger, sich zu küssen, als zu speisen, erspähten sie ein Fischerboot, das an der Küste entlangfuhr.",
+      "ipa": "als ziː ɡɛːraːdɛː baɪ̯m maːlɛː vaːrɛːn, daːbaɪ̯ jɛːdɔx bɛːɡiːriːɡɛːr, zɪç t͡suː kʏzɛːn, als t͡suː spaɪ̯zɛːn, ɛːrspɛːhtɛːn ziː aɪ̯n fɪʃɛːrboːt, daːs aːn dɛːr kʏstɛː ɛntlaŋfuːhr.",
+      "cat": 3
+    },
+    {
+      "text": "Zamenhof schrieb einmal, man dürfe ihn zwar einen Sohn Polens“ nennen, nicht aber einen Polen“. Wenn man über seine Nationalität spreche, solle man stattdessen sagen, er bezeichne sich als russländischen Hebräer“.",
+      "ipa": "t͡saːmɛːnhoːf ʃriːb aɪ̯nmaːl, maːn dyːrfɛː iːn t͡svaːr aɪ̯nɛːn zoːn poːlɛns“ nɛnɛːn, nɪçt aːbɛːr aɪ̯nɛːn poːlɛːn“. vɛn maːn yːbɛːr zaɪ̯nɛː naːtiːoːnaːliːtɛːt sprɛçɛː, zɔlɛː maːn statdɛzɛːn zaːɡɛːn, ɛːr bɛːt͡saɪ̯çnɛː zɪç als rʊslɛndɪʃɛːn hɛːbrɛːɛːr“.",
+      "cat": 3
+    },
+    {
+      "text": "Wenn ich acht Stunden hätte, um einen Baum zu fällen, so verbrächte ich die ersten sechs Stunden damit, die Axt zu schärfen.",
+      "ipa": "vɛn ɪç axt stʊndɛːn hɛtɛː, uːm aɪ̯nɛːn baʊ̯m t͡suː fɛlɛːn, zoː fɛːrbrɛçtɛː ɪç diː ɛːrstɛːn zɛçs stʊndɛːn daːmiːt, diː akst t͡suː ʃɛːrfɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Es ist besser, dass man schweige und für einen Narren gehalten werde, als dass man spreche und allen Zweifel aus dem Wege räume.",
+      "ipa": "ɛːs ɪst bɛzɛːr, das maːn ʃvaɪ̯ɡɛː ʊnd fyːr aɪ̯nɛːn narɛːn ɡeːaltɛːn vɛːrdɛː, als das maːn sprɛçɛː ʊnd alɛːn t͡svaɪ̯fɛːl aʊ̯s dɛːm vɛːɡɛː rɔɪ̯mɛː.",
+      "cat": 3
+    },
+    {
+      "text": "Als nur ein Beispiel dafür, wie Automatisierung der Menschheit zugute kommen kann, nehme man eine Roboterhand, mit deren Hilfe man unreine oder gefährliche Arbeiten verrichten kann.",
+      "ipa": "als nuːr aɪ̯n baɪ̯spiːl daːfyːr, viː aʊ̯toːmaːtiːziːrʊŋ dɛːr mɛnʃhaɪ̯t t͡sʊɡtɛː kɔmɛːn kan, neːmɛː maːn aɪ̯nɛː roːboːtɛːrhand, miːt dɛːrɛːn hɪlfɛː maːn uːnraɪ̯nɛː oːdɛːr ɡɛːfɛːhrlɪçɛː aːrbaɪ̯tɛːn fɛrɪçtɛːn kan.",
+      "cat": 3
+    },
+    {
+      "text": "Tom hat absichtlich ein falsches Gerücht in den Gesellschaftsklatsch der Stadt eingestreut, nur um zu sehen, wie schnell es sich verbreiten würde.",
+      "ipa": "toːm haːt abzɪçtlɪç aɪ̯n falʃɛːs ɡɛːrʏçt iːn dɛːn ɡɛːzɛlʃaftsklatʃ dɛːr staːt aɪ̯ŋɛstrɔɪ̯t, nuːr uːm t͡suː zeːɛːn, viː ʃnɛl ɛːs zɪç fɛːrbraɪ̯tɛːn vyːrdɛː.",
+      "cat": 3
+    },
+    {
+      "text": "Egal, welches Musikinstrument du lernen willst, das Wichtigste ist, von Anfang an keine Fehler zu machen, denn Fehler prägen sich immer besser ein als alles, was du richtig gemacht hast.",
+      "ipa": "ɛːɡaːl, vɛlxɛːs muːziːkɪnstruːmɛnt duː lɛːrnɛːn vɪlst, daːs vɪçtɪɡstɛː ɪst, foːn anfaŋ aːn kaɪ̯nɛː feːlɛːr t͡suː maxɛːn, dɛn feːlɛːr prɛːɡɛːn zɪç ɪmɛːr bɛzɛːr aɪ̯n als alɛːs, vaːs duː rɪçtiːɡ ɡɛːmaxt hast.",
+      "cat": 3
+    },
+    {
+      "text": "Es besagte, dass die Leute zukünftig nicht mehr Fußball spielen dürften und dass jeder, der dieses Gesetz brechen würde, ins Gefängnis käme.",
+      "ipa": "ɛːs bɛːzaɡtɛː, das diː lɔɪ̯tɛː t͡suːkʏnftiːɡ nɪçt meːr fuːsbal spiːlɛːn dyːrftɛːn ʊnd das jɛːdɛːr, dɛːr diːzɛːs ɡɛːzɛːt͡s brɛçɛːn vyːrdɛː, ɪns ɡɛːfɛnnjiːs kɛːmɛː.",
+      "cat": 3
+    },
+    {
+      "text": "Wie auch in der christlichen und muslimischen Schrift steht in der Tora manches, was auf den heutigen Leser befremdlich wirken muss.",
+      "ipa": "viː aʊ̯x iːn dɛːr xrɪstlɪçɛːn ʊnd mʊsliːmɪʃɛːn ʃrɪft steːt iːn dɛːr toːraː manxɛːs, vaːs aʊ̯f dɛːn hɔɪ̯tiːɡɛːn lɛːzɛːr bɛːfrɛmdlɪç viːrkɛːn mʊs.",
+      "cat": 3
+    },
+    {
+      "text": "Als ich im Bauch meiner Mutter war, schaute ich durch ihren Bauchnabel auf das Haus, in dem ich geboren werden würde und dachte: Dorthin werde ich keinesfalls gehen.“",
+      "ipa": "als ɪç iːm baʊ̯x maɪ̯nɛːr mʊtɛːr vaːr, ʃaʊ̯tɛː ɪç duːrx iːrɛːn baʊ̯xnaːbɛːl aʊ̯f daːs haʊ̯s, iːn dɛːm ɪç ɡɛːboːrɛːn vɛːrdɛːn vyːrdɛː ʊnd daxtɛː: doːrtiːn vɛːrdɛː ɪç kaɪ̯nɛsfals ɡeːɛːn.“",
+      "cat": 3
+    },
+    {
+      "text": "Warum nimmst du denn an Pädagogikkursen teil? Willst du Lehrer werden?“ – Nein, ich eigne mir das nicht aus beruflicher Überlegung an, sondern für das Leben.“",
+      "ipa": "vaːruːm nɪmst duː dɛn aːn pɛːdaːɡoːɡɪkuːrzɛːn taɪ̯l? vɪlst duː leːrɛːr vɛːrdɛːn?“ – naɪ̯n, ɪç aɪ̯njɛː miːr daːs nɪçt aʊ̯s bɛːrʊflɪçɛːr yːbɛːrlɛɡŋ aːn, zɔndɛːrn fyːr daːs lɛːbɛːn.“",
+      "cat": 3
+    },
+    {
+      "text": "Clientseitig sollten zeitaufwändige Operationen asynchron ausgeführt werden, um zu vermeiden, dass der Browser nicht mehr reagiert. Das beste Beispiel ist die Funktionsweise von Ajax.",
+      "ipa": "klintzaɪ̯tiːɡ zɔltɛːn t͡saɪ̯taʊ̯fvɛndiːɡɛː oːpɛːraːtiːoːnɛːn aːzynxroːn aʊ̯sɡɛːfyːrt vɛːrdɛːn, uːm t͡suː fɛːrmaɪ̯dɛːn, das dɛːr broːzɛːr nɪçt meːr rɛːaːɡiːrt. daːs bɛstɛː baɪ̯spiːl ɪst diː fʊŋktiːɔnsvaɪ̯zɛː foːn aːjaks.",
+      "cat": 3
+    },
+    {
+      "text": "Unsinn!“ lachte Anne fröhlich. Das ist kein Opfer; denn nichts wäre schlimmer, als Green Gables aufzugeben – nichts könnte mir größeren Schmerz bereiten!“",
+      "ipa": "ʊnzɪn!“ laxtɛː anɛː frøːlɪç. daːs ɪst kaɪ̯n ɔp͡fɛːr; dɛn nɪçts vɛːrɛː ʃlɪmɛːr, als ɡreːn ɡablɛːs aʊ̯ft͡suːɡɛːbɛːn – nɪçts kœntɛː miːr ɡrøːsɛːrɛːn ʃmɛːrt͡s bɛːraɪ̯tɛːn!“",
+      "cat": 3
+    },
+    {
+      "text": "Die Menschen in jener alten Zeit hatten Überzeugungen, wir Neueren haben nur Meinungen, und es gehört etwas mehr als eine bloße Meinung dazu, um so einen gotischen Dom aufzurichten.",
+      "ipa": "diː mɛnʃɛːn iːn jɛːnɛːr altɛːn t͡saɪ̯t hatɛːn yːbɛːrt͡sɔɪ̯ɡŋɛːn, viːr nɔɪ̯ɛːrɛːn haːbɛːn nuːr maɪ̯nʊŋɛːn, ʊnd ɛːs ɡeːøːrt ɛtvaːs meːr als aɪ̯nɛː bloːsɛː maɪ̯nʊŋ daːt͡suː, uːm zoː aɪ̯nɛːn ɡoːtɪʃɛːn doːm aʊ̯ft͡suːrɪçtɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Laut Rafael Leitão ist es für einen professionellen Schachspieler sehr schwierig, in Brasilien eine Patenschaft zu bekommen, da Schach in unserem Land nicht beliebt ist.",
+      "ipa": "laʊ̯t raːfɛːl laɪ̯taː̃oː ɪst ɛːs fyːr aɪ̯nɛːn proːfɛziːoːnɛlɛːn ʃakspiːlɛːr zeːr ʃviːriːɡ, iːn braːziːliːn aɪ̯nɛː paːtɛnʃaft t͡suː bɛːkɔmɛːn, daː ʃax iːn ʊnzɛːrɛːm land nɪçt bɛːlibt ɪst.",
+      "cat": 3
+    },
+    {
+      "text": "Es gibt immer jemanden, der mehr oder weniger weiß als man selbst. Die Welt ist zu groß, als dass es anders sein könnte.",
+      "ipa": "ɛːs ɡɪbt ɪmɛːr jɛːmandɛːn, dɛːr meːr oːdɛːr vɛːniːɡɛːr vaɪ̯s als maːn zɛlbst. diː vɛlt ɪst t͡suː ɡroːs, als das ɛːs andɛːrs zaɪ̯n kœntɛː.",
+      "cat": 3
+    },
+    {
+      "text": "Die Höhlenbewohner sagten Brücke, als einer von ihnen einen Fluss überquerte und auf dem Stamm eines hohen Baumes ging, der zufällig dort gefallen war. Leider kennt jedoch niemand dieses Wort.",
+      "ipa": "diː høːlɛnbjuːoːnɛːr zaɡtɛːn bryːkɛː, als aɪ̯nɛːr foːn iːnɛːn aɪ̯nɛːn flʊs yːbɛːrkvɛːrtɛː ʊnd aʊ̯f dɛːm stam aɪ̯nɛːs hoːɛːn baʊ̯mɛːs ɡɪŋ, dɛːr t͡suːfɛliːɡ doːrt ɡɛːfalɛːn vaːr. laɪ̯dɛːr kɛnt jɛːdɔx niːmand diːzɛːs voːrt.",
+      "cat": 3
+    },
+    {
+      "text": "Da fehlt ein Apostroph. Es gibt einen Unterschied zwischen ‚it’s‘ und ‚its‘.“ – Das weiß ich ja. Das war nur ein Tippfehler.“",
+      "ipa": "daː felt aɪ̯n aːpɔstroːf. ɛːs ɡɪbt aɪ̯nɛːn ʊntɛːrʃiːd t͡svɪʃɛːn ‚iːt’s‘ ʊnd ‚ɪts‘.“ – daːs vaɪ̯s ɪç jaː. daːs vaːr nuːr aɪ̯n tɪpfeːlɛːr.“",
+      "cat": 3
+    },
+    {
+      "text": "Die ungarische Schachspielerin Judit Polgár gilt als die spielstärkste Frau der Schachgeschichte. Auch ihre beiden Schwestern Zsófia und Zsuzsa sind sehr starke Spielerinnen.",
+      "ipa": "diː ʊŋaːrɪʃɛː ʃakspiːlɛːriːn juːdiːt pɔlɡaː́r ɡɪlt als diː spilstɛːrkstɛː fraʊ̯ dɛːr ʃaxɡɛʃɪçtɛː. aʊ̯x iːrɛː baɪ̯dɛːn ʃvɛstɛːrn t͡szoː́fiːaː ʊnd t͡szuːt͡szaː zɪnd zeːr staːrkɛː spiːlɛːrɪnɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Meteoroiden verbrennen gewöhnlich in der Atmosphäre und erreichen nie den Boden. Ein Meteorit ist ein Bruchstück von Material, welches den Boden doch erreicht.",
+      "ipa": "mɛːtɛːoːrɔɪ̯dɛːn fɛːrbrɛnɛːn ɡjuːønlɪç iːn dɛːr atmɔsfɛːrɛː ʊnd ɛraɪ̯çɛːn niː dɛːn boːdɛːn. aɪ̯n mɛːtɛːoːriːt ɪst aɪ̯n brʊkstyːk foːn maːtɛːriːaːl, vɛlxɛːs dɛːn boːdɛːn dɔx ɛraɪ̯çt.",
+      "cat": 3
+    },
+    {
+      "text": "Die Jahrhundertflut diese Woche in Australien hatte auch eine unerwartete Folge, denn es wurden massenweise Spinnen, darunter auch eine der tödlichsten Arten der Welt, aus ihrem eigentlichen Lebensraum in die Häuser und Gärten getrieben.",
+      "ipa": "diː jaːrhʊndɛːrtfluːt diːzɛː vɔxɛː iːn aʊ̯straːliːn hatɛː aʊ̯x aɪ̯nɛː uːnɛːrvaːrtɛːtɛː fɔlɡɛː, dɛn ɛːs vuːrdɛːn mazɛnvaɪ̯zɛː spɪnɛːn, daːrʊntɛːr aʊ̯x aɪ̯nɛː dɛːr tœdlɪçstɛːn aːrtɛːn dɛːr vɛlt, aʊ̯s iːrɛːm aɪ̯ɡɛntlɪçɛːn lɛːbɛnsraʊ̯m iːn diː hɔɪ̯zɛːr ʊnd ɡɛːrtɛːn ɡɛːtriːbɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Es gibt einen schmalen Grat zwischen hilfreichen und zerstörerischen Ängsten. Aber es gibt einen solchen Grat, und unsere Aufgabe ist es, ihn zu finden und auf ihm zu gehen.",
+      "ipa": "ɛːs ɡɪbt aɪ̯nɛːn ʃmaːlɛːn ɡraːt t͡svɪʃɛːn hɪlfraɪ̯çɛːn ʊnd t͡sɛːrstøːrɛːrɪʃɛːn ɛŋstɛːn. aːbɛːr ɛːs ɡɪbt aɪ̯nɛːn zolxɛːn ɡraːt, ʊnd ʊnzɛːrɛː aʊ̯fɡaːbɛː ɪst ɛːs, iːn t͡suː fɪndɛːn ʊnd aʊ̯f iːm t͡suː ɡeːɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Wenn man einräumt, daß nichts gewiß ist, so muß man, denke ich, auch einräumen, daß manches weit näher daran ist, gewiß zu sein, als anderes.",
+      "ipa": "vɛn maːn aɪ̯nrɔɪ̯mt, daːs nɪçts ɡjuːiːs ɪst, zoː muːs maːn, dɛŋkɛː ɪç, aʊ̯x aɪ̯nrɔɪ̯mɛːn, daːs manxɛːs vaɪ̯t nɛːɛːr daːraːn ɪst, ɡjuːiːs t͡suː zaɪ̯n, als andɛːrɛːs.",
+      "cat": 3
+    },
+    {
+      "text": "Gleich nachdem die drei Ärzte das Zimmer verlassen hatten, kam die Fee an Pinocchios Bett, berührte ihn an der Stirn und stellte fest, dass er glühendes Fieber hatte.",
+      "ipa": "ɡlaɪ̯ç naxdɛːm diː draɪ̯ ɛːrt͡stɛː daːs t͡sɪmɛːr fɛːrlazɛːn hatɛːn, kaːm diː feː aːn piːnɔkiːoːs bɛt, bɛːryːrtɛː iːn aːn dɛːr stiːrn ʊnd stɛltɛː fɛst, das ɛːr ɡlyːɛndɛːs fiːbɛːr hatɛː.",
+      "cat": 3
+    },
+    {
+      "text": "Es gibt natürlich einen Klassenkampf, doch es ist meine Klasse, die Klasse der Reichen, die ihn führt, und wir sind dabei, ihn zu gewinnen.",
+      "ipa": "ɛːs ɡɪbt naːtyːrlɪç aɪ̯nɛːn klazɛŋkamp͡f, dɔx ɛːs ɪst maɪ̯nɛː klazɛː, diː klazɛː dɛːr raɪ̯çɛːn, diː iːn fyːrt, ʊnd viːr zɪnd daːbaɪ̯, iːn t͡suː ɡjuːɪnɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Als ich auf dem Lande lebte, konnte ich des Nachts Millionen von Sternen sehen, doch ich hatte niemanden, mit dem ich ihre Pracht teilen konnte.",
+      "ipa": "als ɪç aʊ̯f dɛːm landɛː lɛbtɛː, kɔntɛː ɪç dɛːs naxts mɪliːoːnɛːn foːn stɛːrnɛːn zeːɛːn, dɔx ɪç hatɛː niːmandɛːn, miːt dɛːm ɪç iːrɛː praxt taɪ̯lɛːn kɔntɛː.",
+      "cat": 3
+    },
+    {
+      "text": "Dann warf sich das Monster mit einem letzten, schrecklichen Aufschrei vom Berg hinunter, um auf den Felsen unten zu Tode zu kommen.",
+      "ipa": "dan vaːrf zɪç daːs mɔnstɛːr miːt aɪ̯nɛːm lɛt͡stɛːn, ʃrɛklɪçɛːn aʊ̯fʃraɪ̯ foːm bɛːrɡ hiːnʊntɛːr, uːm aʊ̯f dɛːn fɛlzɛːn ʊntɛːn t͡suː toːdɛː t͡suː kɔmɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Wären englische Sätze mit Leuten, welche die Pronomen they/them“ verwenden, zu verwirrend für jemanden, der Englisch lernt, dessen Muttersprache geschlechtsneutrale Pronomen aber nicht kennt?",
+      "ipa": "vɛːrɛːn ɛŋlɪʃɛː zɛːt͡sɛː miːt lɔɪ̯tɛːn, vɛlxɛː diː proːnoːmɛːn taɪ̯/tɛːm“ fɛːrvɛndɛːn, t͡suː fɛːrvɪrɛnd fyːr jɛːmandɛːn, dɛːr ɛŋlɪʃ lɛːrnt, dɛzɛːn mʊtɛːrspraxɛː ɡɛʃlɛçtsnɔɪ̯traːlɛː proːnoːmɛːn aːbɛːr nɪçt kɛnt?",
+      "cat": 3
+    },
+    {
+      "text": "Geschieht auch etwas, davon man sagen möchte: Siehe, das ist neu? Es ist zuvor auch geschehen in den langen Zeiten, die vor uns gewesen sind.",
+      "ipa": "ɡəʃiːt aʊ̯x ɛtvaːs, daːfoːn maːn zaːɡɛːn mœçtɛː: ziːɛː, daːs ɪst nɔɪ̯? ɛːs ɪst t͡suːfoːr aʊ̯x ɡɛʃeːɛːn iːn dɛːn laŋɛːn t͡saɪ̯tɛːn, diː foːr ʊns ɡjuːɛːzɛːn zɪnd.",
+      "cat": 3
+    },
+    {
+      "text": "Dies ist eine Zeit im Jahr, wenn Menschen mit Familie und Freunden zusammenkommen, um Passah zu begehen und Ostern zu feiern.",
+      "ipa": "diːs ɪst aɪ̯nɛː t͡saɪ̯t iːm jaːr, vɛn mɛnʃɛːn miːt faːmiːliː ʊnd frɔɪ̯ndɛːn t͡suːzamɛŋkɔmɛːn, uːm pazaː t͡suː bɛːɡeːɛːn ʊnd ɔstɛːrn t͡suː faɪ̯ɛːrn.",
+      "cat": 3
+    },
+    {
+      "text": "Eine am Mittwoch veröffentlichte Studie zeigt, dass nahezu alle Gletscher der Welt in den letzten Jahren immer schneller dahinschmelzen, was für den Anstieg des Meerespiegels in den letzten beiden Jahrzehnten verantwortlich ist.",
+      "ipa": "aɪ̯nɛː aːm mɪtvɔx fɛːrœfɛntlɪçtɛː stuːdiː t͡saɪ̯ɡt, das naːɛːt͡suː alɛː ɡlɛtʃɛːr dɛːr vɛlt iːn dɛːn lɛt͡stɛːn jaːrɛːn ɪmɛːr ʃnɛlɛːr daːinʃmɛːlt͡sɛːn, vaːs fyːr dɛːn anstiːɡ dɛːs meːrɛspiːɡɛls iːn dɛːn lɛt͡stɛːn baɪ̯dɛːn jaːrt͡sentɛːn fɛːrantvoːrtlɪç ɪst.",
+      "cat": 3
+    },
+    {
+      "text": "Ebendeshalb haben wir eine Bewegung von Frauen und Männern ins Leben gerufen, um gegen sexuelle Übergriffe auf dem Campus vorzugehen: weil es an uns allen ist, dem ein Ende zu bereiten!",
+      "ipa": "ɛːbɛndɛːshalb haːbɛːn viːr aɪ̯nɛː bjuːɛɡŋ foːn fraʊ̯ɛːn ʊnd mɛnɛːrn ɪns lɛːbɛːn ɡɛːruːfɛːn, uːm ɡɛːɡɛːn zɛksʏlɛː yːbɛːrɡrɪfɛː aʊ̯f dɛːm kampuːs foːrt͡suːɡeːɛːn: vaɪ̯l ɛːs aːn ʊns alɛːn ɪst, dɛːm aɪ̯n ɛndɛː t͡suː bɛːraɪ̯tɛːn!",
+      "cat": 3
+    },
+    {
+      "text": "Obwohl Biden ab und zu die Übersicht verliert, was in seinem Alter normal ist, wird seine Regierung eine stabile sein, denn er wird Experten um sich scharen und auf deren Rat hören.",
+      "ipa": "ɔbvoːl biːdɛːn aːb ʊnd t͡suː diː yːbɛːrzɪçt fɛːrliːrt, vaːs iːn zaɪ̯nɛːm altɛːr noːrmaːl ɪst, viːrd zaɪ̯nɛː rɛːɡiːrʊŋ aɪ̯nɛː staːbiːlɛː zaɪ̯n, dɛn ɛːr viːrd ɛkspɛːrtɛːn uːm zɪç ʃaːrɛːn ʊnd aʊ̯f dɛːrɛːn raːt høːrɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Die Pandemie ist eine Gesundheitskrise, wie sie nur einmal in hundert Jahren vorkommt und deren Folgen noch in Jahrzehnten zu spüren sein werden“, sagte Tedros.",
+      "ipa": "diː pandɛːmiː ɪst aɪ̯nɛː ɡɛːzʊndhaɪ̯tskriːzɛː, viː ziː nuːr aɪ̯nmaːl iːn hʊndɛːrt jaːrɛːn foːrkɔmt ʊnd dɛːrɛːn fɔlɡɛːn nɔx iːn jaːrt͡sentɛːn t͡suː spyːrɛːn zaɪ̯n vɛːrdɛːn“, zaɡtɛː tɛːdroːs.",
+      "cat": 3
+    },
+    {
+      "text": "Der Prinz sagt, dass die Welt von der Schönheit gerettet werden wird! Und ich behaupte, dass er solche verspielten Gedanken hegt, weil er sich verliebt hat.",
+      "ipa": "dɛːr priːnt͡s zaɡt, das diː vɛlt foːn dɛːr ʃøːnhaɪ̯t ɡɛːrɛtɛːt vɛːrdɛːn viːrd! ʊnd ɪç beːaʊ̯ptɛː, das ɛːr zolxɛː fɛːrspiltɛːn ɡɛːdaŋkɛːn hɛɡt, vaɪ̯l ɛːr zɪç fɛːrlibt haːt.",
+      "cat": 3
+    },
+    {
+      "text": "Es nahm viel weniger Zeit in Anspruch, meinen Deutschen Schäferhund zur Stubenreinheit zu erziehen, als das bei meinem anderen Hund der Fall war.",
+      "ipa": "ɛːs naːm fiːl vɛːniːɡɛːr t͡saɪ̯t iːn ansprʊx, maɪ̯nɛːn dɔɪ̯tʃɛːn ʃɛːfɛːrhʊnd t͡suːr stuːbɛːnraɪ̯nhaɪ̯t t͡suː ɛːrt͡siːɛːn, als daːs baɪ̯ maɪ̯nɛːm andɛːrɛːn hʊnd dɛːr fal vaːr.",
+      "cat": 3
+    },
+    {
+      "text": "Als der Kuchen so weit war, dass er gebacken werden konnte, legten sie ihn auf das Feuer und bedeckten ihn mit heißer Asche, bis er durchgegart war.",
+      "ipa": "als dɛːr kʊxɛːn zoː vaɪ̯t vaːr, das ɛːr ɡɛːbaːkɛːn vɛːrdɛːn kɔntɛː, lɛɡtɛːn ziː iːn aʊ̯f daːs fɔɪ̯ɛːr ʊnd bɛːdɛktɛːn iːn miːt haɪ̯sɛːr aʃɛː, biːs ɛːr duːrxɡɛːɡaːrt vaːr.",
+      "cat": 3
+    },
+    {
+      "text": "Ein Wunder ist ein Ereignis, das von Leuten beschrieben wird, denen es erzählt wurde von Leuten, die es nicht gesehen haben.",
+      "ipa": "aɪ̯n vʊndɛːr ɪst aɪ̯n ɛːraɪ̯njiːs, daːs foːn lɔɪ̯tɛːn bɛʃriːbɛːn viːrd, dɛːnɛːn ɛːs ɛːrt͡sɛːhlt vuːrdɛː foːn lɔɪ̯tɛːn, diː ɛːs nɪçt ɡɛːzeːɛːn haːbɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Windräder vor der Küste sind viel effizienter, weil die Windgeschwindigkeiten in der Regel höher und beständiger denn an Land sind und selbst eine kleine Zunahme zu einem großen Gewinn bei der Energieerzeugung führt.",
+      "ipa": "vɪndrɛːdɛːr foːr dɛːr kʏstɛː zɪnd fiːl ɛfiːt͡sintɛːr, vaɪ̯l diː vɪndɡɛʃvɪndɪɡkaɪ̯tɛːn iːn dɛːr rɛːɡɛːl høːɛːr ʊnd bɛstɛndiːɡɛːr dɛn aːn land zɪnd ʊnd zɛlbst aɪ̯nɛː klaɪ̯nɛː t͡suːnaːmɛː t͡suː aɪ̯nɛːm ɡroːsɛːn ɡjuːɪn baɪ̯ dɛːr ɛːnɛːrɡiːɛːrt͡sɔɪ̯ɡŋ fyːrt.",
+      "cat": 3
+    },
+    {
+      "text": "Als der Mond zur Erde kam, erfuhr sie eine sehr starke Abbremsung. Diese Abbremsung hat letzten Endes dazu geführt, dass wir einen angenehmen Tag und angenehmes Wetter haben.",
+      "ipa": "als dɛːr mɔnd t͡suːr ɛːrdɛː kaːm, ɛːrfuːhr ziː aɪ̯nɛː zeːr staːrkɛː aːbrɛmzʊŋ. diːzɛː aːbrɛmzʊŋ haːt lɛt͡stɛːn ɛndɛːs daːt͡suː ɡɛːfyːrt, das viːr aɪ̯nɛːn aŋɛːneːmɛːn taːɡ ʊnd aŋɛːneːmɛːs vɛtɛːr haːbɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Jedes Jahr organisiert die Organisation eine Reihe von Treffen Freiwilliger, die von Tür zu Tür gehen, um friesische Bücher zu verkaufen.",
+      "ipa": "jɛːdɛːs jaːr oːrɡaːniːziːrt diː oːrɡaːniːzaːtiːoːn aɪ̯nɛː raɪ̯ɛː foːn trɛfɛːn fraɪ̯vɪliːɡɛːr, diː foːn tyːr t͡suː tyːr ɡeːɛːn, uːm friːzɪʃɛː bʏçɛːr t͡suː fɛːrkaʊ̯fɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Jemand der vor nicht allzu langer Zeit dachte er hätte Kontrolle über etwas, liegt plötzlich regungslos in einer Holzkiste. Und wenn alle um ihn herum sehen, dass solch eine Person keinen Nutzen mehr hat, verbrennen sie ihn in einem Ofen.",
+      "ipa": "jɛːmand dɛːr foːr nɪçt alt͡suː laŋɛːr t͡saɪ̯t daxtɛː ɛːr hɛtɛː kɔntrɔlɛː yːbɛːr ɛtvaːs, liɡt plœt͡slɪç rɛɡŋsloːs iːn aɪ̯nɛːr hoːlt͡skɪstɛː. ʊnd vɛn alɛː uːm iːn hɛːruːm zeːɛːn, das zolx aɪ̯nɛː pɛːrzoːn kaɪ̯nɛːn nuːt͡sɛːn meːr haːt, fɛːrbrɛnɛːn ziː iːn iːn aɪ̯nɛːm oːfɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Tom las sich erst einmal genau jede Zeile der Nutzungsbedingungen und der Datenschutzerklärung des Netzplatzes durch, ehe er ins Auge fasste, ob er wirklich ein Zugangskonto anlegen wollte.",
+      "ipa": "toːm laːs zɪç ɛːrst aɪ̯nmaːl ɡɛːnaʊ̯ jɛːdɛː t͡saɪ̯lɛː dɛːr nuːt͡sʊŋsbɛːdɪŋŋɛːn ʊnd dɛːr daːtɛnʃuːt͡sɛːrklɛːrʊŋ dɛːs nɛt͡splaːt͡sɛːs duːrx, eːɛː ɛːr ɪns aʊ̯ɡɛː fastɛː, oːb ɛːr viːrklɪç aɪ̯n t͡suːɡaŋskɔntoː anlɛːɡɛːn vɔltɛː.",
+      "cat": 3
+    },
+    {
+      "text": "Tom und Maria hatten ein Zimmer mit zwei Betten gebucht; als sie aber im Hotel ankamen, war nur ein Bett vorhanden.",
+      "ipa": "toːm ʊnd maːriːaː hatɛːn aɪ̯n t͡sɪmɛːr miːt t͡svaɪ̯ bɛtɛːn ɡɛːbʊxt; als ziː aːbɛːr iːm hoːtɛːl aŋkaːmɛːn, vaːr nuːr aɪ̯n bɛt foːrhandɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Neulich kam ich auf dem Nachhauseweg von der Schule an einem Antiquariat vorbei und fand dort ein Buch, nach dem ich schon lange gesucht hatte.",
+      "ipa": "nɔɪ̯lɪç kaːm ɪç aʊ̯f dɛːm naxhaʊ̯sjuːɛːɡ foːn dɛːr ʃuːlɛː aːn aɪ̯nɛːm antɪkvaːriːaːt foːrbaɪ̯ ʊnd fand doːrt aɪ̯n bʊx, nax dɛːm ɪç ʃoːn laŋɛː ɡɛːzʊxt hatɛː.",
+      "cat": 3
+    },
+    {
+      "text": "An sich ist Müßiggang nicht Wurzel allen Übels, sondern ist, im Gegenteil, ein geradezu göttliches Leben, solange man sich nicht langweilt.",
+      "ipa": "aːn zɪç ɪst myːsɪɡaŋ nɪçt vuːrt͡sɛːl alɛːn yːbɛls, zɔndɛːrn ɪst, iːm ɡɛːɡɛntaɪ̯l, aɪ̯n ɡɛːraːdɛːt͡suː ɡœtlɪçɛːs lɛːbɛːn, zoːlaŋɛː maːn zɪç nɪçt laŋvaɪ̯lt.",
+      "cat": 3
+    },
+    {
+      "text": "Wenn wir die Geschichte der großen Spiele und großen Turniere kennen, sind wir mehr daran interessiert, das faszinierende Schachspiel zu verstehen.",
+      "ipa": "vɛn viːr diː ɡɛʃɪçtɛː dɛːr ɡroːsɛːn spiːlɛː ʊnd ɡroːsɛːn tuːrniːrɛː kɛnɛːn, zɪnd viːr meːr daːraːn ɪntɛːrɛziːrt, daːs faːst͡siːniːrɛndɛː ʃakspiːl t͡suː fɛːrsteːɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Christoph Columbus war berüchtigt dafür, wiederholt die Schlummerfunktion seines Weckers mit der Faust zu schlagen. Nur leider war sein Wecker für gewöhnlich sein erster Offizier.",
+      "ipa": "xrɪstoːf koːlʊmbuːs vaːr bɛːrʏçtɪɡt daːfyːr, viːdɛːrhɔlt diː ʃlʊmɛːrfʊŋktiːoːn zaɪ̯nɛːs vɛːkɛːrs miːt dɛːr faʊ̯st t͡suː ʃlaːɡɛːn. nuːr laɪ̯dɛːr vaːr zaɪ̯n vɛːkɛːr fyːr ɡjuːønlɪç zaɪ̯n ɛːrstɛːr ɔfiːt͡siːr.",
+      "cat": 3
+    },
+    {
+      "text": "Wenn die Leute aufhören, einem Komplimente zu machen, wie gut man doch Französisch spreche, kann man sicher sein, dass es wirklich gut ist.",
+      "ipa": "vɛn diː lɔɪ̯tɛː aʊ̯fhøːrɛːn, aɪ̯nɛːm kɔmpliːmɛntɛː t͡suː maxɛːn, viː ɡt maːn dɔx fraːnt͡søːzɪʃ sprɛçɛː, kan maːn zɪçɛːr zaɪ̯n, das ɛːs viːrklɪç ɡt ɪst.",
+      "cat": 3
+    },
+    {
+      "text": "Wenn ich dich frage, sagst du, du seiest beschäftigt, aber wenn deine Freundin dich fragt, bist du plötzlich für alles zu haben.",
+      "ipa": "vɛn ɪç dɪç fraːɡɛː, zaɡst duː, duː zaɪ̯ɛst bɛʃɛftɪɡt, aːbɛːr vɛn daɪ̯nɛː frɔɪ̯ndiːn dɪç fraɡt, bɪst duː plœt͡slɪç fyːr alɛːs t͡suː haːbɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Die Kinder sangen: “Rain, rain, go away. Come again another day”, das heißt auf deutsch: Regen, Regen, fort mit dir! Andern Tags sei wieder hier.“",
+      "ipa": "diː kɪndɛːr zaŋɛːn: “raɪ̯n, raɪ̯n, ɡoː aːvaɪ̯. koːmɛː aːɡaɪ̯n aːnoːtɛːr daɪ̯”, daːs haɪ̯st aʊ̯f dɔɪ̯tʃ: rɛːɡɛːn, rɛːɡɛːn, foːrt miːt diːr! andɛːrn taɡs zaɪ̯ viːdɛːr hiːr.“",
+      "cat": 3
+    },
+    {
+      "text": "Können Leute wirklich so doof sein, zu glauben, dass die gesamte Bevölkerung Georgiens, die eine kaukasische Sprache spricht, die keinen Laut oder Buchstaben mit Englisch gemein hat, plötzlich innerhalb von zwei Jahren fließend Englisch sprechen kann?",
+      "ipa": "kœnɛːn lɔɪ̯tɛː viːrklɪç zoː doːf zaɪ̯n, t͡suː ɡlaʊ̯bɛːn, das diː ɡɛːzamtɛː bɛːfœlkɛːrʊŋ ɡɛːoːrɡins, diː aɪ̯nɛː kaʊ̯kaːzɪʃɛː spraxɛː sprɪçt, diː kaɪ̯nɛːn laʊ̯t oːdɛːr bʊkstaːbɛːn miːt ɛŋlɪʃ ɡɛːmaɪ̯n haːt, plœt͡slɪç ɪnɛːrhalb foːn t͡svaɪ̯ jaːrɛːn fliːsɛnd ɛŋlɪʃ sprɛçɛːn kan?",
+      "cat": 3
+    },
+    {
+      "text": "Schachspielerinnen sind die idealen Frauen: Sie können Stunden in der Stille verbringen, die Manöver gut verfolgen und viele interessante Positionen lernen.",
+      "ipa": "ʃakspiːlɛːrɪnɛːn zɪnd diː iːdɛːaːlɛːn fraʊ̯ɛːn: ziː kœnɛːn stʊndɛːn iːn dɛːr stɪlɛː fɛːrbrɪŋɛːn, diː maːnøːfɛːr ɡt fɛːrfɔlɡɛːn ʊnd fiːlɛː ɪntɛːrɛzantɛː poːziːtiːoːnɛːn lɛːrnɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Die Pandemie hat bewiesen, dass eine Gesundheitskrise nicht nur eine Gesundheitskrise, sondern auch eine gesellschaftliche, wirtschaftliche, politische und humanitäre Krise ist.",
+      "ipa": "diː pandɛːmiː haːt bjuːiːzɛːn, das aɪ̯nɛː ɡɛːzʊndhaɪ̯tskriːzɛː nɪçt nuːr aɪ̯nɛː ɡɛːzʊndhaɪ̯tskriːzɛː, zɔndɛːrn aʊ̯x aɪ̯nɛː ɡɛːzɛlʃaftlɪçɛː, viːrtʃaftlɪçɛː, poːliːtɪʃɛː ʊnd huːmaːniːtɛːrɛː kriːzɛː ɪst.",
+      "cat": 3
+    },
+    {
+      "text": "Wir sagen unseren Kindern nicht, dass wir sie liebhaben, sondern drücken unsere Zuneigung zum Beispiel dadurch aus, dass wir sie zu besseren Leistungen in der Schule anspornen.“ – Das ist das Asiatischste, was ich je gehört habe, Yumi.“",
+      "ipa": "viːr zaːɡɛːn ʊnzɛːrɛːn kɪndɛːrn nɪçt, das viːr ziː liːbhaːbɛːn, zɔndɛːrn dryːkɛːn ʊnzɛːrɛː t͡suːnaɪ̯ɡŋ t͡suːm baɪ̯spiːl daːduːrx aʊ̯s, das viːr ziː t͡suː bɛzɛːrɛːn laɪ̯stʊŋɛːn iːn dɛːr ʃuːlɛː anspoːrnɛːn.“ – daːs ɪst daːs aːziːaːtɪʃstɛː, vaːs ɪç jɛː ɡeːøːrt haːbɛː, yːuːmiː.“",
+      "cat": 3
+    },
+    {
+      "text": "Die Gründerväter haben eine große Leistung vollbracht; das heißt aber nicht, dass alles, was sie sagten oder taten, auch richtig war.",
+      "ipa": "diː ɡrʏndɛːrfɛːtɛːr haːbɛːn aɪ̯nɛː ɡroːsɛː laɪ̯stʊŋ fɔlbraxt; daːs haɪ̯st aːbɛːr nɪçt, das alɛːs, vaːs ziː zaɡtɛːn oːdɛːr taːtɛːn, aʊ̯x rɪçtiːɡ vaːr.",
+      "cat": 3
+    },
+    {
+      "text": "Als der König ihr die Flügel streichelte, verwandelte sie sich in eine wunderschöne Frau, und er erkannte in ihr seine liebe Gemahlin.",
+      "ipa": "als dɛːr køːniːɡ iːr diː flyːɡɛːl straɪ̯çɛltɛː, fɛːrvandɛltɛː ziː zɪç iːn aɪ̯nɛː vʊndɛːrʃøːnɛː fraʊ̯, ʊnd ɛːr ɛːrkantɛː iːn iːr zaɪ̯nɛː liːbɛː ɡɛːmaːliːn.",
+      "cat": 3
+    },
+    {
+      "text": "Er ist Euer Augapfel gewesen bisher, nun aber: ärgert dich dein Auge, sagt die Schrift, so reiß es aus. Es ist besser, einäugig gen Himmel als mit zwei Augen in die Hölle.",
+      "ipa": "ɛɐ̯ ɪst ɔɪ̯ɛːr aʊ̯ɡap͡fɛːl ɡjuːɛːzɛːn biːshɛːr, nuːn aːbɛːr: ɛːrɡɛːrt dɪç daɪ̯n aʊ̯ɡɛː, zaɡt diː ʃrɪft, zoː raɪ̯s ɛːs aʊ̯s. ɛːs ɪst bɛzɛːr, aɪ̯nɔɪ̯ɡiːɡ ɡɛːn hɪmɛːl als miːt t͡svaɪ̯ aʊ̯ɡɛːn iːn diː hœlɛː.",
+      "cat": 3
+    },
+    {
+      "text": "Man lernt viel, wenn man versucht, Schachprobleme zu lösen, zum Beispiel, wie Weiß in einer bestimmten Position in drei Zügen ein Matt herbeiführt.",
+      "ipa": "maːn lɛːrnt fiːl, vɛn maːn fɛːrzʊxt, ʃaxprɔblɛːmɛː t͡suː løːzɛːn, t͡suːm baɪ̯spiːl, viː vaɪ̯s iːn aɪ̯nɛːr bɛstɪmtɛːn poːziːtiːoːn iːn draɪ̯ t͡syːɡɛːn aɪ̯n mat hɛːrbaɪ̯fyːrt.",
+      "cat": 3
+    },
+    {
+      "text": "Herkules, ein Held der griechischen Antike, der wegen seiner übermenschlichen Kraft gefeiert wurde, wurde Zeit seines Lebens vom Hass Junos, der Göttin der Geburt, der Ehe und der Fürsorge, von den Römern als Königin der Götter verehrt, verfolgt.",
+      "ipa": "hɛːrkuːlɛːs, aɪ̯n hɛld dɛːr ɡriːçɪʃɛːn antiːkɛː, dɛːr vɛːɡɛːn zaɪ̯nɛːr yːbɛːrmɛnʃlɪçɛːn kraft ɡɛːfaɪ̯ɛːrt vuːrdɛː, vuːrdɛː t͡saɪ̯t zaɪ̯nɛːs lɛːbɛns foːm has juːnoːs, dɛːr ɡœtiːn dɛːr ɡɛːbuːrt, dɛːr eːɛː ʊnd dɛːr fyːrzoːrɡɛː, foːn dɛːn røːmɛːrn als køːniːɡiːn dɛːr ɡœtɛːr fɛːreːrt, fɛːrfɔlɡt.",
+      "cat": 3
+    },
+    {
+      "text": "Tom ging nur zu Maria, weil die beiden zusammen Hausaufgaben machen wollten; als dann aber draußen ein Sturm zu toben kam, beschlossen seine Eltern, ihn dort übernachten zu lassen.",
+      "ipa": "toːm ɡɪŋ nuːr t͡suː maːriːaː, vaɪ̯l diː baɪ̯dɛːn t͡suːzamɛːn haʊ̯zaʊ̯fɡaːbɛːn maxɛːn vɔltɛːn; als dan aːbɛːr draʊ̯sɛːn aɪ̯n stuːrm t͡suː toːbɛːn kaːm, bɛʃlɔzɛːn zaɪ̯nɛː ɛltɛːrn, iːn doːrt yːbɛːrnaxtɛːn t͡suː lazɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Wissenschaftlern zufolge deutet die Rekordhitze in Europa, aber auch in Nordamerika und Teilen Asiens auf den Einfluss des vom Menschen verursachten Klimawandels hin und könnte in Zukunft durchaus üblicher werden.",
+      "ipa": "vɪzɛnʃaftlɛːrn t͡suːfɔlɡɛː dɔɪ̯tɛːt diː rɛːkoːrdhiːt͡sɛː iːn ɔɪ̯roːpaː, aːbɛːr aʊ̯x iːn noːrdaːmɛːriːkaː ʊnd taɪ̯lɛːn aːzins aʊ̯f dɛːn aɪ̯nflʊs dɛːs foːm mɛnʃɛːn fɛːruːrzaxtɛːn kliːmaːvandɛls hiːn ʊnd kœntɛː iːn t͡suːkʊnft duːrxaʊ̯s ʏblɪçɛːr vɛːrdɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Seit er sich in einem billigen Restaurant einmal eine Lebensmittelvergiftung zugezogen hat, überlegt sich Tom immer zweimal, wohin er essen geht.",
+      "ipa": "zaɪ̯t ɛːr zɪç iːn aɪ̯nɛːm bɪliːɡɛːn rɛstaʊ̯rant aɪ̯nmaːl aɪ̯nɛː lɛːbɛnsmɪtɛlfɛːrɡɪftʊŋ t͡suːɡɛːt͡soːɡɛːn haːt, yːbɛːrlɛɡt zɪç toːm ɪmɛːr t͡svaɪ̯maːl, voːiːn ɛːr ɛzɛːn ɡeːt.",
+      "cat": 3
+    },
+    {
+      "text": "Übersetzer neigen oft dazu - ob bewusst oder nicht - einen Text zu erklären, ihn logischer zu machen als das Original.",
+      "ipa": "yːbɛːrzɛːt͡sɛːr naɪ̯ɡɛːn ɔft daːt͡suː - oːb bjuːʊst oːdɛːr nɪçt - aɪ̯nɛːn tɛkst t͡suː ɛːrklɛːrɛːn, iːn loːɡɪʃɛːr t͡suː maxɛːn als daːs oːriːɡiːnaːl.",
+      "cat": 3
+    },
+    {
+      "text": "Derzeit verfügen Schachspieler über fortschrittliche Computerprogramme wie Alpha Zero, Deep Mind und Stockfish, um jede Position in einem Schachspiel zu analysieren.",
+      "ipa": "dɛːrt͡saɪ̯t fɛːrfyːɡɛːn ʃakspiːlɛːr yːbɛːr foːrtʃrɪtlɪçɛː kɔmpuːtɛːrproːɡramɛː viː alfaː t͡sɛːroː, deːp mɪnd ʊnd stɔkfiːsh, uːm jɛːdɛː poːziːtiːoːn iːn aɪ̯nɛːm ʃakspiːl t͡suː aːnaːlyːziːrɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Menschen, die sich zu Tode hungern und sich eine Maske aufsetzen, um dem zu entsprechen, was die Gesellschaft für schön“ erachtet, schaden sich nur selbst.",
+      "ipa": "mɛnʃɛːn, diː zɪç t͡suː toːdɛː hʊŋɛːrn ʊnd zɪç aɪ̯nɛː maskɛː aʊ̯fzɛːt͡sɛːn, uːm dɛːm t͡suː ɛntsprɛçɛːn, vaːs diː ɡɛːzɛlʃaft fyːr ʃøːn“ ɛːraxtɛːt, ʃaːdɛːn zɪç nuːr zɛlbst.",
+      "cat": 3
+    },
+    {
+      "text": "Als Maria aufwachte, stand auf ihrem Nachttisch ein Geschenk mit einer schönen Schleife. Das kann nur von Tom sein!“ dachte sie, aber es war nicht von Tom!",
+      "ipa": "als maːriːaː aʊ̯fvaxtɛː, stand aʊ̯f iːrɛːm naxtɪʃ aɪ̯n ɡɛʃɛŋk miːt aɪ̯nɛːr ʃøːnɛːn ʃlaɪ̯fɛː. daːs kan nuːr foːn toːm zaɪ̯n!“ daxtɛː ziː, aːbɛːr ɛːs vaːr nɪçt foːn toːm!",
+      "cat": 3
+    },
+    {
+      "text": "Obwohl er von sich behauptet hat, Französischmuttersprachler zu sein, ist er sich seiner Fähigkeiten anscheinend so unsicher, dass er sich, wenn er mich zugegen weiß, grundsätzlich nicht traut, auch nur einen einzigen Satz zu schreiben.",
+      "ipa": "ɔbvoːl ɛːr foːn zɪç beːaʊ̯ptɛːt haːt, fraːnt͡søːzɪʃmʊtɛːrspraxlɛːr t͡suː zaɪ̯n, ɪst ɛːr zɪç zaɪ̯nɛːr fɛːɪɡkaɪ̯tɛːn anʃaɪ̯nɛnd zoː ʊnzɪçɛːr, das ɛːr zɪç, vɛn ɛːr mɪç t͡suːɡɛːɡɛːn vaɪ̯s, ɡrʊndzɛt͡slɪç nɪçt traʊ̯t, aʊ̯x nuːr aɪ̯nɛːn aɪ̯nt͡siːɡɛːn zaːt͡s t͡suː ʃraɪ̯bɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Als die Polizei anrückte, sah ich aus dem Fenster und hörte, wie man den Kindern Ruhestörung vorwarf. Die Nachbarn seien verärgert.",
+      "ipa": "als diː poːliːt͡saɪ̯ aːnrʏktɛː, zaː ɪç aʊ̯s dɛːm fɛnstɛːr ʊnd høːrtɛː, viː maːn dɛːn kɪndɛːrn ruːɛstøːrʊŋ foːrvaːrf. diː naxbaːrn zaɪ̯ɛːn fɛːrɛːrɡɛːrt.",
+      "cat": 3
+    },
+    {
+      "text": "Charon gilt als Trabant des (Zwerg-)Planeten Pluto. Dieweil sein Durchmesser jedoch mehr als halb so groß ist wie der des Pluto selbst, kann er in der Tat als gleichberechtigter Begleiter und Pluto zusammen mit Charon als Doppelplanet betrachtet werden.",
+      "ipa": "xaːroːn ɡɪlt als traːbant dɛːs (t͡svɛːrɡ-)plaːnɛːtɛːn pluːtoː. diːvaɪ̯l zaɪ̯n duːrxmɛzɛːr jɛːdɔx meːr als halb zoː ɡroːs ɪst viː dɛːr dɛːs pluːtoː zɛlbst, kan ɛːr iːn dɛːr taːt als ɡlaɪ̯çbɛːrɛçtɪɡtɛːr bɛɡlaɪ̯tɛːr ʊnd pluːtoː t͡suːzamɛːn miːt xaːroːn als dɔpɛlplaːnɛːt bɛːtraxtɛːt vɛːrdɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Es kommt mir so vor, als wäre die Musik, die mir gefällt, die allerbeste, während alles andere geschmacklos oder schlicht und ergreifend schlecht ist.",
+      "ipa": "ɛːs kɔmt miːr zoː foːr, als vɛːrɛː diː muːziːk, diː miːr ɡɛːfɛlt, diː alɛːrbɛstɛː, vɛːhrɛnd alɛːs andɛːrɛː ɡɛʃmakloːs oːdɛːr ʃlɪçt ʊnd ɛːrɡraɪ̯fɛnd ʃlɛçt ɪst.",
+      "cat": 3
+    },
+    {
+      "text": "Marias Ausspracheschwierigkeiten nahmen deutlich zu, wenn sie wütend war. Tom fand das immer so niedlich, dass er lächeln musste, aber das verschlimmerte in der Regel alles.",
+      "ipa": "maːriːaːs aʊ̯spraxɛʃviːrɪɡkaɪ̯tɛːn naːmɛːn dɔɪ̯tlɪç t͡suː, vɛn ziː vyːtɛnd vaːr. toːm fand daːs ɪmɛːr zoː nidlɪç, das ɛːr lɛçɛln mʊstɛː, aːbɛːr daːs fɛːrʃlɪmɛːrtɛː iːn dɛːr rɛːɡɛːl alɛːs.",
+      "cat": 3
+    },
+    {
+      "text": "Wer auf dem Pfad der Weisheit wandeln will, darf keine Angst vor dem Misserfolg haben, denn wenn er auch noch so weit vorankommt, bleibt sein Ziel doch in unerreichbarer Ferne.",
+      "ipa": "vɛːr aʊ̯f dɛːm p͡faːd dɛːr vaɪ̯shaɪ̯t vandɛln vɪl, daːrf kaɪ̯nɛː aŋst foːr dɛːm mɪzɛːrfɔlɡ haːbɛːn, dɛn vɛn ɛːr aʊ̯x nɔx zoː vaɪ̯t foːraŋkɔmt, blaɪ̯bt zaɪ̯n t͡siːl dɔx iːn uːnɛraɪ̯çbaːrɛːr fɛːrnɛː.",
+      "cat": 3
+    },
+    {
+      "text": "Ich spreche täglich zwanzig Minuten laut Deutsch.",
+      "ipa": "ɪç sprɛçɛː tɛɡlɪç t͡svaːnt͡siːɡ miːnuːtɛːn laʊ̯t dɔɪ̯tʃ.",
+      "cat": 1
+    },
+    {
+      "text": "Frische Brötchen und heißer Kaffee duften wunderbar.",
+      "ipa": "frɪʃɛː brøːt͡ʃɛːn ʊnd haɪ̯sɛːr kafeː dʊftɛːn vʊndɛːrbaːr.",
+      "cat": 1
+    },
+    {
+      "text": "Fünf grüne Frösche hüpfen über die Brücke.",
+      "ipa": "fʏnf ɡryːnɛː frœʃɛː hʏp͡fɛːn yːbɛːr diː bryːkɛː.",
+      "cat": 1
+    },
+    {
+      "text": "Der Zug fährt pünktlich um acht Uhr ab.",
+      "ipa": "dɛːr t͡suːɡ fɛːhrt pʏŋktlɪç uːm axt uːhr aːb.",
+      "cat": 1
+    },
+    {
+      "text": "Schöne Bücher öffnen Türen zu neuen Welten.",
+      "ipa": "ʃøːnɛː bʏçɛːr œfnɛːn tyːrɛːn t͡suː nɔɪ̯ɛːn vɛltɛːn.",
+      "cat": 1
+    },
+    {
+      "text": "Ein kleiner Apfel fällt leise ins weiche Gras.",
+      "ipa": "aɪ̯n klaɪ̯nɛːr ap͡fɛːl fɛlt laɪ̯zɛː ɪns vaɪ̯çɛː ɡraːs.",
+      "cat": 1
+    },
+    {
+      "text": "Am Wochenende wandern wir durch den kühlen Schwarzwald.",
+      "ipa": "aːm vɔxɛːnɛndɛː vandɛːrn viːr duːrx dɛːn kyːlɛːn ʃvaːrt͡svald.",
+      "cat": 1
+    },
+    {
+      "text": "Bitte sprechen Sie etwas langsamer und deutlicher.",
+      "ipa": "bɪtɛː sprɛçɛːn ziː ɛtvaːs laŋzaːmɛːr ʊnd dɔɪ̯tlɪçɛːr.",
+      "cat": 1
+    },
+    {
+      "text": "Der Koch kocht eine köstliche Suppe für die Gäste.",
+      "ipa": "dɛːr kɔx kɔxt aɪ̯nɛː kœstlɪçɛː zʊpɛː fyːr diː ɡɛstɛː.",
+      "cat": 2
+    },
+    {
+      "text": "Zwischen zwei hohen Bäumen zwitschern fröhliche Vögel.",
+      "ipa": "t͡svɪʃɛːn t͡svaɪ̯ hoːɛːn bɔɪ̯mɛːn t͡svitʃɛːrn frøːlɪçɛː føːɡɛːl.",
+      "cat": 1
+    },
+    {
+      "text": "Die richtige Aussprache der Umlaute ä, ö und ü macht gesprochenes Deutsch sofort viel klarer und natürlicher.",
+      "ipa": "diː rɪçtiːɡɛː aʊ̯spraxɛː dɛːr ʊmlaʊ̯tɛː ɛː, øː ʊnd yː maxt ɡɛsprɔxɛːnɛːs dɔɪ̯tʃ zoːfoːrt fiːl klaːrɛːr ʊnd naːtyːrlɪçɛːr.",
+      "cat": 2
+    },
+    {
+      "text": "Im Deutschen unterscheidet man genau zwischen dem weichen Ich-Laut und dem hinteren Ach-Laut nach dunklen Vokalen.",
+      "ipa": "iːm dɔɪ̯tʃɛːn ʊntɛːrʃaɪ̯dɛːt maːn ɡɛːnaʊ̯ t͡svɪʃɛːn dɛːm vaɪ̯çɛːn ɪç-laʊ̯t ʊnd dɛːm hɪntɛːrɛːn ax-laʊ̯t nax dʊŋklɛːn foːkaːlɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Wer jeden Morgen kurze Texte laut vorliest, trainiert gleichzeitig Atmung, Betonung, Satzmelodie und flüssige Artikulation.",
+      "ipa": "vɛːr jɛːdɛːn moːrɡɛːn kuːrt͡sɛː tɛkstɛː laʊ̯t foːrlist, traɪ̯niːrt ɡlaɪ̯çt͡saɪ̯tiːɡ atmʊŋ, bɛːtoːnʊŋ, zat͡smɛːloːdiː ʊnd flʏziːɡɛː aːrtiːkuːlaːtiːoːn.",
+      "cat": 2
+    },
+    {
+      "text": "Bei einem Vorstellungsgespräch überzeugen klare Beispiele aus früheren Projekten deutlich mehr als allgemeine Behauptungen.",
+      "ipa": "baɪ̯ aɪ̯nɛːm foːrstɛlʊŋsɡɛsprɛç yːbɛːrt͡sɔɪ̯ɡɛːn klaːrɛː baɪ̯spiːlɛː aʊ̯s fryːɛːrɛːn proːjɛktɛːn dɔɪ̯tlɪç meːr als alɡɛːmaɪ̯nɛː beːaʊ̯ptʊŋɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Im Restaurant sollte man mögliche Lebensmittelallergien am besten direkt bei der Bestellung freundlich erwähnen.",
+      "ipa": "iːm rɛstaʊ̯rant zɔltɛː maːn mœɡlɪçɛː lɛːbɛnsmɪtɛːlalɛːrɡiːn aːm bɛstɛːn diːrɛkt baɪ̯ dɛːr bɛstɛlʊŋ frɔɪ̯ndlɪç ɛːrvɛːhnɛːn.",
+      "cat": 2
+    },
+    {
+      "text": "Wenn eine Lieferung unerwartet verzögert ist, helfen offene Kommunikation, klare Verantwortung und ein realistischer Zeitplan.",
+      "ipa": "vɛn aɪ̯nɛː liːfɛːrʊŋ uːnɛːrvaːrtɛːt fɛːrt͡søːɡɛːrt ɪst, hɛlfɛːn ɔfɛːnɛː kɔmuːniːkaːtiːoːn, klaːrɛː fɛːrantvoːrtʊŋ ʊnd aɪ̯n rɛːaːlɪstɪʃɛːr t͡saɪ̯tplaːn.",
+      "cat": 2
+    },
+    {
+      "text": "Regelmäßige Pausen, erholsamer Schlaf und bewusste Ausspracheübungen beschleunigen den Erwerb jeder Fremdsprache spürbar.",
+      "ipa": "rɛːɡɛlmɛːsiːɡɛː paʊ̯zɛːn, ɛːrhɔlzaːmɛːr ʃlaːf ʊnd bjuːʊstɛː aʊ̯spraxɔɪ̯̈bʊŋɛːn bɛʃlɔɪ̯niːɡɛːn dɛːn ɛːrvɛːrb jɛːdɛːr frɛmdspraxɛː spyːrbaːr.",
+      "cat": 2
+    },
+    {
+      "text": "Eine strukturierte Präsentation beginnt mit dem konkreten Problem, nennt messbare Vorteile und schlägt einen kleinen Test vor.",
+      "ipa": "aɪ̯nɛː strʊktuːriːrtɛː prɛːzɛntaːtiːoːn bɛːɡɪnt miːt dɛːm kɔŋkrɛːtɛːn prɔblɛːm, nɛnt mɛsbaːrɛː foːrtaɪ̯lɛː ʊnd ʃlɛɡt aɪ̯nɛːn klaɪ̯nɛːn tɛst foːr.",
+      "cat": 2
+    },
+    {
+      "text": "Wer beim Sprechen mutig Fehler zulässt und direkt aus dem Feedback lernt, gewinnt innerhalb weniger Wochen spürbar mehr Sicherheit und Ausdruckskraft in alltäglichen Gesprächen.",
+      "ipa": "vɛːr baɪ̯m sprɛçɛːn muːtiːɡ feːlɛːr t͡suːlɛst ʊnd diːrɛkt aʊ̯s dɛːm fedbaːk lɛːrnt, ɡjuːɪnt ɪnɛːrhalb vɛːniːɡɛːr vɔxɛːn spyːrbaːr meːr zɪçɛːrhaɪ̯t ʊnd aʊ̯sdrʊkskraft iːn altɛɡlɪçɛːn ɡɛsprɛçɛːn.",
+      "cat": 3
+    },
+    {
+      "text": "Die Kombination aus visueller Grammatik, gezieltem Phonemtraining und realistischen Rollenspielen verwandelt theoretisches Sprachwissen schnell in souveräne mündliche Kommunikationsfähigkeit.",
+      "ipa": "diː kɔmbiːnaːtiːoːn aʊ̯s fiːzʏlɛːr ɡramaːtiːk, ɡɛːt͡siltɛːm foːnɛmtraɪ̯nɪŋ ʊnd rɛːaːlɪstɪʃɛːn rɔlɛnspiːlɛːn fɛːrvandɛlt tɛːoːrɛːtɪʃɛːs spraxvɪzɛːn ʃnɛl iːn zuːfɛːrɛːnɛː mʏndlɪçɛː kɔmuːniːkaːtiːɔnsfɛːɪɡkaɪ̯t.",
+      "cat": 2
+    }
+  ]
+}

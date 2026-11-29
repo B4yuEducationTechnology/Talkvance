@@ -1,6 +1,6 @@
 {
   "level": "B1",
-  "level_title": "Stage 3 — CEFR B1 Intermediate (Modules 30–40)",
+  "level_title": "Stage 3: CEFR B1 Intermediate (Modules 30–40)",
   "level_desc": "11 Micro-Modules for Perfect Tenses, Conditionals, Passives, Relatives & Reported Speech",
   "color_legend": [
     {
@@ -207,14 +207,14 @@
           ]
         }
       ],
-      "watch_out": "Always use V3 (Past Participle), NOT V2! Say \"I have eaten / seen / been \" — never \"have ate\" or \"have saw.\" Also remember: for = how long (for 2 months), since = when it started (since May).",
+      "watch_out": "Always use V3 (Past Participle), NOT V2! Say \"I have eaten / seen / been \", never \"have ate\" or \"have saw.\" Also remember: for = how long (for 2 months), since = when it started (since May).",
       "visual_cue": {
-        "title": "Present Perfect Tense (have/has + V3) — Key Pattern Shift",
+        "title": "Present Perfect Tense (have/has + V3): Key Pattern Shift",
         "diagram": "Avoid: I have went to Bali. / She live here since 3 years.   ->   Speak naturally: I have been to Bali. / She has lived here for 3 years."
       },
       "examples": [
         {
-          "text": "Have you ever tried Turkish coffee? — No, I have never tried it!",
+          "text": "Have you ever tried Turkish coffee?: No, I have never tried it!",
           "tokens": [
             {
               "role": "helper",
@@ -243,7 +243,7 @@
             },
             {
               "role": "plain",
-              "text": "? — No, I have never tried it!"
+              "text": "?: No, I have never tried it!"
             }
           ],
           "note": "Life experience"
@@ -464,7 +464,7 @@
         "I have just made a cup of tea.",
         "I have owned this phone for one year."
       ],
-      "rule_reminder": "Present Perfect Tense (have/has + V3): Always use V3 (Past Participle), NOT V2! Say \"I have eaten / seen / been \" — never \"have ate\" or \"have saw.\" Also remember: for = how long (for 2 months), since = when it started (since May).",
+      "rule_reminder": "Present Perfect Tense (have/has + V3): Always use V3 (Past Participle), NOT V2! Say \"I have eaten / seen / been \", never \"have ate\" or \"have saw.\" Also remember: for = how long (for 2 months), since = when it started (since May).",
       "grading": {
         "must_check": "Correct have/has + V3 structure (flagging V1/V2 like have ate), accurate placement of just/already/yet, and accurate for (length) vs. since (start point).",
         "ignore_rules": "Minor article slips or simple past contrasts (explicitly drilled next in Module 31).",
@@ -541,7 +541,7 @@
       ],
       "watch_out": "NEVER put a finished past time word inside a Present Perfect sentence! Say \"I saw him yesterday \" (Simple Past), NEVER \"I have seen him yesterday.\" In real conversations, start with Present Perfect for news, then switch to Simple Past for the story details!",
       "visual_cue": {
-        "title": "Present Perfect vs. Simple Past — Key Pattern Shift",
+        "title": "Present Perfect vs. Simple Past: Key Pattern Shift",
         "diagram": "Avoid: I have bought this laptop last month. / Did you ever been to London?   ->   Speak naturally: I bought this laptop last month. / Have you ever been to London?"
       },
       "examples": [
@@ -699,7 +699,7 @@
       },
       "read_aloud": [
         {
-          "text": "I've lost my keys—I think I dropped them at the café.",
+          "text": "I've lost my keys, I think I dropped them at the café.",
           "tip": "Present result ('ve lost) → past moment (dropped)."
         },
         {
@@ -766,7 +766,7 @@
       ],
       "rule_reminder": "Present Perfect vs. Simple Past: NEVER put a finished past time word inside a Present Perfect sentence! Say \"I saw him yesterday \" (Simple Past), NEVER \"I have seen him yesterday.\" In real conversations, start with Present Perfect for news, then switch to Simple Past for the story details!",
       "grading": {
-        "must_check": "Strict alignment between tense and time marker—zero finished past timestamps (yesterday, ago, last..., in 2020) paired with Present Perfect, and Present Perfect used for ever/never/this week.",
+        "must_check": "Strict alignment between tense and time marker, zero finished past timestamps (yesterday, ago, last..., in 2020) paired with Present Perfect, and Present Perfect used for ever/never/this week.",
         "ignore_rules": "Minor article or preposition errors.",
         "sample_strength": "You nailed the natural switch from Present Perfect news to Simple Past details!",
         "sample_tip": "Whenever you hear yourself say 'yesterday', 'last...', or 'ago', jump straight to Simple Past (V2)."
@@ -881,7 +881,7 @@
       ],
       "watch_out": "NEVER put had + V3 on BOTH halves of the sentence! Only the earlier event gets had + V3; the later event stays in Simple Past (V2): \"The bus had left before I arrived.\"",
       "visual_cue": {
-        "title": "Past Perfect Tense (had + V3) — Key Pattern Shift",
+        "title": "Past Perfect Tense (had + V3): Key Pattern Shift",
         "diagram": "Avoid: When I got home, they had ate already. / She had left before I had arrived.   ->   Speak naturally: When I got home, they had eaten already. / She had left before I arrived."
       },
       "examples": [
@@ -1149,7 +1149,7 @@
       "grading": {
         "must_check": "Accurate had/hadn't + V3 on the chronologically earlier action paired with Simple Past (V2) on the later action (zero double Past Perfect).",
         "ignore_rules": "Minor article or preposition errors.",
-        "sample_strength": "Crystal-clear past sequencing—your listener immediately knew what happened first!",
+        "sample_strength": "Crystal-clear past sequencing, your listener immediately knew what happened first!",
         "sample_tip": "Always double-check irregular V3 forms after 'had' (e.g., 'had eaten', 'had gone', 'had forgotten')."
       }
     },
@@ -1257,9 +1257,9 @@
           ]
         }
       ],
-      "watch_out": "NEVER drop be! Every Future Continuous verb needs all 3 pieces: will + be + V- ing. Say \"I will be working \" — NEVER \"I will working.\"",
+      "watch_out": "NEVER drop be! Every Future Continuous verb needs all 3 pieces: will + be + V- ing. Say \"I will be working \", NEVER \"I will working.\"",
       "visual_cue": {
-        "title": "Future Continuous (will be + V-ing) — Key Pattern Shift",
+        "title": "Future Continuous (will be + V-ing): Key Pattern Shift",
         "diagram": "Avoid: Tomorrow at 9 AM I will studying. / I won't work at 10 PM (when meaning in progress).   ->   Speak naturally: Tomorrow at 9 AM I will be studying. / I won't be working at 10 PM."
       },
       "examples": [
@@ -1295,7 +1295,7 @@
           "note": "In the middle of the flight"
         },
         {
-          "text": "Don't call at 7 PM — we will be having dinner.",
+          "text": "Don't call at 7 PM, we will be having dinner.",
           "tokens": [
             {
               "role": "helper",
@@ -1315,7 +1315,7 @@
             },
             {
               "role": "op",
-              "text": "—"
+              "text": ", "
             },
             {
               "role": "subj",
@@ -1497,11 +1497,11 @@
         "I won't be checking my phone during the meeting.",
         "Will you be using your laptop this evening?"
       ],
-      "rule_reminder": "Future Continuous (will be + V-ing): NEVER drop be! Every Future Continuous verb needs all 3 pieces: will + be + V- ing. Say \"I will be working \" — NEVER \"I will working.\"",
+      "rule_reminder": "Future Continuous (will be + V-ing): NEVER drop be! Every Future Continuous verb needs all 3 pieces: will + be + V- ing. Say \"I will be working \", NEVER \"I will working.\"",
       "grading": {
         "must_check": "All 3 required pieces (will/won't + be + V-ing), no stative verbs in continuous form, and proper question inversion (Will + Subject + be + V-ing?).",
         "ignore_rules": "Minor article or preposition slips.",
-        "sample_strength": "Every sentence included all three parts—will + be + verb-ing!",
+        "sample_strength": "Every sentence included all three parts, will + be + verb-ing!",
         "sample_tip": "Use 'Will you be + V-ing?' to ask about someone's schedule without sounding pushy."
       }
     },
@@ -1510,8 +1510,8 @@
       "number": 34,
       "level": "B1",
       "title": "Gerunds vs. Infinitives (V-ing vs. to + V1)",
-      "short_desc": "When one verb follows another, the second verb becomes either a Gerund (V-ing) or an Infinitive (to + V1)—depending on the first verb.",
-      "what_it_is": "When one verb follows another, the second verb becomes either a Gerund (V-ing) or an Infinitive (to + V1)—depending on the first verb. Plus, remember two 100% reliable rules: after ANY preposition (in, on, at, for, about, before), ALWAYS use V-ing; after an adjective (easy, happy, important), ALWAYS use to + V1.",
+      "short_desc": "When one verb follows another, the second verb becomes either a Gerund (V-ing) or an Infinitive (to + V1), depending on the first verb.",
+      "what_it_is": "When one verb follows another, the second verb becomes either a Gerund (V-ing) or an Infinitive (to + V1), depending on the first verb. Plus, remember two 100% reliable rules: after ANY preposition (in, on, at, for, about, before), ALWAYS use V-ing; after an adjective (easy, happy, important), ALWAYS use to + V1.",
       "formulas": [
         {
           "label": "Gerund",
@@ -1596,9 +1596,9 @@
           ]
         }
       ],
-      "watch_out": "Two classic B1 traps: (1) Saying \"I enjoy to cook \" — enjoy, finish, avoid, and keep ALWAYS take V-ing (\"I enjoy cooking \"). (2) Dropping -ing after prepositions — say \"interested in learning \" and \"thank you for helping \"!",
+      "watch_out": "Two classic B1 traps: (1) Saying \"I enjoy to cook \", enjoy, finish, avoid, and keep ALWAYS take V-ing (\"I enjoy cooking \"). (2) Dropping -ing after prepositions, say \"interested in learning \" and \"thank you for helping \"!",
       "visual_cue": {
-        "title": "Gerunds vs. Infinitives (V-ing vs. to + V1) — Key Pattern Shift",
+        "title": "Gerunds vs. Infinitives (V-ing vs. to + V1): Key Pattern Shift",
         "diagram": "Avoid: I want order pasta. / I'm interested in learn.   ->   Speak naturally: I want to order pasta. / I'm interested in learning."
       },
       "examples": [
@@ -1862,7 +1862,7 @@
         "I hope to travel abroad next year.",
         "I'm interested in learning how to cook Italian food."
       ],
-      "rule_reminder": "Gerunds vs. Infinitives (V-ing vs. to + V1): Two classic B1 traps: (1) Saying \"I enjoy to cook \" — enjoy, finish, avoid, and keep ALWAYS take V-ing (\"I enjoy cooking \"). (2) Dropping -ing after prepositions — say \"interested in learning \" and \"thank you for helping \"!",
+      "rule_reminder": "Gerunds vs. Infinitives (V-ing vs. to + V1): Two classic B1 traps: (1) Saying \"I enjoy to cook \", enjoy, finish, avoid, and keep ALWAYS take V-ing (\"I enjoy cooking \"). (2) Dropping -ing after prepositions, say \"interested in learning \" and \"thank you for helping \"!",
       "grading": {
         "must_check": "Exact Gerund (V-ing) after enjoy, finish, avoid, mind, keep, practice and all prepositions; exact Infinitive (to + V1) after want, decide, plan, hope, promise and adjectives (zero bare verb like want go).",
         "ignore_rules": "Flexible verbs where both forms are natural (like, love, start, begin, continue).",
@@ -1876,7 +1876,7 @@
       "level": "B1",
       "title": "Passive Voice (Core Tenses)",
       "short_desc": "In an Active sentence, the doer is the star (\"Farmers grow coffee here\").",
-      "what_it_is": "In an Active sentence, the doer is the star (\"Farmers grow coffee here\"). Switch to Passive Voice when the object, product, or result is more important—or when you don't know who did it (\"Coffee is grown here\"). Every Passive verb has two required parts: BE + V3.",
+      "what_it_is": "In an Active sentence, the doer is the star (\"Farmers grow coffee here\"). Switch to Passive Voice when the object, product, or result is more important, or when you don't know who did it (\"Coffee is grown here\"). Every Passive verb has two required parts: BE + V3.",
       "formulas": [
         {
           "label": "Present",
@@ -1972,7 +1972,7 @@
       ],
       "watch_out": "Two classic Passive errors: (1) Dropping BE (say \"This phone is made in Korea\", NOT \"This phone made in Korea\"). (2) Using V-ing instead of V3 (say \"Rice is grown here\", NOT \"is growing\").",
       "visual_cue": {
-        "title": "Passive Voice (Core Tenses) — Key Pattern Shift",
+        "title": "Passive Voice (Core Tenses): Key Pattern Shift",
         "diagram": "Avoid: My bike stolen yesterday. / The letters was sent.   ->   Speak naturally: My bike was stolen yesterday. / The letters were sent."
       },
       "examples": [
@@ -2005,7 +2005,7 @@
               "text": "countries."
             }
           ],
-          "note": "Present Passive — general fact"
+          "note": "Present Passive, general fact"
         },
         {
           "text": "The bridge was built in 1998, and the roads were repaired last year.",
@@ -2088,7 +2088,7 @@
               "text": "tomorrow morning."
             }
           ],
-          "note": "Future Passive — will be + V3"
+          "note": "Future Passive, will be + V3"
         }
       ],
       "mistake": {
@@ -2208,7 +2208,7 @@
         "must_check": "Complete BE + V3 structure, singular/plural BE agreement (is/are, was/were), and accurate V3 participle (flagging V1/V2/V-ing).",
         "ignore_rules": "Omitting by + doer when the doer is obvious or unknown (this is natural English).",
         "sample_strength": "Clean BE + V3 control across present, past, and future passive!",
-        "sample_tip": "Never forget the BE helper—'was built', 'is made', 'will be sent'."
+        "sample_tip": "Never forget the BE helper, 'was built', 'is made', 'will be sent'."
       }
     },
     {
@@ -2318,9 +2318,9 @@
           ]
         }
       ],
-      "watch_out": "NEVER put will inside the If half! Even though you are talking about tomorrow, the If-clause stays in Present Simple: \" If it rains tomorrow, I will stay home\" — NEVER \"If it will rain tomorrow.\"",
+      "watch_out": "NEVER put will inside the If half! Even though you are talking about tomorrow, the If-clause stays in Present Simple: \" If it rains tomorrow, I will stay home\", NEVER \"If it will rain tomorrow.\"",
       "visual_cue": {
-        "title": "Zero & 1st Conditionals (Facts & Real Future) — Key Pattern Shift",
+        "title": "Zero & 1st Conditionals (Facts & Real Future): Key Pattern Shift",
         "diagram": "Avoid: If I will have time tomorrow, I call you.   ->   Speak naturally: If I have time tomorrow, I will call you."
       },
       "examples": [
@@ -2357,7 +2357,7 @@
               "text": "V1+s."
             }
           ],
-          "note": "Zero — 100% scientific fact"
+          "note": "Zero: 100% scientific fact"
         },
         {
           "text": "If I drink coffee at night, I can't sleep.",
@@ -2401,7 +2401,7 @@
               "badge": "V1"
             }
           ],
-          "note": "Zero — personal habit"
+          "note": "Zero, personal habit"
         },
         {
           "text": "If we leave now, we will catch the bus.",
@@ -2445,7 +2445,7 @@
               "text": "bus."
             }
           ],
-          "note": "1st — real future possibility"
+          "note": "1st, real future possibility"
         }
       ],
       "mistake": {
@@ -2556,11 +2556,11 @@
         "If I finish work early today, I will go to the gym.",
         "If the weather is sunny on Sunday, we will go to the beach."
       ],
-      "rule_reminder": "Zero & 1st Conditionals (Facts & Real Future): NEVER put will inside the If half! Even though you are talking about tomorrow, the If-clause stays in Present Simple: \" If it rains tomorrow, I will stay home\" — NEVER \"If it will rain tomorrow.\"",
+      "rule_reminder": "Zero & 1st Conditionals (Facts & Real Future): NEVER put will inside the If half! Even though you are talking about tomorrow, the If-clause stays in Present Simple: \" If it rains tomorrow, I will stay home\", NEVER \"If it will rain tomorrow.\"",
       "grading": {
         "must_check": "Strict Present Simple (no will) inside the If-clause, Present Simple in Zero result, and will/won't + V1 (or modal can/might + V1) in 1st Conditional result.",
         "ignore_rules": "Clause order (either If A, B or B if A is 100% valid).",
-        "sample_strength": "You kept 'will' completely out of the If-clause—that's the golden rule!",
+        "sample_strength": "You kept 'will' completely out of the If-clause, that's the golden rule!",
         "sample_tip": "Remember: 1st Conditional = If + Present, then Will + Base Verb."
       }
     },
@@ -2569,8 +2569,8 @@
       "number": 37,
       "level": "B1",
       "title": "2nd Conditional (Imaginary Situations & Advice)",
-      "short_desc": "Use the 2nd Conditional to step into an imaginary, unlikely, or dream world right now—or to give friendly advice with \"If I were you.",
-      "what_it_is": "Use the 2nd Conditional to step into an imaginary, unlikely, or dream world right now—or to give friendly advice with \"If I were you...\" Even though we use V2 (Past) in the If-clause, the meaning is present or future, not past!",
+      "short_desc": "Use the 2nd Conditional to step into an imaginary, unlikely, or dream world right now, or to give friendly advice with \"If I were you.",
+      "what_it_is": "Use the 2nd Conditional to step into an imaginary, unlikely, or dream world right now, or to give friendly advice with \"If I were you...\" Even though we use V2 (Past) in the If-clause, the meaning is present or future, not past!",
       "formulas": [
         {
           "label": "Dream",
@@ -2679,9 +2679,9 @@
           ]
         }
       ],
-      "watch_out": "NEVER put would inside the If half! Say \" If I had a million dollars, I would travel\" — NEVER \"If I would have a million dollars.\" And use were for advice: \"If I were you...\"",
+      "watch_out": "NEVER put would inside the If half! Say \" If I had a million dollars, I would travel\", NEVER \"If I would have a million dollars.\" And use were for advice: \"If I were you...\"",
       "visual_cue": {
-        "title": "2nd Conditional (Imaginary Situations & Advice) — Key Pattern Shift",
+        "title": "2nd Conditional (Imaginary Situations & Advice): Key Pattern Shift",
         "diagram": "Avoid: If I would have wings, I will fly.   ->   Speak naturally: If I had wings, I would fly."
       },
       "examples": [
@@ -2929,7 +2929,7 @@
         "If I owned a café, I would serve fresh bread every morning.",
         "If I were you, I would take a short break and rest."
       ],
-      "rule_reminder": "2nd Conditional (Imaginary Situations & Advice): NEVER put would inside the If half! Say \" If I had a million dollars, I would travel\" — NEVER \"If I would have a million dollars.\" And use were for advice: \"If I were you...\"",
+      "rule_reminder": "2nd Conditional (Imaginary Situations & Advice): NEVER put would inside the If half! Say \" If I had a million dollars, I would travel\", NEVER \"If I would have a million dollars.\" And use were for advice: \"If I were you...\"",
       "grading": {
         "must_check": "V2 or were in the If-clause (zero would in the If-clause), and would/wouldn't/could + bare V1 in the result clause.",
         "ignore_rules": "Casual If I was instead of If I were (accept in speech, gently noting If I were you as polished standard).",
@@ -3053,9 +3053,9 @@
           ]
         }
       ],
-      "watch_out": "NEVER repeat the pronoun at the end of the relative clause! Say \"The book that I bought is great\" — NEVER \"The book that I bought it is great.\" And never use which for people!",
+      "watch_out": "NEVER repeat the pronoun at the end of the relative clause! Say \"The book that I bought is great\", NEVER \"The book that I bought it is great.\" And never use which for people!",
       "visual_cue": {
-        "title": "Defining Relative Clauses (who, which, that, where, whose) — Key Pattern Shift",
+        "title": "Defining Relative Clauses (who, which, that, where, whose): Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Defining Relative Clauses (who, which, that, where, whose)."
       },
       "examples": [
@@ -3285,7 +3285,7 @@
         "Tea is a drink that helps me relax.",
         "My bedroom is the place where I study every night."
       ],
-      "rule_reminder": "Defining Relative Clauses (who, which, that, where, whose): NEVER repeat the pronoun at the end of the relative clause! Say \"The book that I bought is great\" — NEVER \"The book that I bought it is great.\" And never use which for people!",
+      "rule_reminder": "Defining Relative Clauses (who, which, that, where, whose): NEVER repeat the pronoun at the end of the relative clause! Say \"The book that I bought is great\", NEVER \"The book that I bought it is great.\" And never use which for people!",
       "grading": {
         "must_check": "Correct relative pronoun match (who/that = people, which/that = things, where = places, whose + noun) and zero duplicate pronouns (the bag that I bought it / where I live there).",
         "ignore_rules": "Optional dropping of object relative pronouns (the book I bought is also natural).",
@@ -3297,7 +3297,7 @@
       "id": "b1_m39",
       "number": 39,
       "level": "B1",
-      "title": "Reported Speech — Statements (said vs. told)",
+      "title": "Reported Speech: Statements (said vs. told)",
       "short_desc": "Use Reported Speech to tell someone what another person said earlier.",
       "what_it_is": "Use Reported Speech to tell someone what another person said earlier. Two easy shifts happen: (1) update the pronouns (I → he/she), and (2) step the tense one step back (am/is → was, V1 → V2, will → would, can → could). Know the #1 verb rule: told ALWAYS needs a listener right after it (told me); said goes straight to the message!",
       "formulas": [
@@ -3382,7 +3382,7 @@
       ],
       "watch_out": "NEVER say \"He said me...\" or \"She told that...\"! Quick shortcut: said + that (or said to me), vs. told + person (told me, told her, told us).",
       "visual_cue": {
-        "title": "Reported Speech — Statements (said vs. told) — Key Pattern Shift",
+        "title": "Reported Speech: Statements (said vs. told): Key Pattern Shift",
         "diagram": "Avoid: She said me she will come. / He told that he was busy.   ->   Speak naturally: She told me she would come. / He said that he was busy."
       },
       "examples": [
@@ -3625,7 +3625,7 @@
         "My manager told me the meeting was moved to Friday.",
         "My friend said she would visit me next weekend."
       ],
-      "rule_reminder": "Reported Speech — Statements (said vs. told): NEVER say \"He said me...\" or \"She told that...\"! Quick shortcut: said + that (or said to me), vs. told + person (told me, told her, told us).",
+      "rule_reminder": "Reported Speech: Statements (said vs. told): NEVER say \"He said me...\" or \"She told that...\"! Quick shortcut: said + that (or said to me), vs. told + person (told me, told her, told us).",
       "grading": {
         "must_check": "Exact said (that) vs. told + listener (zero said me or told that), accurate pronoun updates, and natural tense backshifting (is → was, will → would, can → could).",
         "ignore_rules": "Keeping present tense for universal facts still true right now (e.g., He said he lives in Ankara).",
@@ -3637,9 +3637,9 @@
       "id": "b1_m40",
       "number": 40,
       "level": "B1",
-      "title": "Reported Speech — Questions & Commands",
-      "short_desc": "When reporting a question, it is no longer a direct question—so drop do/does/did and return to normal Subject + Verb (SVO) order!...",
-      "what_it_is": "When reporting a question, it is no longer a direct question—so drop do/does/did and return to normal Subject + Verb (SVO) order! Use if / whether for Yes/No questions, and keep the Wh- word for open questions. When reporting a command or polite request, use told / asked + person + (not) to + V1.",
+      "title": "Reported Speech: Questions & Commands",
+      "short_desc": "When reporting a question, it is no longer a direct question, so drop do/does/did and return to normal Subject + Verb (SVO) order!...",
+      "what_it_is": "When reporting a question, it is no longer a direct question, so drop do/does/did and return to normal Subject + Verb (SVO) order! Use if / whether for Yes/No questions, and keep the Wh- word for open questions. When reporting a command or polite request, use told / asked + person + (not) to + V1.",
       "formulas": [
         {
           "label": "Yes/No",
@@ -3766,9 +3766,9 @@
           ]
         }
       ],
-      "watch_out": "NEVER keep question word order inside a reported question! Say \"He asked where I lived \" — NEVER \"He asked where did I live.\" And for negative commands, put not BEFORE to: \"She told me not to forget \" (NEVER \"to not\" or \"don't\").",
+      "watch_out": "NEVER keep question word order inside a reported question! Say \"He asked where I lived \", NEVER \"He asked where did I live.\" And for negative commands, put not BEFORE to: \"She told me not to forget \" (NEVER \"to not\" or \"don't\").",
       "visual_cue": {
-        "title": "Reported Speech — Questions & Commands — Key Pattern Shift",
+        "title": "Reported Speech, Questions & Commands, Key Pattern Shift",
         "diagram": "Avoid: He asked what was my name. / She told me don't go.   ->   Speak naturally: He asked what my name was. / She told me not to go."
       },
       "examples": [
@@ -4019,12 +4019,12 @@
         "My coworker asked when the meeting started.",
         "My mother told me not to forget my umbrella."
       ],
-      "rule_reminder": "Reported Speech — Questions & Commands: NEVER keep question word order inside a reported question! Say \"He asked where I lived \" — NEVER \"He asked where did I live.\" And for negative commands, put not BEFORE to: \"She told me not to forget \" (NEVER \"to not\" or \"don't\").",
+      "rule_reminder": "Reported Speech: Questions & Commands: NEVER keep question word order inside a reported question! Say \"He asked where I lived \", NEVER \"He asked where did I live.\" And for negative commands, put not BEFORE to: \"She told me not to forget \" (NEVER \"to not\" or \"don't\").",
       "grading": {
         "must_check": "Strict SVO statement order in reported questions (zero do/does/did or inverted was/were before subject), presence of if/whether for Yes/No questions, and exact asked/told + object + (not) to + V1 for commands/requests.",
         "ignore_rules": "Minor article or vocabulary slips outside the reported structure.",
         "sample_strength": "Spot-on SVO word order in your reported questions and clean 'not to' placement!",
-        "sample_tip": "Drop 'do/did' completely when reporting a question—say 'asked where I lived', not 'asked where did I live'."
+        "sample_tip": "Drop 'do/did' completely when reporting a question, say 'asked where I lived', not 'asked where did I live'."
       }
     }
   ]

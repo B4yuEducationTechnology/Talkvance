@@ -8488,3 +8488,119 @@ button, a, select, input {
     .ie-tab-btn { flex: 0 0 auto; }
     .ie-prompt-banner { font-size: 0.98rem; }
 }
+
+/* ==========================================================================
+   V14: IELTS SELECTION HUB, DEDICATED SECTION BAR & COLLAPSIBLE OTHERS DRAWER
+   ========================================================================== */
+.ie-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+}
+.ie-hub-card {
+    background: var(--surface-solid, #ffffff);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+[data-theme="dark"] .ie-hub-card {
+    background: rgba(15, 23, 42, 0.84);
+}
+.ie-hub-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 24px rgba(29, 78, 216, 0.12);
+}
+.ie-hub-card.featured {
+    border-color: rgba(37, 99, 235, 0.55);
+    background: linear-gradient(155deg, rgba(59, 130, 246, 0.08), var(--surface-solid, #ffffff) 60%);
+}
+[data-theme="dark"] .ie-hub-card.featured {
+    background: linear-gradient(155deg, rgba(59, 130, 246, 0.18), rgba(15, 23, 42, 0.9) 60%);
+}
+.ie-hub-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.ie-hub-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(59, 130, 246, 0.12);
+    color: #1d4ed8;
+}
+[data-theme="dark"] .ie-hub-ico {
+    background: rgba(59, 130, 246, 0.22);
+    color: #93c5fd;
+}
+.ie-hub-card h3 {
+    margin: 2px 0 0;
+    font-size: 1.08rem;
+    color: var(--text-main);
+}
+.ie-hub-card p {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.52;
+    color: var(--text-muted);
+    flex: 1;
+}
+.ie-hub-card-foot {
+    padding-top: 6px;
+}
+
+.ie-section-topbar {
+    max-width: 980px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--surface-solid, #ffffff);
+    border: 1px solid var(--border);
+}
+[data-theme="dark"] .ie-section-topbar {
+    background: rgba(15, 23, 42, 0.84);
+}
+.ie-section-bar-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.ie-vocab-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.ie-others-drawer {
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(59, 130, 246, 0.3);
+    background: rgba(59, 130, 246, 0.05);
+    margin-bottom: 16px;
+}
+.ie-others-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}

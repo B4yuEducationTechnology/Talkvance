@@ -1,6 +1,6 @@
 {
   "level": "A2",
-  "level_title": "Stage 2 — CEFR A2 Elementary (Modules 17–29)",
+  "level_title": "Stage 2: CEFR A2 Elementary (Modules 17–29)",
   "level_desc": "13 Micro-Modules for Past, Future, Continuous Tenses, Modals & Connectors",
   "color_legend": [
     {
@@ -51,8 +51,8 @@
       "number": 17,
       "level": "A2",
       "title": "Verb Forms Overview (V1, V2, V3, V-ing)",
-      "short_desc": "Every English verb has four core shapes: V1 (Base/Present), V2 (Past Simple), V3 (Past Participle — for later Perfect/Passive), and...",
-      "what_it_is": "Every English verb has four core shapes: V1 (Base/Present), V2 (Past Simple), V3 (Past Participle — for later Perfect/Passive), and V-ing (In Progress). Regular verbs simply add -ed for V2 and V3, while common irregular verbs change spelling.",
+      "short_desc": "Every English verb has four core shapes: V1 (Base/Present), V2 (Past Simple), V3 (Past Participle: for later Perfect/Passive), and...",
+      "what_it_is": "Every English verb has four core shapes: V1 (Base/Present), V2 (Past Simple), V3 (Past Participle: for later Perfect/Passive), and V-ing (In Progress). Regular verbs simply add -ed for V2 and V3, while common irregular verbs change spelling.",
       "formulas": [
         {
           "label": "Regular",
@@ -129,9 +129,9 @@
           ]
         }
       ],
-      "watch_out": "NEVER add -ed to an irregular verb! Say \"I went \" and \"I bought \" — never \"I goed\" or \"I buyed\". Also: worked and cooked are 1 syllable ending in a light /t/ sound (\"workt\", not \"work-ed\").",
+      "watch_out": "NEVER add -ed to an irregular verb! Say \"I went \" and \"I bought \", never \"I goed\" or \"I buyed\". Also: worked and cooked are 1 syllable ending in a light /t/ sound (\"workt\", not \"work-ed\").",
       "visual_cue": {
-        "title": "Verb Forms Overview (V1, V2, V3, V-ing) — Quick Reference",
+        "title": "Verb Forms Overview (V1, V2, V3, V-ing): Quick Reference",
         "diagram": "Type V1 (Base) V2 (Past) V3 (Participle) V-ing Meaning (ID / TR) Regular work / play worked / played worked / played working / playing bekerja / bermain • çalışmak / oynamak Irregular go went gone going pergi / gitmek Irregular eat ate eaten eating makan / yemek Irregular buy bou"
       },
       "examples": [
@@ -326,7 +326,7 @@
         "He took the bus to school.",
         "We are studying English now."
       ],
-      "rule_reminder": "Verb Forms Overview (V1, V2, V3, V-ing): NEVER add -ed to an irregular verb! Say \"I went \" and \"I bought \" — never \"I goed\" or \"I buyed\". Also: worked and cooked are 1 syllable ending in a light /t/ sound (\"workt\", not \"work-ed\").",
+      "rule_reminder": "Verb Forms Overview (V1, V2, V3, V-ing): NEVER add -ed to an irregular verb! Say \"I went \" and \"I bought \", never \"I goed\" or \"I buyed\". Also: worked and cooked are 1 syllable ending in a light /t/ sound (\"workt\", not \"work-ed\").",
       "grading": {
         "must_check": "Accurate irregular V2 forms (no goed, eated, buyed) and proper BE helper before V-ing.",
         "ignore_rules": "Minor article or preposition errors.",
@@ -340,7 +340,7 @@
       "level": "A2",
       "title": "Simple Past Tense (Positive)",
       "short_desc": "Use Simple Past (Verb 2) for actions that started and completely finished in the past.",
-      "what_it_is": "Use Simple Past (Verb 2) for actions that started and completely finished in the past. Great news: V2 stays the exact same for every subject (I, You, He, She, We, They)—no -s rule!",
+      "what_it_is": "Use Simple Past (Verb 2) for actions that started and completely finished in the past. Great news: V2 stays the exact same for every subject (I, You, He, She, We, They), no -s rule!",
       "formulas": [
         {
           "label": "Action",
@@ -412,7 +412,7 @@
       ],
       "watch_out": "Indonesian verbs don't change for past time (kemarin saya pergi), so learners often stay in V1! Whenever you say yesterday, last night, two days ago, switch the verb to V2 (\"Yesterday I went \", NOT \"Yesterday I go\").",
       "visual_cue": {
-        "title": "Simple Past Tense (Positive) — Key Pattern Shift",
+        "title": "Simple Past Tense (Positive): Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Simple Past Tense (Positive)."
       },
       "examples": [
@@ -687,9 +687,9 @@
           ]
         }
       ],
-      "watch_out": "The #1 A2 trap is double-past! NEVER say \"I didn't went \" or \" Did you ate?\" — once did / didn't appears, reset the main verb back to V1: \"I didn't go \" / \" Did you eat?\"",
+      "watch_out": "The #1 A2 trap is double-past! NEVER say \"I didn't went \" or \" Did you ate?\", once did / didn't appears, reset the main verb back to V1: \"I didn't go \" / \" Did you eat?\"",
       "visual_cue": {
-        "title": "Simple Past Negatives & Questions — Key Pattern Shift",
+        "title": "Simple Past Negatives & Questions: Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Simple Past Negatives & Questions."
       },
       "examples": [
@@ -729,7 +729,7 @@
           "note": "didn't + base \"go\", NOT \"went\""
         },
         {
-          "text": "Did you sleep well last night? — Yes, I did. / No, I didn't.",
+          "text": "Did you sleep well last night?: Yes, I did. / No, I didn't.",
           "tokens": [
             {
               "role": "helper",
@@ -754,7 +754,7 @@
             },
             {
               "role": "plain",
-              "text": "? — Yes, I did. / No, I didn't."
+              "text": "?: Yes, I did. / No, I didn't."
             }
           ],
           "note": "Did + base \"sleep\""
@@ -862,11 +862,11 @@
         "Did you sleep well last night?",
         "What did you do on Sunday?"
       ],
-      "rule_reminder": "Simple Past Negatives & Questions: The #1 A2 trap is double-past! NEVER say \"I didn't went \" or \" Did you ate?\" — once did / didn't appears, reset the main verb back to V1: \"I didn't go \" / \" Did you eat?\"",
+      "rule_reminder": "Simple Past Negatives & Questions: The #1 A2 trap is double-past! NEVER say \"I didn't went \" or \" Did you ate?\", once did / didn't appears, reset the main verb back to V1: \"I didn't go \" / \" Did you eat?\"",
       "grading": {
         "must_check": "Presence of did/didn't and 100% return to base Verb 1 immediately after did/didn't (zero didn't went / did you ate).",
         "ignore_rules": "Minor article or preposition errors.",
-        "sample_strength": "Zero double-past errors—every verb snapped cleanly back to V1 after 'didn't'!",
+        "sample_strength": "Zero double-past errors, every verb snapped cleanly back to V1 after 'didn't'!",
         "sample_tip": "Think of 'did' as a past-tense magnet: it pulls the past off the main verb."
       }
     },
@@ -933,7 +933,7 @@
       ],
       "watch_out": "Watch two opposite traps: (1) NEVER drop am/is/are before going to (say \"I am going to travel\", NOT \"I going to travel\"). (2) NEVER add to after will (say \"I will call you\", NOT \"I will to call you\").",
       "visual_cue": {
-        "title": "Simple Future (will vs. be going to) — Key Pattern Shift",
+        "title": "Simple Future (will vs. be going to): Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Simple Future (will vs. be going to)."
       },
       "examples": [
@@ -1135,7 +1135,7 @@
       "grading": {
         "must_check": "Complete am/is/are + going to + V1, and will/won't + bare V1 (no to or -ing after will).",
         "ignore_rules": "Minor overlap between will and going to when both make sense in context.",
-        "sample_strength": "Clean future forms—you kept 'am/is/are' before 'going to' and zero 'to' after 'will'!",
+        "sample_strength": "Clean future forms, you kept 'am/is/are' before 'going to' and zero 'to' after 'will'!",
         "sample_tip": "Round your lips on 'won't' (/woʊnt/) so it never sounds like 'want'."
       }
     },
@@ -1235,9 +1235,9 @@
           ]
         }
       ],
-      "watch_out": "Two traps: (1) NEVER drop am/is/are before -ing (say \"I am waiting \", NOT \"I waiting\"). (2) Don't add -ing to state verbs like know, want, like, love, need —say \"I know him\", NOT \"I am knowing him.\"",
+      "watch_out": "Two traps: (1) NEVER drop am/is/are before -ing (say \"I am waiting \", NOT \"I waiting\"). (2) Don't add -ing to state verbs like know, want, like, love, need, say \"I know him\", NOT \"I am knowing him.\"",
       "visual_cue": {
-        "title": "Present Continuous (am/is/are + V-ing) — Key Pattern Shift",
+        "title": "Present Continuous (am/is/are + V-ing): Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Present Continuous (am/is/are + V-ing)."
       },
       "examples": [
@@ -1419,7 +1419,7 @@
         "I am drinking warm tea.",
         "It isn't raining outside right now."
       ],
-      "rule_reminder": "Present Continuous (am/is/are + V-ing): Two traps: (1) NEVER drop am/is/are before -ing (say \"I am waiting \", NOT \"I waiting\"). (2) Don't add -ing to state verbs like know, want, like, love, need —say \"I know him\", NOT \"I am knowing him.\"",
+      "rule_reminder": "Present Continuous (am/is/are + V-ing): Two traps: (1) NEVER drop am/is/are before -ing (say \"I am waiting \", NOT \"I waiting\"). (2) Don't add -ing to state verbs like know, want, like, love, need, say \"I know him\", NOT \"I am knowing him.\"",
       "grading": {
         "must_check": "Required am/is/are + V-ing pairing, subject agreement, and zero -ing on stative verbs (know, want, like).",
         "ignore_rules": "Minor article or preposition errors.",
@@ -1432,8 +1432,8 @@
       "number": 22,
       "level": "A2",
       "title": "Past Continuous (was/were + V-ing)",
-      "short_desc": "Use Past Continuous (was/were + V-ing) for an action that was in the middle of happening at a specific moment in the past—or a...",
-      "what_it_is": "Use Past Continuous (was/were + V-ing) for an action that was in the middle of happening at a specific moment in the past—or a longer background action interrupted by a sudden Simple Past action (when + V2).",
+      "short_desc": "Use Past Continuous (was/were + V-ing) for an action that was in the middle of happening at a specific moment in the past, or a...",
+      "what_it_is": "Use Past Continuous (was/were + V-ing) for an action that was in the middle of happening at a specific moment in the past, or a longer background action interrupted by a sudden Simple Past action (when + V2).",
       "formulas": [
         {
           "label": "At Time",
@@ -1512,7 +1512,7 @@
       ],
       "watch_out": "Match the two sides cleanly: the long background action gets was/were + V-ing, and the sudden interruption after when gets V2 (\"I was sleeping when the phone rang \").",
       "visual_cue": {
-        "title": "Past Continuous (was/were + V-ing) — Key Pattern Shift",
+        "title": "Past Continuous (was/were + V-ing): Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Past Continuous (was/were + V-ing)."
       },
       "examples": [
@@ -1716,7 +1716,7 @@
         "must_check": "Accurate was/were agreement + V-ing, and proper was/were V-ing + when + V2 interruption pairing.",
         "ignore_rules": "Minor article or preposition errors.",
         "sample_strength": "Great storytelling contrast between the ongoing 'was walking' and the sudden 'saw'!",
-        "sample_tip": "Use 'was' for I/He/She/It and 'were' for You/We/They—always followed by -ing."
+        "sample_tip": "Use 'was' for I/He/She/It and 'were' for You/We/They, always followed by -ing."
       }
     },
     {
@@ -1786,9 +1786,9 @@
           ]
         }
       ],
-      "watch_out": "Two easy wins: (1) Always put the adjective before the noun (\" IULHQGO\\ people \", NOT \"people friendly\"). (2) NEVER add -s to an adjective for plural nouns—say \"three UHG apples \", NEVER \"three reds apples.\"",
+      "watch_out": "Two easy wins: (1) Always put the adjective before the noun (\" IULHQGO\\ people \", NOT \"people friendly\"). (2) NEVER add -s to an adjective for plural nouns, say \"three UHG apples \", NEVER \"three reds apples.\"",
       "visual_cue": {
-        "title": "Basic Adjectives (Placement & Usage) — Key Pattern Shift",
+        "title": "Basic Adjectives (Placement & Usage): Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Basic Adjectives (Placement & Usage)."
       },
       "examples": [
@@ -1954,12 +1954,12 @@
         "The room is bright and clean.",
         "They serve warm bread every morning."
       ],
-      "rule_reminder": "Basic Adjectives (Placement & Usage): Two easy wins: (1) Always put the adjective before the noun (\" IULHQGO\\ people \", NOT \"people friendly\"). (2) NEVER add -s to an adjective for plural nouns—say \"three UHG apples \", NEVER \"three reds apples.\"",
+      "rule_reminder": "Basic Adjectives (Placement & Usage): Two easy wins: (1) Always put the adjective before the noun (\" IULHQGO\\ people \", NOT \"people friendly\"). (2) NEVER add -s to an adjective for plural nouns, say \"three UHG apples \", NEVER \"three reds apples.\"",
       "grading": {
         "must_check": "Correct adjective placement (before noun or after BE/sense verb) and zero plural -s added to adjectives.",
         "ignore_rules": "Multi-adjective stacking order (explicitly taught next in Module 24).",
         "sample_strength": "Every adjective sat cleanly before its noun or right after 'is/are'!",
-        "sample_tip": "Adjectives never become plural in English—always 'two big bags', never 'two bigs bags'."
+        "sample_tip": "Adjectives never become plural in English, always 'two big bags', never 'two bigs bags'."
       }
     },
     {
@@ -2038,7 +2038,7 @@
       ],
       "watch_out": "Stick to 2 or 3 adjectives max in real speech (more sounds robotic!). Shortcut to remember: Opinion → Size → Age → Color → Material → Noun (e.g., \"a QLFH\u0003VPDOO\u0003ROG\u0003EURZQ\u0003OHDWKHU bag \").",
       "visual_cue": {
-        "title": "Order of Adjectives (OpSASCOMP) — Key Pattern Shift",
+        "title": "Order of Adjectives (OpSASCOMP): Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Order of Adjectives (OpSASCOMP)."
       },
       "examples": [
@@ -2206,7 +2206,7 @@
           "model": "My neighbor has a cute little white dog."
         }
       ],
-      "free_prompt": "Describe 3 items you own or see around you—use 2 or 3 stacked adjectives in natural OpSASCOMP order before each noun!",
+      "free_prompt": "Describe 3 items you own or see around you, use 2 or 3 stacked adjectives in natural OpSASCOMP order before each noun!",
       "reference_answers": [
         "I have a small silver laptop.",
         "I am wearing a comfortable old cotton shirt.",
@@ -2330,7 +2330,7 @@
       ],
       "watch_out": "NEVER double-mark! Say \" FKHDSHU \" (NEVER \"more cheaper\") and \" more LQWHUHVWLQJ \" (NEVER \"interestinger\"). And ALWAYS put the before a superlative (\" the EHVW \")!",
       "visual_cue": {
-        "title": "Comparatives & Superlatives — Key Pattern Shift",
+        "title": "Comparatives & Superlatives: Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Comparatives & Superlatives."
       },
       "examples": [
@@ -2533,7 +2533,7 @@
         "must_check": "Short (-er/-est) vs. long (more/most) rules, zero double comparatives (more better), presence of than in comparatives, and the before superlatives.",
         "ignore_rules": "Minor article or tense slips elsewhere in the sentence.",
         "sample_strength": "Clean irregular forms with 'better than' and 'the best'!",
-        "sample_tip": "One-syllable words take -er/-est; long words take more/most—never both together."
+        "sample_tip": "One-syllable words take -er/-est; long words take more/most, never both together."
       }
     },
     {
@@ -2634,7 +2634,7 @@
       ],
       "watch_out": "Watch frequency-word placement: BEFORE normal verbs (\"I always drink tea\"), but AFTER am/is/are (\"I am never late\"). Also, NEVER use don't + never together!",
       "visual_cue": {
-        "title": "Adverbs & How to Form Them — Key Pattern Shift",
+        "title": "Adverbs & How to Form Them: Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Adverbs & How to Form Them."
       },
       "examples": [
@@ -2865,7 +2865,7 @@
       ],
       "watch_out": "NEVER say \"You speak English good \" (use well!), and NEVER say \" fastly \" (not a real word!). Also: hard = with effort (\"I work hard \"), while hardly means \"almost not at all\"!",
       "visual_cue": {
-        "title": "Adjectives vs. Adverbs (good/well, fast, hard, late) — Key Pattern Shift",
+        "title": "Adjectives vs. Adverbs (good/well, fast, hard, late): Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Adjectives vs. Adverbs (good/well, fast, hard, late)."
       },
       "examples": [
@@ -2947,7 +2947,7 @@
               "text": "fast."
             }
           ],
-          "note": "Same word \"fast\"—NO \"fastly\"!"
+          "note": "Same word \"fast\", NO \"fastly\"!"
         },
         {
           "text": "The test was KDUG, so we studied hard and stayed late.",
@@ -3165,7 +3165,7 @@
       ],
       "watch_out": "Two unbreakable modal rules: (1) NEVER add to after can, could, should, must (\"I can swim \", NOT \"I can to swim\"). (2) NEVER add -s to modals for He/She/It (\"She should rest \", NOT \"She shoulds rest\").",
       "visual_cue": {
-        "title": "Basic Modal Verbs (can, could, should, must, have to) — Key Pattern Shift",
+        "title": "Basic Modal Verbs (can, could, should, must, have to): Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Basic Modal Verbs (can, could, should, must, have to)."
       },
       "examples": [
@@ -3453,7 +3453,7 @@
       ],
       "watch_out": "NEVER put because and so in the same sentence! (A huge trap from Indonesian karena... jadi... and Turkish çünkü... bu yüzden...). Choose ONE: \"I stayed home because it rained\" OR \"It rained, so I stayed home.\"",
       "visual_cue": {
-        "title": "Basic Conjunctions (and, but, or, so, because) — Key Pattern Shift",
+        "title": "Basic Conjunctions (and, but, or, so, because): Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Basic Conjunctions (and, but, or, so, because)."
       },
       "examples": [
@@ -3660,7 +3660,7 @@
         "must_check": "Logical match between conjunction and meaning (but = contrast, so = result, because = reason) and zero double-conjunction errors (because... so...).",
         "ignore_rules": "Minor article or tense slips elsewhere in the sentence.",
         "sample_strength": "Your sentences flowed smoothly by linking reasons and results with 'because' and 'so'!",
-        "sample_tip": "Pick either 'because' OR 'so'—never put both in the same sentence."
+        "sample_tip": "Pick either 'because' OR 'so', never put both in the same sentence."
       }
     }
   ]

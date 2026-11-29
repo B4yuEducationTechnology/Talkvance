@@ -1,6 +1,6 @@
 {
   "level": "C1",
-  "level_title": "Stage 5 — CEFR C1 Advanced (Modules 50–56)",
+  "level_title": "Stage 5: CEFR C1 Advanced (Modules 50–56)",
   "level_desc": "7 Micro-Modules for Inversion, Clefts, Hedging, Subjunctive, Ellipsis & Nominalization",
   "color_legend": [
     {
@@ -52,7 +52,7 @@
       "level": "C1",
       "title": "Inversion for Emphasis",
       "short_desc": "In normal English, the subject comes before the verb (I have rarely seen.",
-      "what_it_is": "In normal English, the subject comes before the verb (I have rarely seen...). To add dramatic, persuasive, or formal punch in a speech, presentation, or IELTS Part 3 answer, move a negative or restrictive adverb to the very front—and flip the helper verb before the subject just like a question!",
+      "what_it_is": "In normal English, the subject comes before the verb (I have rarely seen...). To add dramatic, persuasive, or formal punch in a speech, presentation, or IELTS Part 3 answer, move a negative or restrictive adverb to the very front, and flip the helper verb before the subject just like a question!",
       "formulas": [
         {
           "label": "Core",
@@ -200,7 +200,7 @@
       ],
       "watch_out": "Two classic C1 traps: (1) Forgetting to insert do / does / did when the original sentence has no helper (\"Rarely do I see...\", NEVER \"Rarely I see...\"). (2) With Only when / Only after, keep normal order in the first half and invert the second half: \"Only after I moved abroad did I appreciate home.\"",
       "visual_cue": {
-        "title": "Inversion for Emphasis — Key Pattern Shift",
+        "title": "Inversion for Emphasis: Key Pattern Shift",
         "diagram": "Avoid: Not only she passed the exam, but she got top marks. / Never I have seen that.   ->   Speak naturally: Not only did she pass the exam, but she got top marks. / Never have I seen that."
       },
       "examples": [
@@ -517,7 +517,7 @@
       "grading": {
         "must_check": "Mandatory auxiliary-subject inversion immediately after negative/restrictive openers (Not only did she...), base V1 after do/does/did, and second-clause inversion after Only after/when.",
         "ignore_rules": "Minor article slips or stylistic synonym choices.",
-        "sample_strength": "Commanding Band 8 emphasis—your auxiliary inversion after 'Not only' and 'Rarely' was spotless!",
+        "sample_strength": "Commanding Band 8 emphasis, your auxiliary inversion after 'Not only' and 'Rarely' was spotless!",
         "sample_tip": "Remember: after 'Only when/after', hold the inversion until the second clause starts."
       }
     },
@@ -639,7 +639,7 @@
       ],
       "watch_out": "NEVER put because after \"The reason why... is\"! Say \"The reason why I called is that I need help\" (NOT \"The reason why is because \"). And in What-clefts, don't forget the linking verb is / was right before your focus!",
       "visual_cue": {
-        "title": "Cleft Sentences & Fronting — Key Pattern Shift",
+        "title": "Cleft Sentences & Fronting: Key Pattern Shift",
         "diagram": "Avoid: What I like that the friendly vibe. / The reason is because I was sick.   ->   Speak naturally: What I like is the friendly vibe. / The reason is that I was sick."
       },
       "examples": [
@@ -938,7 +938,7 @@
       "grading": {
         "must_check": "Presence of linking verb is/was in What-clefts, exact It is/was + Focus + that/who + Clause structure, and is that (zero redundant is because) after The reason why.",
         "ignore_rules": "Optional omission of why in The reason I called is that... (equally natural).",
-        "sample_strength": "Spot-on persuasive spotlighting—'It was my teacher who...' sounded crisp and natural!",
+        "sample_strength": "Spot-on persuasive spotlighting, 'It was my teacher who...' sounded crisp and natural!",
         "sample_tip": "Always link 'The reason is' with 'that', never 'because'."
       }
     },
@@ -1127,9 +1127,9 @@
           ]
         }
       ],
-      "watch_out": "NEVER contract negative inverted conditionals! Say \" Had I not checked...\" — NEVER \" Hadn't I checked...\"! Also, never pair unless with a negative verb when you mean \"if not\" (say \" Unless we act now\", NOT \"Unless we don't act \").",
+      "watch_out": "NEVER contract negative inverted conditionals! Say \" Had I not checked...\", NEVER \" Hadn't I checked...\"! Also, never pair unless with a negative verb when you mean \"if not\" (say \" Unless we act now\", NOT \"Unless we don't act \").",
       "visual_cue": {
-        "title": "Inverted & Advanced Conditionals — Key Pattern Shift",
+        "title": "Inverted & Advanced Conditionals: Key Pattern Shift",
         "diagram": "Avoid: Hadn't I seen the email, I would have missed it. / Unless you don't hurry...   ->   Speak naturally: Had I not seen the email, I would have missed it. / Unless you hurry..."
       },
       "examples": [
@@ -1264,7 +1264,7 @@
               "text": "everything."
             }
           ],
-          "note": "Inverted 3rd — uncontracted \"not\""
+          "note": "Inverted 3rd, uncontracted \"not\""
         },
         {
           "text": "We can approve the plan provided that it stays within budget.",
@@ -1441,12 +1441,12 @@
         "Were companies to offer four-day workweeks, employee burnout would likely decrease.",
         "Supposing you could redesign your city, what would you change first?"
       ],
-      "rule_reminder": "Inverted & Advanced Conditionals: NEVER contract negative inverted conditionals! Say \" Had I not checked...\" — NEVER \" Hadn't I checked...\"! Also, never pair unless with a negative verb when you mean \"if not\" (say \" Unless we act now\", NOT \"Unless we don't act \").",
+      "rule_reminder": "Inverted & Advanced Conditionals: NEVER contract negative inverted conditionals! Say \" Had I not checked...\", NEVER \" Hadn't I checked...\"! Also, never pair unless with a negative verb when you mean \"if not\" (say \" Unless we act now\", NOT \"Unless we don't act \").",
       "grading": {
         "must_check": "Zero if in inverted conditionals, uncontracted not (Had I not..., never Hadn't I...), accurate Were + Subj + to V1, and positive verb inside unless clauses.",
         "ignore_rules": "Minor register variations between provided that and as long as.",
-        "sample_strength": "Executive-level precision—'Were companies to offer...' immediately commands attention!",
-        "sample_tip": "In negative inverted conditionals, never contract 'not'—always say 'Had I not...', never 'Hadn't I...'."
+        "sample_strength": "Executive-level precision, 'Were companies to offer...' immediately commands attention!",
+        "sample_tip": "In negative inverted conditionals, never contract 'not', always say 'Had I not...', never 'Hadn't I...'."
       }
     },
     {
@@ -1601,7 +1601,7 @@
       ],
       "watch_out": "Watch the tense shift in personal passive reporting! For a present belief about a present situation, use to + V1 (\"He is believed to live abroad\"). For a present belief about a past event, use to have + V3 (\"The policy is thought to have failed \").",
       "visual_cue": {
-        "title": "Hedging, Distancing & Passive Reporting — Key Pattern Shift",
+        "title": "Hedging, Distancing & Passive Reporting: Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Hedging, Distancing & Passive Reporting."
       },
       "examples": [
@@ -1907,7 +1907,7 @@
       "grading": {
         "must_check": "Accurate passive reporting syntax (It is + adv + V3 + that... and Subj + is + V3 + to V1 / to have V3), base V1 after tend to / appear to, and avoidance of blunt absolute language (always, everyone, proves 100%).",
         "ignore_rules": "Acceptable hedging synonyms (seem to, likely to, by and large).",
-        "sample_strength": "Balanced, academic tone—'is thought to have lowered' sounds straight out of a Band 8.5 response!",
+        "sample_strength": "Balanced, academic tone, 'is thought to have lowered' sounds straight out of a Band 8.5 response!",
         "sample_tip": "Use 'to have + V3' whenever the reported action happened in the past."
       }
     },
@@ -2052,9 +2052,9 @@
           ]
         }
       ],
-      "watch_out": "Two classic C1 traps: (1) Saying \"I wish I will have\" — after wish, step the verb back to V2 / could / had V3! (2) Adding -s or is in the formal Subjunctive: say \"I insist that he be informed\" and \"She suggested that he apply \" (NEVER \"he is informed\" or \"he applies\" in strict C1 style).",
+      "watch_out": "Two classic C1 traps: (1) Saying \"I wish I will have\", after wish, step the verb back to V2 / could / had V3! (2) Adding -s or is in the formal Subjunctive: say \"I insist that he be informed\" and \"She suggested that he apply \" (NEVER \"he is informed\" or \"he applies\" in strict C1 style).",
       "visual_cue": {
-        "title": "Unreal Past & The Subjunctive — Key Pattern Shift",
+        "title": "Unreal Past & The Subjunctive: Key Pattern Shift",
         "diagram": "Avoid: It's high time we leave. / I insist that he attends.   ->   Speak naturally: It's high time we left. / I insist that he attend."
       },
       "examples": [
@@ -2334,7 +2334,7 @@
         "It's high time companies took employee mental health seriously.",
         "I strongly recommend that the committee review the budget before voting."
       ],
-      "rule_reminder": "Unreal Past & The Subjunctive: Two classic C1 traps: (1) Saying \"I wish I will have\" — after wish, step the verb back to V2 / could / had V3! (2) Adding -s or is in the formal Subjunctive: say \"I insist that he be informed\" and \"She suggested that he apply \" (NEVER \"he is informed\" or \"he applies\" in strict C1 style).",
+      "rule_reminder": "Unreal Past & The Subjunctive: Two classic C1 traps: (1) Saying \"I wish I will have\", after wish, step the verb back to V2 / could / had V3! (2) Adding -s or is in the formal Subjunctive: say \"I insist that he be informed\" and \"She suggested that he apply \" (NEVER \"he is informed\" or \"he applies\" in strict C1 style).",
       "grading": {
         "must_check": "Accurate tense backshift after wish / If only (V2 for present, had + V3 for past), mandatory V2 after It's high time + Subject, and bare base verb / be (no -s / is / are) in Subjunctive that-clauses.",
         "ignore_rules": "British should + V1 alternative in recommendations (e.g., recommend that he should review is also valid).",
@@ -2367,7 +2367,7 @@
             },
             {
               "role": "op",
-              "text": "(Stop at \"to\"—drop the repeated verb!)"
+              "text": "(Stop at \"to\", drop the repeated verb!)"
             }
           ]
         },
@@ -2471,9 +2471,9 @@
           ]
         }
       ],
-      "watch_out": "Two quick traps: (1) NEVER say \"I don't hope so\" — say \"I hope not \" (and \"I'm afraid not \"). (2) NEVER say \"I'd love\" alone — always keep the final to (\"I'd love to!\"). And NEVER use one for uncountable nouns like water or coffee!",
+      "watch_out": "Two quick traps: (1) NEVER say \"I don't hope so\", say \"I hope not \" (and \"I'm afraid not \"). (2) NEVER say \"I'd love\" alone, always keep the final to (\"I'd love to!\"). And NEVER use one for uncountable nouns like water or coffee!",
       "visual_cue": {
-        "title": "Ellipsis & Substitution — Key Pattern Shift",
+        "title": "Ellipsis & Substitution: Key Pattern Shift",
         "diagram": "Notice how each colored block maps directly to its spoken slot in Ellipsis & Substitution."
       },
       "examples": [
@@ -2558,7 +2558,7 @@
           "note": "so / not replaces whole clause"
         },
         {
-          "text": "\"I haven't seen the new policy.\" → Neither have I! / \"I prefer the blue jacket.\" → I like the black one. Clunky / Incorrect: I don't hope so. / I haven't been there—So haven't I. | Natural C1: I hope not. / Neither have I.",
+          "text": "\"I haven't seen the new policy.\" → Neither have I! / \"I prefer the blue jacket.\" → I like the black one. Clunky / Incorrect: I don't hope so. / I haven't been there, So haven't I. | Natural C1: I hope not. / Neither have I.",
           "tokens": [
             {
               "role": "plain",
@@ -2606,7 +2606,7 @@
             },
             {
               "role": "plain",
-              "text": "I don't hope so. / I haven't been there—So haven't I. |"
+              "text": "I don't hope so. / I haven't been there, So haven't I. |"
             },
             {
               "role": "adj",
@@ -2670,7 +2670,7 @@
             "tr": "çok isterim"
           },
           "hint": "Keep \"to\" and drop the repeated verb: \"I'd love to, but...\"",
-          "model": "I'd love to join you tonight, or actually —I'd love to!"
+          "model": "I'd love to join you tonight, or actually, I'd love to!"
         },
         {
           "word": "I hope not",
@@ -2706,7 +2706,7 @@
             "tr": "sanırım öyle"
           },
           "hint": "Agree mildly without repeating the clause: \"Is it worth trying? I suppose so.\"",
-          "model": "We might have to work overtime this week—I suppose so if we want to finish."
+          "model": "We might have to work overtime this week, I suppose so if we want to finish."
         }
       ],
       "free_prompt": "Trim the fat from your speech! Say 3 natural conversational sentences: one ending with an ellipsis to (wanted to, meant to, love to), one using So / Neither + Helper + Subject, and one using so / not or one / ones to avoid repeating words.",
@@ -2715,11 +2715,11 @@
         "My coworker loves working early in the morning, and so do I.",
         "Do we need to print the slides? I'm afraid so, because the projector isn't working."
       ],
-      "rule_reminder": "Ellipsis & Substitution: Two quick traps: (1) NEVER say \"I don't hope so\" — say \"I hope not \" (and \"I'm afraid not \"). (2) NEVER say \"I'd love\" alone — always keep the final to (\"I'd love to!\"). And NEVER use one for uncountable nouns like water or coffee!",
+      "rule_reminder": "Ellipsis & Substitution: Two quick traps: (1) NEVER say \"I don't hope so\", say \"I hope not \" (and \"I'm afraid not \"). (2) NEVER say \"I'd love\" alone, always keep the final to (\"I'd love to!\"). And NEVER use one for uncountable nouns like water or coffee!",
       "grading": {
         "must_check": "Retained to in infinitive ellipsis, exact helper-verb matching in So/Neither + Helper + Subj (matching tense/auxiliary of the first clause), accurate hope not / afraid not (zero don't hope so), and countable- only use of one/ones.",
         "ignore_rules": "British vs. American pronunciation of neither (/ˈnaɪðər/ vs. /ˈniːðər/).",
-        "sample_strength": "Effortless native rhythm—matching the exact helper in 'and neither did I' sounds completely natural!",
+        "sample_strength": "Effortless native rhythm, matching the exact helper in 'and neither did I' sounds completely natural!",
         "sample_tip": "Always match the helper verb: 'I haven't... → Neither have I'; 'I didn't... → Neither did I'."
       }
     },
@@ -2800,7 +2800,7 @@
       ],
       "watch_out": "Watch subject-verb agreement with long noun phrases! The verb matches the head noun BEFORE of, NOT the plural noun at the end: \"The rapid adoption of new tools has changed...\" (SINGULAR has, because adoption is singular!).",
       "visual_cue": {
-        "title": "Nominalization & Complex Noun Phrases — Quick Reference",
+        "title": "Nominalization & Complex Noun Phrases: Quick Reference",
         "diagram": "Wordy Verb / Adj Clause (B1) Nominalized Noun Phrase (C1) Key Suffix adopt AI rapidly the rapid adoption of AI -tion improve public transit the improvement of public transit -ment cities grow quickly the rapid growth of cities -th be flexible at work greater flexibility at work -"
       },
       "examples": [
@@ -3068,7 +3068,7 @@
       "grading": {
         "must_check": "Genuine nominalization (action/quality converted into a noun phrase rather than a wordy Because people... clause), accurate preposition pairing (adoption of, rise in, lack of), and exact verb agreement with the head noun (singular The rise in prices has..., not have).",
         "ignore_rules": "Minor stylistic variations in strong linking verbs (led to, caused, resulted in, driven).",
-        "sample_strength": "Crisp, high-density C1 phrasing—opening with 'The growing popularity of...' immediately sounds authoritative!",
+        "sample_strength": "Crisp, high-density C1 phrasing, opening with 'The growing popularity of...' immediately sounds authoritative!",
         "sample_tip": "Match your verb to the main noun BEFORE 'of/in': 'The rise in prices IS', not 'ARE'."
       }
     }

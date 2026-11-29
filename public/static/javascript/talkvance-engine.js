@@ -6,7 +6,7 @@
 (function (global) {
   "use strict";
 
-  const PUNCT_RE = /[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~«»“”‘’—–…।؟،。、！？]/g;
+  const PUNCT_RE = /[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~«»“”‘’, –…।؟،。、！？]/g;
   const EDGE_PUNCT_RE = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
   const KEEP_WORD_CHARS_RE = /[^\p{L}\p{N}'-]+/gu;
   const CJK_TOKEN_RE = /[\u4e00-\u9fff]|[A-Za-z0-9]+/g;
@@ -741,7 +741,7 @@
       let bestGain = -1;
       const scanLimit = Math.min(remaining.length, 30);
       for (let k = 0; k < scanLimit; k++) {
-        const ipa = String(bucket[remaining[k]]?.ipa || "").replace(/[\sˈˌ.,!?;:'"()-]/g, "");
+        const ipa = String(bucket[remaining[k]]?.ipa || "").replace(/[\sˈˌ.!?;:'"()-]/g, "");
         let gain = 0;
         const localSeen = new Set();
         for (const ch of ipa) {
@@ -757,7 +757,7 @@
       }
       const pickedIdx = remaining.splice(bestPos, 1)[0];
       ordered.push(pickedIdx);
-      const ipa = String(bucket[pickedIdx]?.ipa || "").replace(/[\sˈˌ.,!?;:'"()-]/g, "");
+      const ipa = String(bucket[pickedIdx]?.ipa || "").replace(/[\sˈˌ.!?;:'"()-]/g, "");
       for (const ch of ipa) seenPhones.add(ch);
     }
     return ordered.concat(remaining);
@@ -1119,7 +1119,7 @@
         pauseFeedback = "No clear pauses detected across a long answer. Add brief 0.5–1.0s strategic pauses between framework stages so key points land.";
       } else if (longPauses === 1) {
         pauseStatus = "moderate";
-        pauseFeedback = `${strategicPauses} natural pause(s) and 1 longer pause (${longestPauseSec}s). Good overall control—keep transitions crisp.`;
+        pauseFeedback = `${strategicPauses} natural pause(s) and 1 longer pause (${longestPauseSec}s). Good overall control, keep transitions crisp.`;
       }
 
       return {
@@ -1205,8 +1205,7 @@
       total_fillers: fillersArr.reduce((acc, f) => acc + f.count, 0),
       overly_repeated: overlyRepeated,
       framework_stages: frameworkStages,
-      structure_score: structureScore,
-      ...pauseMetrics,
+      structure_score: structureScore...pauseMetrics,
     };
   }
 

@@ -241,24 +241,12 @@ function speakWithSynthFallback(text, lang, onEndCallback = null) {
         synth.speak(utter);
     };
 
-    launchUtter(matchVoice, matchVoice ? matchVoice.lang : targetTag, !matchVoice);
+    launchUtter(matchVoice, matchVoice ? matchVoice.lang : targetTag!matchVoice);
 }
 
-// --- Load Sound Effects ---
+// --- Load Sound Effects (Handled instantly via zero-latency TalkVanceSFX Web Audio engine) ---
 async function loadFeedbackSounds() {
-    try {
-        const ctx = getAudioContext();
-        const load = async (path) => {
-            const res = await fetch(path);
-            const buf = await res.arrayBuffer();
-            return await ctx.decodeAudioData(buf);
-        };
-        soundGood = await load('/static/ASR_good.wav');
-        soundOk = await load('/static/ASR_okay.wav');
-        soundBad = await load('/static/ASR_bad.wav');
-    } catch (e) {
-        console.warn('Could not cache feedback audio:', e);
-    }
+    // Zero-network gentle acoustic chimes are synthesized on demand by TalkVanceSFX
 }
 
 function getAudioContext() {
@@ -272,20 +260,9 @@ function getAudioContext() {
 }
 
 function playToneFeedback(score) {
-    try {
-        const ctx = getAudioContext();
-        let buf = soundGood;
-        if (score < 70) buf = soundOk;
-        if (score < 40) buf = soundBad;
-
-        if (buf) {
-            const src = ctx.createBufferSource();
-            src.buffer = buf;
-            src.connect(ctx.destination);
-            src.start(0);
-        }
-    } catch (e) {
-        console.warn('Audio tone error:', e);
+    if (window.TalkVanceSFX) {
+        window.TalkVanceSFX.playByScore(score);
+        return;
     }
 }
 
@@ -372,7 +349,7 @@ function selectLanguage(lang, fetchNew = true) {
         const items = menu.querySelectorAll('.dropdown-item');
         items.forEach(btn => {
             const isMatch = btn.getAttribute('onclick')?.includes(`'${lang}'`);
-            btn.classList.toggle('active', !!isMatch);
+            btn.classList.toggle('active'!!isMatch);
         });
     }
 
@@ -708,23 +685,19 @@ function rememberPreloadedBlob(url, blob) {
 }
 
 function preloadReferenceAudio(text, lang, staticUrl = null) {
-    // Never spam network fetches while offline
     if (navigator.onLine === false) return;
     const url = staticUrl || (text ? `/api/tts?text=${encodeURIComponent(text.trim())}&lang=${encodeURIComponent(lang || 'en')}` : null);
     if (!url) return;
+    if (window.TalkVanceAudio) {
+        window.TalkVanceAudio.preloadUrl(url);
+        return;
+    }
     const abs = toAbsAudioUrl(url);
     if (preloadedBlobUrls.has(abs) || inflightPreloads.has(abs)) return;
-
     inflightPreloads.add(abs);
-    fetch(url)
-        .then(res => (res && res.ok ? res.blob() : null))
-        .then(blob => {
-            if (blob && blob.size > 128) {
-                rememberPreloadedBlob(url, blob);
-            }
-        })
-        .catch(() => {})
-        .finally(() => { inflightPreloads.delete(abs); });
+    fetch(url).then(res => (res && res.ok ? res.blob() : null)).then(blob => {
+        if (blob && blob.size > 128) rememberPreloadedBlob(url, blob);
+    }).catch(() => {}).finally(() => { inflightPreloads.delete(abs); });
 }
 
 // Avoid bursting /api/tts with 6 simultaneous word calls (prevents upstream throttling & fetch failures)
@@ -735,11 +708,6 @@ function playAudio() {
         ? document.getElementById('original_script').innerText
         : (currentText || document.getElementById('original_script').innerText)).trim();
     if (!textToSpeak) return;
-
-    if (referenceAudioPlayer) {
-        try { referenceAudioPlayer.pause(); } catch (e) {}
-        referenceAudioPlayer = null;
-    }
 
     const playBtn = document.getElementById('btnPlayReference');
     if (playBtn) {
@@ -760,58 +728,18 @@ function playAudio() {
     const audioUrl = (currentSampleAudioUrl && !isEditingScript)
         ? currentSampleAudioUrl
         : `/api/tts?text=${encodeURIComponent(textToSpeak)}&lang=${encodeURIComponent(targetLang)}`;
-    const absUrl = toAbsAudioUrl(audioUrl);
-    const readyBlobUrl = preloadedBlobUrls.get(absUrl);
 
-    // Offline & not locally cached? Speak synchronously via built-in browser TTS inside tap gesture!
-    if (navigator.onLine === false && !readyBlobUrl && !knownCachedAudioUrls.has(absUrl)) {
-        speakWithSynthFallback(textToSpeak, targetLang, resetPlayBtn);
+    if (window.TalkVanceAudio) {
+        window.TalkVanceAudio.play({
+            url: audioUrl,
+            text: textToSpeak,
+            lang: targetLang,
+            rate: currentReferenceSpeed,
+            onEnd: resetPlayBtn,
+        });
         return;
     }
-
-    let handled = false;
-    let retried = false;
-    const triggerFallbackOnce = () => {
-        if (handled) return;
-        handled = true;
-        speakWithSynthFallback(textToSpeak, targetLang, resetPlayBtn);
-    };
-
-    const startPlayback = (srcUrl) => {
-        const player = new Audio(srcUrl);
-        referenceAudioPlayer = player;
-        player.preservesPitch = true;
-        player.playbackRate = currentReferenceSpeed;
-        player.onended = () => {
-            knownCachedAudioUrls.add(absUrl);
-            resetPlayBtn();
-        };
-        const onFail = () => {
-            if (handled) return;
-            if (!retried && navigator.onLine !== false && srcUrl === audioUrl) {
-                retried = true;
-                setTimeout(() => {
-                    if (!handled) startPlayback(audioUrl);
-                }, 250);
-                return;
-            }
-            triggerFallbackOnce();
-        };
-        player.onerror = onFail;
-
-        const playPromise = player.play();
-        if (playPromise !== undefined) {
-            playPromise.then(() => {
-                knownCachedAudioUrls.add(absUrl);
-                if (referenceAudioPlayer === player) {
-                    player.preservesPitch = true;
-                    player.playbackRate = currentReferenceSpeed;
-                }
-            }).catch(onFail);
-        }
-    };
-
-    startPlayback(readyBlobUrl || audioUrl);
+    speakWithSynthFallback(textToSpeak, targetLang, resetPlayBtn);
 }
 
 let activeSingleWordPlayer = null;
@@ -819,13 +747,8 @@ const singleWordUrlCache = new Map();
 
 function playSingleWord(word) {
     if (!word) return;
-    const cleanWord = word.trim().replace(/^[\s.,\/#!$%\^&\*;:{}=\-_`~()?"'«»—–…।؟،。、！？]+|[\s.,\/#!$%\^&\*;:{}=\-_`~()?"'«»—–…।؟،。、！？]+$/g, '');
+    const cleanWord = word.trim().replace(/^[\s.,\/#!$%\^&\*;:{}=\-_`~()?"'«»\u2014–…।؟،。、！？]+|[\s.,\/#!$%\^&\*;:{}=\-_`~()?"'«»\u2014–…।؟،。、！？]+$/g, '');
     if (!cleanWord) return;
-
-    if (activeSingleWordPlayer) {
-        try { activeSingleWordPlayer.pause(); } catch (e) {}
-        activeSingleWordPlayer = null;
-    }
 
     const targetLang = currentLanguage;
     const cacheKey = `${targetLang}:${cleanWord.toLowerCase()}`;
@@ -837,42 +760,16 @@ function playSingleWord(word) {
         if (audioUrl) singleWordUrlCache.set(cacheKey, audioUrl);
     }
 
-    if (!audioUrl) {
-        speakWithSynthFallback(cleanWord, targetLang);
+    if (window.TalkVanceAudio) {
+        window.TalkVanceAudio.play({
+            url: audioUrl || undefined,
+            text: cleanWord,
+            lang: targetLang,
+            rate: currentReferenceSpeed,
+        });
         return;
     }
-
-    const absUrl = toAbsAudioUrl(audioUrl);
-    const readyBlobUrl = preloadedBlobUrls.get(absUrl);
-
-    // Offline & not locally cached -> speak synchronously inside the exact tap gesture (zero failed fetches!)
-    if (navigator.onLine === false && !readyBlobUrl && !knownCachedAudioUrls.has(absUrl)) {
-        speakWithSynthFallback(cleanWord, targetLang);
-        return;
-    }
-
-    let handled = false;
-    const fallbackOnce = () => {
-        if (handled) return;
-        handled = true;
-        speakWithSynthFallback(cleanWord, targetLang);
-    };
-
-    const audio = new Audio(readyBlobUrl || audioUrl);
-    activeSingleWordPlayer = audio;
-    audio.preservesPitch = true;
-    audio.playbackRate = currentReferenceSpeed;
-    audio.onended = () => { knownCachedAudioUrls.add(absUrl); };
-    audio.onerror = fallbackOnce;
-
-    const p = audio.play();
-    if (p !== undefined) {
-        p.then(() => {
-            knownCachedAudioUrls.add(absUrl);
-            audio.preservesPitch = true;
-            audio.playbackRate = currentReferenceSpeed;
-        }).catch(fallbackOnce);
-    }
+    speakWithSynthFallback(cleanWord, targetLang);
 }
 
 function playRecording(startSec = null, endSec = null) {
@@ -1310,7 +1207,7 @@ function showOfflineWordCard(word, matchObj, refIpa = '') {
     const noteText = (matchObj && matchObj.note) ? matchObj.note : (matchObj && matchObj.meaning && refIpa ? `/${refIpa}/` : '');
     if (noteEl) {
         noteEl.innerText = noteText;
-        noteEl.classList.toggle('hidden', !noteText);
+        noteEl.classList.toggle('hidden'!noteText);
     }
     if (speakBtn) {
         speakBtn.onclick = () => playSingleWord(word);

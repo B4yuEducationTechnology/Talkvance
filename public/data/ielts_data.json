@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "overview": {
-    "intro": "The IELTS Speaking Test is a live English interview (in-person or video call) lasting 11–14 minutes designed to gauge your spoken English proficiency for both academic and general contexts. It is not a test of general knowledge—examiners do not grade whether your opinions are 'smart' or 'correct,' only how clearly, naturally, and accurately you communicate them.",
+    "intro": "The IELTS Speaking Test is a live English interview (in-person or video call) lasting 11–14 minutes designed to gauge your spoken English proficiency for both academic and general contexts. It is not a test of general knowledge, examiners do not grade whether your opinions are 'smart' or 'correct,' only how clearly, naturally, and accurately you communicate them.",
     "parts_table": [
       {
         "part": "Part 1: Introduction & Interview",
@@ -30,16 +30,16 @@
         "summary": "Flow, natural pausing, logical order, cohesive glue, and speaking frameworks.",
         "sections": [
           {
-            "heading": "A. Fluency — Filler Words & Pauses (It's okay to have them!)",
-            "body": "Fluency does NOT mean speaking at lightning speed. Natural thinking pauses and brief fillers ('Well, let me think...', 'That's an interesting question') are completely normal—even native speakers use them! Just avoid long silent freezes or repeating 'uhm... uhm...' every two words."
+            "heading": "A. Fluency: Filler Words & Pauses (It's okay to have them!)",
+            "body": "Fluency does NOT mean speaking at lightning speed. Natural thinking pauses and brief fillers ('Well, let me think...', 'That's an interesting question') are completely normal, even native speakers use them! Just avoid long silent freezes or repeating 'uhm... uhm...' every two words."
           },
           {
             "heading": "B. Coherence & Cohesion",
-            "body": "Coherence is big-picture logic—actually answering the question in a clear, easy-to-follow order using a structured mental roadmap instead of jumping randomly. Cohesion is the 'glue' connecting sentences smoothly using cohesive agents (because, for instance, however, as a result) and pronouns (it, they, that)."
+            "body": "Coherence is big-picture logic, actually answering the question in a clear, easy-to-follow order using a structured mental roadmap instead of jumping randomly. Cohesion is the 'glue' connecting sentences smoothly using cohesive agents (because, for instance, however, as a result) and pronouns (it, they, that)."
           },
           {
             "heading": "C. What is a Speaking Framework?",
-            "body": "A simple mental template—such as PREP (Point -> Reason -> Example -> Point), PPF (Past -> Present -> Future), or What? -> So What? -> Now What?—that tells your brain what to say next so you never freeze."
+            "body": "A simple mental template, such as PREP (Point -> Reason -> Example -> Point), PPF (Past -> Present -> Future), or What? -> So What? -> Now What?, that tells your brain what to say next so you never freeze."
           }
         ]
       },
@@ -67,7 +67,7 @@
         "sections": [
           {
             "heading": "A. Grammatical Range",
-            "body": "Mixing sentence structures instead of speaking only in short Simple Present sentences—naturally blending past/future tenses, conditionals (If I could...), comparatives, and complex linkers (although, which, whereas)."
+            "body": "Mixing sentence structures instead of speaking only in short Simple Present sentences, naturally blending past/future tenses, conditionals (If I could...), comparatives, and complex linkers (although, which, whereas)."
           },
           {
             "heading": "B. Grammatical Accuracy",
@@ -79,7 +79,7 @@
         "id": "pronunciation",
         "title": "4. Pronunciation",
         "weight": "25%",
-        "summary": "Clear articulation, word stress, and natural intonation — NEVER your native accent.",
+        "summary": "Clear articulation, word stress, and natural intonation, NEVER your native accent.",
         "sections": [
           {
             "heading": "A. Articulation vs. Accent",
@@ -201,10 +201,10 @@
     ]
   },
   "part1": {
-    "title": "IELTS Part 1 Practice — Short Everyday Answers",
+    "title": "IELTS Part 1 Practice: Short Everyday Answers",
     "target_min": 15,
     "target_max": 25,
-    "rules": "The examiner asks 8–12 short questions across 2–3 familiar topics (roughly 3–4 questions per topic) in 4–5 minutes. Your target is 15–25 seconds (2–4 sentences) per answer—long enough to prove fluency, short enough so the examiner doesn't have to cut you off.",
+    "rules": "The examiner asks 8–12 short questions across 2–3 familiar topics (roughly 3–4 questions per topic) in 4–5 minutes. Your target is 15–25 seconds (2–4 sentences) per answer, long enough to prove fluency, short enough so the examiner doesn't have to cut you off.",
     "question_types": [
       {
         "name": "Likes & Dislikes",
@@ -315,16 +315,16 @@
       "For instance,",
       "Especially when"
     ],
-    "watch_out": "NEVER stop at a 1-word or 1-sentence answer ('Yes, I pay by card.'). Examiners cannot award Band 7+ if you don't extend your idea—always attach 1 reason + 1 tiny real-life detail!",
+    "watch_out": "NEVER stop at a 1-word or 1-sentence answer ('Yes, I pay by card.'). Examiners cannot award Band 7+ if you don't extend your idea, always attach 1 reason + 1 tiny real-life detail!",
     "comparison": {
       "prompt": "When you go shopping, do you usually pay for things by cash or by card?",
-      "source": "Test 3 — Spending & Saving",
+      "source": "Test 3: Spending & Saving",
       "low_band": "Band 5.5 (Too Short & Flat)",
       "low_text": "I usually pay by card. It is easy. I don't like cash.",
-      "low_note": "6 seconds — no cohesive linkers, basic vocabulary",
+      "low_note": "6 seconds, no cohesive linkers, basic vocabulary",
       "high_band": "Band 7.5 (Mini-PREP + Linkers)",
       "high_text": "Honestly, I almost always pay by card or my phone, mainly because it's much faster and helps me track my spending. For instance, I only keep a little cash for small street-food stalls.",
-      "high_note": "18 seconds — ideal Part 1 zone!",
+      "high_note": "18 seconds, ideal Part 1 zone!",
       "high_segments": [
         {
           "role": "linker",
@@ -400,27 +400,27 @@
     ],
     "free_prompts": [
       {
-        "topic": "Test 1 — Hairstyles",
+        "topic": "Test 1: Hairstyles",
         "question": "Would you ever change the colour of your hair?"
       },
       {
-        "topic": "Test 3 — Spending & Saving",
+        "topic": "Test 3: Spending & Saving",
         "question": "Have you ever spent money on something you didn't need?"
       },
       {
-        "topic": "Test 4 — Bread",
+        "topic": "Test 4: Bread",
         "question": "Would you be interested in learning how to make bread?"
       }
     ]
   },
   "part2": {
-    "title": "IELTS Part 2 Practice — The 2-Minute Long Turn",
+    "title": "IELTS Part 2 Practice: The 2-Minute Long Turn",
     "prep_seconds": 60,
     "speak_min": 105,
     "speak_max": 120,
-    "rules": "The examiner hands you a Cue Card (1 main topic + 3–4 bullet points) plus a notepad and pen. You get exactly 1 minute to prepare, followed by 1–2 minutes of uninterrupted solo speaking. Aim for 1 min 45 sec to 2 full minutes—if the examiner stops you at 2:00, that is a good sign!",
-    "prep_tip": "NEVER write full sentences (you'll run out of time and sound like you're reading). Draw 4 quick boxes and jot down 6–10 keywords only—especially 2–3 high-value topic words you want to remember to say!",
-    "cue_card_tip": "The bullet points are guideposts, not a rigid checklist. Expand heavily on the final 'and explain why...' bullet—that's where your best Band 7.5+ vocabulary and reflection live.",
+    "rules": "The examiner hands you a Cue Card (1 main topic + 3–4 bullet points) plus a notepad and pen. You get exactly 1 minute to prepare, followed by 1–2 minutes of uninterrupted solo speaking. Aim for 1 min 45 sec to 2 full minutes, if the examiner stops you at 2:00, that is a good sign!",
+    "prep_tip": "NEVER write full sentences (you'll run out of time and sound like you're reading). Draw 4 quick boxes and jot down 6–10 keywords only, especially 2–3 high-value topic words you want to remember to say!",
+    "cue_card_tip": "The bullet points are guideposts, not a rigid checklist. Expand heavily on the final 'and explain why...' bullet, that's where your best Band 7.5+ vocabulary and reflection live.",
     "framework": [
       {
         "role": "core",
@@ -597,11 +597,11 @@
     ]
   },
   "part3": {
-    "title": "IELTS Part 3 Practice — Abstract Two-Way Discussion",
+    "title": "IELTS Part 3 Practice: Abstract Two-Way Discussion",
     "target_min": 35,
     "target_max": 50,
     "rules": "Part 3 lasts strictly 4–5 minutes and covers 4–6 deeper questions across 2 sub-themes directly linked to your Part 2 card. Aim for 35–50 seconds (4–6 sentences) per answer: short enough so the examiner can test you on 4–6 varied questions, yet deep enough to prove Band 7+ analytical thinking.",
-    "golden_rule": "Zoom Out from 'Me' to 'Society': Part 1 and Part 2 are about YOUR life. Part 3 zooms out to society, generations, governments, businesses, and trade-offs. Stop answering only with 'I think... my family...'—compare groups, weigh pros vs. cons, and explain causes and effects!",
+    "golden_rule": "Zoom Out from 'Me' to 'Society': Part 1 and Part 2 are about YOUR life. Part 3 zooms out to society, generations, governments, businesses, and trade-offs. Stop answering only with 'I think... my family...', compare groups, weigh pros vs. cons, and explain causes and effects!",
     "alignment_table": [
       {
         "test": "Test 1",
@@ -719,16 +719,16 @@
       "On the one hand...",
       "Consequently,"
     ],
-    "watch_out": "Need 2 seconds to think on a tough Part 3 question? NEVER sit in awkward silence—buy thinking time naturally with a Band 7.5 bridge: 'That's an interesting question; off the top of my head, I'd say...'",
+    "watch_out": "Need 2 seconds to think on a tough Part 3 question? NEVER sit in awkward silence, buy thinking time naturally with a Band 7.5 bridge: 'That's an interesting question; off the top of my head, I'd say...'",
     "comparison": {
       "prompt": "Do you think tourist attractions such as museums should be free for local people to visit?",
-      "source": "Test 1 — Tourist Attractions",
+      "source": "Test 1: Tourist Attractions",
       "low_band": "Band 6.0 (Too Personal & One-Sided)",
       "low_text": "Yes, I think museums should be free because I like going to museums with my friends and tickets are expensive for students.",
-      "low_note": "11 seconds — sounds like Part 1!",
+      "low_note": "11 seconds, sounds like Part 1!",
       "high_band": "Band 8.0 (PREP + Counter-View + Hedging)",
       "high_text": "Generally speaking, I'd argue that local residents should enjoy free museum access, primarily because they already fund public institutions through taxes and it encourages cultural pride among young people. On the other hand, maintaining historical exhibits is costly; consequently, charging a modest fee to international visitors while keeping entry free for locals strikes a fair balance.",
-      "high_note": "40 seconds — ideal Part 3 depth!",
+      "high_note": "40 seconds, ideal Part 3 depth!",
       "high_segments": [
         {
           "role": "linker",
@@ -765,7 +765,7 @@
       ]
     },
     "zoom_out_drill": {
-      "source": "Test 2 — Honesty & Children",
+      "source": "Test 2: Honesty & Children",
       "prompt": "Do you think there are sometimes good reasons for adults not to tell children the truth?",
       "rule": "Speak for 30–40 seconds using the word 'I' at most ONCE. Talk about parents, children, and emotional maturity, and include 'On the one hand... on the other hand...'.",
       "target_min": 30,
@@ -784,7 +784,7 @@
         "question": "Why do people still buy things even when they know advertisements aren't completely accurate?",
         "framework": "PREP + Societal Reason",
         "hint": "Ads target emotions & convenience, not pure logic.",
-        "model": "I think it's mainly because advertising appeals to emotion rather than pure logic. Even when consumers realize a skincare ad is exaggerated, they still buy into the hope of quick results—especially when social proof or influencer reviews reinforce the urge."
+        "model": "I think it's mainly because advertising appeals to emotion rather than pure logic. Even when consumers realize a skincare ad is exaggerated, they still buy into the hope of quick results, especially when social proof or influencer reviews reinforce the urge."
       },
       {
         "topic": "Gardening (Test 3)",
@@ -798,20 +798,20 @@
         "question": "Do you think sportspeople perform better when they play against competitors who are stronger than they are?",
         "framework": "PREP + Counter-View",
         "hint": "On the one hand, stronger rivals push limits; on the other hand, huge gaps can hurt confidence.",
-        "model": "To a large extent, yes—facing stronger opponents forces athletes to sharpen their tactics and push past their comfort zone. On the other hand, if the skill gap is far too wide, constant defeat can actually damage a player's confidence rather than build it."
+        "model": "To a large extent, yes, facing stronger opponents forces athletes to sharpen their tactics and push past their comfort zone. On the other hand, if the skill gap is far too wide, constant defeat can actually damage a player's confidence rather than build it."
       }
     ],
     "free_prompts": [
       {
-        "topic": "Test 1 — Tourist Attractions",
+        "topic": "Test 1: Tourist Attractions",
         "question": "What can make a tourist attraction disappointing for visitors?"
       },
       {
-        "topic": "Test 2 — Honesty & Advertising",
+        "topic": "Test 2: Honesty & Advertising",
         "question": "Do you think advertisements that are dishonest should be banned?"
       },
       {
-        "topic": "Test 4 — Competitive Sports",
+        "topic": "Test 4: Competitive Sports",
         "question": "Why do some people think that taking part in sport is more important than winning?"
       }
     ]
@@ -820,7 +820,7 @@
     {
       "id": "ielts_21_test_1",
       "number": 1,
-      "title": "IELTS 21 Academic 2026 — Test 1",
+      "title": "IELTS 21 Academic 2026: Test 1",
       "theme_summary": "Hairstyles • Tourist Information • Holidays & Tourist Attractions",
       "part1": {
         "topic": "Hairstyles",
@@ -865,7 +865,7 @@
     {
       "id": "ielts_21_test_2",
       "number": 2,
-      "title": "IELTS 21 Academic 2026 — Test 2",
+      "title": "IELTS 21 Academic 2026: Test 2",
       "theme_summary": "Cities • Untrue Information • Honesty with Children & Advertising",
       "part1": {
         "topic": "Cities",
@@ -909,7 +909,7 @@
     {
       "id": "ielts_21_test_3",
       "number": 3,
-      "title": "IELTS 21 Academic 2026 — Test 3",
+      "title": "IELTS 21 Academic 2026: Test 3",
       "theme_summary": "Spending & Saving Money • Interesting Garden or Park • Homes & Gardening",
       "part1": {
         "topic": "Spending and saving money",
@@ -954,7 +954,7 @@
     {
       "id": "ielts_21_test_4",
       "number": 4,
-      "title": "IELTS 21 Academic 2026 — Test 4",
+      "title": "IELTS 21 Academic 2026: Test 4",
       "theme_summary": "Bread • A Competitive Person • Competitions & Competitive Sports",
       "part1": {
         "topic": "Bread",
@@ -1087,7 +1087,7 @@
       },
       "meaning": "To stop working or studying for the rest of the day.",
       "alert": "Fixed alert: Always 'call it a day' (never 'call it the day').",
-      "example": "We've been studying for four hours straight—let's call it a day and grab dinner.",
+      "example": "We've been studying for four hours straight, let's call it a day and grab dinner.",
       "highlight": "call it a day",
       "featured": false,
       "hint": "Talk about finishing a long study or work session.",
@@ -1257,7 +1257,7 @@
       },
       "meaning": "To avoid choosing a side in a debate or decision.",
       "alert": "Usage: Great for IELTS Part 3 opinion questions!",
-      "example": "I'm honestly sitting on the fence about banning smartphones in schools—both sides make good points.",
+      "example": "I'm honestly sitting on the fence about banning smartphones in schools, both sides make good points.",
       "highlight": "sitting on the fence",
       "featured": false,
       "hint": "Talk about a topic where you see valid arguments on both sides.",
@@ -1274,7 +1274,7 @@
       },
       "meaning": "The final small annoyance that makes you lose patience after a series of problems.",
       "alert": "Usage: Pair with 'was' (That was the last straw!).",
-      "example": "My laptop froze three times during my presentation—that was the last straw, so I bought a new one.",
+      "example": "My laptop froze three times during my presentation, that was the last straw, so I bought a new one.",
       "highlight": "the last straw",
       "featured": false,
       "hint": "Describe a final annoyance that made you change or quit something.",
@@ -1573,7 +1573,7 @@
   "cohesive_categories": [
     {
       "id": "cat1",
-      "name": "Cause & Effect — Showing Results",
+      "name": "Cause & Effect: Showing Results",
       "logic_test": "Clause 2 MUST be the direct result of Clause 1 (Cause -> Linker -> Result)."
     },
     {
@@ -1588,7 +1588,7 @@
     },
     {
       "id": "cat4",
-      "name": "Concession — 'Yes, True... Still!'",
+      "name": "Concession, 'Yes, True... Still!'",
       "logic_test": "Acknowledge a valid obstacle or counter-point, then show your main point STILL holds true."
     },
     {
@@ -1630,7 +1630,7 @@
         "tr": "sonuç olarak"
       },
       "meaning": "Highlights an inevitable, often serious consequence of an action or trend.",
-      "alert": "Pronunciation: 4 syllables — CON-se-quent-ly.",
+      "alert": "Pronunciation: 4 syllables: CON-se-quent-ly.",
       "example": "Public transit has become more reliable; consequently, fewer commuters are driving downtown.",
       "highlight": "consequently",
       "featured": true,
@@ -1664,7 +1664,7 @@
         "tr": "böylece"
       },
       "meaning": "Concise, crisp way to show a logical outcome (often followed by V-ing or a clause).",
-      "alert": "Register: Save for presentations, essays, and Part 3—too stiff for texting!",
+      "alert": "Register: Save for presentations, essays, and Part 3: too stiff for texting!",
       "example": "The company automated routine emails, thus saving employees hours every week.",
       "highlight": "thus",
       "featured": false,
@@ -1681,12 +1681,12 @@
         "tr": "bu nedenle"
       },
       "meaning": "Means 'for this exact reason'; uniquely followed by a short noun phrase (no verb needed!).",
-      "alert": "Pattern: Clause 1 — hence + [Noun Phrase].",
-      "example": "The stadium sits right beside the metro line—hence the huge crowds on match days.",
+      "alert": "Pattern: Clause 1, hence + [Noun Phrase].",
+      "example": "The stadium sits right beside the metro line, hence the huge crowds on match days.",
       "highlight": "hence",
       "featured": false,
       "hint": "Follow 'hence' with a short noun phrase (e.g., 'hence the high rent').",
-      "model": "That café is right beside the university—hence the long queues every morning."
+      "model": "That café is right beside the university, hence the long queues every morning."
     },
     {
       "id": 6,
@@ -1800,7 +1800,7 @@
         "tr": "ayrıca / dahası"
       },
       "meaning": "Adds a second, equally strong supporting argument to strengthen your claim.",
-      "alert": "Tip: Use once per answer—don't stack 'furthermore' and 'moreover' back-to-back.",
+      "alert": "Tip: Use once per answer, don't stack 'furthermore' and 'moreover' back-to-back.",
       "example": "Cycling is great for your heart. Furthermore, it helps cut down urban air pollution.",
       "highlight": "Furthermore",
       "featured": true,
@@ -1852,11 +1852,11 @@
       },
       "meaning": "Conversational way to add a practical final reason that settles the point.",
       "alert": "Trap: Always with '-s'! ('Beside' without -s means 'next to'.)",
-      "example": "I don't want to drive tonight—it's pouring rain, and besides, parking downtown is a nightmare.",
+      "example": "I don't want to drive tonight, it's pouring rain, and besides, parking downtown is a nightmare.",
       "highlight": "besides",
       "featured": false,
       "hint": "Give a practical reason, then add one more everyday clincher with 'besides'.",
-      "model": "I usually walk to the shop—it's only five minutes away, and besides, I enjoy the fresh air."
+      "model": "I usually walk to the shop, it's only five minutes away, and besides, I enjoy the fresh air."
     },
     {
       "id": 16,
@@ -1902,7 +1902,7 @@
         "tr": "buna karşın"
       },
       "meaning": "Nearly identical to nevertheless; sleek way to pivot after admitting a flaw.",
-      "alert": "Pronunciation: Smooth 3 syllables — none-the-LESS.",
+      "alert": "Pronunciation: Smooth 3 syllables, none-the-LESS.",
       "example": "The flight was exhausting; nonetheless, seeing the mountains made every hour worth it.",
       "highlight": "nonetheless",
       "featured": false,
@@ -1918,7 +1918,7 @@
         "id": "meski begitu",
         "tr": "buna rağmen / öyle bile olsa"
       },
-      "meaning": "Warm, natural spoken version of nevertheless—ideal for Part 2 & Part 3.",
+      "meaning": "Warm, natural spoken version of nevertheless, ideal for Part 2 & Part 3.",
       "alert": "Usage: Pause lightly after 'Even so,' before giving your twist.",
       "example": "I knew the exam would be tough. Even so, I was surprised by how fast the time went.",
       "highlight": "Even so",
@@ -1953,11 +1953,11 @@
         "tr": "-mesine rağmen"
       },
       "meaning": "Subordinating linkers that combine concession and result in ONE sentence.",
-      "alert": "Trap: NEVER add 'but' in the second half! ('Although it rained, I went' — NO 'but'!)",
+      "alert": "Trap: NEVER add 'but' in the second half! ('Although it rained, I went': NO 'but'!)",
       "example": "Even though city living is expensive, many young people still move there for career opportunities.",
       "highlight": "Even though",
       "featured": false,
-      "hint": "Combine an obstacle and outcome in ONE sentence — do NOT add 'but'!",
+      "hint": "Combine an obstacle and outcome in ONE sentence, do NOT add 'but'!",
       "model": "Although I was nervous before the interview, I answered every question calmly."
     },
     {
@@ -2056,11 +2056,11 @@
       },
       "meaning": "Polished academic way to clarify or narrow down exactly what you meant.",
       "alert": "Delivery: Keep it light and smooth (/ðæt ɪz tə seɪ/).",
-      "example": "The policy applies to local residents—that is to say, anyone who has lived here for over a year.",
+      "example": "The policy applies to local residents, that is to say, anyone who has lived here for over a year.",
       "highlight": "that is to say",
       "featured": false,
       "hint": "Clarify a term precisely using 'that is to say,'.",
-      "model": "Entry is free for young visitors—that is to say, anyone under eighteen years old."
+      "model": "Entry is free for young visitors, that is to say, anyone under eighteen years old."
     },
     {
       "id": 28,
@@ -2089,7 +2089,7 @@
         "tr": "ardından / sonrasında"
       },
       "meaning": "Formal upgrade for 'after that' or 'later on' in timelines and processes.",
-      "alert": "Pronunciation: 4 syllables — SUB-se-quent-ly.",
+      "alert": "Pronunciation: 4 syllables: SUB-se-quent-ly.",
       "example": "The app launched as a small school project and subsequently attracted thousands of global users.",
       "highlight": "subsequently",
       "featured": false,
@@ -2151,7 +2151,7 @@
   "cohesive_golden_rules": [
     "Give conjunctive adverbs (however, therefore, consequently) a tiny half-second breath pause so they sound natural, not robotic.",
     "NEVER double-link ('Although... but...' or 'Because... so...').",
-    "Match the register—use 'so / actually' with friends and 'consequently / moreover' in presentations or IELTS Part 3!"
+    "Match the register, use 'so / actually' with friends and 'consequently / moreover' in presentations or IELTS Part 3!"
   ],
-  "idioms_golden_rule": "Use idioms like salt—one or two natural idioms per answer sounds effortlessly fluent; cramming five idioms into one minute sounds rehearsed and lowers your Lexical Resource score!"
+  "idioms_golden_rule": "Use idioms like salt, one or two natural idioms per answer sounds effortlessly fluent; cramming five idioms into one minute sounds rehearsed and lowers your Lexical Resource score!"
 }

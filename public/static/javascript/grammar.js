@@ -1,5 +1,5 @@
 /**
- * TalkVance — Implementative Grammar 6-Slide Interactive Speaking Studio
+ * TalkVance: Implementative Grammar 6-Slide Interactive Speaking Studio
  * Supports ALL 6 CEFR Levels: A1–C2 (61 Micro-Teaching Speaking Modules)
  * Includes Developer Unlock Code (3333) with one-click Re-lock toggle.
  * Works seamlessly on both Netlify Always-On (Groq Whisper + Llama) and Local Flask.
@@ -14,7 +14,7 @@
     const DEV_SECRET_CODE = '3333';
     const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
-    const curricula = {}; // { A1: {...}, A2: {...}, ... }
+    const curricula = {}; // { A1: {...}, A2: {...}... }
     let activeLevel = 'A1';
     let selectedL1 = localStorage.getItem(L1_KEY) || 'id';
     let activeModule = null;
@@ -90,82 +90,26 @@
     }
 
     function preloadAudio(text) {
-        if (!text || navigator.onLine === false) return;
-        const url = getTtsUrl(text);
-        if (preloadedBlobs.has(url)) return;
-        fetch(url)
-            .then(r => (r && r.ok ? r.blob() : null))
-            .then(b => {
-                if (b && b.size > 128) {
-                    if (preloadedBlobs.size >= 30) {
-                        const first = preloadedBlobs.keys().next().value;
-                        try { URL.revokeObjectURL(preloadedBlobs.get(first)); } catch (e) {}
-                        preloadedBlobs.delete(first);
-                    }
-                    preloadedBlobs.set(url, URL.createObjectURL(b));
-                }
-            })
-            .catch(() => {});
-    }
-
-    function speakSynthEn(text, rate = 1.0, onEnd = null) {
-        const synth = window.speechSynthesis;
-        if (!synth || !text) {
-            if (onEnd) onEnd();
+        if (!text) return;
+        if (window.TalkVanceAudio) {
+            window.TalkVanceAudio.preloadText(text, 'en');
             return;
         }
-        try {
-            if (synth.paused) synth.resume();
-            if (synth.speaking || synth.pending) synth.cancel();
-        } catch (e) {}
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US';
-        const voices = synth.getVoices() || [];
-        const enV = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-        if (enV) u.voice = enV;
-        u.rate = Math.max(0.5, Math.min(1.5, rate || 1.0));
-        window._activeGrammarUtter = u;
-        let done = false;
-        const finish = () => { if (!done) { done = true; if (onEnd) onEnd(); } };
-        u.onend = finish;
-        u.onerror = finish;
-        synth.speak(u);
+        if (navigator.onLine === false) return;
+        const url = getTtsUrl(text);
+        if (preloadedBlobs.has(url)) return;
+        fetch(url).then(r => (r && r.ok ? r.blob() : null)).then(b => {
+            if (b && b.size > 128) preloadedBlobs.set(url, URL.createObjectURL(b));
+        }).catch(() => {});
     }
 
     function playGrammarAudio(text, rate = 1.0, onEnd = null) {
         if (!text) return;
-        if (activeAudio) {
-            try { activeAudio.pause(); } catch (e) {}
-            activeAudio = null;
-        }
-        const url = getTtsUrl(text);
-        const blobUrl = preloadedBlobs.get(url);
-
-        if (navigator.onLine === false && !blobUrl) {
-            speakSynthEn(text, rate, onEnd);
+        if (window.TalkVanceAudio) {
+            window.TalkVanceAudio.playText(text, 'en', rate, onEnd);
             return;
         }
-
-        let handled = false;
-        const fallback = () => {
-            if (handled) return;
-            handled = true;
-            speakSynthEn(text, rate, onEnd);
-        };
-
-        const player = new Audio(blobUrl || url);
-        activeAudio = player;
-        player.preservesPitch = true;
-        player.playbackRate = rate || 1.0;
-        player.onended = () => { if (onEnd) onEnd(); };
-        player.onerror = fallback;
-        const p = player.play();
-        if (p !== undefined) {
-            p.then(() => {
-                player.preservesPitch = true;
-                player.playbackRate = rate || 1.0;
-            }).catch(fallback);
-        }
+        speakSynthEn(text, rate, onEnd);
     }
 
     function renderTokenHtml(tok, isFormula = false) {
@@ -207,7 +151,7 @@
         const key = String(level || 'A1').toUpperCase();
         if (curricula[key]) return curricula[key];
         const lower = key.toLowerCase();
-        const dataUrl = IS_NETLIFY ? `/data/grammar_${lower}.json` : `/api/grammar/${lower}`;
+        const dataUrl = IS_NETLIFY ? `/data/grammar_${lower}.json?v=15` : `/api/grammar/${lower}`;
         const res = await fetch(dataUrl);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
@@ -246,7 +190,7 @@
         if (isDevUnlocked()) {
             try { localStorage.removeItem(DEV_UNLOCK_KEY); } catch (e) {}
             updateDevUnlockButtonUI();
-            showGrammarLockToast('Developer unlock cleared — normal sequential locking restored.');
+            showGrammarLockToast('Developer unlock cleared, normal sequential locking restored.');
             if (activeModule) {
                 maxUnlockedStep = currentStep;
                 goToGrammarStep(currentStep, false);
@@ -313,11 +257,6 @@
 
         populateL1Selectors();
         selectGrammarLevel('A1');
-
-        // Silently warm-cache A2–C2 metadata in background so cross-level unlock checks are instant
-        Promise.all(LEVELS.slice(1).map(l => loadLevelData(l).catch(() => null))).then(() => {
-            if (!activeModule) selectGrammarLevel(activeLevel);
-        });
     }
 
     function populateL1Selectors() {
@@ -654,7 +593,7 @@
     };
 
     // -------------------------------------------------------------------------
-    // Slide 4: Guided Sentence Formation — 5 Word Prompts (45% Weight)
+    // Slide 4: Guided Sentence Formation: 5 Word Prompts (45% Weight)
     // -------------------------------------------------------------------------
     function renderStep4Prompt() {
         const mod = activeModule;
@@ -731,7 +670,7 @@
     };
 
     // -------------------------------------------------------------------------
-    // Slide 5: Free Production Challenge — 3 Unprompted Sentences (30% Weight)
+    // Slide 5: Free Production Challenge: 3 Unprompted Sentences (30% Weight)
     // -------------------------------------------------------------------------
     function renderStep5Challenge() {
         const mod = activeModule;
@@ -770,7 +709,7 @@
 
         document.getElementById('s5MicStatus').innerText = passed
             ? 'Great original sentence! Tap Next to continue.'
-            : 'No hints — invent your own sentence and speak into the mic!';
+            : 'No hints, invent your own sentence and speak into the mic!';
     }
 
     window.useStep5SafetySkip = function () {
@@ -850,7 +789,7 @@
                         step3_score: s3,
                         step4_score: s4,
                         step5_score: s5,
-                        sentences: [...step4Spoken, ...step5Sentences],
+                        sentences: [...step4Spoken...step5Sentences],
                         sample_strength: mod.grading.sample_strength,
                         sample_tip: mod.grading.sample_tip,
                     }),
@@ -884,7 +823,7 @@
         if (isRecording) {
             stopRecordingIfActive();
             const st = document.getElementById(`s${stepNum}MicStatus`);
-            if (st) st.innerText = 'Listening complete — analyzing your speech...';
+            if (st) st.innerText = 'Listening complete, analyzing your speech...';
             return;
         }
 
@@ -959,7 +898,7 @@
     async function processGrammarRecording(stepNum, blob) {
         const statusEl = document.getElementById(`s${stepNum}MicStatus`);
         if (blob.size < 200) {
-            if (statusEl) statusEl.innerText = 'Recording too short — tap the mic and speak clearly.';
+            if (statusEl) statusEl.innerText = 'Recording too short, tap the mic and speak clearly.';
             return;
         }
 
@@ -997,6 +936,7 @@
         }
 
         const acc = Math.max(0, Math.min(100, parseInt(evalData.pronunciation_accuracy, 10) || 0));
+        if (window.TalkVanceSFX) window.TalkVanceSFX.playByScore(acc);
         const heard = (evalData.real_transcript || '').trim();
         const words = item.text.split(/\s+/);
         const cats = (evalData.pair_accuracy_category || '').split(/\s+/);
@@ -1004,7 +944,7 @@
 
         const highlighted = words.map((w, i) => {
             const c = parseInt(cats[i], 10) || 0;
-            if (c >= 2) missed.push(w.replace(/[.,!?]/g, ''));
+            if (c >= 2) missed.push(w.replace(/[.!?]/g, ''));
             const cls = c === 0 ? 'gm-pron-good' : c === 1 ? 'gm-pron-ok' : 'gm-pron-bad';
             return `<span class="${cls}">${esc(w)}</span>`;
         }).join(' ');
@@ -1063,6 +1003,7 @@
 
         fb.classList.remove('hidden', 'gm-fb-pass', 'gm-fb-retry');
         if (grade.passed) {
+            if (window.TalkVanceSFX) window.TalkVanceSFX.playCorrect();
             const penalty = step4HintUsed[step4Index] ? 5 : 0;
             const finalPromptScore = Math.max(60, Math.min(100, (grade.score || 92) - penalty));
             step4Scores[step4Index] = step4Scores[step4Index] === null
@@ -1085,6 +1026,10 @@
             document.getElementById('s4SafetyNetBox').classList.add('hidden');
             if (statusEl) statusEl.innerText = 'Passed! Tap Next Prompt to continue.';
         } else {
+            if (window.TalkVanceSFX) {
+                if ((grade.score || 0) >= 50) window.TalkVanceSFX.playClose();
+                else window.TalkVanceSFX.playRetry();
+            }
             step4Attempts[step4Index] = (step4Attempts[step4Index] || 0) + 1;
             if (step4Attempts[step4Index] >= 1) step4HintUsed[step4Index] = true;
 
@@ -1120,7 +1065,7 @@
             fb.innerHTML = `
                 <div class="gm-fb-head"><strong>Try a new idea!</strong></div>
                 <div class="gm-heard-line">I heard: <em>"${esc(transcript)}"</em></div>
-                <div class="gm-fb-tip">You already used that sentence — invent a brand-new original one!</div>
+                <div class="gm-fb-tip">You already used that sentence, invent a brand-new original one!</div>
             `;
             renderStep5Challenge();
             return;
@@ -1146,6 +1091,7 @@
 
         fb.classList.remove('hidden', 'gm-fb-pass', 'gm-fb-retry');
         if (grade.passed) {
+            if (window.TalkVanceSFX) window.TalkVanceSFX.playCorrect();
             const sc = Math.max(70, Math.min(100, grade.score || 92));
             step5Scores[step5Index] = sc;
             step5Sentences[step5Index] = transcript;
@@ -1163,6 +1109,10 @@
             `;
             renderStep5Challenge();
         } else {
+            if (window.TalkVanceSFX) {
+                if ((grade.score || 0) >= 50) window.TalkVanceSFX.playClose();
+                else window.TalkVanceSFX.playRetry();
+            }
             step5Attempts[step5Index] = (step5Attempts[step5Index] || 0) + 1;
             fb.classList.add('gm-fb-retry');
             fb.innerHTML = `

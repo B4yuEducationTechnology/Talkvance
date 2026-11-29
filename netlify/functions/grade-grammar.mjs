@@ -84,7 +84,7 @@ function deterministicFallbackCheck(body) {
         passed: false,
         score: 50,
         praise: "Clear sentence!",
-        fix: "That noun is uncountable — use \"some\" instead of \"a / an\".",
+        fix: "That noun is uncountable, use \"some\" instead of \"a / an\".",
         corrected_sentence: body.model_answer || "",
         ai_used: false,
       };

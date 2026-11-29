@@ -1,5 +1,5 @@
 /**
- * TalkVance — Real-Life Situations Conversations & Roleplay Studio (A1–B2)
+ * TalkVance: Real-Life Situations Conversations & Roleplay Studio (A1–B2)
  * 16 pre-scripted universal-transition scenarios with turn-by-turn voice practice,
  * live waveform, transcript & WPM pacing, AI relevance + Point A/B coaching,
  * native rewrite audio shadowing, and end-of-conversation summary.
@@ -108,82 +108,26 @@
     }
 
     function preloadAudio(text) {
-        if (!text || navigator.onLine === false) return;
-        const url = getTtsUrl(text);
-        if (preloadedBlobs.has(url)) return;
-        fetch(url)
-            .then(r => (r && r.ok ? r.blob() : null))
-            .then(b => {
-                if (b && b.size > 128) {
-                    if (preloadedBlobs.size >= 32) {
-                        const first = preloadedBlobs.keys().next().value;
-                        try { URL.revokeObjectURL(preloadedBlobs.get(first)); } catch (e) {}
-                        preloadedBlobs.delete(first);
-                    }
-                    preloadedBlobs.set(url, URL.createObjectURL(b));
-                }
-            })
-            .catch(() => {});
-    }
-
-    function speakSynthEn(text, rate = 1.0, onEnd = null) {
-        const synth = window.speechSynthesis;
-        if (!synth || !text) {
-            if (onEnd) onEnd();
+        if (!text) return;
+        if (window.TalkVanceAudio) {
+            window.TalkVanceAudio.preloadText(text, 'en');
             return;
         }
-        try {
-            if (synth.paused) synth.resume();
-            if (synth.speaking || synth.pending) synth.cancel();
-        } catch (e) {}
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US';
-        const voices = synth.getVoices() || [];
-        const enV = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-        if (enV) u.voice = enV;
-        u.rate = Math.max(0.5, Math.min(1.5, rate || 1.0));
-        window._activeConvUtter = u;
-        let done = false;
-        const finish = () => { if (!done) { done = true; if (onEnd) onEnd(); } };
-        u.onend = finish;
-        u.onerror = finish;
-        synth.speak(u);
+        if (navigator.onLine === false) return;
+        const url = getTtsUrl(text);
+        if (preloadedBlobs.has(url)) return;
+        fetch(url).then(r => (r && r.ok ? r.blob() : null)).then(b => {
+            if (b && b.size > 128) preloadedBlobs.set(url, URL.createObjectURL(b));
+        }).catch(() => {});
     }
 
     function playTts(text, rate = 1.0, onEnd = null) {
         if (!text) return;
-        if (activeAudio) {
-            try { activeAudio.pause(); } catch (e) {}
-            activeAudio = null;
-        }
-        const url = getTtsUrl(text);
-        const blobUrl = preloadedBlobs.get(url);
-
-        if (navigator.onLine === false && !blobUrl) {
-            speakSynthEn(text, rate, onEnd);
+        if (window.TalkVanceAudio) {
+            window.TalkVanceAudio.playText(text, 'en', rate, onEnd);
             return;
         }
-
-        let handled = false;
-        const fallback = () => {
-            if (handled) return;
-            handled = true;
-            speakSynthEn(text, rate, onEnd);
-        };
-
-        const player = new Audio(blobUrl || url);
-        activeAudio = player;
-        player.preservesPitch = true;
-        player.playbackRate = rate || 1.0;
-        player.onended = () => { if (onEnd) onEnd(); };
-        player.onerror = fallback;
-        const p = player.play();
-        if (p !== undefined) {
-            p.then(() => {
-                player.preservesPitch = true;
-                player.playbackRate = rate || 1.0;
-            }).catch(fallback);
-        }
+        if (onEnd) onEnd();
     }
 
     window.playConvPhrase = function (text) {
@@ -191,10 +135,10 @@
     };
 
     // -------------------------------------------------------------------------
-    // Hub View (All 16 Scenarios Across A1–B2)
+    // Hub View (All 16 Scenarios Across A1 to B2)
     // -------------------------------------------------------------------------
     async function initConversationsApp() {
-        const dataUrl = IS_NETLIFY ? '/data/conversations_data.json' : '/api/conversations';
+        const dataUrl = IS_NETLIFY ? '/data/conversations_data.json?v=15' : '/api/conversations';
         try {
             const res = await fetch(dataUrl);
             dataset = await res.json();
@@ -321,7 +265,7 @@
     function setCheatSheetVisible(show) {
         const box = document.getElementById('cvCheatDrawer');
         const btn = document.getElementById('cvCheatToggleBtn');
-        if (box) box.classList.toggle('hidden', !show);
+        if (box) box.classList.toggle('hidden'!show);
         if (btn) btn.innerHTML = show ? '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Hide Phrases' : '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Phrase Cheat Sheet';
     }
 
@@ -454,7 +398,7 @@
         try {
             mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         } catch (err) {
-            if (statusEl) statusEl.innerText = 'Microphone blocked — allow mic access or use Type Reply below.';
+            if (statusEl) statusEl.innerText = 'Microphone blocked, allow mic access or use Type Reply below.';
             return;
         }
 
@@ -601,7 +545,7 @@
         if (waveWrap) waveWrap.classList.add('hidden');
 
         if (blob.size < 250) {
-            if (statusEl) statusEl.innerText = 'Recording was too short — tap the mic and speak clearly.';
+            if (statusEl) statusEl.innerText = 'Recording was too short, tap the mic and speak clearly.';
             return;
         }
 
@@ -696,6 +640,10 @@
         };
 
         turnResults[currentTurnIndex] = turnData;
+        if (window.TalkVanceSFX) {
+            if (turnData.relevant === 'no') window.TalkVanceSFX.playRetry();
+            else window.TalkVanceSFX.playByScore(turnData.score);
+        }
         if (statusEl) statusEl.innerText = 'Review your coaching below, retry, or move to the next question';
         renderTurnStepper();
         renderAssessmentCard(turnData);
@@ -864,7 +812,7 @@
             headEl.innerText = avgScore >= 85
                 ? `Awesome Conversation with ${sc.persona_name}!`
                 : avgScore >= 65
-                ? `Solid Roleplay — Great Progress!`
+                ? `Solid Roleplay: Great Progress!`
                 : `Good Warm-Up! Let's Polish Your Phrasing.`;
         }
         if (relVal) relVal.innerText = `${relScore}%`;

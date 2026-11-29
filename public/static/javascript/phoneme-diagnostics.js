@@ -1,5 +1,5 @@
 /**
- * TalkVance — Arena Phoneme Weakness Diagnostics & Per-Session Tracker
+ * TalkVance: Arena Phoneme Weakness Diagnostics & Per-Session Tracker
  * Isolates mispronounced IPA phonemes within each spoken sentence, groups
  * affected words (e.g., /θ/ in "thin" and "path"), delivers plain-English
  * articulatory coaching, and tracks the user's most-struggled phonemes
@@ -382,7 +382,7 @@
         'pʰ', 'tʰ', 'kʰ', 'bʱ', 'dʱ', 'ɡʱ', 'ʈʰ', 'ɖʱ',
     ];
 
-    const IGNORE_CHARS = new Set(['ˈ', 'ˌ', '.', ',', '!', '?', ';', ':', '-', '—', '–', '(', ')', '"', "'", '/', ' ', '\u200c', '\u200d']);
+    const IGNORE_CHARS = new Set(['ˈ', 'ˌ', '.', ',', '!', '?', ';', ':', '-', ', ', '–', '(', ')', '"', "'", '/', ' ', '\u200c', '\u200d']);
 
     function esc(str) {
         return String(str || '')
@@ -473,9 +473,9 @@
 
     function getGuideForPhoneme(sym) {
         const direct = PHONEME_GUIDE[sym];
-        if (direct) return { symbol: sym, ...direct };
+        if (direct) return { symbol: sym...direct };
         const base = sym.replace(/[ːʲʰ\u0300-\u036f]/g, '');
-        if (PHONEME_GUIDE[base]) return { symbol: sym, ...PHONEME_GUIDE[base] };
+        if (PHONEME_GUIDE[base]) return { symbol: sym...PHONEME_GUIDE[base] };
         return {
             symbol: sym,
             cue: sym,
@@ -699,7 +699,7 @@
                 <span class="pd-title-group">${SVG_TREND} <strong>Session Weakness Tracker (${esc((lang || 'en').toUpperCase())})</strong></span>
                 <button type="button" class="pd-reset-btn" onclick="window.TalkVanceDiagnostics.resetSession()" title="Clear tracked weaknesses for this language">${SVG_RESET}<span>Reset</span></button>
             </div>
-            <p class="pd-session-sub">Most-struggled sounds across this practice session — tap any sound for coaching or hear your tricky words:</p>
+            <p class="pd-session-sub">Most-struggled sounds across this practice session, tap any sound for coaching or hear your tricky words:</p>
             <div class="pd-session-list">${rowsHtml}</div>
         `;
     }
@@ -710,7 +710,7 @@
         const stats = loadSessionStats(lang);
         const hasSession = Object.keys(stats).length > 0;
         const panel = document.getElementById('phonemeDiagnosticSection');
-        if (panel) panel.classList.toggle('hidden', !hasSession);
+        if (panel) panel.classList.toggle('hidden'!hasSession);
         renderSessionWeaknessTracker(lang);
     }
 

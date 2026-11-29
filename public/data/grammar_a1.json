@@ -1,6 +1,6 @@
 {
   "level": "A1",
-  "level_title": "Stage 1 — CEFR A1 Beginner (Modules 1–16)",
+  "level_title": "Stage 1: CEFR A1 Beginner (Modules 1–16)",
   "level_desc": "16 Focused Quick-Win Micro-Modules for Core Sentence Structure",
   "color_legend": [
     {
@@ -131,9 +131,9 @@
           ]
         }
       ],
-      "watch_out": "Describing words (Adjectives) ALWAYS come before the noun in English—say \" hot tea \", never \" tea hot \" (a classic Indonesian L1 trap!).",
+      "watch_out": "Describing words (Adjectives) ALWAYS come before the noun in English, say \" hot tea \", never \" tea hot \" (a classic Indonesian L1 trap!).",
       "visual_cue": {
-        "title": "Word Classes (Parts of Speech) — Key Pattern Shift",
+        "title": "Word Classes (Parts of Speech): Key Pattern Shift",
         "diagram": "Avoid: I want water cold.   ->   Speak naturally: I want cold water."
       },
       "examples": [
@@ -302,13 +302,13 @@
           "model": "You have a new phone."
         }
       ],
-      "free_prompt": "Say 3 short sentences about things you eat, drink, or have—put one describing word (like hot, cold, big, small, new) before a noun.",
+      "free_prompt": "Say 3 short sentences about things you eat, drink, or have, put one describing word (like hot, cold, big, small, new) before a noun.",
       "reference_answers": [
         "I like cold milk.",
         "We eat hot rice.",
         "I have a small car."
       ],
-      "rule_reminder": "Word Classes (Parts of Speech): Describing words (Adjectives) ALWAYS come before the noun in English—say \" hot tea \", never \" tea hot \" (a classic Indonesian L1 trap!).",
+      "rule_reminder": "Word Classes (Parts of Speech): Describing words (Adjectives) ALWAYS come before the noun in English, say \" hot tea \", never \" tea hot \" (a classic Indonesian L1 trap!).",
       "grading": {
         "must_check": "Subject + Verb + Noun presence, and Adjective placed before its noun.",
         "ignore_rules": "Missing articles (a/the), plural -s, or 3rd-person -s.",
@@ -395,7 +395,7 @@
       ],
       "watch_out": "Never push the verb to the end (\"I bread eat\"), and never drop a time word between the verb and object (\"I eat every day bread\"). Keep Verb + Object glued together!",
       "visual_cue": {
-        "title": "Basic Word Order (SVO) — Key Pattern Shift",
+        "title": "Basic Word Order (SVO): Key Pattern Shift",
         "diagram": "Avoid: I an apple want. / I drink every morning tea.   ->   Speak naturally: I want an apple. / I drink tea every morning."
       },
       "examples": [
@@ -625,9 +625,9 @@
           ]
         }
       ],
-      "watch_out": "Never start a sentence with an Object Pronoun (\"Me like coffee\"). Also watch he/him (male) vs. she/her (female)—Indonesian dia and Turkish o don't split gender!",
+      "watch_out": "Never start a sentence with an Object Pronoun (\"Me like coffee\"). Also watch he/him (male) vs. she/her (female), Indonesian dia and Turkish o don't split gender!",
       "visual_cue": {
-        "title": "Subject & Object Pronouns — Key Pattern Shift",
+        "title": "Subject & Object Pronouns: Key Pattern Shift",
         "diagram": "Avoid: Me help he. / Call they now.   ->   Speak naturally: I help him. / Call them now."
       },
       "examples": [
@@ -814,7 +814,7 @@
         "We help her every day.",
         "You know me well."
       ],
-      "rule_reminder": "Subject & Object Pronouns: Never start a sentence with an Object Pronoun (\"Me like coffee\"). Also watch he/him (male) vs. she/her (female)—Indonesian dia and Turkish o don't split gender!",
+      "rule_reminder": "Subject & Object Pronouns: Never start a sentence with an Object Pronoun (\"Me like coffee\"). Also watch he/him (male) vs. she/her (female), Indonesian dia and Turkish o don't split gender!",
       "grading": {
         "must_check": "Subject Pronoun used before the verb and Object Pronoun used after the verb/preposition.",
         "ignore_rules": "3rd-person singular -s (taught in Module 12) or minor article slips.",
@@ -883,7 +883,7 @@
       ],
       "watch_out": "NEVER put a noun after mine / yours / hers (\"This is mine bag \"). Say \"This is my bag \" OR \"This bag is mine.\"",
       "visual_cue": {
-        "title": "Possessive Adjectives & Pronouns — Key Pattern Shift",
+        "title": "Possessive Adjectives & Pronouns: Key Pattern Shift",
         "diagram": "Avoid: This is mine phone. / That book is my.   ->   Speak naturally: This is my phone. / That book is mine."
       },
       "examples": [
@@ -1111,7 +1111,7 @@
         "must_check": "Possessive adjective (my/our/their) followed by a noun, and possessive pronoun (mine/yours/ours) standing alone without a noun after it.",
         "ignore_rules": "Minor verb tense or article slips.",
         "sample_strength": "Clean separation between 'my + noun' and stand-alone 'mine'!",
-        "sample_tip": "Never add a noun after 'mine' or 'yours' — they already replace the noun."
+        "sample_tip": "Never add a noun after 'mine' or 'yours', they already replace the noun."
       }
     },
     {
@@ -1191,7 +1191,7 @@
       ],
       "watch_out": "Always match singular with singular (this book is) and plural with plural (these books are). Never say \" this books \" or \" those book \"!",
       "visual_cue": {
-        "title": "Demonstratives (this, that, these, those) — Key Pattern Shift",
+        "title": "Demonstratives (this, that, these, those): Key Pattern Shift",
         "diagram": "Avoid: This shoes is nice. / Those car are fast.   ->   Speak naturally: These shoes are nice. / That car is fast."
       },
       "examples": [
@@ -1520,7 +1520,7 @@
       ],
       "watch_out": "NEVER drop am / is / are before an adjective! Indonesian (\"Saya lapar\") and Turkish (\"Ben açım\") don't use a separate word for \"am\", so always check: \" I am hungry \", never \"I hungry.\"",
       "visual_cue": {
-        "title": "Verb to be (am, is, are) — Key Pattern Shift",
+        "title": "Verb to be (am, is, are): Key Pattern Shift",
         "diagram": "Avoid: She busy today. / You is my friend.   ->   Speak naturally: She is busy today. / You are my friend."
       },
       "examples": [
@@ -1601,7 +1601,7 @@
           "note": "Negative & location"
         },
         {
-          "text": "Are you ready? — Yes, I am! / No, I'm not.",
+          "text": "Are you ready?: Yes, I am! / No, I'm not.",
           "tokens": [
             {
               "role": "helper",
@@ -1617,7 +1617,7 @@
             },
             {
               "role": "plain",
-              "text": "? — Yes, I am! / No, I'm not."
+              "text": "?: Yes, I am! / No, I'm not."
             }
           ],
           "note": "BE moves to the front for questions"
@@ -1735,7 +1735,7 @@
       "grading": {
         "must_check": "Presence and exact agreement of am / is / are, proper negative forms, and front-position inversion in questions.",
         "ignore_rules": "Missing articles before professions unless it blocks comprehension.",
-        "sample_strength": "Zero missing 'am/is/are' verbs—every sentence was complete!",
+        "sample_strength": "Zero missing 'am/is/are' verbs, every sentence was complete!",
         "sample_tip": "Never pair 'am/is/are' with a base action verb like 'I am like'."
       }
     },
@@ -1800,9 +1800,9 @@
           ]
         }
       ],
-      "watch_out": "NEVER say \"She have \" or \"My brother have \" — any single person (he, she, my mother, Ali) MUST use has!",
+      "watch_out": "NEVER say \"She have \" or \"My brother have \", any single person (he, she, my mother, Ali) MUST use has!",
       "visual_cue": {
-        "title": "Verb to have (have, has) — Key Pattern Shift",
+        "title": "Verb to have (have, has): Key Pattern Shift",
         "diagram": "Avoid: My father have a car. / They has a big house.   ->   Speak naturally: My father has a car. / They have a big house."
       },
       "examples": [
@@ -2027,13 +2027,13 @@
           "model": "We have time today."
         }
       ],
-      "free_prompt": "Say 3 original sentences about things you or your family own—use have at least once and has at least once.",
+      "free_prompt": "Say 3 original sentences about things you or your family own, use have at least once and has at least once.",
       "reference_answers": [
         "I have two notebooks.",
         "My sister has a white cat.",
         "We have a nice kitchen."
       ],
-      "rule_reminder": "Verb to have (have, has): NEVER say \"She have \" or \"My brother have \" — any single person (he, she, my mother, Ali) MUST use has!",
+      "rule_reminder": "Verb to have (have, has): NEVER say \"She have \" or \"My brother have \", any single person (he, she, my mother, Ali) MUST use has!",
       "grading": {
         "must_check": "Exact match between subject and have (I/you/we/they/plurals) vs. has (he/she/it/singular nouns).",
         "ignore_rules": "Minor article slips or adjective order.",
@@ -2108,9 +2108,9 @@
           ]
         }
       ],
-      "watch_out": "Indonesian (dua buku) and Turkish (iki kitap) do NOT add a plural ending after numbers—so remember in English to ALWAYS say \"two book s \", and NEVER say \" childrens \" or \" peoples \"!",
+      "watch_out": "Indonesian (dua buku) and Turkish (iki kitap) do NOT add a plural ending after numbers, so remember in English to ALWAYS say \"two book s \", and NEVER say \" childrens \" or \" peoples \"!",
       "visual_cue": {
-        "title": "Singular & Plural Nouns — Key Pattern Shift",
+        "title": "Singular & Plural Nouns: Key Pattern Shift",
         "diagram": "Avoid: I have two sister. / Many childrens are here.   ->   Speak naturally: I have two sisters. / Many children are here."
       },
       "examples": [
@@ -2280,7 +2280,7 @@
             "id": "anak-anak",
             "tr": "çocuklar"
           },
-          "hint": "Already plural—do NOT add -s: \"The children are...\"",
+          "hint": "Already plural, do NOT add -s: \"The children are...\"",
           "model": "The children are in the park."
         },
         {
@@ -2317,12 +2317,12 @@
         "She has two cats at home.",
         "People in my city are very friendly."
       ],
-      "rule_reminder": "Singular & Plural Nouns: Indonesian (dua buku) and Turkish (iki kitap) do NOT add a plural ending after numbers—so remember in English to ALWAYS say \"two book s \", and NEVER say \" childrens \" or \" peoples \"!",
+      "rule_reminder": "Singular & Plural Nouns: Indonesian (dua buku) and Turkish (iki kitap) do NOT add a plural ending after numbers, so remember in English to ALWAYS say \"two book s \", and NEVER say \" childrens \" or \" peoples \"!",
       "grading": {
         "must_check": "Audible plural endings after numbers 2+ or many, and accurate irregular plurals (flagging peoples, childrens, womans).",
         "ignore_rules": "Minor preposition or article errors.",
         "sample_strength": "You clearly pronounced the plural -s endings after every number!",
-        "sample_tip": "'People' and 'children' are already plural—never add an extra -s."
+        "sample_tip": "'People' and 'children' are already plural, never add an extra -s."
       }
     },
     {
@@ -2330,8 +2330,8 @@
       "number": 9,
       "level": "A1",
       "title": "Articles (a, an, the & Zero Article)",
-      "short_desc": "Singular countable nouns hate standing alone—give them an article! Use a before consonant sounds (a book), an before vowel sounds...",
-      "what_it_is": "Singular countable nouns hate standing alone—give them an article! Use a before consonant sounds (a book), an before vowel sounds (an egg) for any 1 general thing, the for a specific thing both people know (the sun, the door), and no article for general plurals or names (I like cats).",
+      "short_desc": "Singular countable nouns hate standing alone, give them an article! Use a before consonant sounds (a book), an before vowel sounds...",
+      "what_it_is": "Singular countable nouns hate standing alone, give them an article! Use a before consonant sounds (a book), an before vowel sounds (an egg) for any 1 general thing, the for a specific thing both people know (the sun, the door), and no article for general plurals or names (I like cats).",
       "formulas": [
         {
           "label": "General 1",
@@ -2390,7 +2390,7 @@
       ],
       "watch_out": "Listen to the sound, not just the letter! Say \" an hour \" (silent h → vowel sound) and \" a university \" (starts with /y/ sound). Never leave a singular noun bare: say \"I am a student\", not \"I am student.\"",
       "visual_cue": {
-        "title": "Articles (a, an, the & Zero Article) — Key Pattern Shift",
+        "title": "Articles (a, an, the & Zero Article): Key Pattern Shift",
         "diagram": "Avoid: I have a orange. / She is doctor.   ->   Speak naturally: I have an orange. / She is a doctor."
       },
       "examples": [
@@ -2617,7 +2617,7 @@
       "grading": {
         "must_check": "Accurate a vs. an sound rule, no missing article before singular countable nouns, and appropriate use of the for specific/unique nouns.",
         "ignore_rules": "Minor verb-form or preposition errors.",
-        "sample_strength": "Great ear—you used 'an' before every vowel sound!",
+        "sample_strength": "Great ear, you used 'an' before every vowel sound!",
         "sample_tip": "Always put 'a' or 'an' before a single job title: 'a teacher', 'an artist'."
       }
     },
@@ -2627,7 +2627,7 @@
       "level": "A1",
       "title": "Countable vs. Uncountable Nouns",
       "short_desc": "Countable nouns can be counted (1 egg, 2 eggs) and use many.",
-      "what_it_is": "Countable nouns can be counted (1 egg, 2 eggs) and use many. Uncountable nouns (liquids, powders, ideas: water, rice, milk, bread, money, time) cannot be counted—they NEVER take a/an or plural -s, and use some, any, much, a lot of.",
+      "what_it_is": "Countable nouns can be counted (1 egg, 2 eggs) and use many. Uncountable nouns (liquids, powders, ideas: water, rice, milk, bread, money, time) cannot be counted, they NEVER take a/an or plural -s, and use some, any, much, a lot of.",
       "formulas": [
         {
           "label": "Pos (+)",
@@ -2682,7 +2682,7 @@
       ],
       "watch_out": "NEVER put a/an or -s on uncountable words like rice, bread, water, milk, money, sugar! Say \" some bread \", never \"a bread\" or \"breads\".",
       "visual_cue": {
-        "title": "Countable vs. Uncountable Nouns — Key Pattern Shift",
+        "title": "Countable vs. Uncountable Nouns: Key Pattern Shift",
         "diagram": "Avoid: I drink a milk. / I don't have many money.   ->   Speak naturally: I drink some milk. / I don't have much money."
       },
       "examples": [
@@ -2958,7 +2958,7 @@
       ],
       "watch_out": "Do NOT put am / are in front of a base action verb! Say \" I wake up at 7\", NEVER \"I am wake up at 7.\"",
       "visual_cue": {
-        "title": "Simple Present Tense (V1) — Key Pattern Shift",
+        "title": "Simple Present Tense (V1): Key Pattern Shift",
         "diagram": "Avoid: I am work every day. / We studying English every night.   ->   Speak naturally: I work every day. / We study English every night."
       },
       "examples": [
@@ -3226,7 +3226,7 @@
       ],
       "watch_out": "Dropping the final -s when speaking is the #1 beginner habit! Train your mouth to actually sound the ending: \"She work s \" (/s/), \"He goe s \" (/z/), \"She watch es \" (/ɪz/).",
       "visual_cue": {
-        "title": "Subject-Verb Agreement (He / She / It + -s / -es) — Key Pattern Shift",
+        "title": "Subject-Verb Agreement (He / She / It + -s / -es): Key Pattern Shift",
         "diagram": "Avoid: She like tea. / My brother go to work.   ->   Speak naturally: She likes tea. / My brother goes to work."
       },
       "examples": [
@@ -3451,7 +3451,7 @@
           "model": "He watches football on Sunday."
         }
       ],
-      "free_prompt": "Talk about one family member or friend (use He, She, My mother, My friend). Say 3 original sentences about their habits—make sure every verb has -s / -es / -ies!",
+      "free_prompt": "Talk about one family member or friend (use He, She, My mother, My friend). Say 3 original sentences about their habits, make sure every verb has -s / -es / -ies!",
       "reference_answers": [
         "My father drives to work.",
         "My best friend speaks English.",
@@ -3462,7 +3462,7 @@
         "must_check": "100% accuracy on 3rd-person singular -s / -es / -ies endings (and no extra -s on I/You/We/They).",
         "ignore_rules": "Minor article or preposition errors.",
         "sample_strength": "You hit every single -s and -es ending cleanly out loud!",
-        "sample_tip": "Any single person ('my friend', 'the teacher') counts as He/She—always add -s!"
+        "sample_tip": "Any single person ('my friend', 'the teacher') counts as He/She, always add -s!"
       }
     },
     {
@@ -3576,9 +3576,9 @@
           ]
         }
       ],
-      "watch_out": "Once does / doesn't enters the sentence, it steals the -s from the main verb! Say \"She doesn't like tea\" and \" Does he work?\" — NEVER \"doesn't likes\" or \"I am not like.\"",
+      "watch_out": "Once does / doesn't enters the sentence, it steals the -s from the main verb! Say \"She doesn't like tea\" and \" Does he work?\", NEVER \"doesn't likes\" or \"I am not like.\"",
       "visual_cue": {
-        "title": "Verb to do (do / does for Negatives & Yes/No Questions) — Key Pattern Shift",
+        "title": "Verb to do (do / does for Negatives & Yes/No Questions): Key Pattern Shift",
         "diagram": "Avoid: I am not like fish. / Does he works here?   ->   Speak naturally: I don't like fish. / Does he work here?"
       },
       "examples": [
@@ -3789,11 +3789,11 @@
         "My brother doesn't cook dinner.",
         "Do you live near here?"
       ],
-      "rule_reminder": "Verb to do (do / does for Negatives & Yes/No Questions): Once does / doesn't enters the sentence, it steals the -s from the main verb! Say \"She doesn't like tea\" and \" Does he work?\" — NEVER \"doesn't likes\" or \"I am not like.\"",
+      "rule_reminder": "Verb to do (do / does for Negatives & Yes/No Questions): Once does / doesn't enters the sentence, it steals the -s from the main verb! Say \"She doesn't like tea\" and \" Does he work?\", NEVER \"doesn't likes\" or \"I am not like.\"",
       "grading": {
         "must_check": "Correct don't/doesn't and Do/Does choice, zero am not/is not before base action verbs, and base V1 (no -s) after does/doesn't.",
         "ignore_rules": "Minor article or preposition errors.",
-        "sample_strength": "Awesome—you remembered to drop the -s on the main verb after 'doesn't'!",
+        "sample_strength": "Awesome, you remembered to drop the -s on the main verb after 'doesn't'!",
         "sample_tip": "With 'doesn't', 'has' also flips back to 'have': 'She doesn't have'."
       }
     },
@@ -3839,9 +3839,9 @@
           ]
         }
       ],
-      "watch_out": "Indonesian di and Turkish -de/-da cover almost every location—in English, picture the exact shape: inside a box/room = in; touching a flat top/wall = on; exact address or home/work/school = at!",
+      "watch_out": "Indonesian di and Turkish -de/-da cover almost every location, in English, picture the exact shape: inside a box/room = in; touching a flat top/wall = on; exact address or home/work/school = at!",
       "visual_cue": {
-        "title": "Prepositions of Place — Key Pattern Shift",
+        "title": "Prepositions of Place: Key Pattern Shift",
         "diagram": "Avoid: My book is in the table. / I sit next my friend.   ->   Speak naturally: My book is on the table. / I sit next to my friend."
       },
       "examples": [
@@ -4096,12 +4096,12 @@
         "My chair is in front of the desk.",
         "My backpack is next to the bed."
       ],
-      "rule_reminder": "Prepositions of Place: Indonesian di and Turkish -de/-da cover almost every location—in English, picture the exact shape: inside a box/room = in; touching a flat top/wall = on; exact address or home/work/school = at!",
+      "rule_reminder": "Prepositions of Place: Indonesian di and Turkish -de/-da cover almost every location, in English, picture the exact shape: inside a box/room = in; touching a flat top/wall = on; exact address or home/work/school = at!",
       "grading": {
         "must_check": "Spatial accuracy (on for surfaces, in for enclosed spaces), complete multi-word prepositions (next to, in front of), and two items paired with between... and....",
         "ignore_rules": "Minor article slips unless they distort the location.",
         "sample_strength": "Clear spatial accuracy with 'on', 'under', and 'next to'!",
-        "sample_tip": "Always keep 'next to' together—never say 'next the door'."
+        "sample_tip": "Always keep 'next to' together, never say 'next the door'."
       }
     },
     {
@@ -4164,9 +4164,9 @@
           ]
         }
       ],
-      "watch_out": "Memorize the 1 famous exception: in the morning, in the afternoon, in the evening — BUT at night (never \"in night\")! And NEVER use in/on/at before every day, today, tomorrow.",
+      "watch_out": "Memorize the 1 famous exception: in the morning, in the afternoon, in the evening, BUT at night (never \"in night\")! And NEVER use in/on/at before every day, today, tomorrow.",
       "visual_cue": {
-        "title": "Prepositions of Time (in, on, at) — Key Pattern Shift",
+        "title": "Prepositions of Time (in, on, at): Key Pattern Shift",
         "diagram": "Avoid: I work in Monday in 9 AM. / I sleep in night.   ->   Speak naturally: I work on Monday at 9 AM. / I sleep at night."
       },
       "examples": [
@@ -4401,11 +4401,11 @@
         "I play football on Saturday.",
         "I love traveling in July."
       ],
-      "rule_reminder": "Prepositions of Time (in, on, at): Memorize the 1 famous exception: in the morning, in the afternoon, in the evening — BUT at night (never \"in night\")! And NEVER use in/on/at before every day, today, tomorrow.",
+      "rule_reminder": "Prepositions of Time (in, on, at): Memorize the 1 famous exception: in the morning, in the afternoon, in the evening, BUT at night (never \"in night\")! And NEVER use in/on/at before every day, today, tomorrow.",
       "grading": {
         "must_check": "Strict at (clock time/night), on (days/dates), and in (months/years/morning/afternoon/evening), plus zero preposition before every day / today.",
         "ignore_rules": "Minor verb-agreement or article slips.",
-        "sample_strength": "You mastered the In-On-At triangle—including 'at night'!",
+        "sample_strength": "You mastered the In-On-At triangle, including 'at night'!",
         "sample_tip": "Quick check: AT = clock, ON = calendar day, IN = big block (month/year/morning)."
       }
     },
@@ -4485,9 +4485,9 @@
           ]
         }
       ],
-      "watch_out": "NEVER drop do / does in an action question! Say \" Where do you live?\" — NEVER \"Where you live?\" And remember: Wh- questions end with a falling voice tone, not a rising one!",
+      "watch_out": "NEVER drop do / does in an action question! Say \" Where do you live?\", NEVER \"Where you live?\" And remember: Wh- questions end with a falling voice tone, not a rising one!",
       "visual_cue": {
-        "title": "Question Words (Wh- Questions) — Key Pattern Shift",
+        "title": "Question Words (Wh- Questions): Key Pattern Shift",
         "diagram": "Avoid: Where you work? / What your name is?   ->   Speak naturally: Where do you work? / What is your name?"
       },
       "examples": [
@@ -4734,7 +4734,7 @@
         "What do you do for fun?",
         "How do you go to work?"
       ],
-      "rule_reminder": "Question Words (Wh- Questions): NEVER drop do / does in an action question! Say \" Where do you live?\" — NEVER \"Where you live?\" And remember: Wh- questions end with a falling voice tone, not a rising one!",
+      "rule_reminder": "Question Words (Wh- Questions): NEVER drop do / does in an action question! Say \" Where do you live?\", NEVER \"Where you live?\" And remember: Wh- questions end with a falling voice tone, not a rising one!",
       "grading": {
         "must_check": "Correct Wh- word meaning, presence of do/does or am/is/are right after the Wh- word, proper subject-helper inversion, and base V1 (no -s) after does.",
         "ignore_rules": "Minor article or preposition errors.",
