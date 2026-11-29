@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TalkVance | Implementative Grammar (A1–B2 Speaking Studio)</title>
-    <meta name="description" content="Implementative Grammar by TalkVance: learn A1–B2 English grammar through color-coded Lego formulas, visual examples, native voice drills, and AI-graded speaking practice.">
+    <title>TalkVance | Implementative Grammar (A1–C2 Speaking Studio)</title>
+    <meta name="description" content="Implementative Grammar by TalkVance: learn A1–C2 English grammar across 61 micro-teaching speaking modules with color-coded Lego formulas, native voice drills, and AI-graded speaking practice.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://talkvance.netlify.app/grammar">
     <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/css/style-new.css?v=13">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=14">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
@@ -55,7 +55,7 @@
                         <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 5v14"/><path d="M14 9v6"/><path d="M18 7v10"/><path d="M22 12h-2"/></svg></span>
                         <span>Phonemes</span>
                     </a>
-                    <a href="/grammar" class="nav-tab active" title="Implementative Grammar Studio (A1–B2)">
+                    <a href="/grammar" class="nav-tab active" title="Implementative Grammar Studio (A1–C2)">
                         <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg></span>
                         <span>Grammar</span>
                     </a>
@@ -75,11 +75,10 @@
                         <div class="arena-mic-badge"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span></div>
                         <span>Practice Arena</span>
                     </a>
-                    <button type="button" class="nav-tab" onclick="openIeltsModal()" title="IELTS Speaking - Coming Soon">
+                    <a href="/ielts" class="nav-tab" title="IELTS Speaking Coach & 2026 Mock Tests">
                         <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
                         <span>IELTS</span>
-                        <span class="nav-badge-soon">Soon</span>
-                    </button>
+                    </a>
                     <button type="button" class="nav-tab" onclick="openPrivateCourseModal()" title="Private 1-on-1 Classes (talkvance@gmail.com)">
                         <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
                         <span>Private Classes</span>
@@ -120,26 +119,39 @@
                 <div class="gm-hub-toolbar">
                     <div class="gm-level-tabs" role="tablist" aria-label="CEFR Grammar Levels">
                         <button type="button" class="gm-level-tab active" data-level="A1" onclick="selectGrammarLevel('A1')">
-                            <span>A1 Beginner</span>
-                            <span class="gm-lvl-pill">8 Live</span>
+                            <span>A1</span>
+                            <span class="gm-lvl-pill">16</span>
                         </button>
                         <button type="button" class="gm-level-tab" data-level="A2" onclick="selectGrammarLevel('A2')">
                             <span>A2</span>
-                            <span class="gm-lvl-pill">Soon</span>
+                            <span class="gm-lvl-pill">13</span>
                         </button>
                         <button type="button" class="gm-level-tab" data-level="B1" onclick="selectGrammarLevel('B1')">
                             <span>B1</span>
-                            <span class="gm-lvl-pill">Soon</span>
+                            <span class="gm-lvl-pill">11</span>
                         </button>
                         <button type="button" class="gm-level-tab" data-level="B2" onclick="selectGrammarLevel('B2')">
                             <span>B2</span>
-                            <span class="gm-lvl-pill">Soon</span>
+                            <span class="gm-lvl-pill">9</span>
+                        </button>
+                        <button type="button" class="gm-level-tab" data-level="C1" onclick="selectGrammarLevel('C1')">
+                            <span>C1</span>
+                            <span class="gm-lvl-pill">7</span>
+                        </button>
+                        <button type="button" class="gm-level-tab" data-level="C2" onclick="selectGrammarLevel('C2')">
+                            <span>C2</span>
+                            <span class="gm-lvl-pill">5</span>
                         </button>
                     </div>
 
-                    <div class="gm-l1-picker">
-                        <label for="hubL1Select"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Prompt Language:</label>
-                        <select id="hubL1Select" class="gm-l1-select" onchange="changeGrammarL1(this.value)"></select>
+                    <div class="gm-hub-controls">
+                        <div class="gm-l1-picker">
+                            <label for="hubL1Select"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Prompt L1:</label>
+                            <select id="hubL1Select" class="gm-l1-select" onchange="changeGrammarL1(this.value)"></select>
+                        </div>
+                        <button type="button" id="gmDevUnlockBtn" class="gm-dev-key-btn" onclick="handleDevUnlockClick()" title="Developer Test Unlock" aria-label="Developer Test Unlock">
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                        </button>
                     </div>
                 </div>
 
@@ -632,8 +644,25 @@
             }).catch(() => {});
         }
     </script>
+    <!-- Developer Unlock Modal (Code: 3333) -->
+    <div id="gmDevCodeModal" class="modal-overlay hidden" onclick="closeModalOnBackdrop(event, 'gmDevCodeModal')">
+        <div class="modal-card gm-dev-modal-card">
+            <button type="button" class="modal-close-btn" onclick="closeDevCodeModal()" aria-label="Close">×</button>
+            <div class="gm-dev-modal-head">
+                <svg class="tv-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                <h3>Developer Test Unlock</h3>
+            </div>
+            <p class="gm-dev-modal-sub">Enter your developer code to unlock all 61 micro-modules (A1–C2) and every lesson slide for testing.</p>
+            <form onsubmit="submitDevCode(event)" class="gm-dev-code-form">
+                <input type="password" id="gmDevCodeInput" class="gm-dev-code-input" inputmode="numeric" maxlength="12" placeholder="Enter code..." autocomplete="off">
+                <button type="submit" class="action-btn next-btn">Unlock</button>
+            </form>
+            <div id="gmDevCodeErr" class="gm-dev-code-err hidden"></div>
+        </div>
+    </div>
+
     <script src="/static/javascript/talkvance-engine.js?v=5"></script>
-    <script src="/static/javascript/grammar.js?v=2"></script>
+    <script src="/static/javascript/grammar.js?v=3"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {

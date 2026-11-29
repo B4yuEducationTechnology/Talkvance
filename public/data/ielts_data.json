@@ -1,0 +1,2157 @@
+{
+  "version": "1.0",
+  "overview": {
+    "intro": "The IELTS Speaking Test is a live English interview (in-person or video call) lasting 11–14 minutes designed to gauge your spoken English proficiency for both academic and general contexts. It is not a test of general knowledge—examiners do not grade whether your opinions are 'smart' or 'correct,' only how clearly, naturally, and accurately you communicate them.",
+    "parts_table": [
+      {
+        "part": "Part 1: Introduction & Interview",
+        "total_time": "4–5 min",
+        "what_happens": "8–12 short questions across 2–3 familiar everyday topics (home, habits, food, cities, money).",
+        "target": "15–25 sec per answer (2–4 sentences)"
+      },
+      {
+        "part": "Part 2: The Long Turn (Cue Card)",
+        "total_time": "3–4 min",
+        "what_happens": "1 minute to make notes on a topic card + 1–2 minutes speaking nonstop by yourself.",
+        "target": "1 min 45 sec – 2 min uninterrupted"
+      },
+      {
+        "part": "Part 3: Two-Way Discussion",
+        "total_time": "4–5 min",
+        "what_happens": "4–6 deeper, abstract questions connected to the broader theme of your Part 2 card.",
+        "target": "35–50 sec per answer (4–6 sentences)"
+      }
+    ],
+    "criteria_cards": [
+      {
+        "id": "fluency",
+        "title": "1. Fluency & Coherence",
+        "weight": "25%",
+        "summary": "Flow, natural pausing, logical order, cohesive glue, and speaking frameworks.",
+        "sections": [
+          {
+            "heading": "A. Fluency — Filler Words & Pauses (It's okay to have them!)",
+            "body": "Fluency does NOT mean speaking at lightning speed. Natural thinking pauses and brief fillers ('Well, let me think...', 'That's an interesting question') are completely normal—even native speakers use them! Just avoid long silent freezes or repeating 'uhm... uhm...' every two words."
+          },
+          {
+            "heading": "B. Coherence & Cohesion",
+            "body": "Coherence is big-picture logic—actually answering the question in a clear, easy-to-follow order using a structured mental roadmap instead of jumping randomly. Cohesion is the 'glue' connecting sentences smoothly using cohesive agents (because, for instance, however, as a result) and pronouns (it, they, that)."
+          },
+          {
+            "heading": "C. What is a Speaking Framework?",
+            "body": "A simple mental template—such as PREP (Point -> Reason -> Example -> Point), PPF (Past -> Present -> Future), or What? -> So What? -> Now What?—that tells your brain what to say next so you never freeze."
+          }
+        ]
+      },
+      {
+        "id": "lexical",
+        "title": "2. Lexical Resource (Vocabulary)",
+        "weight": "25%",
+        "summary": "Natural topic vocabulary, collocations, and choosing the right word for the right context.",
+        "sections": [
+          {
+            "heading": "A. Lexical Range",
+            "body": "Showing variety instead of repeating basic words (good, bad, nice, very) by using natural topic vocabulary and collocations ('impulse purchase', 'tourist trap', 'bustling city')."
+          },
+          {
+            "heading": "B. Lexical Accuracy",
+            "body": "Choosing the right word for the right context. A simpler word used accurately always scores higher than a memorized 'fancy' word used unnaturally."
+          }
+        ]
+      },
+      {
+        "id": "grammar",
+        "title": "3. Grammatical Range & Accuracy",
+        "weight": "25%",
+        "summary": "Blending simple and complex sentence structures cleanly without confusing errors.",
+        "sections": [
+          {
+            "heading": "A. Grammatical Range",
+            "body": "Mixing sentence structures instead of speaking only in short Simple Present sentences—naturally blending past/future tenses, conditionals (If I could...), comparatives, and complex linkers (although, which, whereas)."
+          },
+          {
+            "heading": "B. Grammatical Accuracy",
+            "body": "Keeping core grammar clean (verb tenses, subject-verb agreement, articles, word order) so mistakes never confuse the examiner."
+          }
+        ]
+      },
+      {
+        "id": "pronunciation",
+        "title": "4. Pronunciation",
+        "weight": "25%",
+        "summary": "Clear articulation, word stress, and natural intonation — NEVER your native accent.",
+        "sections": [
+          {
+            "heading": "A. Articulation vs. Accent",
+            "body": "Your native accent (Indonesian, Turkish, Azerbaijani, etc.) is NEVER penalized as long as every word is clear and effortless to understand. Examiners grade clarity of sounds, not whether you sound British or American."
+          },
+          {
+            "heading": "B. Word Stress & Intonation",
+            "body": "Putting stress on the right syllable (pho-TOG-ra-phy, not PHO-to-gra-phy) and letting your voice rise and fall naturally to convey meaning and enthusiasm."
+          }
+        ]
+      }
+    ],
+    "band_quick_ref": [
+      {
+        "band": "Band 5.0 – 5.5",
+        "profile": "Modest User",
+        "desc": "Answers basic questions, but frequent pauses, short 1-sentence replies, and noticeable grammar/pronunciation slips slow down communication."
+      },
+      {
+        "band": "Band 6.0 – 6.5",
+        "profile": "Competent User",
+        "desc": "Willing to speak at length and generally easy to understand, though occasional hesitation, basic vocabulary, or repetitive sentence structures appear."
+      },
+      {
+        "band": "Band 7.0 – 7.5",
+        "profile": "Good User",
+        "desc": "Speaks smoothly with clear structure, uses natural cohesive linkers and topic-specific collocations, and makes only minor, occasional grammar slips."
+      },
+      {
+        "band": "Band 8.0 – 9.0",
+        "profile": "Very Good / Expert",
+        "desc": "Effortless, nuanced, well-developed speech with flexible complex grammar, natural idiomatic phrasing, and clear stress and intonation."
+      }
+    ],
+    "warmup_exercise": {
+      "title": "Module 1 Mini-Exercise: Listen-Then-Read Band Upgrade Warm-Up",
+      "instruction": "Listen to the native audio, then read BOTH versions aloud into the mic to feel the physical difference in rhythm, linkers, and intonation.",
+      "low_label": "Band 5.5–6.0 Version (Choppy)",
+      "low_text": "I live in a big city. It is very noisy. There is much traffic. But I like it because there are many shops.",
+      "high_label": "Band 7.5 Version (Connected)",
+      "high_text": "I live in a bustling city; although the heavy traffic can be frustrating, honestly, I love the convenience of having everything nearby.",
+      "high_highlights": [
+        "although",
+        "honestly"
+      ],
+      "focus_note": "Checks clarity of key sounds (bustling, frustrating, convenience), word stress, and whether you use natural pitch movement on 'although' rather than reading in a flat monotone."
+    },
+    "official_descriptors": [
+      {
+        "band": 9,
+        "fluency": "Fluent with only very occasional repetition or self-correction. Any hesitation that occurs is used only to prepare the content of the next utterance and not to find words or grammar. Speech is situationally appropriate and cohesive features are fully acceptable. Topic development is fully coherent and appropriately extended.",
+        "lexical": "Total flexibility and precise use in all contexts. Sustained use of accurate and idiomatic language.",
+        "grammar": "Structures are precise and accurate at all times, apart from 'mistakes' characteristic of native speaker speech.",
+        "pronunciation": "Uses a full range of phonological features to convey precise and/or subtle meaning. Flexible use of features of connected speech is sustained throughout. Can be effortlessly understood throughout. Accent has no effect on intelligibility."
+      },
+      {
+        "band": 8,
+        "fluency": "Fluent with only very occasional repetition or self-correction. Hesitation may occasionally be used to find words or grammar, but most will be content related. Topic development is coherent, appropriate and relevant.",
+        "lexical": "Wide resource, readily and flexibly used to discuss all topics and convey precise meaning. Skilful use of less common and idiomatic items despite occasional inaccuracies in word choice and collocation. Effective use of paraphrase as required.",
+        "grammar": "Wide range of structures, flexibly used. The majority of sentences are error free. Occasional inappropriacies and non-systematic errors occur. A few basic errors may persist.",
+        "pronunciation": "Uses a wide range of phonological features to convey precise and/or subtle meaning. Can sustain appropriate rhythm. Flexible use of stress and intonation across long utterances, despite occasional lapses. Can be easily understood throughout. Accent has minimal effect on intelligibility."
+      },
+      {
+        "band": 7,
+        "fluency": "Able to keep going and readily produce long turns without noticeable effort. Some hesitation, repetition and/or self-correction may occur, often mid-sentence and indicate problems with accessing appropriate language. However, these will not affect coherence. Flexible use of spoken discourse markers, connectives and cohesive features.",
+        "lexical": "Resource flexibly used to discuss a variety of topics. Some ability to use less common and idiomatic items and an awareness of style and collocation is evident though inappropriacies occur. Effective use of paraphrase as required.",
+        "grammar": "A range of structures flexibly used. Error-free sentences are frequent. Both simple and complex sentences are used effectively despite some errors. A few basic errors persist.",
+        "pronunciation": "Displays all the positive features of band 6, and some, but not all, of the positive features of band 8."
+      },
+      {
+        "band": 6,
+        "fluency": "Able to keep going and demonstrates a willingness to produce long turns. Coherence may be lost at times as a result of hesitation, repetition and/or self-correction. Uses a range of spoken discourse markers, connectives and cohesive features though not always appropriately.",
+        "lexical": "Resource sufficient to discuss topics at length. Vocabulary use may be inappropriate but meaning is clear. Generally able to paraphrase successfully.",
+        "grammar": "Produces a mix of short and complex sentence forms and a variety of structures with limited flexibility. Though errors frequently occur in complex structures, these rarely impede communication.",
+        "pronunciation": "Uses a range of phonological features, but control is variable. Chunking is generally appropriate, but rhythm may be affected by a lack of stress-timing and/or a rapid speech rate. Some effective use of intonation and stress, but this is not sustained. Individual words or phonemes may be mispronounced but this causes only occasional lack of clarity. Can generally be understood throughout without much effort."
+      },
+      {
+        "band": 5,
+        "fluency": "Usually able to keep going, but relies on repetition and self-correction to do so and/or on slow speech. Hesitations are often associated with mid-sentence searches for fairly basic lexis and grammar. Overuse of certain discourse markers, connectives and other cohesive features. More complex speech usually causes disfluency but simpler language may be produced fluently.",
+        "lexical": "Resource sufficient to discuss familiar and unfamiliar topics but there is limited flexibility. Attempts paraphrase but not always with success.",
+        "grammar": "Basic sentence forms are fairly well controlled for accuracy. Complex structures are attempted but these are limited in range, nearly always contain errors and may lead to the need for reformulation.",
+        "pronunciation": "Displays all the positive features of band 4, and some, but not all, of the positive features of band 6."
+      },
+      {
+        "band": 4,
+        "fluency": "Unable to keep going without noticeable pauses. Speech may be slow with frequent repetition. Often self-corrects. Can link simple sentences but often with repetitious use of connectives. Some breakdowns in coherence.",
+        "lexical": "Resource sufficient for familiar topics but only basic meaning can be conveyed on unfamiliar topics. Frequent inappropriacies and errors in word choice. Rarely attempts paraphrase.",
+        "grammar": "Can produce basic sentence forms and some short utterances are error-free. Subordinate clauses are rare and, overall, turns are short, structures are repetitive and errors are frequent.",
+        "pronunciation": "Uses some acceptable phonological features, but the range is limited. Produces some acceptable chunking, but there are frequent lapses in overall rhythm. Attempts to use intonation and stress, but control is limited. Individual words or phonemes are frequently mispronounced, causing lack of clarity. Understanding requires some effort and there may be patches of speech that cannot be understood."
+      },
+      {
+        "band": 3,
+        "fluency": "Frequent, sometimes long, pauses occur while candidate searches for words. Limited ability to link simple sentences and go beyond simple responses to questions. Frequently unable to convey basic message.",
+        "lexical": "Resource limited to simple vocabulary used primarily to convey personal information. Vocabulary inadequate for unfamiliar topics.",
+        "grammar": "Basic sentence forms are attempted but grammatical errors are numerous except in apparently memorised utterances.",
+        "pronunciation": "Displays some features of band 2, and some, but not all, of the positive features of band 4."
+      },
+      {
+        "band": 2,
+        "fluency": "Lengthy pauses before nearly every word. Isolated words may be recognisable but speech is of virtually no communicative significance.",
+        "lexical": "Very limited resource. Utterances consist of isolated words or memorised utterances. Little communication possible without the support of mime or gesture.",
+        "grammar": "No evidence of basic sentence forms.",
+        "pronunciation": "Uses few acceptable phonological features (possibly because sample is insufficient). Overall problems with delivery impair attempts at connected speech. Individual words and phonemes are mainly mispronounced and little meaning is conveyed. Often unintelligible."
+      },
+      {
+        "band": 1,
+        "fluency": "Essentially none. Speech is totally incoherent.",
+        "lexical": "No resource bar a few isolated words. No communication possible.",
+        "grammar": "No rateable language unless memorised.",
+        "pronunciation": "Can produce occasional individual words and phonemes that are recognisable, but no overall meaning is conveyed. Unintelligible."
+      },
+      {
+        "band": 0,
+        "fluency": "Does not attend.",
+        "lexical": "Does not attend.",
+        "grammar": "Does not attend.",
+        "pronunciation": "Does not attend."
+      }
+    ]
+  },
+  "part1": {
+    "title": "IELTS Part 1 Practice — Short Everyday Answers",
+    "target_min": 15,
+    "target_max": 25,
+    "rules": "The examiner asks 8–12 short questions across 2–3 familiar topics (roughly 3–4 questions per topic) in 4–5 minutes. Your target is 15–25 seconds (2–4 sentences) per answer—long enough to prove fluency, short enough so the examiner doesn't have to cut you off.",
+    "question_types": [
+      {
+        "name": "Likes & Dislikes",
+        "example": "Do you enjoy going to the barber?"
+      },
+      {
+        "name": "Habits & Frequency",
+        "example": "When do you usually eat bread?"
+      },
+      {
+        "name": "Past Experience",
+        "example": "Have you ever spent money on something you didn't need?"
+      },
+      {
+        "name": "Hypothetical / Future",
+        "example": "If you could visit any city in the world, where would you go?"
+      }
+    ],
+    "frameworks": [
+      {
+        "label": "Mini-PREP",
+        "blocks": [
+          {
+            "role": "linker",
+            "text": "Natural Opener"
+          },
+          {
+            "role": "op",
+            "text": "+"
+          },
+          {
+            "role": "core",
+            "text": "Direct Point"
+          },
+          {
+            "role": "op",
+            "text": "+"
+          },
+          {
+            "role": "linker",
+            "text": "Reason Linker"
+          },
+          {
+            "role": "op",
+            "text": "+"
+          },
+          {
+            "role": "slot",
+            "text": "1 Reason"
+          },
+          {
+            "role": "op",
+            "text": "+"
+          },
+          {
+            "role": "linker",
+            "text": "Example Linker"
+          },
+          {
+            "role": "op",
+            "text": "+"
+          },
+          {
+            "role": "slot",
+            "text": "1 Tiny Detail"
+          }
+        ]
+      },
+      {
+        "label": "PPF (Change)",
+        "blocks": [
+          {
+            "role": "linker",
+            "text": "Back then..."
+          },
+          {
+            "role": "op",
+            "text": "+"
+          },
+          {
+            "role": "slot",
+            "text": "Past Habit"
+          },
+          {
+            "role": "op",
+            "text": "->"
+          },
+          {
+            "role": "linker",
+            "text": "Nowadays..."
+          },
+          {
+            "role": "op",
+            "text": "+"
+          },
+          {
+            "role": "core",
+            "text": "Present Habit"
+          }
+        ]
+      }
+    ],
+    "linkers": [
+      "Honestly,",
+      "Actually,",
+      "mainly because",
+      "mostly since",
+      "For instance,",
+      "Especially when"
+    ],
+    "watch_out": "NEVER stop at a 1-word or 1-sentence answer ('Yes, I pay by card.'). Examiners cannot award Band 7+ if you don't extend your idea—always attach 1 reason + 1 tiny real-life detail!",
+    "comparison": {
+      "prompt": "When you go shopping, do you usually pay for things by cash or by card?",
+      "source": "Test 3 — Spending & Saving",
+      "low_band": "Band 5.5 (Too Short & Flat)",
+      "low_text": "I usually pay by card. It is easy. I don't like cash.",
+      "low_note": "6 seconds — no cohesive linkers, basic vocabulary",
+      "high_band": "Band 7.5 (Mini-PREP + Linkers)",
+      "high_text": "Honestly, I almost always pay by card or my phone, mainly because it's much faster and helps me track my spending. For instance, I only keep a little cash for small street-food stalls.",
+      "high_note": "18 seconds — ideal Part 1 zone!",
+      "high_segments": [
+        {
+          "role": "linker",
+          "text": "Honestly,"
+        },
+        {
+          "role": "core",
+          "text": "I almost always pay by card or my phone,"
+        },
+        {
+          "role": "linker",
+          "text": "mainly because"
+        },
+        {
+          "role": "slot",
+          "text": "it's much faster and helps me track my spending."
+        },
+        {
+          "role": "linker",
+          "text": "For instance,"
+        },
+        {
+          "role": "slot",
+          "text": "I only keep a little cash for small street-food stalls."
+        }
+      ]
+    },
+    "warmup_read_aloud": [
+      {
+        "text": "Actually, I've kept the same hairstyle for years, mainly because it's easy to manage.",
+        "tip": "Relaxed stress on 'AC-tually' and 'MAIN-ly because'."
+      },
+      {
+        "text": "To be honest, I find big cities really exciting, especially when it comes to food and culture.",
+        "tip": "Link 'when_it_comes_to' smoothly as one chunk."
+      },
+      {
+        "text": "Back in high school I used to spend carelessly, whereas nowadays I try to budget every month.",
+        "tip": "Slight contrast stress on 'high school' vs. 'NOW-a-days'."
+      }
+    ],
+    "guided_prompts": [
+      {
+        "topic": "Hairstyles",
+        "question": "Where do you go to get a haircut?",
+        "hint": "Start with 'Normally, I go to... mainly because... For example,...'",
+        "model": "Normally, I go to a small neighborhood barbershop near my house, mainly because the barber already knows my style. Plus, it's affordable and never too crowded."
+      },
+      {
+        "topic": "Cities",
+        "question": "Why do some people dislike living in a city?",
+        "hint": "Use 'I think it's mostly because... On top of that,...'",
+        "model": "I'd say it's mostly because of the high cost of living and constant noise. On top of that, sitting in heavy rush-hour traffic every day can be really exhausting."
+      },
+      {
+        "topic": "Money",
+        "question": "Are you generally careful about how much money you spend?",
+        "hint": "Use 'To be honest, I try to be... For instance,...'",
+        "model": "To be honest, I try to be quite careful, especially since prices have gone up lately. For instance, I cook at home on weekdays so I can save for travel."
+      },
+      {
+        "topic": "Bread",
+        "question": "How important is bread in your culture?",
+        "hint": "Use 'Actually, ... plays a big/small role because...'",
+        "model": "Actually, rice is our main staple, so bread isn't the centerpiece of every meal. However, sweet pastries and toasted bread are still super popular for quick breakfasts."
+      },
+      {
+        "topic": "Cities",
+        "question": "If you could visit any city in the world, where would you go?",
+        "hint": "Use 2nd Conditional! 'If I could visit anywhere, I'd pick... because...'",
+        "model": "If I could visit any city, I'd definitely choose Kyoto, mainly because I'm fascinated by its blend of ancient temples and calm gardens. I'd love to see the autumn leaves there."
+      }
+    ],
+    "free_prompts": [
+      {
+        "topic": "Test 1 — Hairstyles",
+        "question": "Would you ever change the colour of your hair?"
+      },
+      {
+        "topic": "Test 3 — Spending & Saving",
+        "question": "Have you ever spent money on something you didn't need?"
+      },
+      {
+        "topic": "Test 4 — Bread",
+        "question": "Would you be interested in learning how to make bread?"
+      }
+    ]
+  },
+  "part2": {
+    "title": "IELTS Part 2 Practice — The 2-Minute Long Turn",
+    "prep_seconds": 60,
+    "speak_min": 105,
+    "speak_max": 120,
+    "rules": "The examiner hands you a Cue Card (1 main topic + 3–4 bullet points) plus a notepad and pen. You get exactly 1 minute to prepare, followed by 1–2 minutes of uninterrupted solo speaking. Aim for 1 min 45 sec to 2 full minutes—if the examiner stops you at 2:00, that is a good sign!",
+    "prep_tip": "NEVER write full sentences (you'll run out of time and sound like you're reading). Draw 4 quick boxes and jot down 6–10 keywords only—especially 2–3 high-value topic words you want to remember to say!",
+    "cue_card_tip": "The bullet points are guideposts, not a rigid checklist. Expand heavily on the final 'and explain why...' bullet—that's where your best Band 7.5+ vocabulary and reflection live.",
+    "framework": [
+      {
+        "role": "core",
+        "text": "1. Hook (15s)"
+      },
+      {
+        "role": "op",
+        "text": "->"
+      },
+      {
+        "role": "slot",
+        "text": "2. Past / Setting (30s)"
+      },
+      {
+        "role": "op",
+        "text": "->"
+      },
+      {
+        "role": "slot",
+        "text": "3. Core Details / Present (50s)"
+      },
+      {
+        "role": "op",
+        "text": "->"
+      },
+      {
+        "role": "diag",
+        "text": "4. Reflection / Future (25s)"
+      }
+    ],
+    "linkers": [
+      "I'd like to talk about...",
+      "It all started when...",
+      "What really stood out was...",
+      "On top of that,",
+      "Looking back,"
+    ],
+    "watch_out": "Most learners panic and finish at 0:55 because they rush through the first 3 bullets in 20 seconds! Use the 'Zoom In' trick: add 1 sensory detail (what you saw/heard/felt) and 1 mini-comparison ('Unlike most parks...') to cruise effortlessly to 2:00.",
+    "demo_card": {
+      "source": "Sample Cue Card (Test 3)",
+      "prompt": "Describe an interesting garden or park you have seen.",
+      "bullets": [
+        "where this garden or park is",
+        "how big it is",
+        "what you saw in this garden/park",
+        "and explain why you think this garden/park is interesting."
+      ],
+      "scratchpad": [
+        {
+          "box": "Hook",
+          "notes": "Bogor Botanical Gardens (1 hr from Jakarta)"
+        },
+        {
+          "box": "Size",
+          "notes": "massive, 87 hectares, lush green oasis"
+        },
+        {
+          "box": "Details",
+          "notes": "giant lotus ponds, century-old trees, orchid greenhouse, families picnicking"
+        },
+        {
+          "box": "Why / Reflection",
+          "notes": "peaceful escape from city smog, rare plants, plan to return next holiday"
+        }
+      ],
+      "excerpt_text": "What really stood out to me was the giant water-lily pond surrounded by century-old trees. On top of that, unlike ordinary city parks, it feels like stepping into a living museum. Looking back, it's fascinating because it balances wildlife conservation with a peaceful escape from urban traffic.",
+      "excerpt_segments": [
+        {
+          "role": "linker",
+          "text": "What really stood out to me was"
+        },
+        {
+          "role": "slot",
+          "text": "the giant water-lily pond surrounded by century-old trees."
+        },
+        {
+          "role": "linker",
+          "text": "On top of that,"
+        },
+        {
+          "role": "core",
+          "text": "unlike ordinary city parks, it feels like stepping into a living museum."
+        },
+        {
+          "role": "linker",
+          "text": "Looking back,"
+        },
+        {
+          "role": "slot",
+          "text": "it's fascinating because it balances wildlife conservation with a peaceful escape from urban traffic."
+        }
+      ]
+    },
+    "challenge_cards": [
+      {
+        "id": "card_a",
+        "label": "Card A (Test 1)",
+        "title": "A time when you used information for tourists",
+        "prompt": "Describe a time when you used information for tourists, for example from a guidebook or online.",
+        "bullets": [
+          "where you got this information",
+          "what place this information was about",
+          "what information you got",
+          "and explain how it helped you."
+        ],
+        "framework_hint": "Story-PPF: Set the trip context -> describe the blog/map -> share 1 hidden gem it saved you with -> reflect on travel planning.",
+        "target_vocab": [
+          "itinerary",
+          "off the beaten track",
+          "tourist trap",
+          "reliable reviews",
+          "smooth trip"
+        ]
+      },
+      {
+        "id": "card_b",
+        "label": "Card B (Test 2)",
+        "title": "A time when you read or heard something you thought was not true",
+        "prompt": "Describe a time when you read or heard something that you thought was not true.",
+        "bullets": [
+          "where you read/heard this",
+          "what you read/heard",
+          "why you thought it was not true"
+        ],
+        "framework_hint": "Story-PPF: Name the social media post/rumor -> quote the wild claim -> explain how you fact-checked it -> lesson learned.",
+        "target_vocab": [
+          "misinformation",
+          "clickbait",
+          "skeptical",
+          "fact-check",
+          "too good to be true"
+        ]
+      },
+      {
+        "id": "card_c",
+        "label": "Card C (Test 3)",
+        "title": "An interesting garden or park you have seen",
+        "prompt": "Describe an interesting garden or park you have seen.",
+        "bullets": [
+          "where this garden or park is",
+          "how big it is",
+          "what you saw in this garden/park",
+          "and explain why you think this garden/park is interesting."
+        ],
+        "framework_hint": "W-W-W + Impact: Location & scale -> 2–3 sensory sights -> contrast with busy city life -> why you'd recommend it.",
+        "target_vocab": [
+          "green oasis",
+          "lush scenery",
+          "unwind",
+          "biodiversity",
+          "scenic pathways"
+        ]
+      },
+      {
+        "id": "card_d",
+        "label": "Card D (Test 4)",
+        "title": "A person you know who is very competitive",
+        "prompt": "Describe a person you know who is very competitive.",
+        "bullets": [
+          "who this person is",
+          "what this person is competitive about",
+          "how successful this person is",
+          "and explain why you think this person is so competitive."
+        ],
+        "framework_hint": "PPF + Character: Introduce person -> give 1 vivid mini-story of them competing -> discuss wins/drive -> admire vs. downside.",
+        "target_vocab": [
+          "driven",
+          "perfectionist",
+          "push boundaries",
+          "fierce rival",
+          "healthy ambition"
+        ]
+      }
+    ]
+  },
+  "part3": {
+    "title": "IELTS Part 3 Practice — Abstract Two-Way Discussion",
+    "target_min": 35,
+    "target_max": 50,
+    "rules": "Part 3 lasts strictly 4–5 minutes and covers 4–6 deeper questions across 2 sub-themes directly linked to your Part 2 card. Aim for 35–50 seconds (4–6 sentences) per answer: short enough so the examiner can test you on 4–6 varied questions, yet deep enough to prove Band 7+ analytical thinking.",
+    "golden_rule": "Zoom Out from 'Me' to 'Society': Part 1 and Part 2 are about YOUR life. Part 3 zooms out to society, generations, governments, businesses, and trade-offs. Stop answering only with 'I think... my family...'—compare groups, weigh pros vs. cons, and explain causes and effects!",
+    "alignment_table": [
+      {
+        "test": "Test 1",
+        "part2": "A time you used tourist information",
+        "part3": "Different types of holidays & Tourist attractions"
+      },
+      {
+        "test": "Test 2",
+        "part2": "A time you read/heard something untrue",
+        "part3": "Honesty and children & Honesty and advertising"
+      },
+      {
+        "test": "Test 3",
+        "part2": "An interesting garden or park you saw",
+        "part3": "Homes and gardens & Gardening as a hobby"
+      },
+      {
+        "test": "Test 4",
+        "part2": "A very competitive person you know",
+        "part3": "Competitions & Being competitive in sports"
+      }
+    ],
+    "frameworks": [
+      {
+        "label": "Debate (PREP + Counter-View)",
+        "blocks": [
+          {
+            "role": "core",
+            "text": "Point"
+          },
+          {
+            "role": "op",
+            "text": "+"
+          },
+          {
+            "role": "slot",
+            "text": "Reason"
+          },
+          {
+            "role": "op",
+            "text": "+"
+          },
+          {
+            "role": "slot",
+            "text": "Societal Example"
+          },
+          {
+            "role": "op",
+            "text": "+"
+          },
+          {
+            "role": "linker",
+            "text": "On the other hand,"
+          },
+          {
+            "role": "diag",
+            "text": "Other Side"
+          }
+        ]
+      },
+      {
+        "label": "Impact (What -> So What -> Now What)",
+        "blocks": [
+          {
+            "role": "core",
+            "text": "What? (Trend)"
+          },
+          {
+            "role": "op",
+            "text": "->"
+          },
+          {
+            "role": "slot",
+            "text": "So What? (Consequence)"
+          },
+          {
+            "role": "op",
+            "text": "->"
+          },
+          {
+            "role": "diag",
+            "text": "Now What? (Solution / Future)"
+          }
+        ]
+      },
+      {
+        "label": "Trends (PPF)",
+        "blocks": [
+          {
+            "role": "linker",
+            "text": "Decades ago..."
+          },
+          {
+            "role": "op",
+            "text": "->"
+          },
+          {
+            "role": "core",
+            "text": "Nowadays..."
+          },
+          {
+            "role": "op",
+            "text": "->"
+          },
+          {
+            "role": "diag",
+            "text": "Going forward..."
+          }
+        ]
+      }
+    ],
+    "linkers": [
+      "That's a great question...",
+      "Generally speaking, / tend to",
+      "On the one hand...",
+      "Consequently,"
+    ],
+    "watch_out": "Need 2 seconds to think on a tough Part 3 question? NEVER sit in awkward silence—buy thinking time naturally with a Band 7.5 bridge: 'That's an interesting question; off the top of my head, I'd say...'",
+    "comparison": {
+      "prompt": "Do you think tourist attractions such as museums should be free for local people to visit?",
+      "source": "Test 1 — Tourist Attractions",
+      "low_band": "Band 6.0 (Too Personal & One-Sided)",
+      "low_text": "Yes, I think museums should be free because I like going to museums with my friends and tickets are expensive for students.",
+      "low_note": "11 seconds — sounds like Part 1!",
+      "high_band": "Band 8.0 (PREP + Counter-View + Hedging)",
+      "high_text": "Generally speaking, I'd argue that local residents should enjoy free museum access, primarily because they already fund public institutions through taxes and it encourages cultural pride among young people. On the other hand, maintaining historical exhibits is costly; consequently, charging a modest fee to international visitors while keeping entry free for locals strikes a fair balance.",
+      "high_note": "40 seconds — ideal Part 3 depth!",
+      "high_segments": [
+        {
+          "role": "linker",
+          "text": "Generally speaking,"
+        },
+        {
+          "role": "core",
+          "text": "I'd argue that local residents should enjoy free museum access,"
+        },
+        {
+          "role": "linker",
+          "text": "primarily because"
+        },
+        {
+          "role": "slot",
+          "text": "they already fund public institutions through taxes and it encourages cultural pride among young people."
+        },
+        {
+          "role": "linker",
+          "text": "On the other hand,"
+        },
+        {
+          "role": "slot",
+          "text": "maintaining historical exhibits is costly;"
+        },
+        {
+          "role": "linker",
+          "text": "consequently,"
+        },
+        {
+          "role": "diag",
+          "text": "charging a modest fee to international visitors while keeping entry free for locals strikes a fair balance."
+        }
+      ]
+    },
+    "zoom_out_drill": {
+      "source": "Test 2 — Honesty & Children",
+      "prompt": "Do you think there are sometimes good reasons for adults not to tell children the truth?",
+      "rule": "Speak for 30–40 seconds using the word 'I' at most ONCE. Talk about parents, children, and emotional maturity, and include 'On the one hand... on the other hand...'.",
+      "target_min": 30,
+      "target_max": 40
+    },
+    "guided_prompts": [
+      {
+        "topic": "Holidays (Test 1)",
+        "question": "Why do some people want to do absolutely nothing when they go away on holiday?",
+        "framework": "What? -> So What? -> Now What?",
+        "hint": "Mention modern burnout -> need to switch off -> recharge for work.",
+        "model": "Nowadays, many professionals face nonstop digital burnout. Consequently, a packed sightseeing schedule can feel like another job. Taking a slow, do-nothing holiday allows people to truly disconnect and return to work mentally recharged."
+      },
+      {
+        "topic": "Advertising (Test 2)",
+        "question": "Why do people still buy things even when they know advertisements aren't completely accurate?",
+        "framework": "PREP + Societal Reason",
+        "hint": "Ads target emotions & convenience, not pure logic.",
+        "model": "I think it's mainly because advertising appeals to emotion rather than pure logic. Even when consumers realize a skincare ad is exaggerated, they still buy into the hope of quick results—especially when social proof or influencer reviews reinforce the urge."
+      },
+      {
+        "topic": "Gardening (Test 3)",
+        "question": "Will gardening be a more popular hobby in the future?",
+        "framework": "PPF (Past -> Present -> Future)",
+        "hint": "Used to be for retirees -> now urban balcony/eco trend -> likely to grow.",
+        "model": "In the past, gardening was largely associated with retirees who owned large yards. Nowadays, however, younger apartment dwellers are embracing indoor plants and balcony herbs for stress relief. Going forward, rising food prices and eco-awareness will likely make it even more popular."
+      },
+      {
+        "topic": "Sports (Test 4)",
+        "question": "Do you think sportspeople perform better when they play against competitors who are stronger than they are?",
+        "framework": "PREP + Counter-View",
+        "hint": "On the one hand, stronger rivals push limits; on the other hand, huge gaps can hurt confidence.",
+        "model": "To a large extent, yes—facing stronger opponents forces athletes to sharpen their tactics and push past their comfort zone. On the other hand, if the skill gap is far too wide, constant defeat can actually damage a player's confidence rather than build it."
+      }
+    ],
+    "free_prompts": [
+      {
+        "topic": "Test 1 — Tourist Attractions",
+        "question": "What can make a tourist attraction disappointing for visitors?"
+      },
+      {
+        "topic": "Test 2 — Honesty & Advertising",
+        "question": "Do you think advertisements that are dishonest should be banned?"
+      },
+      {
+        "topic": "Test 4 — Competitive Sports",
+        "question": "Why do some people think that taking part in sport is more important than winning?"
+      }
+    ]
+  },
+  "mock_tests": [
+    {
+      "id": "ielts_21_test_1",
+      "number": 1,
+      "title": "IELTS 21 Academic 2026 — Test 1",
+      "theme_summary": "Hairstyles • Tourist Information • Holidays & Tourist Attractions",
+      "part1": {
+        "topic": "Hairstyles",
+        "questions": [
+          "Where do you go to get a haircut?",
+          "Have you changed your hairstyle recently?",
+          "Would you ever change the colour of your hair?",
+          "Do you enjoy going to the hairdresser or barber?"
+        ]
+      },
+      "part2": {
+        "title": "A time when you used information for tourists",
+        "prompt": "Describe a time when you used information for tourists, for example from a guidebook or online.",
+        "bullets": [
+          "where you got this information",
+          "what place this information was about",
+          "what information you got",
+          "and explain how it helped you."
+        ]
+      },
+      "part3": {
+        "themes": [
+          {
+            "name": "Different types of holidays",
+            "questions": [
+              "What are the most popular kinds of holidays for people from your country to go on?",
+              "Do you think most people prefer to have a holiday abroad rather than in their own country?",
+              "Why do some people want to do absolutely nothing when they go away on holiday?"
+            ]
+          },
+          {
+            "name": "Tourist attractions",
+            "questions": [
+              "What are the kinds of tourist attraction that visitors to your country like to see?",
+              "Do you think tourist attractions such as museums should be free for local people to visit?",
+              "What can make a tourist attraction disappointing for visitors?"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ielts_21_test_2",
+      "number": 2,
+      "title": "IELTS 21 Academic 2026 — Test 2",
+      "theme_summary": "Cities • Untrue Information • Honesty with Children & Advertising",
+      "part1": {
+        "topic": "Cities",
+        "questions": [
+          "How well do you know the capital city of your country?",
+          "Do you think cities are exciting places to live?",
+          "Why do some people dislike living in a city?",
+          "If you could visit any city in the world, where would you go?"
+        ]
+      },
+      "part2": {
+        "title": "A time when you read or heard something that you thought was not true",
+        "prompt": "Describe a time when you read or heard something that you thought was not true.",
+        "bullets": [
+          "where you read or heard this",
+          "what you read or heard",
+          "why you thought it was not true"
+        ]
+      },
+      "part3": {
+        "themes": [
+          {
+            "name": "Honesty and children",
+            "questions": [
+              "Do you think children are more honest than adults?",
+              "Why do adults tell children it's important to be honest?",
+              "Do you think there are sometimes good reasons for adults not to tell children the truth?"
+            ]
+          },
+          {
+            "name": "Honesty and advertising",
+            "questions": [
+              "Are there any claims in advertisements that are sometimes not true?",
+              "Why do people still buy things even when they know advertisements aren't completely accurate?",
+              "Do you think advertisements that are dishonest should be banned?"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ielts_21_test_3",
+      "number": 3,
+      "title": "IELTS 21 Academic 2026 — Test 3",
+      "theme_summary": "Spending & Saving Money • Interesting Garden or Park • Homes & Gardening",
+      "part1": {
+        "topic": "Spending and saving money",
+        "questions": [
+          "When you go shopping, do you usually pay for things by cash or by card?",
+          "Are you generally careful about how much money you spend?",
+          "Have you ever spent money on something you didn't need?",
+          "How important is it to you to save money for the future?"
+        ]
+      },
+      "part2": {
+        "title": "An interesting garden or park you have seen",
+        "prompt": "Describe an interesting garden or park you have seen.",
+        "bullets": [
+          "where this garden or park is",
+          "how big it is",
+          "what you saw in this garden or park",
+          "and explain why you think this garden or park is interesting."
+        ]
+      },
+      "part3": {
+        "themes": [
+          {
+            "name": "Homes and gardens",
+            "questions": [
+              "What are the advantages of having a home with a garden?",
+              "How could people living in apartment blocks grow plants and vegetables?",
+              "How interested are people in your country in TV shows and magazines about gardens?"
+            ]
+          },
+          {
+            "name": "Gardening as a hobby",
+            "questions": [
+              "Do you think that gardening is a hobby mainly for older people?",
+              "What are the benefits for people of gardening as a hobby?",
+              "Will gardening be a more popular hobby in the future?"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ielts_21_test_4",
+      "number": 4,
+      "title": "IELTS 21 Academic 2026 — Test 4",
+      "theme_summary": "Bread • A Competitive Person • Competitions & Competitive Sports",
+      "part1": {
+        "topic": "Bread",
+        "questions": [
+          "When do you usually eat bread?",
+          "How important is bread in your culture?",
+          "Have you tried any kinds of bread from other countries?",
+          "Would you be interested in learning how to make bread?"
+        ]
+      },
+      "part2": {
+        "title": "A person you know who is very competitive",
+        "prompt": "Describe a person you know who is very competitive.",
+        "bullets": [
+          "who this person is",
+          "what this person is competitive about",
+          "how successful this person is",
+          "and explain why you think this person is so competitive."
+        ]
+      },
+      "part3": {
+        "themes": [
+          {
+            "name": "Competitions",
+            "questions": [
+              "What kinds of competitions do people like to enter in your country?",
+              "What do you think is the best kind of prize to win in a competition?",
+              "Why do people like watching quiz shows and other competitions on TV?"
+            ]
+          },
+          {
+            "name": "Being competitive in sports",
+            "questions": [
+              "How important is it to be very competitive at sport?",
+              "Do you think sportspeople perform better when they play against competitors who are stronger than they are?",
+              "Why do some people think that taking part in sport is more important than winning?"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "idioms_themes": [
+    {
+      "id": "theme1",
+      "name": "Everyday Life, Moods & Reactions",
+      "subtitle": "Casual conversations, real-life small talk & IELTS Part 1"
+    },
+    {
+      "id": "theme2",
+      "name": "Work, Study & Effort",
+      "subtitle": "Job interviews, workplace updates & IELTS Part 1–2"
+    },
+    {
+      "id": "theme3",
+      "name": "Decisions, Challenges & Turning Points",
+      "subtitle": "Storytelling, advice, problem-solving & IELTS Part 2"
+    },
+    {
+      "id": "theme4",
+      "name": "IELTS Band 7.5–8.5 Boosters",
+      "subtitle": "Understated, natural idiomatic expressions for Part 2 & Part 3"
+    },
+    {
+      "id": "theme5",
+      "name": "Smooth Conversational & Glue Phrases",
+      "subtitle": "Buy thinking time, soften opinions & sound naturally fluent"
+    }
+  ],
+  "idioms": [
+    {
+      "id": 1,
+      "theme": "theme1",
+      "phrase": "a piece of cake",
+      "register": "Casual • Part 1",
+      "id_tr": {
+        "id": "sangat mudah",
+        "tr": "çocuk oyuncağı"
+      },
+      "meaning": "Something that is extremely easy to do.",
+      "alert": "Fixed alert: Always 'a piece of cake' (never 'a slice of cake').",
+      "example": "I was nervous about the driving test, but honestly, it turned out to be a piece of cake.",
+      "highlight": "a piece of cake",
+      "featured": false,
+      "hint": "Mention a test, recipe, or task that turned out to be super easy.",
+      "model": "Setting up my new phone looked complicated, but honestly, it was a piece of cake."
+    },
+    {
+      "id": 2,
+      "theme": "theme1",
+      "phrase": "once in a blue moon",
+      "register": "Neutral • Part 1",
+      "id_tr": {
+        "id": "sangat jarang",
+        "tr": "kırk yılda bir"
+      },
+      "meaning": "Very rarely; almost never.",
+      "alert": "Usage: Great replacement for 'very rarely' on habit questions.",
+      "example": "I usually cook at home, so I only eat fast food once in a blue moon.",
+      "highlight": "once in a blue moon",
+      "featured": true,
+      "hint": "Talk about a food, hobby, or trip you do very rarely.",
+      "model": "I love going to the cinema, though with my busy schedule I only go once in a blue moon."
+    },
+    {
+      "id": 3,
+      "theme": "theme1",
+      "phrase": "under the weather",
+      "register": "Neutral • Part 1–2",
+      "id_tr": {
+        "id": "kurang enak badan",
+        "tr": "biraz keyifsiz / hasta"
+      },
+      "meaning": "Feeling slightly sick, tired, or unwell (not seriously ill).",
+      "alert": "Usage: Pair with 'feel' or 'a bit' (feel a bit under the weather).",
+      "example": "I stayed home yesterday because I was feeling a bit under the weather.",
+      "highlight": "under the weather",
+      "featured": true,
+      "hint": "Explain why you skipped a class, workout, or hangout.",
+      "model": "I skipped the gym on Tuesday because I was feeling a bit under the weather."
+    },
+    {
+      "id": 4,
+      "theme": "theme1",
+      "phrase": "call it a day",
+      "register": "Casual / Work • Part 1–2",
+      "id_tr": {
+        "id": "menyudahi hari ini",
+        "tr": "bugünlük paydos etmek"
+      },
+      "meaning": "To stop working or studying for the rest of the day.",
+      "alert": "Fixed alert: Always 'call it a day' (never 'call it the day').",
+      "example": "We've been studying for four hours straight—let's call it a day and grab dinner.",
+      "highlight": "call it a day",
+      "featured": false,
+      "hint": "Talk about finishing a long study or work session.",
+      "model": "After five hours of editing slides, I decided to call it a day and go for a walk."
+    },
+    {
+      "id": 5,
+      "theme": "theme1",
+      "phrase": "on the same page",
+      "register": "Neutral / Work • Part 1–3",
+      "id_tr": {
+        "id": "sejalan / sepaham",
+        "tr": "aynı fikirde olmak"
+      },
+      "meaning": "To agree or have the exact same understanding about a plan.",
+      "alert": "Usage: Pair with 'be' or 'get' (make sure we're on the same page).",
+      "example": "Before we start the group project, let's meet for ten minutes so everyone is on the same page.",
+      "highlight": "on the same page",
+      "featured": false,
+      "hint": "Talk about aligning with a teammate, friend, or partner.",
+      "model": "We had a quick call before the trip so everyone was on the same page about the budget."
+    },
+    {
+      "id": 6,
+      "theme": "theme1",
+      "phrase": "out of the blue",
+      "register": "Neutral • Part 2 Stories",
+      "id_tr": {
+        "id": "tiba-tiba / tak terduga",
+        "tr": "durup dururken"
+      },
+      "meaning": "Happening completely unexpectedly, with zero warning.",
+      "alert": "Usage: Brilliant for IELTS Part 2 storytelling moments.",
+      "example": "I hadn't heard from my old classmate in years, and then out of the blue, she texted me!",
+      "highlight": "out of the blue",
+      "featured": false,
+      "hint": "Share a surprise message, visit, or sudden weather change.",
+      "model": "We were walking in bright sunshine when, out of the blue, a heavy thunderstorm hit."
+    },
+    {
+      "id": 7,
+      "theme": "theme2",
+      "phrase": "get the hang of it",
+      "register": "Neutral • Part 1–2",
+      "id_tr": {
+        "id": "mulai mahir / paham",
+        "tr": "işin püf noktasını kapmak"
+      },
+      "meaning": "To finally understand how to do a new skill after practicing.",
+      "alert": "Usage: Works with 'it' or V-ing (get the hang of driving).",
+      "example": "Editing videos looked confusing at first, but after a week I started to get the hang of it.",
+      "highlight": "get the hang of it",
+      "featured": true,
+      "hint": "Mention a skill (cooking, driving, English) that got easier.",
+      "model": "Speaking into a microphone felt awkward at first, but I'm starting to get the hang of it."
+    },
+    {
+      "id": 8,
+      "theme": "theme2",
+      "phrase": "burn the midnight oil",
+      "register": "Neutral • Part 1–2",
+      "id_tr": {
+        "id": "begadang belajar/kerja",
+        "tr": "gece yarılarına kadar çalışmak"
+      },
+      "meaning": "To stay up very late studying or working hard.",
+      "alert": "Usage: Natural for university exams or tight work deadlines.",
+      "example": "During final exam week, I had to burn the midnight oil just to finish my research paper.",
+      "highlight": "burn the midnight oil",
+      "featured": false,
+      "hint": "Talk about staying up late for an exam or project deadline.",
+      "model": "Before my thesis defense, I burned the midnight oil for three nights in a row."
+    },
+    {
+      "id": 9,
+      "theme": "theme2",
+      "phrase": "go the extra mile",
+      "register": "Neutral / Work • Part 2–3",
+      "id_tr": {
+        "id": "berusaha lebih keras",
+        "tr": "elinden gelenin fazlasını yapmak"
+      },
+      "meaning": "To make more effort than expected to deliver great results.",
+      "alert": "Usage: High-scoring phrase for describing helpful people or staff.",
+      "example": "Our hotel receptionist really went the extra mile by drawing us a custom map of local restaurants.",
+      "highlight": "went the extra mile",
+      "featured": true,
+      "hint": "Describe a teacher, friend, or shop staff who helped you.",
+      "model": "My English teacher always goes the extra mile by giving us personalized pronunciation tips."
+    },
+    {
+      "id": 10,
+      "theme": "theme2",
+      "phrase": "cut corners",
+      "register": "Neutral / Work • Part 2–3",
+      "id_tr": {
+        "id": "mengambil jalan pintas (asal-asalan)",
+        "tr": "işin kolayına kaçmak"
+      },
+      "meaning": "To do something cheaply or quickly by skipping important steps (usually lowering quality).",
+      "alert": "Tone: Always negative / critical.",
+      "example": "When construction companies cut corners to save money, buildings become unsafe.",
+      "highlight": "cut corners",
+      "featured": false,
+      "hint": "Criticize a company or habit where skipping steps lowered quality.",
+      "model": "Some cheap restaurants cut corners on fresh ingredients, and customers notice immediately."
+    },
+    {
+      "id": 11,
+      "theme": "theme2",
+      "phrase": "back to the drawing board",
+      "register": "Neutral / Work • Part 2",
+      "id_tr": {
+        "id": "mulai ulang dari nol",
+        "tr": "en başa dönmek"
+      },
+      "meaning": "To start planning a project all over again because the first idea failed.",
+      "alert": "Usage: Great for describing a setback you solved.",
+      "example": "The client rejected our first design, so it's back to the drawing board for the team.",
+      "highlight": "back to the drawing board",
+      "featured": false,
+      "hint": "Describe a plan that failed so you had to rethink it from scratch.",
+      "model": "Our first travel itinerary was way too expensive, so we went back to the drawing board."
+    },
+    {
+      "id": 12,
+      "theme": "theme2",
+      "phrase": "hit the ground running",
+      "register": "Corporate • Interviews",
+      "id_tr": {
+        "id": "langsung tancap gas",
+        "tr": "işe hızlı başlamak"
+      },
+      "meaning": "To start a new job or project immediately with high energy and zero delay.",
+      "alert": "Usage: Strong closer in job interviews.",
+      "example": "Thanks to my previous internship, I was able to hit the ground running on my very first day.",
+      "highlight": "hit the ground running",
+      "featured": false,
+      "hint": "Mention starting a new class, role, or project with instant momentum.",
+      "model": "Because I studied the basics beforehand, I could hit the ground running in my new job."
+    },
+    {
+      "id": 13,
+      "theme": "theme3",
+      "phrase": "bite the bullet",
+      "register": "Neutral • Part 2",
+      "id_tr": {
+        "id": "memberanikan diri menghadapi",
+        "tr": "dişini sıkıp kabullenmek"
+      },
+      "meaning": "To force yourself to do something difficult or unpleasant that you have been avoiding.",
+      "alert": "Fixed alert: Always 'bite the bullet' (never 'eat').",
+      "example": "I hated going to the dentist, but I finally decided to bite the bullet and book an appointment.",
+      "highlight": "bite the bullet",
+      "featured": true,
+      "hint": "Talk about a hard task you finally forced yourself to do.",
+      "model": "I finally bit the bullet and signed up for my first mock IELTS speaking test."
+    },
+    {
+      "id": 14,
+      "theme": "theme3",
+      "phrase": "sit on the fence",
+      "register": "Neutral • Part 3",
+      "id_tr": {
+        "id": "tidak memihak / ragu-ragu",
+        "tr": "kararsız kalmak"
+      },
+      "meaning": "To avoid choosing a side in a debate or decision.",
+      "alert": "Usage: Great for IELTS Part 3 opinion questions!",
+      "example": "I'm honestly sitting on the fence about banning smartphones in schools—both sides make good points.",
+      "highlight": "sitting on the fence",
+      "featured": false,
+      "hint": "Talk about a topic where you see valid arguments on both sides.",
+      "model": "I'm still sitting on the fence about working fully remotely because I miss team energy."
+    },
+    {
+      "id": 15,
+      "theme": "theme3",
+      "phrase": "the last straw",
+      "register": "Neutral • Part 2",
+      "id_tr": {
+        "id": "batas kesabaran terakhir",
+        "tr": "bardağı taşıran son damla"
+      },
+      "meaning": "The final small annoyance that makes you lose patience after a series of problems.",
+      "alert": "Usage: Pair with 'was' (That was the last straw!).",
+      "example": "My laptop froze three times during my presentation—that was the last straw, so I bought a new one.",
+      "highlight": "the last straw",
+      "featured": false,
+      "hint": "Describe a final annoyance that made you change or quit something.",
+      "model": "When the bus arrived forty minutes late in the rain, that was the last straw for me."
+    },
+    {
+      "id": 16,
+      "theme": "theme3",
+      "phrase": "a blessing in disguise",
+      "register": "Neutral • Part 2–3",
+      "id_tr": {
+        "id": "berkah tersembunyi",
+        "tr": "her şerde bir hayır vardır"
+      },
+      "meaning": "Something that seems bad at first, but later brings a great result.",
+      "alert": "Usage: Classic high-band reflection line for Part 2 endings.",
+      "example": "Missing that job offer felt terrible at first, but it turned out to be a blessing in disguise.",
+      "highlight": "a blessing in disguise",
+      "featured": true,
+      "hint": "Share a setback that later led to something positive.",
+      "model": "Losing my first part-time job was a blessing in disguise because it pushed me to start freelancing."
+    },
+    {
+      "id": 17,
+      "theme": "theme3",
+      "phrase": "break the ice",
+      "register": "Neutral • Real Life / Part 2",
+      "id_tr": {
+        "id": "mencairkan suasana",
+        "tr": "buzları eritmek"
+      },
+      "meaning": "To say or do something friendly to make strangers feel relaxed.",
+      "alert": "Fixed alert: Always 'break the ice' (never 'melt the ice').",
+      "example": "The teacher started with a funny two-minute game to break the ice on the first day of class.",
+      "highlight": "break the ice",
+      "featured": false,
+      "hint": "Explain how someone made a nervous group feel comfortable.",
+      "model": "I told a light joke at the start of the workshop to break the ice with new colleagues."
+    },
+    {
+      "id": 18,
+      "theme": "theme3",
+      "phrase": "at a crossroads",
+      "register": "Neutral / Formal • Part 2–3",
+      "id_tr": {
+        "id": "di persimpangan jalan",
+        "tr": "yol ayrımında"
+      },
+      "meaning": "At an important moment where you must choose between two major life paths.",
+      "alert": "Fixed alert: Always plural 'crossroads' even with 'a'.",
+      "example": "After graduating, I felt at a crossroads between starting a job right away or studying abroad.",
+      "highlight": "at a crossroads",
+      "featured": false,
+      "hint": "Talk about a big life or career choice between two directions.",
+      "model": "Many young graduates stand at a crossroads between staying home or moving to a big city."
+    },
+    {
+      "id": 19,
+      "theme": "theme4",
+      "phrase": "a double-edged sword",
+      "register": "IELTS Band 8 • Part 3",
+      "id_tr": {
+        "id": "pedang bermata dua",
+        "tr": "iki ucu keskin bıçak"
+      },
+      "meaning": "Something that brings both major advantages and serious drawbacks at the same time.",
+      "alert": "Usage: Ideal for tech, AI, tourism, or social media topics.",
+      "example": "Mass tourism is a double-edged sword: it boosts local income, yet it can damage historic sites.",
+      "highlight": "a double-edged sword",
+      "featured": true,
+      "hint": "Give a Part 3 view on AI, smartphones, or social media.",
+      "model": "Social media is a double-edged sword: it connects people globally, but it can also spread misinformation."
+    },
+    {
+      "id": 20,
+      "theme": "theme4",
+      "phrase": "in the long run",
+      "register": "IELTS Band 7.5 • Part 2–3",
+      "id_tr": {
+        "id": "dalam jangka panjang",
+        "tr": "uzun vadede"
+      },
+      "meaning": "Over a long period of time in the future (even if things seem hard right now).",
+      "alert": "Usage: Contrasts cleanly with 'in the short term'.",
+      "example": "Buying higher-quality shoes costs more upfront, but it actually saves you money in the long run.",
+      "highlight": "in the long run",
+      "featured": false,
+      "hint": "Compare a short-term cost or effort with a long-term payoff.",
+      "model": "Practicing English ten minutes daily feels small now, but it pays off hugely in the long run."
+    },
+    {
+      "id": 21,
+      "theme": "theme4",
+      "phrase": "take (sth) for granted",
+      "register": "IELTS Band 7.5 • Part 2–3",
+      "id_tr": {
+        "id": "menganggap remeh / biasa",
+        "tr": "kıymetini bilmemek"
+      },
+      "meaning": "To fail to appreciate something valuable because you are so used to having it.",
+      "alert": "Grammar: Put the thing in the middle (take clean water for granted).",
+      "example": "Many city residents take clean parks for granted until they move somewhere with zero green space.",
+      "highlight": "take clean parks for granted",
+      "featured": true,
+      "hint": "Mention something (health, family, Wi-Fi) people overlook.",
+      "model": "We often take fast internet for granted until the connection drops right before a deadline."
+    },
+    {
+      "id": 22,
+      "theme": "theme4",
+      "phrase": "keep up with the times",
+      "register": "IELTS Band 7.5 • Part 3",
+      "id_tr": {
+        "id": "mengikuti perkembangan zaman",
+        "tr": "çağa ayak uydurmak"
+      },
+      "meaning": "To stay modern and adapt to new technology, trends, or ideas.",
+      "alert": "Fixed alert: Always plural 'the times'.",
+      "example": "Traditional bookstores have to keep up with the times by offering cozy cafés and online orders.",
+      "highlight": "keep up with the times",
+      "featured": false,
+      "hint": "Talk about schools, shops, or workers adapting to modern technology.",
+      "model": "Small local shops must keep up with the times by accepting digital payments."
+    },
+    {
+      "id": 23,
+      "theme": "theme4",
+      "phrase": "broaden your horizons",
+      "register": "IELTS Band 7.5 • Part 2–3",
+      "id_tr": {
+        "id": "memperluas wawasan",
+        "tr": "ufkunu genişletmek"
+      },
+      "meaning": "To gain new experiences, perspectives, and cultural understanding.",
+      "alert": "Usage: Natural for travel, reading, or learning languages.",
+      "example": "Traveling solo abroad really helps young people broaden their horizons and build independence.",
+      "highlight": "broaden their horizons",
+      "featured": false,
+      "hint": "Explain how travel, books, or meeting new people expands your perspective.",
+      "model": "Learning a foreign language helps you broaden your horizons and appreciate other cultures."
+    },
+    {
+      "id": 24,
+      "theme": "theme4",
+      "phrase": "strike a balance",
+      "register": "IELTS Band 8 • Part 3",
+      "id_tr": {
+        "id": "menemukan keseimbangan",
+        "tr": "denge kurmak"
+      },
+      "meaning": "To find a fair middle ground between two competing priorities.",
+      "alert": "Fixed alert: Always 'strike a balance' (never 'do/make a balance').",
+      "example": "Working parents often struggle to strike a balance between career ambition and family time.",
+      "highlight": "strike a balance",
+      "featured": true,
+      "hint": "Talk about balancing work/study with rest or fun.",
+      "model": "It's important for students to strike a balance between exam preparation and getting enough sleep."
+    },
+    {
+      "id": 25,
+      "theme": "theme4",
+      "phrase": "off the beaten track",
+      "register": "IELTS Band 8 • Part 2–3",
+      "id_tr": {
+        "id": "jauh dari keramaian turis",
+        "tr": "alışılmışın dışında / sakin"
+      },
+      "meaning": "A quiet, less-known place far from crowded tourist hotspots.",
+      "alert": "Usage: Perfect for Part 2 travel/park/city cue cards!",
+      "example": "Instead of crowded beaches, I prefer exploring small villages that are off the beaten track.",
+      "highlight": "off the beaten track",
+      "featured": false,
+      "hint": "Describe a peaceful travel spot or cafe away from tourist crowds.",
+      "model": "During our holiday, we rented bicycles and discovered a quiet beach off the beaten track."
+    },
+    {
+      "id": 26,
+      "theme": "theme4",
+      "phrase": "worth every penny",
+      "register": "Neutral / IELTS • Part 1–2",
+      "id_tr": {
+        "id": "sepadan dengan harganya",
+        "tr": "her kuruşuna değer"
+      },
+      "meaning": "Completely worth the money spent, even if it was expensive.",
+      "alert": "Usage: Great for shopping, travel, or education topics.",
+      "example": "The noise-canceling headphones were pricey, but they've been worth every penny on noisy flights.",
+      "highlight": "worth every penny",
+      "featured": false,
+      "hint": "Mention a purchase or experience that was pricey yet completely worth it.",
+      "model": "The guided museum tour cost a bit extra, but the stories made it worth every penny."
+    },
+    {
+      "id": 27,
+      "theme": "theme5",
+      "phrase": "at the end of the day",
+      "register": "Neutral • Part 1–3",
+      "id_tr": {
+        "id": "pada akhirnya",
+        "tr": "günün sonunda"
+      },
+      "meaning": "When everything is considered; the most important final truth.",
+      "alert": "Usage: Strong way to wrap up a PREP answer.",
+      "example": "Winning feels great, of course, but at the end of the day, enjoying the sport matters most.",
+      "highlight": "at the end of the day",
+      "featured": false,
+      "hint": "Wrap up an opinion with the single biggest truth that matters most.",
+      "model": "A high salary is nice, but at the end of the day, your mental health matters more."
+    },
+    {
+      "id": 28,
+      "theme": "theme5",
+      "phrase": "to be fair",
+      "register": "Neutral • Part 1–3",
+      "id_tr": {
+        "id": "sejujurnya / adilnya",
+        "tr": "hakkını vermek gerekirse"
+      },
+      "meaning": "Used to give credit to the other side so you sound balanced and reasonable.",
+      "alert": "Usage: Instant IELTS Part 3 diplomacy booster.",
+      "example": "The city traffic is terrible, though to be fair, the new metro line has made commuting much easier.",
+      "highlight": "to be fair",
+      "featured": false,
+      "hint": "Criticize something briefly, then give fair credit to its good side.",
+      "model": "Winter here is freezing, though to be fair, the snowy parks look magical."
+    },
+    {
+      "id": 29,
+      "theme": "theme5",
+      "phrase": "off the top of my head",
+      "register": "Casual / IELTS • Part 1–3",
+      "id_tr": {
+        "id": "sepintas yang kuingat",
+        "tr": "ilk aklıma gelen"
+      },
+      "meaning": "From quick memory, without having time to research or double-check.",
+      "alert": "Usage: Buys 2 natural seconds to think in IELTS!",
+      "example": "Off the top of my head, I'd say Bali and Yogyakarta are the most popular spots for tourists.",
+      "highlight": "Off the top of my head",
+      "featured": false,
+      "hint": "Name 1–2 examples quickly from memory as if answering an examiner.",
+      "model": "Off the top of my head, I'd say badminton and football are the biggest sports here."
+    },
+    {
+      "id": 30,
+      "theme": "theme5",
+      "phrase": "it goes without saying",
+      "register": "Neutral / Formal • Part 3",
+      "id_tr": {
+        "id": "sudah jelas sekali",
+        "tr": "söylemeye gerek yok"
+      },
+      "meaning": "Something is so obviously true that everyone already agrees with it.",
+      "alert": "Grammar: Follow with 'that + Clause'.",
+      "example": "It goes without saying that dishonest ads should be regulated to protect consumers.",
+      "highlight": "It goes without saying",
+      "featured": false,
+      "hint": "Follow 'It goes without saying that...' with an obvious truth.",
+      "model": "It goes without saying that regular sleep is essential for students during exams."
+    },
+    {
+      "id": 31,
+      "theme": "theme5",
+      "phrase": "easier said than done",
+      "register": "Neutral • Part 1–3",
+      "id_tr": {
+        "id": "lebih mudah diucap daripada dilakukan",
+        "tr": "söylemesi kolay, yapması zor"
+      },
+      "meaning": "Sounds simple in theory, but is actually very hard to do in real life.",
+      "alert": "Fixed alert: Always 'easier said than done'.",
+      "example": "Everyone knows they should spend less time on their phones, but that's easier said than done.",
+      "highlight": "easier said than done",
+      "featured": false,
+      "hint": "Mention good advice that is surprisingly hard to follow in reality.",
+      "model": "Saving half of your salary sounds smart, yet with rising rent it's easier said than done."
+    },
+    {
+      "id": 32,
+      "theme": "theme5",
+      "phrase": "when it comes to...",
+      "register": "Neutral / IELTS • Part 1–3",
+      "id_tr": {
+        "id": "kalau soal...",
+        "tr": "... söz konusu olduğunda"
+      },
+      "meaning": "Speaking specifically about a certain topic.",
+      "alert": "Grammar trap: 'to' is a preposition -> follow with Noun or V-ing!",
+      "example": "When it comes to saving money, setting a weekly limit works much better than guessing.",
+      "highlight": "When it comes to",
+      "featured": true,
+      "hint": "Use 'When it comes to + V-ing/Noun...' about habits.",
+      "model": "When it comes to learning vocabulary, using new phrases out loud works far better than memorizing lists."
+    }
+  ],
+  "cohesive_categories": [
+    {
+      "id": "cat1",
+      "name": "Cause & Effect — Showing Results",
+      "logic_test": "Clause 2 MUST be the direct result of Clause 1 (Cause -> Linker -> Result)."
+    },
+    {
+      "id": "cat2",
+      "name": "Contrast & Opposition",
+      "logic_test": "Clause 2 MUST oppose, surprise, or contrast directly with Clause 1."
+    },
+    {
+      "id": "cat3",
+      "name": "Addition & Building Arguments",
+      "logic_test": "Clause 2 MUST add a genuinely NEW supporting point (not repeat Clause 1)."
+    },
+    {
+      "id": "cat4",
+      "name": "Concession — 'Yes, True... Still!'",
+      "logic_test": "Acknowledge a valid obstacle or counter-point, then show your main point STILL holds true."
+    },
+    {
+      "id": "cat5",
+      "name": "Emphasis & Clarification",
+      "logic_test": "Clause 2 MUST sharpen, prove, or explain Clause 1 in clearer terms."
+    },
+    {
+      "id": "cat6",
+      "name": "Sequence, Parallelism & Summary",
+      "logic_test": "Organizes events in time clearly or wraps up the big-picture takeaway cleanly."
+    }
+  ],
+  "cohesive_agents": [
+    {
+      "id": 1,
+      "category": "cat1",
+      "connector": "Therefore",
+      "register": "Formal • IELTS Part 3",
+      "id_tr": {
+        "id": "oleh karena itu",
+        "tr": "bu yüzden / dolayısıyla"
+      },
+      "meaning": "Shows a clear, logical conclusion or result from the first statement.",
+      "alert": "Placement: Clause 1. Therefore, Clause 2. (Pause lightly after 'therefore'.)",
+      "example": "I don't like bitter drinks; therefore, I usually order sweet iced tea instead of black coffee.",
+      "highlight": "therefore",
+      "featured": true,
+      "hint": "Cause -> Result: Talk about waking up late and missing a bus/class.",
+      "model": "I forgot to set my alarm last night; therefore, I missed the early bus to work."
+    },
+    {
+      "id": 2,
+      "category": "cat1",
+      "connector": "Consequently",
+      "register": "Formal • IELTS Band 7.5+",
+      "id_tr": {
+        "id": "akibatnya",
+        "tr": "sonuç olarak"
+      },
+      "meaning": "Highlights an inevitable, often serious consequence of an action or trend.",
+      "alert": "Pronunciation: 4 syllables — CON-se-quent-ly.",
+      "example": "Public transit has become more reliable; consequently, fewer commuters are driving downtown.",
+      "highlight": "consequently",
+      "featured": true,
+      "hint": "Cause -> Serious Effect: Mention heavy rain or rising prices and what followed.",
+      "model": "Fuel prices rose sharply this year; consequently, delivery fees became much higher."
+    },
+    {
+      "id": 3,
+      "category": "cat1",
+      "connector": "As a result",
+      "register": "Neutral / Formal • Part 2–3",
+      "id_tr": {
+        "id": "hasilnya / sebagai akibatnya",
+        "tr": "bunun sonucunda"
+      },
+      "meaning": "Versatile everyday and IELTS phrase to show what happened because of Clause 1.",
+      "alert": "Usage: Works smoothly in both casual storytelling and academic speech.",
+      "example": "I practiced speaking for ten minutes every morning; as a result, my confidence grew rapidly.",
+      "highlight": "as a result",
+      "featured": false,
+      "hint": "Describe a good habit or event and the direct result it produced.",
+      "model": "We booked our train tickets a month early; as a result, we saved nearly half the price."
+    },
+    {
+      "id": 4,
+      "category": "cat1",
+      "connector": "Thus",
+      "register": "Formal / Academic • Part 3",
+      "id_tr": {
+        "id": "dengan demikian",
+        "tr": "böylece"
+      },
+      "meaning": "Concise, crisp way to show a logical outcome (often followed by V-ing or a clause).",
+      "alert": "Register: Save for presentations, essays, and Part 3—too stiff for texting!",
+      "example": "The company automated routine emails, thus saving employees hours every week.",
+      "highlight": "thus",
+      "featured": false,
+      "hint": "Use ', thus + V-ing' to show a smart efficiency result.",
+      "model": "The city expanded its bike lanes, thus reducing rush-hour congestion."
+    },
+    {
+      "id": 5,
+      "category": "cat1",
+      "connector": "Hence",
+      "register": "Formal • C1 / IELTS",
+      "id_tr": {
+        "id": "maka dari itu",
+        "tr": "bu nedenle"
+      },
+      "meaning": "Means 'for this exact reason'; uniquely followed by a short noun phrase (no verb needed!).",
+      "alert": "Pattern: Clause 1 — hence + [Noun Phrase].",
+      "example": "The stadium sits right beside the metro line—hence the huge crowds on match days.",
+      "highlight": "hence",
+      "featured": false,
+      "hint": "Follow 'hence' with a short noun phrase (e.g., 'hence the high rent').",
+      "model": "That café is right beside the university—hence the long queues every morning."
+    },
+    {
+      "id": 6,
+      "category": "cat2",
+      "connector": "However",
+      "register": "Neutral / Formal • All Parts",
+      "id_tr": {
+        "id": "namun / akan tetapi",
+        "tr": "ancak / bununla birlikte"
+      },
+      "meaning": "The #1 upgrade for 'but'; introduces a contrasting point or exception.",
+      "alert": "Trap: Never join two clauses with just a comma + however in writing; pause cleanly when speaking!",
+      "example": "The apartment is quite small; however, its location near the park is unbeatable.",
+      "highlight": "however",
+      "featured": true,
+      "hint": "Contrast: Say something nice about a city or job, then add one downside.",
+      "model": "Living downtown is super convenient; however, the rent is way too expensive."
+    },
+    {
+      "id": 7,
+      "category": "cat2",
+      "connector": "On the other hand",
+      "register": "Neutral / IELTS • Part 3",
+      "id_tr": {
+        "id": "di sisi lain",
+        "tr": "öte yandan"
+      },
+      "meaning": "Weighs the opposite side of a balanced argument or trade-off.",
+      "alert": "Usage: Often paired with 'On the one hand...' for Band 7.5+ Part 3 balance.",
+      "example": "Working remotely saves commuting time. On the other hand, it can sometimes feel isolating.",
+      "highlight": "On the other hand",
+      "featured": true,
+      "hint": "Two-sided IELTS view: Compare studying online vs. in a classroom.",
+      "model": "Online classes save travel time. On the other hand, it's harder to stay focused at home."
+    },
+    {
+      "id": 8,
+      "category": "cat2",
+      "connector": "Conversely",
+      "register": "Formal • IELTS Band 8",
+      "id_tr": {
+        "id": "sebaliknya",
+        "tr": "tam tersine"
+      },
+      "meaning": "Signals a direct, mirror-image opposite between two groups or trends.",
+      "alert": "Usage: Great for comparing generations, cities vs. villages, or data trends.",
+      "example": "Older shoppers still prefer physical stores; conversely, younger buyers order almost everything online.",
+      "highlight": "conversely",
+      "featured": false,
+      "hint": "Compare two opposite groups (e.g., morning people vs. night owls).",
+      "model": "Big cities offer fast careers; conversely, small towns offer peace and lower living costs."
+    },
+    {
+      "id": 9,
+      "category": "cat2",
+      "connector": "Instead",
+      "register": "Everyday / Neutral • All Parts",
+      "id_tr": {
+        "id": "sebagai gantinya",
+        "tr": "bunun yerine"
+      },
+      "meaning": "Shows that Option B completely replaced Option A.",
+      "alert": "Trap: 'Instead' stands alone (Instead, I stayed home); 'Instead of' needs a noun/V-ing!",
+      "example": "We didn't take a taxi to the airport; instead, we hopped on the express train.",
+      "highlight": "instead",
+      "featured": false,
+      "hint": "Say what you skipped, then pause and use 'instead,' for what you did.",
+      "model": "I didn't buy coffee this morning; instead, I brewed green tea at home."
+    },
+    {
+      "id": 10,
+      "category": "cat2",
+      "connector": "Whereas",
+      "register": "Neutral / Formal • Part 1–3",
+      "id_tr": {
+        "id": "sedangkan",
+        "tr": "oysa / -iken"
+      },
+      "meaning": "Joins two contrasting facts smoothly inside ONE single sentence.",
+      "alert": "Pattern: Clause 1, whereas Clause 2 (needs a full Subject + Verb after it).",
+      "example": "I love waking up early in the morning, whereas my brother does his best work at midnight.",
+      "highlight": "whereas",
+      "featured": true,
+      "hint": "Direct contrast in ONE sentence: Compare your morning/food habit with a friend's.",
+      "model": "I prefer savory breakfasts like eggs, whereas my sister always eats sweet pastries."
+    },
+    {
+      "id": 11,
+      "category": "cat2",
+      "connector": "In contrast",
+      "register": "Formal • IELTS Part 3",
+      "id_tr": {
+        "id": "sebaliknya / berbeda dengan itu",
+        "tr": "aksine / buna karşılık"
+      },
+      "meaning": "Highlights a sharp, clear difference between two subjects or eras.",
+      "alert": "Usage: Put right at the start of Sentence 2 with a crisp pause.",
+      "example": "Decades ago, letters took weeks to arrive. In contrast, messages today travel globally in seconds.",
+      "highlight": "In contrast",
+      "featured": false,
+      "hint": "Contrast past habits with modern life in two clean sentences.",
+      "model": "Traditional markets close early in the afternoon. In contrast, modern supermarkets stay open past midnight."
+    },
+    {
+      "id": 12,
+      "category": "cat3",
+      "connector": "Furthermore",
+      "register": "Formal • IELTS Part 3",
+      "id_tr": {
+        "id": "selain itu / lebih lanjut",
+        "tr": "ayrıca / dahası"
+      },
+      "meaning": "Adds a second, equally strong supporting argument to strengthen your claim.",
+      "alert": "Tip: Use once per answer—don't stack 'furthermore' and 'moreover' back-to-back.",
+      "example": "Cycling is great for your heart. Furthermore, it helps cut down urban air pollution.",
+      "highlight": "Furthermore",
+      "featured": true,
+      "hint": "Stack 2 distinct reasons: Give two benefits of learning English or exercising.",
+      "model": "Daily exercise improves physical health. Furthermore, it lowers stress and helps you sleep better."
+    },
+    {
+      "id": 13,
+      "category": "cat3",
+      "connector": "Moreover",
+      "register": "Formal • IELTS Band 7.5+",
+      "id_tr": {
+        "id": "terlebih lagi",
+        "tr": "üstelik"
+      },
+      "meaning": "Adds an extra point that is even MORE decisive or persuasive than the first.",
+      "alert": "Nuance: Means 'not only that, here is an even stronger reason.'",
+      "example": "The hotel is right by the beach; moreover, breakfast and airport transfers are included for free.",
+      "highlight": "moreover",
+      "featured": false,
+      "hint": "Give one good point, then add an even stronger clincher with 'moreover'.",
+      "model": "Public parks make neighborhoods greener; moreover, they give families a free space to exercise."
+    },
+    {
+      "id": 14,
+      "category": "cat3",
+      "connector": "In addition",
+      "register": "Neutral / Formal • Part 2–3",
+      "id_tr": {
+        "id": "sebagai tambahan",
+        "tr": "buna ek olarak"
+      },
+      "meaning": "Clean, neutral way to add a second fact, feature, or benefit.",
+      "alert": "Trap: 'In addition, [Clause]' vs. 'In addition to [Noun/V-ing], [Clause]'.",
+      "example": "The park features scenic walking trails. In addition, it hosts free weekend concerts in summer.",
+      "highlight": "In addition",
+      "featured": false,
+      "hint": "Describe two distinct features of a favorite place or app.",
+      "model": "The library has quiet study rooms. In addition, members can borrow digital audiobooks for free."
+    },
+    {
+      "id": 15,
+      "category": "cat3",
+      "connector": "Besides",
+      "register": "Everyday / Neutral • Part 1–2",
+      "id_tr": {
+        "id": "lagipula / selain itu",
+        "tr": "hem / ayrıca"
+      },
+      "meaning": "Conversational way to add a practical final reason that settles the point.",
+      "alert": "Trap: Always with '-s'! ('Beside' without -s means 'next to'.)",
+      "example": "I don't want to drive tonight—it's pouring rain, and besides, parking downtown is a nightmare.",
+      "highlight": "besides",
+      "featured": false,
+      "hint": "Give a practical reason, then add one more everyday clincher with 'besides'.",
+      "model": "I usually walk to the shop—it's only five minutes away, and besides, I enjoy the fresh air."
+    },
+    {
+      "id": 16,
+      "category": "cat3",
+      "connector": "On top of that",
+      "register": "Spoken / Natural • Part 1–3",
+      "id_tr": {
+        "id": "di atas semua itu / ditambah lagi",
+        "tr": "bunun üstüne"
+      },
+      "meaning": "Super-natural spoken phrase for stacking one more vivid detail or reason.",
+      "alert": "Usage: Examiner-favorite spoken alternative to stiff 'Moreover' in Part 2!",
+      "example": "The café serves freshly roasted beans, and on top of that, the staff always remember my name.",
+      "highlight": "on top of that",
+      "featured": false,
+      "hint": "Stack a second vivid detail about a favorite café, city, or friend.",
+      "model": "The local museum is completely free, and on top of that, it has an amazing rooftop view."
+    },
+    {
+      "id": 17,
+      "category": "cat4",
+      "connector": "Nevertheless",
+      "register": "Formal • IELTS Band 8",
+      "id_tr": {
+        "id": "meskipun demikian",
+        "tr": "yine de / buna rağmen"
+      },
+      "meaning": "Means 'in spite of that obstacle, the result still happened.'",
+      "alert": "Usage: Stronger and more authoritative than plain 'however'.",
+      "example": "The project faced several budget cuts; nevertheless, the team delivered it ahead of schedule.",
+      "highlight": "nevertheless",
+      "featured": true,
+      "hint": "Obstacle -> Still succeeded: Talk about a hard test or bad weather you pushed through.",
+      "model": "The hiking trail was steep and muddy; nevertheless, we reached the summit before sunset."
+    },
+    {
+      "id": 18,
+      "category": "cat4",
+      "connector": "Nonetheless",
+      "register": "Formal • IELTS Band 8",
+      "id_tr": {
+        "id": "namun demikian",
+        "tr": "buna karşın"
+      },
+      "meaning": "Nearly identical to nevertheless; sleek way to pivot after admitting a flaw.",
+      "alert": "Pronunciation: Smooth 3 syllables — none-the-LESS.",
+      "example": "The flight was exhausting; nonetheless, seeing the mountains made every hour worth it.",
+      "highlight": "nonetheless",
+      "featured": false,
+      "hint": "Admit a challenge or drawback, then pivot with 'nonetheless'.",
+      "model": "The course was demanding; nonetheless, I learned more in six weeks than I expected."
+    },
+    {
+      "id": 19,
+      "category": "cat4",
+      "connector": "Even so",
+      "register": "Natural Spoken • Part 2–3",
+      "id_tr": {
+        "id": "meski begitu",
+        "tr": "buna rağmen / öyle bile olsa"
+      },
+      "meaning": "Warm, natural spoken version of nevertheless—ideal for Part 2 & Part 3.",
+      "alert": "Usage: Pause lightly after 'Even so,' before giving your twist.",
+      "example": "I knew the exam would be tough. Even so, I was surprised by how fast the time went.",
+      "highlight": "Even so",
+      "featured": false,
+      "hint": "State an expected fact, then introduce a surprising twist with 'Even so,'.",
+      "model": "I prefer quiet towns. Even so, visiting Tokyo for a week was unforgettable."
+    },
+    {
+      "id": 20,
+      "category": "cat4",
+      "connector": "Admittedly",
+      "register": "Diplomatic • C1 / Part 3",
+      "id_tr": {
+        "id": "harus diakui",
+        "tr": "kabul etmek gerekir ki"
+      },
+      "meaning": "Concedes an honest weakness upfront so your main argument sounds balanced.",
+      "alert": "Pattern: Admittedly, [flaw]; however, [stronger benefit].",
+      "example": "Admittedly, learning a new language takes patience; however, it opens incredible doors.",
+      "highlight": "Admittedly",
+      "featured": false,
+      "hint": "Concede one flaw with 'Admittedly,' before defending your main view.",
+      "model": "Admittedly, electric cars cost more upfront; however, they are far cheaper to run over time."
+    },
+    {
+      "id": 21,
+      "category": "cat4",
+      "connector": "Although / Even though",
+      "register": "Neutral / Formal • All Parts",
+      "id_tr": {
+        "id": "meskipun / walaupun",
+        "tr": "-mesine rağmen"
+      },
+      "meaning": "Subordinating linkers that combine concession and result in ONE sentence.",
+      "alert": "Trap: NEVER add 'but' in the second half! ('Although it rained, I went' — NO 'but'!)",
+      "example": "Even though city living is expensive, many young people still move there for career opportunities.",
+      "highlight": "Even though",
+      "featured": false,
+      "hint": "Combine an obstacle and outcome in ONE sentence — do NOT add 'but'!",
+      "model": "Although I was nervous before the interview, I answered every question calmly."
+    },
+    {
+      "id": 22,
+      "category": "cat4",
+      "connector": "Despite / In spite of",
+      "register": "Neutral / Formal • Part 2–3",
+      "id_tr": {
+        "id": "terlepas dari",
+        "tr": "-e rağmen"
+      },
+      "meaning": "Shows concession before a Noun or V-ing (never a full Subject + Verb!).",
+      "alert": "Trap: NEVER say 'Despite of'! Use 'Despite [Noun/V-ing]' OR 'In spite of [Noun/V-ing]'.",
+      "example": "Despite feeling nervous at first, she delivered a clear and engaging presentation.",
+      "highlight": "Despite",
+      "featured": true,
+      "hint": "Remember: Despite + Noun or V-ing (NO 'of', NO Subject+Verb!).",
+      "model": "Despite being tired after work, I still practiced speaking for fifteen minutes."
+    },
+    {
+      "id": 23,
+      "category": "cat5",
+      "connector": "In fact",
+      "register": "Everyday / IELTS • All Parts",
+      "id_tr": {
+        "id": "faktanya / bahkan",
+        "tr": "aslında / hatta"
+      },
+      "meaning": "Reinforces your point with a stronger, more specific truth or surprising detail.",
+      "alert": "Usage: One of the best Part 1 & Part 2 Fluency boosters!",
+      "example": "I really enjoy cooking; in fact, I make almost all of my meals from scratch now.",
+      "highlight": "in fact",
+      "featured": true,
+      "hint": "Strengthen a claim: Say you like a hobby, then prove it with a stronger detail.",
+      "model": "I love reading science fiction; in fact, I've already finished twelve novels this year."
+    },
+    {
+      "id": 24,
+      "category": "cat5",
+      "connector": "Indeed",
+      "register": "Formal • IELTS Part 3",
+      "id_tr": {
+        "id": "memang benar",
+        "tr": "gerçekten de"
+      },
+      "meaning": "Confirms and intensifies a point with confident academic weight.",
+      "alert": "Usage: Great for agreeing strongly with a Part 3 prompt before expanding.",
+      "example": "Quality sleep is vital for focus; indeed, studies link poor rest directly to lower productivity.",
+      "highlight": "indeed",
+      "featured": false,
+      "hint": "State a serious claim, then intensify it with 'indeed,'.",
+      "model": "Green spaces improve urban life; indeed, residents near parks report significantly lower stress."
+    },
+    {
+      "id": 25,
+      "category": "cat5",
+      "connector": "Specifically",
+      "register": "Neutral / Formal • Part 2–3",
+      "id_tr": {
+        "id": "khususnya / secara spesifik",
+        "tr": "özellikle / tam olarak"
+      },
+      "meaning": "Zooms in from a broad idea to one exact example or detail.",
+      "alert": "Usage: Keeps answers concrete instead of vague!",
+      "example": "I love exploring historic architecture, specifically old wooden bridges and traditional courtyards.",
+      "highlight": "specifically",
+      "featured": false,
+      "hint": "Start with a broad category, then zoom into 1–2 concrete items with 'specifically'.",
+      "model": "I enjoy outdoor sports, specifically trail running and weekend kayaking."
+    },
+    {
+      "id": 26,
+      "category": "cat5",
+      "connector": "In other words",
+      "register": "Neutral / Formal • Part 3",
+      "id_tr": {
+        "id": "dengan kata lain",
+        "tr": "başka bir deyişle"
+      },
+      "meaning": "Rephrases a complex idea in simpler, punchier words so the listener gets it instantly.",
+      "alert": "Usage: Amazing recovery tool if your first explanation felt slightly messy!",
+      "example": "Students need active output, not passive rules. In other words, you learn to speak by speaking.",
+      "highlight": "In other words",
+      "featured": false,
+      "hint": "State an idea, then paraphrase it simply with 'In other words,'.",
+      "model": "Good advertising sells emotion rather than facts. In other words, people buy how a product makes them feel."
+    },
+    {
+      "id": 27,
+      "category": "cat5",
+      "connector": "That is to say",
+      "register": "Formal • C1 / Part 3",
+      "id_tr": {
+        "id": "yaitu / maksudnya adalah",
+        "tr": "yani / demek istediğim"
+      },
+      "meaning": "Polished academic way to clarify or narrow down exactly what you meant.",
+      "alert": "Delivery: Keep it light and smooth (/ðæt ɪz tə seɪ/).",
+      "example": "The policy applies to local residents—that is to say, anyone who has lived here for over a year.",
+      "highlight": "that is to say",
+      "featured": false,
+      "hint": "Clarify a term precisely using 'that is to say,'.",
+      "model": "Entry is free for young visitors—that is to say, anyone under eighteen years old."
+    },
+    {
+      "id": 28,
+      "category": "cat6",
+      "connector": "Meanwhile",
+      "register": "Neutral • Part 2 Stories",
+      "id_tr": {
+        "id": "sementara itu",
+        "tr": "bu arada / o sırada"
+      },
+      "meaning": "Shows two different things happening at the exact same time.",
+      "alert": "Usage: Upgrades Part 2 stories beyond repetitive 'and then...' chains.",
+      "example": "I was checking our map for the exit; meanwhile, my friend had already found the café!",
+      "highlight": "meanwhile",
+      "featured": false,
+      "hint": "Tell two actions happening simultaneously in a short story.",
+      "model": "I was preparing the slides for our talk; meanwhile, my partner was testing the microphone."
+    },
+    {
+      "id": 29,
+      "category": "cat6",
+      "connector": "Subsequently",
+      "register": "Formal • Part 2/3",
+      "id_tr": {
+        "id": "selanjutnya / kemudian",
+        "tr": "ardından / sonrasında"
+      },
+      "meaning": "Formal upgrade for 'after that' or 'later on' in timelines and processes.",
+      "alert": "Pronunciation: 4 syllables — SUB-se-quent-ly.",
+      "example": "The app launched as a small school project and subsequently attracted thousands of global users.",
+      "highlight": "subsequently",
+      "featured": false,
+      "hint": "Describe Step 1 of an event and what happened next using 'subsequently'.",
+      "model": "She started baking bread as a lockdown hobby and subsequently opened her own neighborhood bakery."
+    },
+    {
+      "id": 30,
+      "category": "cat6",
+      "connector": "Ultimately",
+      "register": "Neutral / Formal • Part 2–3",
+      "id_tr": {
+        "id": "pada akhirnya",
+        "tr": "nihayetinde / sonuçta"
+      },
+      "meaning": "Points to the final outcome or most important bottom-line truth.",
+      "alert": "Usage: Strong closing word for PREP answers and Part 2 reflections.",
+      "example": "We tested three different routes, and ultimately, taking the ferry was the most relaxing choice.",
+      "highlight": "ultimately",
+      "featured": false,
+      "hint": "Conclude a comparison or story with the final outcome using 'ultimately'.",
+      "model": "Prices and features matter, yet ultimately, reliability is what wins loyal customers."
+    },
+    {
+      "id": 31,
+      "category": "cat6",
+      "connector": "Overall",
+      "register": "Neutral / IELTS • All Parts",
+      "id_tr": {
+        "id": "secara keseluruhan",
+        "tr": "genel olarak"
+      },
+      "meaning": "Steps back to give a balanced, big-picture verdict after weighing details.",
+      "alert": "Usage: Essential for wrapping up Part 2 and Part 3 cleanly.",
+      "example": "A few dishes were a bit salty, though overall, it was a memorable dinner with great service.",
+      "highlight": "overall",
+      "featured": true,
+      "hint": "Big-picture verdict: Give a quick summary of a recent trip, course, or restaurant.",
+      "model": "The weather was a bit rainy on day one, but overall, our holiday in Bali was fantastic."
+    },
+    {
+      "id": 32,
+      "category": "cat6",
+      "connector": "In short",
+      "register": "Neutral / Formal • Part 3",
+      "id_tr": {
+        "id": "singkatnya",
+        "tr": "kısacası"
+      },
+      "meaning": "Condenses a multi-sentence answer into one crisp, memorable closing line.",
+      "alert": "Usage: Signals clearly to the examiner that you are finishing your thought.",
+      "example": "In short, free museums benefit local culture far more than the small ticket revenue they lose.",
+      "highlight": "In short",
+      "featured": false,
+      "hint": "Give a crisp one-line summary starting with 'In short,'.",
+      "model": "In short, healthy competition pushes athletes to grow without turning sport toxic."
+    }
+  ],
+  "cohesive_golden_rules": [
+    "Give conjunctive adverbs (however, therefore, consequently) a tiny half-second breath pause so they sound natural, not robotic.",
+    "NEVER double-link ('Although... but...' or 'Because... so...').",
+    "Match the register—use 'so / actually' with friends and 'consequently / moreover' in presentations or IELTS Part 3!"
+  ],
+  "idioms_golden_rule": "Use idioms like salt—one or two natural idioms per answer sounds effortlessly fluent; cramming five idioms into one minute sounds rehearsed and lowers your Lexical Resource score!"
+}

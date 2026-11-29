@@ -1,22 +1,30 @@
 /**
  * TalkVance — Implementative Grammar 6-Slide Interactive Speaking Studio
- * Supports CEFR A1–B2 (A1 Modules 1–8 Live, A2–B2 Ready for JSON drop-in)
+ * Supports ALL 6 CEFR Levels: A1–C2 (61 Micro-Teaching Speaking Modules)
+ * Includes Developer Unlock Code (3333) with one-click Re-lock toggle.
  * Works seamlessly on both Netlify Always-On (Groq Whisper + Llama) and Local Flask.
  */
 (function () {
     'use strict';
 
     const IS_NETLIFY = typeof window.TalkVanceEngine !== 'undefined';
-    const PROGRESS_KEY = 'talkvance_grammar_progress_v1';
+    const PROGRESS_KEY = 'talkvance_grammar_progress_v2';
     const L1_KEY = 'talkvance_grammar_l1';
+    const DEV_UNLOCK_KEY = 'talkvance_dev_unlock';
+    const DEV_SECRET_CODE = '3333';
+    const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
-    let curriculumA1 = null;
+    const curricula = {}; // { A1: {...}, A2: {...}, ... }
     let activeLevel = 'A1';
     let selectedL1 = localStorage.getItem(L1_KEY) || 'id';
     let activeModule = null;
     let currentStep = 1; // 1..6
-    let maxUnlockedStep = 1; // Strictly sequential turn-by-turn progression (1 -> 6)
+    let maxUnlockedStep = 1; // Strictly sequential turn-by-turn progression (1 -> 6), bypassed when dev code 3333 active
     let lockToastTimer = null;
+
+    function isDevUnlocked() {
+        try { return localStorage.getItem(DEV_UNLOCK_KEY) === DEV_SECRET_CODE; } catch (e) { return false; }
+    }
 
     // Per-lesson runtime state
     let step3Index = 0;
@@ -181,7 +189,8 @@
     }
 
     function renderLegendStrip(compact = false) {
-        const legend = (curriculumA1 && curriculumA1.color_legend) || [];
+        const cur = curricula[activeLevel] || curricula.A1;
+        const legend = (cur && cur.color_legend) || [];
         return `
             <div class="gm-legend-grid ${compact ? 'compact' : ''}">
                 ${legend.map(item => `
@@ -194,14 +203,107 @@
         `;
     }
 
+    async function loadLevelData(level) {
+        const key = String(level || 'A1').toUpperCase();
+        if (curricula[key]) return curricula[key];
+        const lower = key.toLowerCase();
+        const dataUrl = IS_NETLIFY ? `/data/grammar_${lower}.json` : `/api/grammar/${lower}`;
+        const res = await fetch(dataUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        curricula[key] = json;
+        return json;
+    }
+
+    function getAllLoadedModulesOrdered() {
+        const all = [];
+        LEVELS.forEach(lvl => {
+            if (curricula[lvl] && Array.isArray(curricula[lvl].modules)) {
+                all.push(...curricula[lvl].modules);
+            }
+        });
+        return all;
+    }
+
+    function updateDevUnlockButtonUI() {
+        const btn = document.getElementById('gmDevUnlockBtn');
+        if (!btn) return;
+        const unlocked = isDevUnlocked();
+        const SVG_KEY = '<svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>';
+        const SVG_LOCK = '<svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+        if (unlocked) {
+            btn.classList.add('unlocked');
+            btn.innerHTML = `${SVG_LOCK} <span>Dev Unlocked · Re-lock</span>`;
+            btn.title = 'Developer unlock active (all 61 modules & steps open). Click to re-lock.';
+        } else {
+            btn.classList.remove('unlocked');
+            btn.innerHTML = `${SVG_KEY}`;
+            btn.title = 'Developer Test Unlock';
+        }
+    }
+
+    window.handleDevUnlockClick = function () {
+        if (isDevUnlocked()) {
+            try { localStorage.removeItem(DEV_UNLOCK_KEY); } catch (e) {}
+            updateDevUnlockButtonUI();
+            showGrammarLockToast('Developer unlock cleared — normal sequential locking restored.');
+            if (activeModule) {
+                maxUnlockedStep = currentStep;
+                goToGrammarStep(currentStep, false);
+            } else {
+                selectGrammarLevel(activeLevel);
+            }
+            return;
+        }
+        const modal = document.getElementById('gmDevCodeModal');
+        const input = document.getElementById('gmDevCodeInput');
+        const errEl = document.getElementById('gmDevCodeErr');
+        if (modal) {
+            modal.classList.remove('hidden');
+            if (errEl) errEl.classList.add('hidden');
+            if (input) {
+                input.value = '';
+                setTimeout(() => input.focus(), 50);
+            }
+        }
+    };
+
+    window.closeDevCodeModal = function () {
+        const modal = document.getElementById('gmDevCodeModal');
+        if (modal) modal.classList.add('hidden');
+    };
+
+    window.submitDevCode = function (ev) {
+        if (ev) ev.preventDefault();
+        const input = document.getElementById('gmDevCodeInput');
+        const errEl = document.getElementById('gmDevCodeErr');
+        const val = String((input && input.value) || '').trim();
+        if (val === DEV_SECRET_CODE) {
+            try { localStorage.setItem(DEV_UNLOCK_KEY, DEV_SECRET_CODE); } catch (e) {}
+            window.closeDevCodeModal();
+            updateDevUnlockButtonUI();
+            showGrammarLockToast('Developer Mode Active: All 61 modules (A1–C2) & all 6 steps unlocked!');
+            if (activeModule) {
+                maxUnlockedStep = 6;
+                goToGrammarStep(currentStep, false);
+            } else {
+                selectGrammarLevel(activeLevel);
+            }
+        } else {
+            if (errEl) {
+                errEl.textContent = 'Incorrect code. Please try again.';
+                errEl.classList.remove('hidden');
+            }
+        }
+    };
+
     // -------------------------------------------------------------------------
-    // Curriculum Hub (Level Tabs A1 / A2 / B1 / B2 + Module Cards)
+    // Curriculum Hub (All 6 CEFR Levels A1–C2 • 61 Micro-Modules)
     // -------------------------------------------------------------------------
     async function initGrammarApp() {
-        const dataUrl = IS_NETLIFY ? '/data/grammar_a1.json' : '/api/grammar/a1';
+        updateDevUnlockButtonUI();
         try {
-            const res = await fetch(dataUrl);
-            curriculumA1 = await res.json();
+            await loadLevelData('A1');
         } catch (err) {
             console.error('Failed to load grammar A1 curriculum:', err);
             const hub = document.getElementById('grammarModuleGrid');
@@ -211,10 +313,16 @@
 
         populateL1Selectors();
         selectGrammarLevel('A1');
+
+        // Silently warm-cache A2–C2 metadata in background so cross-level unlock checks are instant
+        Promise.all(LEVELS.slice(1).map(l => loadLevelData(l).catch(() => null))).then(() => {
+            if (!activeModule) selectGrammarLevel(activeLevel);
+        });
     }
 
     function populateL1Selectors() {
-        const opts = (curriculumA1 && curriculumA1.l1_options) || [{ code: 'id', label: '[ID] Indonesian' }, { code: 'tr', label: '[TR] Turkish' }];
+        const cur = curricula[activeLevel] || curricula.A1;
+        const opts = (cur && cur.l1_options) || [{ code: 'id', label: '[ID] Indonesian' }, { code: 'tr', label: '[TR] Turkish' }];
         const html = opts.map(o => `<option value="${o.code}" ${o.code === selectedL1 ? 'selected' : ''}>${esc(o.label)}</option>`).join('');
         ['hubL1Select', 'step4L1Select'].forEach(id => {
             const el = document.getElementById(id);
@@ -234,71 +342,71 @@
         }
     };
 
-    window.selectGrammarLevel = function (level) {
-        activeLevel = level;
+    function isGlobalModuleUnlocked(mod, prog) {
+        if (isDevUnlocked()) return true;
+        if (!mod || mod.number <= 1) return true;
+        const prevNum = mod.number - 1;
+        const allMods = getAllLoadedModulesOrdered();
+        const prevMod = allMods.find(m => m.number === prevNum);
+        if (prevMod && prog[prevMod.id] && prog[prevMod.id].completed) return true;
+        // Also check direct id lookup if previous level wasn't loaded yet
+        for (const lvl of LEVELS) {
+            const candidateId = `${lvl.toLowerCase()}_m${prevNum}`;
+            if (prog[candidateId] && prog[candidateId].completed) return true;
+        }
+        return false;
+    }
+
+    window.selectGrammarLevel = async function (level) {
+        activeLevel = String(level || 'A1').toUpperCase();
         document.querySelectorAll('.gm-level-tab').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.level === level);
+            btn.classList.toggle('active', btn.dataset.level === activeLevel);
         });
 
         const grid = document.getElementById('grammarModuleGrid');
         const banner = document.getElementById('levelSummaryBanner');
         if (!grid) return;
 
-        if (level !== 'A1') {
-            const infoMap = {
-                A2: { title: 'Stage 2 — CEFR A2 Elementary', desc: 'Past Simple, Present Continuous, Future (going to / will), Comparatives, Modals (can / should / must) & Everyday Storytelling.' },
-                B1: { title: 'Stage 3 — CEFR B1 Intermediate', desc: 'Present Perfect vs. Past Simple, Conditionals (1st & 2nd), Passive Voice, Relative Clauses & Opinion Connectors.' },
-                B2: { title: 'Stage 4 — CEFR B2 Upper-Intermediate', desc: 'Mixed Conditionals, Reported Speech, Hedging & Nuanced Modals, Inversion & Executive Speaking Structures.' },
-            };
-            const meta = infoMap[level] || infoMap.A2;
-            if (banner) {
-                banner.innerHTML = `<strong>${esc(meta.title)}</strong> <span>${esc(meta.desc)}</span>`;
+        let cur = curricula[activeLevel];
+        if (!cur) {
+            grid.innerHTML = `<div class="gm-empty-state">Loading ${esc(activeLevel)} micro-modules...</div>`;
+            try {
+                cur = await loadLevelData(activeLevel);
+            } catch (e) {
+                grid.innerHTML = `<div class="gm-empty-state">Could not load ${esc(activeLevel)} curriculum. Please refresh.</div>`;
+                return;
             }
-            grid.innerHTML = `
-                <div class="gm-coming-soon-card">
-                    <div class="gm-cs-icon"><svg class="tv-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></div>
-                    <h3>${esc(level)} Implementative Grammar — Coming Soon!</h3>
-                    <p>${esc(meta.desc)}</p>
-                    <p class="gm-cs-sub">Start with <strong>Stage 1 (A1 — 8 Live Speaking Modules)</strong> right now to build automatic spoken sentence structure.</p>
-                    <button type="button" class="action-btn next-btn" onclick="selectGrammarLevel('A1')">Explore A1 Modules →</button>
-                </div>
-            `;
-            return;
         }
 
         const prog = loadProgress();
-        const mods = (curriculumA1 && curriculumA1.modules) || [];
+        const mods = (cur && cur.modules) || [];
         const completedCount = mods.filter(m => prog[m.id] && prog[m.id].completed).length;
+        const devOpen = isDevUnlocked();
         const SVG_LOCK = '<svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
-        function isModuleUnlocked(modIdx) {
-            if (modIdx <= 0) return true;
-            const prevMod = mods[modIdx - 1];
-            return Boolean(prevMod && prog[prevMod.id] && prog[prevMod.id].completed);
-        }
-
         if (banner) {
-            banner.innerHTML = `<strong>${esc(curriculumA1.level_title)}</strong> <span>${completedCount} / ${mods.length} modules completed &bull; Sequential turn-by-turn mastery path</span>`;
+            const modeTag = devOpen ? 'Developer Test Mode (All 61 Modules Open)' : 'Sequential turn-by-turn mastery path';
+            banner.innerHTML = `<strong>${esc(cur.level_title)}</strong> <span>${completedCount} / ${mods.length} modules completed &bull; ${modeTag}</span>`;
         }
 
-        grid.innerHTML = mods.map((m, idx) => {
+        grid.innerHTML = mods.map((m) => {
             const p = prog[m.id];
-            const unlocked = isModuleUnlocked(idx);
+            const unlocked = isGlobalModuleUnlocked(m, prog);
             const badge = p && p.completed
                 ? `<span class="gm-mod-done">Best ${p.best}%</span>`
                 : unlocked
                 ? `<span class="gm-mod-tag">6 Guided Slides</span>`
                 : `<span class="gm-mod-locked-pill">${SVG_LOCK} Locked</span>`;
             return `
-                <article class="gm-module-card ${unlocked ? '' : 'locked'}" onclick="openGrammarModule('${m.id}')" title="${unlocked ? esc(m.title) : `Complete Module ${idx} first to unlock`}">
+                <article class="gm-module-card ${unlocked ? '' : 'locked'}" onclick="openGrammarModule('${m.id}', '${activeLevel}')" title="${unlocked ? esc(m.title) : `Complete Module ${m.number - 1} first to unlock`}">
                     <div class="gm-mod-top">
-                        <span class="gm-mod-num">Module ${m.number}</span>
+                        <span class="gm-mod-num">${esc(m.level)} • Module ${m.number}</span>
                         ${badge}
                     </div>
                     <h3 class="gm-mod-title">${esc(m.title)}</h3>
                     <p class="gm-mod-desc">${esc(m.short_desc)}</p>
                     <div class="gm-mod-footer">
-                        <span class="gm-mod-cta">${!unlocked ? `Complete Module ${idx} to Unlock` : (p && p.completed ? 'Practice Again →' : 'Start Lesson →')}</span>
+                        <span class="gm-mod-cta">${!unlocked ? `Complete Module ${m.number - 1} to Unlock` : (p && p.completed ? 'Practice Again →' : 'Start Lesson →')}</span>
                     </div>
                 </article>
             `;
@@ -322,28 +430,36 @@
     // -------------------------------------------------------------------------
     // Lesson Studio Open / Close & Sequential 6-Slide Navigation
     // -------------------------------------------------------------------------
-    window.openGrammarModule = function (moduleId) {
-        const mods = (curriculumA1 && curriculumA1.modules) || [];
-        const modIdx = mods.findIndex(m => m.id === moduleId);
-        if (modIdx < 0) return;
-        const mod = mods[modIdx];
+    window.openGrammarModule = async function (moduleId, levelHint) {
+        const lvl = String(levelHint || activeLevel || 'A1').toUpperCase();
+        if (!curricula[lvl]) {
+            try { await loadLevelData(lvl); } catch (e) { return; }
+        }
+        const cur = curricula[lvl];
+        const mods = (cur && cur.modules) || [];
+        let mod = mods.find(m => m.id === moduleId);
+        if (!mod) {
+            mod = getAllLoadedModulesOrdered().find(m => m.id === moduleId);
+        }
+        if (!mod) return;
 
         const prog = loadProgress();
-        if (modIdx > 0 && !(prog[mods[modIdx - 1].id] && prog[mods[modIdx - 1].id].completed)) {
-            showGrammarLockToast(`Complete Module ${mods[modIdx - 1].number} (${mods[modIdx - 1].title}) first to unlock Module ${mod.number}.`);
+        if (!isGlobalModuleUnlocked(mod, prog)) {
+            showGrammarLockToast(`Complete Module ${mod.number - 1} first to unlock Module ${mod.number} (${mod.title}).`);
             return;
         }
 
+        activeLevel = mod.level || lvl;
         activeModule = mod;
         currentStep = 1;
-        maxUnlockedStep = 1;
+        maxUnlockedStep = isDevUnlocked() ? 6 : 1;
 
         step3Index = 0;
-        step3Scores = [null, null, null];
+        step3Scores = (mod.read_aloud || [null, null, null]).map(() => null);
         step4Index = 0;
-        step4Scores = [null, null, null, null, null];
-        step4Attempts = [0, 0, 0, 0, 0];
-        step4HintUsed = [false, false, false, false, false];
+        step4Scores = (mod.guided_prompts || [null, null, null, null, null]).map(() => null);
+        step4Attempts = step4Scores.map(() => 0);
+        step4HintUsed = step4Scores.map(() => false);
         step4Spoken = [];
         step5Index = 0;
         step5Scores = [null, null, null];
@@ -353,7 +469,7 @@
         document.getElementById('grammarHubView').classList.add('hidden');
         document.getElementById('grammarLessonView').classList.remove('hidden');
 
-        document.getElementById('lessonBadgeText').innerText = `A1 • Module ${mod.number}`;
+        document.getElementById('lessonBadgeText').innerText = `${mod.level || activeLevel} • Module ${mod.number}`;
         document.getElementById('lessonTitleText').innerText = mod.title;
         document.getElementById('lessonLegendDrawer').innerHTML = renderLegendStrip(false);
         document.getElementById('lessonLegendDrawer').classList.add('hidden');
@@ -493,7 +609,7 @@
 
         document.getElementById('s3Counter').innerText = `Sentence ${step3Index + 1} of ${drills.length}`;
         document.getElementById('s3TargetText').innerText = item.text;
-        document.getElementById('s3FocusTip').innerText = item.focus;
+        document.getElementById('s3FocusTip').innerText = item.tip || item.focus || 'Speak clearly at a natural pace.';
 
         const fb = document.getElementById('s3FeedbackBox');
         const scoreVal = step3Scores[step3Index];
@@ -708,15 +824,14 @@
         strEl.innerText = mod.grading.sample_strength;
         tipEl.innerText = mod.grading.sample_tip;
 
-        // Wire Next Module button
-        const mods = (curriculumA1 && curriculumA1.modules) || [];
-        const curIdx = mods.findIndex(m => m.id === mod.id);
+        // Wire Next Module button (works seamlessly across A1 -> A2 -> B1 -> B2 -> C1 -> C2!)
+        const allMods = getAllLoadedModulesOrdered();
+        const nextMod = allMods.find(m => m.number === mod.number + 1);
         const nextModBtn = document.getElementById('s6NextModuleBtn');
-        if (curIdx >= 0 && curIdx < mods.length - 1) {
-            const nextMod = mods[curIdx + 1];
+        if (nextMod) {
             nextModBtn.classList.remove('hidden');
-            nextModBtn.innerText = `Next: Module ${nextMod.number} →`;
-            nextModBtn.onclick = () => openGrammarModule(nextMod.id);
+            nextModBtn.innerText = `Next: ${nextMod.level} Module ${nextMod.number} →`;
+            nextModBtn.onclick = () => openGrammarModule(nextMod.id, nextMod.level);
         } else {
             nextModBtn.classList.add('hidden');
         }
@@ -729,6 +844,7 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         mode: 'summary',
+                        level: mod.level || activeLevel,
                         module_title: mod.title,
                         must_check: mod.grading.must_check,
                         step3_score: s3,
@@ -896,9 +1012,10 @@
         const prevBest = step3Scores[step3Index];
         step3Scores[step3Index] = prevBest === null ? acc : Math.max(prevBest, acc);
 
+        const focusNote = item.tip || item.focus || '';
         const tip = missed.length
-            ? `Watch your clarity on: ${missed.slice(0, 3).map(w => `"${w}"`).join(', ')}. ${item.focus}`
-            : `Clear pronunciation! ${item.focus}`;
+            ? `Watch your clarity on: ${missed.slice(0, 3).map(w => `"${w}"`).join(', ')}. ${focusNote}`
+            : `Clear pronunciation! ${focusNote}`;
 
         fb.classList.remove('hidden', 'gm-fb-pass', 'gm-fb-retry');
         fb.classList.add(acc >= 70 ? 'gm-fb-pass' : 'gm-fb-retry');
@@ -932,10 +1049,11 @@
             body: JSON.stringify({
                 mode: 'check',
                 step: 4,
+                level: mod.level || activeLevel,
                 module_id: mod.id,
                 module_title: mod.title,
                 must_check: mod.grading.must_check,
-                ignore_rules: mod.grading.ignore,
+                ignore_rules: mod.grading.ignore_rules || mod.grading.ignore || '',
                 prompt_word: item.word,
                 model_answer: item.model,
                 transcript,
@@ -1014,10 +1132,11 @@
             body: JSON.stringify({
                 mode: 'check',
                 step: 5,
+                level: mod.level || activeLevel,
                 module_id: mod.id,
                 module_title: mod.title,
                 must_check: mod.grading.must_check,
-                ignore_rules: mod.grading.ignore,
+                ignore_rules: mod.grading.ignore_rules || mod.grading.ignore || '',
                 free_prompt: mod.free_prompt,
                 previous_sentences: step5Sentences,
                 transcript,

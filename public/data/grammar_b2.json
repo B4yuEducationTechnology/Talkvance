@@ -1,0 +1,3216 @@
+{
+  "level": "B2",
+  "level_title": "Stage 4 — CEFR B2 Upper-Intermediate (Modules 41–49)",
+  "level_desc": "9 Micro-Modules for Advanced Tenses, Mixed Conditionals, Causatives & Phrasal Verbs",
+  "color_legend": [
+    {
+      "role": "subj",
+      "label": "Subject / Noun",
+      "examples": "I, she, bread, book, people"
+    },
+    {
+      "role": "verb",
+      "label": "Main Verb",
+      "badge": "V1/V2/V3/V-ing",
+      "examples": "eat, went, seen, working"
+    },
+    {
+      "role": "helper",
+      "label": "Helper / Modal / Article",
+      "examples": "am, is, do, will, have, a, the, my"
+    },
+    {
+      "role": "adj",
+      "label": "Adjective",
+      "examples": "big, hot, happy, new, reliable"
+    },
+    {
+      "role": "adv",
+      "label": "Adverb / Discourse",
+      "examples": "now, always, honestly, rarely"
+    },
+    {
+      "role": "prep",
+      "label": "Prep / Connector / Wh-",
+      "examples": "in, on, at, because, although, who"
+    }
+  ],
+  "l1_options": [
+    {
+      "code": "id",
+      "label": "[ID] Indonesian"
+    },
+    {
+      "code": "tr",
+      "label": "[TR] Turkish"
+    }
+  ],
+  "modules": [
+    {
+      "id": "b2_m41",
+      "number": 41,
+      "level": "B2",
+      "title": "Present & Past Perfect Continuous",
+      "short_desc": "Use Present Perfect Continuous (have/has been + V-ing) to highlight how long an activity has been running up to right now—or to...",
+      "what_it_is": "Use Present Perfect Continuous (have/has been + V-ing) to highlight how long an activity has been running up to right now—or to explain a visible present result (like being out of breath because you've been running). Use Past Perfect Continuous (had been + V-ing) for how long an activity had been running before another past event happened.",
+      "formulas": [
+        {
+          "label": "Pres PC",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "have / has been"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "for / since / all morning"
+            }
+          ]
+        },
+        {
+          "label": "Past PC",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "had been"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "before / when"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V2"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two classic traps: (1) NEVER drop been (say \"I have been waiting \", NOT \"I have waiting\" or \"I am waiting since 2 PM\"). (2) NEVER use stative verbs (know, own, like, believe) in continuous form—say \"I have known her for years,\" NOT \"I have been knowing her.\"",
+      "visual_cue": {
+        "title": "Present & Past Perfect Continuous — Key Pattern Shift",
+        "diagram": "Avoid: I am living here since 2020. / He was working for 5 hours before he stopped.   ->   Speak naturally: I have been living here since 2020. / He had been working for 5 hours before he stopped."
+      },
+      "examples": [
+        {
+          "text": "I have been studying for three hours, so my eyes are tired.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "have been"
+            },
+            {
+              "role": "verb",
+              "text": "studying",
+              "badge": "V-ing"
+            },
+            {
+              "role": "prep",
+              "text": "for"
+            },
+            {
+              "role": "subj",
+              "text": "three hours,"
+            },
+            {
+              "role": "prep",
+              "text": "so"
+            },
+            {
+              "role": "helper",
+              "text": "my"
+            },
+            {
+              "role": "subj",
+              "text": "eyes"
+            },
+            {
+              "role": "helper",
+              "text": "are"
+            },
+            {
+              "role": "adj",
+              "text": "tired."
+            }
+          ],
+          "note": "Duration + visible present result"
+        },
+        {
+          "text": "She has been working at this company since 2023.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "helper",
+              "text": "has been"
+            },
+            {
+              "role": "verb",
+              "text": "working",
+              "badge": "V-ing"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "helper",
+              "text": "this"
+            },
+            {
+              "role": "subj",
+              "text": "company"
+            },
+            {
+              "role": "prep",
+              "text": "since"
+            },
+            {
+              "role": "subj",
+              "text": "2023."
+            }
+          ],
+          "note": "Started earlier, still ongoing now"
+        },
+        {
+          "text": "We had been waiting for forty minutes when the bus finally arrived.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "helper",
+              "text": "had been"
+            },
+            {
+              "role": "verb",
+              "text": "waiting",
+              "badge": "V-ing"
+            },
+            {
+              "role": "prep",
+              "text": "for"
+            },
+            {
+              "role": "subj",
+              "text": "forty minutes"
+            },
+            {
+              "role": "prep",
+              "text": "when"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "bus"
+            },
+            {
+              "role": "adv",
+              "text": "finally"
+            },
+            {
+              "role": "verb",
+              "text": "arrived.",
+              "badge": "V2"
+            }
+          ],
+          "note": "Duration before a past event"
+        }
+      ],
+      "mistake": {
+        "wrong": "I am living here since 2020. / He was working for 5 hours before he stopped.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "have been"
+          },
+          {
+            "role": "verb",
+            "text": "living"
+          },
+          {
+            "role": "adv",
+            "text": "here"
+          },
+          {
+            "role": "prep",
+            "text": "since"
+          },
+          {
+            "role": "subj",
+            "text": "2020"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "He"
+          },
+          {
+            "role": "helper",
+            "text": "had been"
+          },
+          {
+            "role": "verb",
+            "text": "working"
+          },
+          {
+            "role": "prep",
+            "text": "for"
+          },
+          {
+            "role": "subj",
+            "text": "5 hours"
+          },
+          {
+            "role": "prep",
+            "text": "before"
+          },
+          {
+            "role": "subj",
+            "text": "he"
+          },
+          {
+            "role": "verb",
+            "text": "stopped."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I've been practicing my pronunciation all morning.",
+          "tip": "keep \"been\" short and unstressed (/bɪn/, not \"bean\")."
+        },
+        {
+          "text": "It's been raining nonstop since eight o'clock.",
+          "tip": "smooth \"It's been\" (/ɪts bɪn/) into \"raining\"."
+        },
+        {
+          "text": "They had been driving for six hours when they reached the hotel.",
+          "tip": "light weak forms on \"had been\" (/həd bɪn/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Have been",
+          "translations": {
+            "id": "sudah sedang",
+            "tr": "-den beri -yor"
+          },
+          "hint": "Use have/has been + V-ing + for/since: \"I have been learning...\"",
+          "model": "I have been learning English for two years."
+        },
+        {
+          "word": "All morning",
+          "translations": {
+            "id": "sepanjang pagi",
+            "tr": "tüm sabah"
+          },
+          "hint": "Explain an ongoing morning effort: \"I have been... all morning.\"",
+          "model": "I have been answering messages all morning."
+        },
+        {
+          "word": "Lately",
+          "translations": {
+            "id": "akhir-akhir ini",
+            "tr": "son zamanlarda"
+          },
+          "hint": "Recent repeated habit: \"I have been trying to... lately.\"",
+          "model": "I have been sleeping much better lately."
+        },
+        {
+          "word": "Had been",
+          "translations": {
+            "id": "telah sedang [lampau]",
+            "tr": "-dır -yordu"
+          },
+          "hint": "Duration before a past V2 event: \"She had been studying for hours when...\"",
+          "model": "We had been waiting for an hour when the train arrived."
+        },
+        {
+          "word": "Exhausted",
+          "translations": {
+            "id": "sangat lelah",
+            "tr": "bitkin"
+          },
+          "hint": "Link a visible result to a continuous cause: \"He was exhausted because he had been...\"",
+          "model": "He was exhausted because he had been running in the heat."
+        }
+      ],
+      "free_prompt": "Say 3 original sentences: one Present Perfect Continuous with for/since, one Present Perfect Continuous explaining a visible result or recent habit (lately / all day), and one Past Perfect Continuous paired with a Simple Past event (when/before + V2).",
+      "reference_answers": [
+        "I have been working on my speaking skills since January.",
+        "My hands are dirty because I have been gardening all afternoon.",
+        "She had been living abroad for five years before she moved back home."
+      ],
+      "rule_reminder": "Present & Past Perfect Continuous: Two classic traps: (1) NEVER drop been (say \"I have been waiting \", NOT \"I have waiting\" or \"I am waiting since 2 PM\"). (2) NEVER use stative verbs (know, own, like, believe) in continuous form—say \"I have known her for years,\" NOT \"I have been knowing her.\"",
+      "grading": {
+        "must_check": "Complete have/has been + V-ing and had been + V-ing chains (no missing been), zero stative verbs in continuous form, and logical when/before + V2 pairing for Past Perfect Continuous.",
+        "ignore_rules": "Minor article slips or stylistic word choices.",
+        "sample_strength": "Smooth control of 'have been + V-ing' to connect ongoing effort to a visible result!",
+        "sample_tip": "Whenever you name a duration up to now (for/since), avoid 'I am doing'—upgrade to 'I have been doing'."
+      }
+    },
+    {
+      "id": "b2_m42",
+      "number": 42,
+      "level": "B2",
+      "title": "Future Perfect & Future Perfect Continuous",
+      "short_desc": "These final two tenses complete all 12 English tenses! Use Future Perfect (will have + V3) to look back from a future deadline and...",
+      "what_it_is": "These final two tenses complete all 12 English tenses! Use Future Perfect (will have + V3) to look back from a future deadline and say an action will already be finished (by Friday, by 2030). Use Future Perfect Continuous (will have been + V-ing) to emphasize how long an activity will have been running by that future milestone.",
+      "formulas": [
+        {
+          "label": "Fut Perf",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "By [Future Deadline]"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "will / won't have"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "(Completed BEFORE the"
+            },
+            {
+              "role": "op",
+              "text": "deadline)"
+            }
+          ]
+        },
+        {
+          "label": "Fut PC",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "By [Future Milestone]"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "will have been"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "for [Duration]"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Watch the magic signal word by (= \"at or before\"). Never drop have in Future Perfect (\"I will have finished \", NOT \"I will finished\"), and remember to use V3 (finished, graduated, saved), not V1!",
+      "visual_cue": {
+        "title": "Future Perfect & Future Perfect Continuous — Key Pattern Shift",
+        "diagram": "Avoid: By 5 PM, I will finish already. / By June, I will working here for 2 years.   ->   Speak naturally: By 5 PM, I will have finished. / By June, I will have been working here for 2 years."
+      },
+      "examples": [
+        {
+          "text": "By next Friday, we will have submitted the final report.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "By"
+            },
+            {
+              "role": "adj",
+              "text": "next"
+            },
+            {
+              "role": "subj",
+              "text": "Friday,"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "helper",
+              "text": "will have"
+            },
+            {
+              "role": "verb",
+              "text": "submitted",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "adj",
+              "text": "final"
+            },
+            {
+              "role": "subj",
+              "text": "report."
+            }
+          ],
+          "note": "Finished before Friday"
+        },
+        {
+          "text": "By the time you arrive, I will have cooked dinner.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "By"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "time"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "verb",
+              "text": "arrive,"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "will have"
+            },
+            {
+              "role": "verb",
+              "text": "cooked",
+              "badge": "V3"
+            },
+            {
+              "role": "subj",
+              "text": "dinner."
+            }
+          ],
+          "note": "Notice Present Simple \"arrive\" after \"By the time\""
+        },
+        {
+          "text": "By December, she will have been teaching here for ten years.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "By"
+            },
+            {
+              "role": "subj",
+              "text": "December,"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "helper",
+              "text": "will have been"
+            },
+            {
+              "role": "verb",
+              "text": "teaching",
+              "badge": "V-ing"
+            },
+            {
+              "role": "adv",
+              "text": "here"
+            },
+            {
+              "role": "prep",
+              "text": "for"
+            },
+            {
+              "role": "subj",
+              "text": "ten years."
+            }
+          ],
+          "note": "Duration milestone"
+        }
+      ],
+      "mistake": {
+        "wrong": "By 5 PM, I will finish already. / By June, I will working here for 2 years.",
+        "right_tokens": [
+          {
+            "role": "prep",
+            "text": "By"
+          },
+          {
+            "role": "subj",
+            "text": "5 PM,"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "will have"
+          },
+          {
+            "role": "verb",
+            "text": "finished"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "prep",
+            "text": "By"
+          },
+          {
+            "role": "subj",
+            "text": "June,"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "will have been"
+          },
+          {
+            "role": "verb",
+            "text": "working"
+          },
+          {
+            "role": "adv",
+            "text": "here"
+          },
+          {
+            "role": "prep",
+            "text": "for"
+          },
+          {
+            "role": "subj",
+            "text": "2"
+          },
+          {
+            "role": "subj",
+            "text": "years."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "By the end of this month, I'll have finished all my courses.",
+          "tip": "blend \"I'll have\" smoothly into /aɪl əv/."
+        },
+        {
+          "text": "By 2030, electric cars will have become much more common.",
+          "tip": "weak \"will have\" (/wɪl əv/) keeps the sentence natural."
+        },
+        {
+          "text": "By next July, we'll have been living in this apartment for five years.",
+          "tip": "stress \"FIVE years\" as the milestone payoff."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "By tonight",
+          "translations": {
+            "id": "menjelang malam ini",
+            "tr": "bu akşama kadar"
+          },
+          "hint": "Future Perfect (will have + V3): \"By tonight, I will have...\"",
+          "model": "By tonight, I will have finished reading this chapter."
+        },
+        {
+          "word": "By next year",
+          "translations": {
+            "id": "menjelang tahun depan",
+            "tr": "gelecek yıla kadar"
+          },
+          "hint": "Share a completed goal: \"By next year, I will have...\"",
+          "model": "By next year, I will have graduated from university."
+        },
+        {
+          "word": "Won't have",
+          "translations": {
+            "id": "belum akan selesai",
+            "tr": "bitirmemiş olacak"
+          },
+          "hint": "Negative Future Perfect: \"By 6 PM, they won't have...\"",
+          "model": "By noon, we won't have finished the entire project yet."
+        },
+        {
+          "word": "By the time",
+          "translations": {
+            "id": "saat... nanti",
+            "tr": "-diğinde"
+          },
+          "hint": "By the time + Present Simple, + will have + V3: \"By the time I retire...\"",
+          "model": "By the time you wake up, I will have left for the airport."
+        },
+        {
+          "word": "Will have been",
+          "translations": {
+            "id": "akan sudah sedang",
+            "tr": "-dır -yor olacak"
+          },
+          "hint": "Future Perfect Continuous + for [duration]: \"By December, I will have been...\"",
+          "model": "By next month, I will have been working here for three years."
+        }
+      ],
+      "free_prompt": "Look ahead into your future! Say 3 original sentences: two Future Perfect goals (will have + V3 with by...) and one Future Perfect Continuous milestone (will have been + V-ing + for...).",
+      "reference_answers": [
+        "By the end of this week, I will have completed all my B2 lessons.",
+        "By 2030, I will have visited at least five new countries.",
+        "By next year, I will have been speaking English daily for two full years."
+      ],
+      "rule_reminder": "Future Perfect & Future Perfect Continuous: Watch the magic signal word by (= \"at or before\"). Never drop have in Future Perfect (\"I will have finished \", NOT \"I will finished\"), and remember to use V3 (finished, graduated, saved), not V1!",
+      "grading": {
+        "must_check": "Complete will/won't + have + V3 and will + have + been + V-ing chains, accurate V3 participles, and Present Simple (no will) inside By the time... clauses.",
+        "ignore_rules": "Natural spoken contractions (I'll have, we'll have) vs. full forms.",
+        "sample_strength": "You handled the four-part helper 'will have been working' effortlessly!",
+        "sample_tip": "Pair 'By + deadline' with 'will have + V3' to sound sharp and goal-oriented in interviews."
+      }
+    },
+    {
+      "id": "b2_m43",
+      "number": 43,
+      "level": "B2",
+      "title": "3rd Conditional (Past Regrets & Alternate Outcomes)",
+      "short_desc": "Use the 3rd Conditional to rewrite an imaginary past—expressing regret, relief, or hindsight about a past moment that is already...",
+      "what_it_is": "Use the 3rd Conditional to rewrite an imaginary past—expressing regret, relief, or hindsight about a past moment that is already over and cannot be changed.",
+      "formulas": [
+        {
+          "label": "3rd Cond",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "had / hadn't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "would / wouldn't / could have"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER put would have inside the If half! Say \" If I had known, I would have called \" — NEVER \"If I would have known.\" Both halves use V3, never V2!",
+      "visual_cue": {
+        "title": "3rd Conditional (Past Regrets & Alternate Outcomes) — Key Pattern Shift",
+        "diagram": "Avoid: If I would have studied, I would pass yesterday.   ->   Speak naturally: If I had studied, I would have passed yesterday."
+      },
+      "examples": [
+        {
+          "text": "If I had left earlier, I wouldn't have missed the flight.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "had"
+            },
+            {
+              "role": "verb",
+              "text": "left",
+              "badge": "V3"
+            },
+            {
+              "role": "adv",
+              "text": "earlier,"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "wouldn't have"
+            },
+            {
+              "role": "verb",
+              "text": "missed",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "flight."
+            }
+          ],
+          "note": "Past regret"
+        },
+        {
+          "text": "If she hadn't helped me, I could have failed the test.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "helper",
+              "text": "hadn't"
+            },
+            {
+              "role": "verb",
+              "text": "helped",
+              "badge": "V3"
+            },
+            {
+              "role": "subj",
+              "text": "me,"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "could have"
+            },
+            {
+              "role": "verb",
+              "text": "failed",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "test."
+            }
+          ],
+          "note": "Past relief"
+        },
+        {
+          "text": "We would have gone to the beach if it hadn't rained.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "helper",
+              "text": "would have"
+            },
+            {
+              "role": "verb",
+              "text": "gone",
+              "badge": "V3"
+            },
+            {
+              "role": "prep",
+              "text": "to"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "beach"
+            },
+            {
+              "role": "prep",
+              "text": "if"
+            },
+            {
+              "role": "subj",
+              "text": "it"
+            },
+            {
+              "role": "helper",
+              "text": "hadn't"
+            },
+            {
+              "role": "verb",
+              "text": "rained.",
+              "badge": "V3"
+            }
+          ],
+          "note": "Reversed clause order"
+        }
+      ],
+      "mistake": {
+        "wrong": "If I would have studied, I would pass yesterday.",
+        "right_tokens": [
+          {
+            "role": "prep",
+            "text": "If"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "had"
+          },
+          {
+            "role": "verb",
+            "text": "studied,"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "would have"
+          },
+          {
+            "role": "verb",
+            "text": "passed"
+          },
+          {
+            "role": "adv",
+            "text": "yesterday."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "If I'd known you were sick, I would've brought you soup.",
+          "tip": "natural contractions \"I'd\" (/aɪd/) and \"would've\" (/ˈwʊdəv/)."
+        },
+        {
+          "text": "They wouldn't have gotten lost if they'd used a map.",
+          "tip": "smooth \"wouldn't have\" (/ ˈwʊdəntəv/)."
+        },
+        {
+          "text": "If we had booked earlier, we could have saved a lot of money.",
+          "tip": "blend \"could have\" into /ˈkʊdəv/."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Had known",
+          "translations": {
+            "id": "tahu sebelumnya",
+            "tr": "bilseydim"
+          },
+          "hint": "If I had known..., I would have + V3: \"If I had known about the traffic...\"",
+          "model": "If I had known it was your birthday, I would have bought a gift."
+        },
+        {
+          "word": "Wouldn't have",
+          "translations": {
+            "id": "tidak akan [lampau]",
+            "tr": "- mazdım"
+          },
+          "hint": "Put wouldn't have + V3 in the result: \"If I had checked..., I wouldn't have...\"",
+          "model": "If I had set an alarm, I wouldn't have woken up late."
+        },
+        {
+          "word": "Could have",
+          "translations": {
+            "id": "bisa saja [lampau]",
+            "tr": "-ebilirdi"
+          },
+          "hint": "Missed past chance: \"If we had practiced more, we could have...\"",
+          "model": "If we had left ten minutes earlier, we could have caught the train."
+        },
+        {
+          "word": "Hadn't",
+          "translations": {
+            "id": "seandainya tidak",
+            "tr": "-masaydı"
+          },
+          "hint": "Negative past condition: \"If my friend hadn't reminded me...\"",
+          "model": "If she hadn't reminded me, I would have forgotten the deadline."
+        },
+        {
+          "word": "Missed",
+          "translations": {
+            "id": "ketinggalan [V3]",
+            "tr": "kaçırmış"
+          },
+          "hint": "Build a past regret around \"missed\": \"If I hadn't missed...\"",
+          "model": "If I hadn't missed the bus, I would have arrived on time."
+        }
+      ],
+      "free_prompt": "Think back on past experiences! Say 3 original 3rd Conditional sentences: two expressing a past regret (would / wouldn't have + V3) and one expressing a missed past opportunity using could have + V3.",
+      "reference_answers": [
+        "If I had prepared more carefully, I would have felt calmer during the interview.",
+        "If we hadn't double-checked the address, we would have gone to the wrong building.",
+        "If I had applied earlier, I could have gotten the scholarship."
+      ],
+      "rule_reminder": "3rd Conditional (Past Regrets & Alternate Outcomes): NEVER put would have inside the If half! Say \" If I had known, I would have called \" — NEVER \"If I would have known.\" Both halves use V3, never V2!",
+      "grading": {
+        "must_check": "Strict If + had/hadn't + V3 (zero would have in the If-clause) paired with would/wouldn't/could have + V3 in the result clause.",
+        "ignore_rules": "Contractions (I'd, would've) vs. full forms, and clause order.",
+        "sample_strength": "Both halves hit V3 cleanly with zero 'would have' inside the If-clause!",
+        "sample_tip": "Pronounce 'would have' lightly as 'would've' (/ˈwʊdəv/) so long 3rd conditionals feel fast and natural."
+      }
+    },
+    {
+      "id": "b2_m44",
+      "number": 44,
+      "level": "B2",
+      "title": "Mixed Conditionals (Past Action → Present Result)",
+      "short_desc": "Real life doesn't keep the past and present in separate boxes! Use a Mixed Conditional to show how a different past choice (3rd...",
+      "what_it_is": "Real life doesn't keep the past and present in separate boxes! Use a Mixed Conditional to show how a different past choice (3rd Conditional If-half) would change your life right now (2nd Conditional result-half)—often anchored with now or today.",
+      "formulas": [
+        {
+          "label": "Past → Now",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "had / hadn't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3 (Past)"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "would / wouldn't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1 (Now!)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "now / today"
+            }
+          ]
+        },
+        {
+          "label": "Trait → Past",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V2 / were (Always true)"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "would / wouldn't have"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3 (Past)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Compare the ending! If the result happened yesterday, use would have + V3 (3rd Cond). If the result is still true right now / today, drop have and use would + V1 (\"If I had slept earlier, I wouldn't be tired today \").",
+      "visual_cue": {
+        "title": "Mixed Conditionals (Past Action → Present Result) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Mixed Conditionals (Past Action → Present Result)."
+      },
+      "examples": [
+        {
+          "text": "If I had taken that job, I would live in London now.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "had taken",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "that"
+            },
+            {
+              "role": "subj",
+              "text": "job,"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "would"
+            },
+            {
+              "role": "verb",
+              "text": "live",
+              "badge": "V1"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "subj",
+              "text": "London"
+            },
+            {
+              "role": "adv",
+              "text": "now."
+            }
+          ],
+          "note": "Past choice → Present reality"
+        },
+        {
+          "text": "If we hadn't missed the flight, we would be on the beach right now.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "helper",
+              "text": "hadn't missed",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "flight,"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "helper",
+              "text": "would"
+            },
+            {
+              "role": "verb",
+              "text": "be",
+              "badge": "V1"
+            },
+            {
+              "role": "prep",
+              "text": "on"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "beach"
+            },
+            {
+              "role": "adv",
+              "text": "right now."
+            }
+          ],
+          "note": "Past mistake → Right now"
+        },
+        {
+          "text": "If I were better at math, I would have studied engineering.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "were"
+            },
+            {
+              "role": "adj",
+              "text": "better"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "subj",
+              "text": "math,"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "would have"
+            },
+            {
+              "role": "verb",
+              "text": "studied",
+              "badge": "V3"
+            },
+            {
+              "role": "subj",
+              "text": "engineering."
+            }
+          ],
+          "note": "Permanent trait → Past choice"
+        }
+      ],
+      "mistake": {
+        "wrong": "If I had saved money last year, I would have been rich now. | Natural English: If I had saved money last year, I would be rich now.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "If I'd learned English as a child, I'd speak it effortlessly today.",
+          "tip": "contrast stress on \"CHILD\" and \"to-DAY\"."
+        },
+        {
+          "text": "If she hadn't stayed up all night, she wouldn't feel so exhausted right now.",
+          "tip": "clear drop of \"have\" on \"wouldn't feel\"."
+        },
+        {
+          "text": "If he weren't afraid of heights, he would've climbed the tower with us.",
+          "tip": "crisp /t/ in \"weren't\" (/wɜːrnt/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Right now",
+          "translations": {
+            "id": "sekarang juga",
+            "tr": "şu anda"
+          },
+          "hint": "If + had V3, + would + V1 + right now: \"If I had packed..., I would be...\"",
+          "model": "If I had taken the earlier train, I would be at home right now."
+        },
+        {
+          "word": "Today",
+          "translations": {
+            "id": "hari ini",
+            "tr": "bugün"
+          },
+          "hint": "Past choice → present feeling today: \"If I had slept earlier, I wouldn't be...\"",
+          "model": "If I had gone to bed earlier, I wouldn't be so tired today."
+        },
+        {
+          "word": "Would live",
+          "translations": {
+            "id": "akan tinggal [sekarang]",
+            "tr": "yaşıyor olurdum"
+          },
+          "hint": "Link a past decision to where you live now: \"If I had accepted..., I would live...\"",
+          "model": "If I had moved abroad after college, I would live in Sydney now."
+        },
+        {
+          "word": "Wouldn't need",
+          "translations": {
+            "id": "tidak akan perlu [sekarang]",
+            "tr": "ihtiyacım olmazdı"
+          },
+          "hint": "If + had V3, + wouldn't need + now: \"If I had charged my phone...\"",
+          "model": "If I had bought a bigger laptop, I wouldn't need a new one now."
+        },
+        {
+          "word": "Were",
+          "translations": {
+            "id": "seandainya aku [sifat sekarang]",
+            "tr": "olsaydım"
+          },
+          "hint": "General trait → past action: \"If I were taller, I would have...\"",
+          "model": "If I were more patient, I wouldn't have quit that class last year."
+        }
+      ],
+      "free_prompt": "Connect the past to the present! Say 3 original Mixed Conditional sentences showing how a different past decision (If + had/hadn't + V3) would change your situation now / today (would/wouldn't + V1).",
+      "reference_answers": [
+        "If I had studied computer science, I would work as a developer now.",
+        "If I hadn't broken my phone last week, I wouldn't have to use this old one today.",
+        "If we had invested in that company ten years ago, we would be millionaires right now."
+      ],
+      "rule_reminder": "Mixed Conditionals (Past Action → Present Result): Compare the ending! If the result happened yesterday, use would have + V3 (3rd Cond). If the result is still true right now / today, drop have and use would + V1 (\"If I had slept earlier, I wouldn't be tired today \").",
+      "grading": {
+        "must_check": "True mixed time-frame pairing—either If + had + V3 → would/could + V1 (now/today) OR If + V2/were → would/could have + V3 (past)—flagging pure 3rd conditionals when the learner intends a present result.",
+        "ignore_rules": "Minor article or vocabulary slips outside the conditional verbs.",
+        "sample_strength": "Brilliant time-bridging—'had studied' paired with 'would work now' is textbook B2/IELTS Band 7+!",
+        "sample_tip": "Drop 'have' in the result clause whenever the outcome is happening right now."
+      }
+    },
+    {
+      "id": "b2_m45",
+      "number": 45,
+      "level": "B2",
+      "title": "Advanced Modals (Past Deduction, Regret & Preferences)",
+      "short_desc": "Use past modals to play logical detective about the past: must have + V3 (99% sure it happened), can't have + V3 (99% sure it's...",
+      "what_it_is": "Use past modals to play logical detective about the past: must have + V3 (99% sure it happened), can't have + V3 (99% sure it's impossible), and might / could have + V3 (50/50 guess). Use should / shouldn't have + V3 for past regret, and would rather + V1 to state a polite preference.",
+      "formulas": [
+        {
+          "label": "Deduce",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "must have / might have / can't have"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "(Certainty / Possibility / Impossibility)"
+            }
+          ]
+        },
+        {
+          "label": "Regret",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "should have / shouldn't have"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "(Hindsight / Criticism)"
+            }
+          ]
+        },
+        {
+          "label": "Prefer",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "would rather (not)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base V1 (NO \"to\"!)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "than"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two classic B2 traps: (1) The opposite of \"He must have left\" is \"He can't have left\" — NEVER \" mustn't have \"! (2) NEVER put to after would rather — say \"I'd rather stay home\", NEVER \"I'd rather to stay.\"",
+      "visual_cue": {
+        "title": "Advanced Modals (Past Deduction, Regret & Preferences) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Advanced Modals (Past Deduction, Regret & Preferences)."
+      },
+      "examples": [
+        {
+          "text": "The ground is wet — it must have rained overnight.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "ground"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "wet"
+            },
+            {
+              "role": "op",
+              "text": "—"
+            },
+            {
+              "role": "subj",
+              "text": "it"
+            },
+            {
+              "role": "helper",
+              "text": "must have"
+            },
+            {
+              "role": "verb",
+              "text": "rained",
+              "badge": "V3"
+            },
+            {
+              "role": "adv",
+              "text": "overnight."
+            }
+          ],
+          "note": "99% logical certainty"
+        },
+        {
+          "text": "She can't have forgotten — I just texted her! / I should have called.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "helper",
+              "text": "can't have"
+            },
+            {
+              "role": "verb",
+              "text": "forgotten",
+              "badge": "V3"
+            },
+            {
+              "role": "op",
+              "text": "—"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "adv",
+              "text": "just"
+            },
+            {
+              "role": "verb",
+              "text": "texted"
+            },
+            {
+              "role": "subj",
+              "text": "her"
+            },
+            {
+              "role": "plain",
+              "text": "! /"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "should have"
+            },
+            {
+              "role": "verb",
+              "text": "called.",
+              "badge": "V3"
+            }
+          ],
+          "note": "Impossibility + Regret"
+        },
+        {
+          "text": "I would rather work remotely than commute every day.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "would rather"
+            },
+            {
+              "role": "verb",
+              "text": "work",
+              "badge": "V1"
+            },
+            {
+              "role": "adv",
+              "text": "remotely"
+            },
+            {
+              "role": "prep",
+              "text": "than"
+            },
+            {
+              "role": "verb",
+              "text": "commute",
+              "badge": "V1"
+            },
+            {
+              "role": "adv",
+              "text": "every day."
+            }
+          ],
+          "note": "Bare V1 on both sides"
+        }
+      ],
+      "mistake": {
+        "wrong": "He mustn't have seen us. / I would rather to eat at home. | Natural English: He can't have seen us. / I would rather eat at home.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "You must have been thrilled when you heard the good news!",
+          "tip": "blend \"must have\" smoothly into /ˈmʌstəv/."
+        },
+        {
+          "text": "I really shouldn't have drunk coffee so late last night.",
+          "tip": "silent \"l\" in \"shouldn't\" linked into \"have\" (/ˈʃʊdəntəv/)."
+        },
+        {
+          "text": "Honestly, I'd rather take the train than sit in traffic.",
+          "tip": "voiced /ð/ in \"rather\" (/ˈræðər/) and \"than\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Must have",
+          "translations": {
+            "id": "pasti sudah",
+            "tr": "-mış olmalı"
+          },
+          "hint": "99% past guess (+ V3): \"His lights are off—he must have...\"",
+          "model": "He isn't answering, so he must have fallen asleep."
+        },
+        {
+          "word": "Might have",
+          "translations": {
+            "id": "mungkin sudah",
+            "tr": "-mış olabilir"
+          },
+          "hint": "50/50 past guess (+ V3): \"I can't find my phone—I might have...\"",
+          "model": "I might have left my keys on the kitchen table."
+        },
+        {
+          "word": "Can't have",
+          "translations": {
+            "id": "tidak mungkin sudah",
+            "tr": "-mış olamaz"
+          },
+          "hint": "Impossible past event (+ V3): \"She can't have finished...\"",
+          "model": "She can't have driven here in ten minutes!"
+        },
+        {
+          "word": "Should have",
+          "translations": {
+            "id": "seharusnya sudah",
+            "tr": "- malıydım"
+          },
+          "hint": "Voice a past regret (+ V3): \"I should have...\"",
+          "model": "I should have brought a warm coat today."
+        },
+        {
+          "word": "Would rather",
+          "translations": {
+            "id": "lebih memilih",
+            "tr": "tercih ederim"
+          },
+          "hint": "Use would rather + bare V1 (NO \"to\"): \"I'd rather... than...\"",
+          "model": "I'd rather cook at home than order fast food."
+        }
+      ],
+      "free_prompt": "Say 3 original B2 modal sentences: one past deduction (must / might / can't have + V3), one past regret (should / shouldn't have + V3), and one personal preference using would rather.",
+      "reference_answers": [
+        "They look exhausted, so they must have worked overtime.",
+        "I shouldn't have skipped breakfast this morning.",
+        "On holidays, I'd rather explore nature than visit crowded malls."
+      ],
+      "rule_reminder": "Advanced Modals (Past Deduction, Regret & Preferences): Two classic B2 traps: (1) The opposite of \"He must have left\" is \"He can't have left\" — NEVER \" mustn't have \"! (2) NEVER put to after would rather — say \"I'd rather stay home\", NEVER \"I'd rather to stay.\"",
+      "grading": {
+        "must_check": "Complete modal + have + V3 structure (no missing have or V2 instead of V3), can't have (not mustn't have) for negative deduction, and bare V1 (zero to) after would rather.",
+        "ignore_rules": "Minor register swaps between might have and may have.",
+        "sample_strength": "Natural detective work with 'must have' and zero extra 'to' after 'would rather'!",
+        "sample_tip": "Always follow 'modal + have' with V3 — say 'should have gone', never 'should have went'."
+      }
+    },
+    {
+      "id": "b2_m46",
+      "number": 46,
+      "level": "B2",
+      "title": "Advanced Passive & Causatives",
+      "short_desc": "Upgrade your Passive Voice to handle Modals (must be fixed, can be solved) and Perfect tenses (has been built, had been...",
+      "what_it_is": "Upgrade your Passive Voice to handle Modals (must be fixed, can be solved) and Perfect tenses (has been built, had been sent)—staples of workplace and academic English. Then use the Causative (have / get + Object + V3) whenever you pay or arrange for a professional to perform a service for you.",
+      "formulas": [
+        {
+          "label": "Modal P",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Object"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "can / must / should be"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "(Policies, rules & possibilities)"
+            }
+          ]
+        },
+        {
+          "label": "Perf P",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Object"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "has / have been"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "(News & completed updates)"
+            }
+          ]
+        },
+        {
+          "label": "Causative",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Person"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "have / get"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Object"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "(Professional service done for you)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Compare \"I cut my hair\" (DIY!) vs. \"I got my hair cut \" (at a salon!). ALWAYS put the Object BEFORE V3 — say \"have my car repaired \", NEVER \"have repaired my car.\"",
+      "visual_cue": {
+        "title": "Advanced Passive & Causatives — Key Pattern Shift",
+        "diagram": "Avoid: The form should submit today. / I got cleaned my teeth.   ->   Speak naturally: The form should be submitted today. / I got my teeth cleaned."
+      },
+      "examples": [
+        {
+          "text": "This issue must be resolved immediately. / A new hospital has been built.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "This"
+            },
+            {
+              "role": "subj",
+              "text": "issue"
+            },
+            {
+              "role": "helper",
+              "text": "must be"
+            },
+            {
+              "role": "verb",
+              "text": "resolved",
+              "badge": "V3"
+            },
+            {
+              "role": "adv",
+              "text": "immediately"
+            },
+            {
+              "role": "plain",
+              "text": ". /"
+            },
+            {
+              "role": "helper",
+              "text": "A"
+            },
+            {
+              "role": "adj",
+              "text": "new"
+            },
+            {
+              "role": "subj",
+              "text": "hospital"
+            },
+            {
+              "role": "helper",
+              "text": "has been"
+            },
+            {
+              "role": "verb",
+              "text": "built.",
+              "badge": "V3"
+            }
+          ],
+          "note": "Modal & Perfect Passive"
+        },
+        {
+          "text": "I had my laptop repaired yesterday.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "had"
+            },
+            {
+              "role": "helper",
+              "text": "my"
+            },
+            {
+              "role": "subj",
+              "text": "laptop"
+            },
+            {
+              "role": "verb",
+              "text": "repaired",
+              "badge": "V3"
+            },
+            {
+              "role": "adv",
+              "text": "yesterday."
+            }
+          ],
+          "note": "Causative — neutral/formal"
+        },
+        {
+          "text": "I need to get my passport renewed before summer.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "need"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "verb",
+              "text": "get"
+            },
+            {
+              "role": "helper",
+              "text": "my"
+            },
+            {
+              "role": "subj",
+              "text": "passport"
+            },
+            {
+              "role": "verb",
+              "text": "renewed",
+              "badge": "V3"
+            },
+            {
+              "role": "prep",
+              "text": "before"
+            },
+            {
+              "role": "subj",
+              "text": "summer."
+            }
+          ],
+          "note": "Causative — natural spoken \"get\""
+        }
+      ],
+      "mistake": {
+        "wrong": "The form should submit today. / I got cleaned my teeth.",
+        "right_tokens": [
+          {
+            "role": "helper",
+            "text": "The"
+          },
+          {
+            "role": "subj",
+            "text": "form"
+          },
+          {
+            "role": "helper",
+            "text": "should be"
+          },
+          {
+            "role": "verb",
+            "text": "submitted"
+          },
+          {
+            "role": "adv",
+            "text": "today"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "got"
+          },
+          {
+            "role": "helper",
+            "text": "my"
+          },
+          {
+            "role": "subj",
+            "text": "teeth"
+          },
+          {
+            "role": "verb",
+            "text": "cleaned."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "All passports must be checked before boarding.",
+          "tip": "crisp /t/ ending on \"checked\" (/tʃekt/)."
+        },
+        {
+          "text": "Our flight has been delayed because of the storm.",
+          "tip": "weak \"has been\" (/həz bɪn/) into \"delayed\"."
+        },
+        {
+          "text": "I'm going to get my hair cut this Saturday.",
+          "tip": "smooth, connected rhythm on \"get my hair cut\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Must be",
+          "translations": {
+            "id": "harus di-",
+            "tr": "- meli [edilgen]"
+          },
+          "hint": "Modal Passive (must be + V3): \"The email must be...\"",
+          "model": "All assignments must be submitted by Friday."
+        },
+        {
+          "word": "Has been",
+          "translations": {
+            "id": "telah di-",
+            "tr": "-ildi [yakın]"
+          },
+          "hint": "Perfect Passive (has/have been + V3): \"The schedule has been...\"",
+          "model": "A new park has been opened near my neighborhood."
+        },
+        {
+          "word": "Hair cut",
+          "translations": {
+            "id": "potong rambut",
+            "tr": "saç kestirmek"
+          },
+          "hint": "Causative (have/get + my hair + cut): \"I got my hair...\"",
+          "model": "I got my hair cut at a new barbershop yesterday."
+        },
+        {
+          "word": "Fixed",
+          "translations": {
+            "id": "diperbaiki",
+            "tr": "tamir ettirmek"
+          },
+          "hint": "Causative (have/get + object + fixed): \"I need to get my...\"",
+          "model": "She had her phone screen fixed at the mall."
+        },
+        {
+          "word": "Can be",
+          "translations": {
+            "id": "dapat di-",
+            "tr": "- ebilir [edilgen]"
+          },
+          "hint": "Modal Passive (can be + V3): \"This problem can be...\"",
+          "model": "Traffic congestion can be reduced with better public transport."
+        }
+      ],
+      "free_prompt": "Say 3 original sentences: one Modal Passive (should/must/can be + V3), one Present Perfect Passive (has/have been + V3), and one Causative (have/get + object + V3) about a service you arranged.",
+      "reference_answers": [
+        "Renewable energy should be promoted more widely.",
+        "The website has been redesigned to look cleaner.",
+        "I'm going to have my eyes checked next week."
+      ],
+      "rule_reminder": "Advanced Passive & Causatives: Compare \"I cut my hair\" (DIY!) vs. \"I got my hair cut \" (at a salon!). ALWAYS put the Object BEFORE V3 — say \"have my car repaired \", NEVER \"have repaired my car.\"",
+      "grading": {
+        "must_check": "Complete modal + be + V3 and has/have + been + V3 chains, and exact Causative order (have/get + Object + V3, flagging get + V3 + Object).",
+        "ignore_rules": "Choice between have and get in causatives (both are natural).",
+        "sample_strength": "Clean causative order—'have my eyes checked' sounds completely native!",
+        "sample_tip": "Never drop 'be' after a modal passive—always 'must be done', 'can be improved'."
+      }
+    },
+    {
+      "id": "b2_m47",
+      "number": 47,
+      "level": "B2",
+      "title": "Non-Defining Relative Clauses & Participle Clauses",
+      "short_desc": "Sound effortlessly fluent by packing extra commentary into one smooth sentence.",
+      "what_it_is": "Sound effortlessly fluent by packing extra commentary into one smooth sentence. Use a Non-Defining Relative Clause (set off by a brief voice pause) to add bonus info— especially, which... to comment on an entire idea. Use a Participle Clause (V-ing or Having + V3) at the start of a sentence to trim wordy repetition.",
+      "formulas": [
+        {
+          "label": "Comment",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Full Main Sentence"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "prep",
+              "text": "which"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb (is why / made / means)"
+            }
+          ]
+        },
+        {
+          "label": "Active",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "V-ing Participle"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Detail"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Same Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Main Verb"
+            }
+          ]
+        },
+        {
+          "label": "Done 1st",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Having"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Detail"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Same Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Next Verb"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two strict B2 rules: (1) NEVER use that after a comma in a non-defining clause— always use who or which (\"Istanbul, which is huge...\", NEVER \", that is huge\"). (2) In a Participle Clause, the same subject must do both actions!",
+      "visual_cue": {
+        "title": "Non-Defining Relative Clauses & Participle Clauses — Key Pattern Shift",
+        "diagram": "Avoid: Bali, that is very famous, has great beaches. / Finish dinner, we left.   ->   Speak naturally: Bali, which is very famous, has great beaches. / Having finished dinner, we left."
+      },
+      "examples": [
+        {
+          "text": "I work remotely, which saves me two hours of commuting.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "work"
+            },
+            {
+              "role": "adv",
+              "text": "remotely,"
+            },
+            {
+              "role": "prep",
+              "text": "which"
+            },
+            {
+              "role": "verb",
+              "text": "saves"
+            },
+            {
+              "role": "subj",
+              "text": "me"
+            },
+            {
+              "role": "helper",
+              "text": "two"
+            },
+            {
+              "role": "subj",
+              "text": "hours"
+            },
+            {
+              "role": "prep",
+              "text": "of"
+            },
+            {
+              "role": "verb",
+              "text": "commuting."
+            }
+          ],
+          "note": "\", which\" comments on the whole first clause"
+        },
+        {
+          "text": "My sister, who lives in Berlin, is visiting next month.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "My"
+            },
+            {
+              "role": "subj",
+              "text": "sister,"
+            },
+            {
+              "role": "prep",
+              "text": "who"
+            },
+            {
+              "role": "verb",
+              "text": "lives"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "subj",
+              "text": "Berlin,"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "verb",
+              "text": "visiting"
+            },
+            {
+              "role": "adv",
+              "text": "next month."
+            }
+          ],
+          "note": "Bonus info framed by pauses"
+        },
+        {
+          "text": "Having finished the report, she closed her laptop and went home.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Having"
+            },
+            {
+              "role": "verb",
+              "text": "finished",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "report,"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "verb",
+              "text": "closed"
+            },
+            {
+              "role": "helper",
+              "text": "her"
+            },
+            {
+              "role": "subj",
+              "text": "laptop"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "verb",
+              "text": "went"
+            },
+            {
+              "role": "subj",
+              "text": "home."
+            }
+          ],
+          "note": "After finishing Action #1..."
+        }
+      ],
+      "mistake": {
+        "wrong": "Bali, that is very famous, has great beaches. / Finish dinner, we left.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "Bali,"
+          },
+          {
+            "role": "prep",
+            "text": "which"
+          },
+          {
+            "role": "helper",
+            "text": "is"
+          },
+          {
+            "role": "adv",
+            "text": "very"
+          },
+          {
+            "role": "adj",
+            "text": "famous,"
+          },
+          {
+            "role": "verb",
+            "text": "has"
+          },
+          {
+            "role": "adj",
+            "text": "great"
+          },
+          {
+            "role": "subj",
+            "text": "beaches"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "helper",
+            "text": "Having"
+          },
+          {
+            "role": "verb",
+            "text": "finished"
+          },
+          {
+            "role": "subj",
+            "text": "dinner,"
+          },
+          {
+            "role": "subj",
+            "text": "we"
+          },
+          {
+            "role": "verb",
+            "text": "left."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "The flight was delayed, which meant we missed our connection.",
+          "tip": "brief half- second pause before \"which\"."
+        },
+        {
+          "text": "Feeling exhausted after work, I decided to order takeout.",
+          "tip": "slight upward pitch at \"work\" to signal more is coming."
+        },
+        {
+          "text": "Having studied abroad for two years, he adapts easily to new cultures.",
+          "tip": "crisp rhythm across \"Having studied abroad\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": ", which is why",
+          "translations": {
+            "id": "itulah sebabnya",
+            "tr": "bu yüzden"
+          },
+          "hint": "State a fact, pause, then add \"which is why...\": \"I hate traffic, which is why...\"",
+          "model": "I prefer quiet mornings, which is why I wake up at six."
+        },
+        {
+          "word": ", who",
+          "translations": {
+            "id": "yang [info tambahan]",
+            "tr": "ki o"
+          },
+          "hint": "Add extra info about a named person (NO \"that\"): \"My friend, who...,...\"",
+          "model": "My uncle, who lives in Australia, is coming to visit us."
+        },
+        {
+          "word": "Feeling",
+          "translations": {
+            "id": "karena merasa",
+            "tr": "hissederek"
+          },
+          "hint": "Start with \"Feeling [adj], I...\" (same subject!): \"Feeling hungry, I...\"",
+          "model": "Feeling nervous before the speech, I took a deep breath."
+        },
+        {
+          "word": "Having finished",
+          "translations": {
+            "id": "setelah selesai",
+            "tr": "bitirdikten sonra"
+          },
+          "hint": "Start with \"Having finished..., I/we...\"",
+          "model": "Having finished the exam, we went out to celebrate."
+        },
+        {
+          "word": ", which made",
+          "translations": {
+            "id": "yang membuat",
+            "tr": "ki bu... yaptı"
+          },
+          "hint": "Comment on a whole event: \"They upgraded my seat, which made...\"",
+          "model": "She arrived early, which made the whole team very happy."
+        }
+      ],
+      "free_prompt": "Elevate your speaking style! Say 3 original sentences: one using..., which... to comment on an entire idea, one non-defining clause about a person or city (, who... /, which...), and one opening with a Participle Clause (V-ing or Having + V3).",
+      "reference_answers": [
+        "I listen to English podcasts daily, which has really improved my listening.",
+        "Jakarta, which is Indonesia's largest city, never sleeps.",
+        "Having saved enough money, I finally bought a new laptop."
+      ],
+      "rule_reminder": "Non-Defining Relative Clauses & Participle Clauses: Two strict B2 rules: (1) NEVER use that after a comma in a non-defining clause— always use who or which (\"Istanbul, which is huge...\", NEVER \", that is huge\"). (2) In a Participle Clause, the same subject must do both actions!",
+      "grading": {
+        "must_check": "Strict which/who (never that) in non-defining clauses, accurate participle openers (V-ing or Having + V3, never bare V1), and matching subject between the participle opener and main clause.",
+        "ignore_rules": "Written comma mechanics (assess natural spoken pause instead).",
+        "sample_strength": "Using ', which has really improved...' immediately gives your speech an IELTS Band 7+ flow!",
+        "sample_tip": "Check that the subject right after the pause is the exact same person doing the opening -ing action."
+      }
+    },
+    {
+      "id": "b2_m48",
+      "number": 48,
+      "level": "B2",
+      "title": "Subordinating Conjunctions & Conjunctive Adverbs",
+      "short_desc": "Upgrade basic but and so into crisp B2/IELTS connectors—just match each linker to its exact grammar slot! Although / Even though /...",
+      "what_it_is": "Upgrade basic but and so into crisp B2/IELTS connectors—just match each linker to its exact grammar slot! Although / Even though / Whereas take a full Subject + Verb clause; Despite / In spite of take ONLY a Noun or V-ing; and However / Consequently / Furthermore link two separate sentences.",
+      "formulas": [
+        {
+          "label": "Clause",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Although / Even though / Whereas"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Main Clause"
+            }
+          ]
+        },
+        {
+          "label": "Phrase",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Despite / In spite of"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Noun / V-ing"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Main Clause"
+            },
+            {
+              "role": "op",
+              "text": "(NO Subject+Verb!)"
+            }
+          ]
+        },
+        {
+          "label": "Bridge",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Sentence 1"
+            },
+            {
+              "role": "op",
+              "text": "."
+            },
+            {
+              "role": "adv",
+              "text": "However / Consequently / Furthermore"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Sentence 2"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Three famous B2/IELTS traps: (1) NEVER say \" Although it rained, but we went\" — pick ONE! (2) NEVER say \" Despite of \" — it is either Despite (no of) or In spite of. (3) Never put a full Subject+Verb right after Despite — use Despite the rain or Despite being tired!",
+      "visual_cue": {
+        "title": "Subordinating Conjunctions & Conjunctive Adverbs — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Subordinating Conjunctions & Conjunctive Adverbs."
+      },
+      "examples": [
+        {
+          "text": "Although the course was intense, I enjoyed every class.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Although"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "course"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "adj",
+              "text": "intense,"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "enjoyed"
+            },
+            {
+              "role": "helper",
+              "text": "every"
+            },
+            {
+              "role": "subj",
+              "text": "class."
+            }
+          ],
+          "note": "Although + Clause; NO \"but\""
+        },
+        {
+          "text": "Despite facing heavy traffic, we arrived on time.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Despite"
+            },
+            {
+              "role": "verb",
+              "text": "facing",
+              "badge": "V-ing"
+            },
+            {
+              "role": "adj",
+              "text": "heavy"
+            },
+            {
+              "role": "subj",
+              "text": "traffic,"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "verb",
+              "text": "arrived"
+            },
+            {
+              "role": "prep",
+              "text": "on"
+            },
+            {
+              "role": "subj",
+              "text": "time."
+            }
+          ],
+          "note": "Despite + V-ing; NO \"of\""
+        },
+        {
+          "text": "City life is fast, whereas village life is calm. However, both have benefits.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "City"
+            },
+            {
+              "role": "subj",
+              "text": "life"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "fast,"
+            },
+            {
+              "role": "prep",
+              "text": "whereas"
+            },
+            {
+              "role": "subj",
+              "text": "village"
+            },
+            {
+              "role": "subj",
+              "text": "life"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "calm."
+            },
+            {
+              "role": "adv",
+              "text": "However,"
+            },
+            {
+              "role": "subj",
+              "text": "both"
+            },
+            {
+              "role": "verb",
+              "text": "have"
+            },
+            {
+              "role": "subj",
+              "text": "benefits."
+            }
+          ],
+          "note": "Contrast + Bridge"
+        }
+      ],
+      "mistake": {
+        "wrong": "Although I was busy, but I called. / Despite of it was cold... | Natural English: Although I was busy, I called. / Despite the cold weather...",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "Although online study is flexible, it requires strong self-discipline.",
+          "tip": "stress \"al- THOUGH\" (/ɔːlˈðoʊ/) with voiced /ð/."
+        },
+        {
+          "text": "Despite feeling nervous, she delivered a clear presentation.",
+          "tip": "crisp /t/ at the end of \"despite\" (/dɪˈspaɪt/)."
+        },
+        {
+          "text": "Fuel prices rose sharply; consequently, delivery fees increased.",
+          "tip": "clean 4-syllable stress on \"CON-se-quent-ly\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Although",
+          "translations": {
+            "id": "meskipun",
+            "tr": "-e rağmen"
+          },
+          "hint": "Although + Subj + Verb (NO \"but\"!): \"Although it was expensive, I...\"",
+          "model": "Although the test was hard, I passed with a good score."
+        },
+        {
+          "word": "Despite",
+          "translations": {
+            "id": "terlepas dari",
+            "tr": "- e rağmen"
+          },
+          "hint": "Despite + Noun or V-ing (NO \"of\"!): \"Despite the rain...\"",
+          "model": "Despite being tired, he finished his workout."
+        },
+        {
+          "word": "Whereas",
+          "translations": {
+            "id": "sedangkan",
+            "tr": "oysa"
+          },
+          "hint": "Direct side-by-side contrast: \"I like mornings, whereas my friend...\"",
+          "model": "I prefer working in a team, whereas my sister prefers working alone."
+        },
+        {
+          "word": "However",
+          "translations": {
+            "id": "namun",
+            "tr": "ancak"
+          },
+          "hint": "Sentence 1 + pause + However + Sentence 2: \"The room is small. However,...\"",
+          "model": "The café is quite crowded. However, the coffee is amazing."
+        },
+        {
+          "word": "Consequently",
+          "translations": {
+            "id": "akibatnya",
+            "tr": "sonuç olarak"
+          },
+          "hint": "Cause + pause + Consequently + Result: \"Traffic worsened. Consequently,...\"",
+          "model": "He didn't back up his files. Consequently, he lost his presentation."
+        }
+      ],
+      "free_prompt": "Share 3 structured B2 opinions on technology, work, or daily life: one using Although / Even though, one using Despite + Noun/V-ing, and one two-sentence transition using However, Consequently, or Furthermore.",
+      "reference_answers": [
+        "Even though remote work saves commuting time, some people miss office teamwork.",
+        "Despite having a busy schedule, I always make time to exercise.",
+        "Learning English takes daily effort. Consequently, building a small habit works better than cramming."
+      ],
+      "rule_reminder": "Subordinating Conjunctions & Conjunctive Adverbs: Three famous B2/IELTS traps: (1) NEVER say \" Although it rained, but we went\" — pick ONE! (2) NEVER say \" Despite of \" — it is either Despite (no of) or In spite of. (3) Never put a full Subject+Verb right after Despite — use Despite the rain or Despite being tired!",
+      "grading": {
+        "must_check": "Zero double conjunctions (although... but...), strict Noun/V-ing after Despite (zero Despite of or Despite + Subj + Verb), full clause after Although/Whereas, and logical match (contrast vs. causality vs. addition).",
+        "ignore_rules": "Minor article slips outside the linker structure.",
+        "sample_strength": "Spot-on grammar split between 'Although + clause' and 'Despite + V-ing'!",
+        "sample_tip": "Never pair 'although' with 'but'—one contrast word is all English needs."
+      }
+    },
+    {
+      "id": "b2_m49",
+      "number": 49,
+      "level": "B2",
+      "title": "High-Frequency Phrasal Verbs & Collocations",
+      "short_desc": "Native speakers rarely use stiff Latin verbs like \"postpone\" or \"reject\" in conversation—they use Phrasal Verbs (put off, come up...",
+      "what_it_is": "Native speakers rarely use stiff Latin verbs like \"postpone\" or \"reject\" in conversation—they use Phrasal Verbs (put off, come up with, get over, turn down, look forward to) and natural Collocations (make a decision / mistake / progress vs. do research / business / your best; heavy traffic).",
+      "formulas": [
+        {
+          "label": "Split",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "put / turn"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "it / them (Pronoun)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "off / down"
+            },
+            {
+              "role": "op",
+              "text": "(Pronoun MUST sit in the middle!)"
+            }
+          ]
+        },
+        {
+          "label": "3-Part",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "come"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "up with"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "an idea"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "verb",
+              "text": "look"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "forward to"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing / Noun"
+            }
+          ]
+        },
+        {
+          "label": "Pairs",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "make"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "a decision / a mistake / progress"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "verb",
+              "text": "do"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "research / homework / your best"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two top B2 traps: (1) With separable phrasal verbs, a pronoun (it, them) MUST go in the middle: \"She turned it down \" (NEVER \"turned down it\"). (2) After look forward to, \"to\" is a preposition—so ALWAYS use V-ing (\"looking forward to seeing you\")!",
+      "visual_cue": {
+        "title": "High-Frequency Phrasal Verbs & Collocations — Quick Reference",
+        "diagram": "B2 Phrasal Verb / Collocation Plain Meaning Natural Spoken Example put off (separable) postpone / delay Don't put off the call / Don't put it off. come up with invent / think of an idea We came up with a clever solution. get over recover from illness or setback It took him a week"
+      },
+      "examples": [
+        {
+          "text": "We shouldn't put it off any longer — let's start today.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "helper",
+              "text": "shouldn't"
+            },
+            {
+              "role": "verb",
+              "text": "put"
+            },
+            {
+              "role": "subj",
+              "text": "it"
+            },
+            {
+              "role": "prep",
+              "text": "off"
+            },
+            {
+              "role": "adv",
+              "text": "any longer"
+            },
+            {
+              "role": "op",
+              "text": "—"
+            },
+            {
+              "role": "helper",
+              "text": "let's"
+            },
+            {
+              "role": "verb",
+              "text": "start"
+            },
+            {
+              "role": "adv",
+              "text": "today."
+            }
+          ],
+          "note": "Pronoun \"it\" in the middle"
+        },
+        {
+          "text": "The team came up with a smart plan after doing research.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "team"
+            },
+            {
+              "role": "verb",
+              "text": "came"
+            },
+            {
+              "role": "prep",
+              "text": "up with"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "smart"
+            },
+            {
+              "role": "subj",
+              "text": "plan"
+            },
+            {
+              "role": "prep",
+              "text": "after"
+            },
+            {
+              "role": "verb",
+              "text": "doing"
+            },
+            {
+              "role": "subj",
+              "text": "research."
+            }
+          ],
+          "note": "3-part phrasal verb + do research"
+        },
+        {
+          "text": "I 'm really looking forward to hearing from you!",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "'m"
+            },
+            {
+              "role": "adv",
+              "text": "really"
+            },
+            {
+              "role": "verb",
+              "text": "looking"
+            },
+            {
+              "role": "prep",
+              "text": "forward to"
+            },
+            {
+              "role": "verb",
+              "text": "hearing",
+              "badge": "V-ing"
+            },
+            {
+              "role": "prep",
+              "text": "from"
+            },
+            {
+              "role": "subj",
+              "text": "you!"
+            }
+          ],
+          "note": "look forward to + V-ing"
+        }
+      ],
+      "mistake": {
+        "wrong": "I look forward to meet you. / I did a mistake in big traffic. | Natural English: I look forward to meeting you. / I made a mistake in heavy traffic.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "We finally came up with a practical solution.",
+          "tip": "put main stress on the particle \"UP\" in \"came UP with\"."
+        },
+        {
+          "text": "I'm really looking forward to working with your team.",
+          "tip": "link \"forward_to_working\" smoothly."
+        },
+        {
+          "text": "He turned it down because he wanted to make a better decision.",
+          "tip": "link \"turned_it_DOWN\" with stress on \"down\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Put off",
+          "translations": {
+            "id": "menunda",
+            "tr": "ertelemek"
+          },
+          "hint": "If using \"it\", put it in the middle: \"I shouldn't put off...\"",
+          "model": "I keep putting off my dentist appointment."
+        },
+        {
+          "word": "Come up with",
+          "translations": {
+            "id": "menemukan ide",
+            "tr": "akıl etmek"
+          },
+          "hint": "Use came/come up with + idea/solution: \"We need to come up with...\"",
+          "model": "Our group came up with a creative design idea."
+        },
+        {
+          "word": "Get over",
+          "translations": {
+            "id": "pulih dari",
+            "tr": "atlatmak"
+          },
+          "hint": "Recover from a cold or disappointment: \"It took me a week to get over...\"",
+          "model": "It took her a few days to get over the flu."
+        },
+        {
+          "word": "Look forward to",
+          "translations": {
+            "id": "menantikan",
+            "tr": "dört gözle beklemek"
+          },
+          "hint": "Always V-ing (or noun) after \"to\": \"I'm looking forward to + V-ing...\"",
+          "model": "I'm looking forward to traveling next month."
+        },
+        {
+          "word": "Make vs. Do",
+          "translations": {
+            "id": "membuat keputusan",
+            "tr": "karar vermek"
+          },
+          "hint": "Use \"make\" + decision/progress OR \"do\" + research: \"I need to make a decision...\"",
+          "model": "She made amazing progress after doing careful research."
+        }
+      ],
+      "free_prompt": "Sound genuinely natural! Say 3 original B2 sentences: two using different phrasal verbs (put off, come up with, get over, turn down, look forward to), and one using a native collocation (make progress / a decision, do research / your best, heavy traffic).",
+      "reference_answers": [
+        "He turned down the job offer because the commute was too long.",
+        "I'm really looking forward to starting my new course.",
+        "We arrived late because we got stuck in heavy traffic."
+      ],
+      "rule_reminder": "High-Frequency Phrasal Verbs & Collocations: Two top B2 traps: (1) With separable phrasal verbs, a pronoun (it, them) MUST go in the middle: \"She turned it down \" (NEVER \"turned down it\"). (2) After look forward to, \"to\" is a preposition—so ALWAYS use V-ing (\"looking forward to seeing you\")!",
+      "grading": {
+        "must_check": "Exact particle pairing (come up with, not come up to), middle pronoun placement in separable phrasal verbs (put it off / turn it down), V-ing after look forward to, and accurate native collocations (make a decision/mistake, do research, heavy traffic).",
+        "ignore_rules": "Natural synonymous phrasal verbs (e.g., figure out) if used accurately.",
+        "sample_strength": "Pairing 'turned down' with 'heavy traffic' made your spoken English sound effortless!",
+        "sample_tip": "Always follow 'look forward to' with -ing ('looking forward to hearing from you')."
+      }
+    }
+  ]
+}

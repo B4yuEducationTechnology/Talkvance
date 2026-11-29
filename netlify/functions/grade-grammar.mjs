@@ -49,23 +49,23 @@ function deterministicFallbackCheck(body) {
     }
   }
 
-  // Targeted A1 rule sanity checks
-  if (moduleId === "a1-m8") {
+  // Targeted rule sanity checks for A1–C2 offline fallback
+  if (moduleId === "a1_m13" || moduleId === "a1_m16" || moduleId === "a1-m8") {
     const startsHelper = /^(do|does|am|is|are|what|where|when|who|why|how)\b/.test(low);
-    const hasHelper = /\b(do|does|am|is|are)\b/.test(low);
-    if (!startsHelper || !hasHelper) {
+    const hasHelper = /\b(do|does|don't|doesn't|am|is|are)\b/.test(low);
+    if (!startsHelper && !hasHelper) {
       return {
         passed: false,
         score: 45,
-        praise: "Good idea for a question!",
-        fix: "Put a helper verb (Do / Does / Am / Is / Are) right before the subject.",
+        praise: "Good idea!",
+        fix: "Use a helper verb (do / does / don't / doesn't / am / is / are) in the right slot.",
         corrected_sentence: body.model_answer || "",
         ai_used: false,
       };
     }
   }
 
-  if (moduleId === "a1-m6") {
+  if (moduleId === "a1_m13" || moduleId === "a1-m6") {
     if (/\bdoesn'?t\s+[a-z]+s\b/.test(low)) {
       return {
         passed: false,
@@ -78,7 +78,7 @@ function deterministicFallbackCheck(body) {
     }
   }
 
-  if (moduleId === "a1-m5") {
+  if (moduleId === "a1_m9" || moduleId === "a1_m10" || moduleId === "a1-m5") {
     if (/\b(a|an)\s+(water|rice|milk|money|bread|sugar|coffee|tea)\b/.test(low)) {
       return {
         passed: false,
@@ -165,6 +165,7 @@ export default async (req) => {
       ""
     ).trim();
 
+    const cefrLevel = String(body.level || "A1").toUpperCase();
     if (mode === "summary") {
       const sampleStrength = String(body.sample_strength || "Great work practicing real spoken sentences!");
       const sampleTip = String(body.sample_tip || "Keep practicing the visual formula out loud every day.");
@@ -176,11 +177,12 @@ export default async (req) => {
           {
             role: "system",
             content:
-              "You are a warm, encouraging A1 English speaking coach. Return ONLY JSON with keys `strength` (1 short upbeat sentence about what the learner did well) and `quick_tip` (1 short actionable plain-English tip for next time, zero heavy grammar jargon).",
+              `You are a warm, encouraging CEFR ${cefrLevel} English speaking coach. Return ONLY JSON with keys \`strength\` (1 short upbeat sentence about what the learner did well) and \`quick_tip\` (1 short actionable plain-English tip for next time, zero heavy grammar jargon).`,
           },
           {
             role: "user",
             content: JSON.stringify({
+              level: cefrLevel,
               module: body.module_title || "",
               must_check: body.must_check || "",
               step3_avg: body.step3_score || 0,
@@ -222,11 +224,11 @@ export default async (req) => {
     const previousSentences = Array.isArray(body.previous_sentences) ? body.previous_sentences : [];
 
     const systemPrompt =
-      "You are a warm, beginner-friendly English speaking coach grading a spoken CEFR A1 sentence. " +
-      "Be RULE-SCOPED: ONLY enforce the `must_check` rule (and prompt word inclusion in Step 4). " +
+      `You are a warm, clear English speaking coach grading a spoken CEFR ${cefrLevel} sentence. ` +
+      "Be RULE-SCOPED: ONLY enforce the `must_check` rule (and prompt word/target inclusion in Step 4). " +
       "STRICTLY IGNORE everything listed in `ignore_rules` and ignore missing punctuation/capitalization since input comes from speech recognition. " +
       "If the learner's sentence is grammatically valid for the target rule, set `passed: true` and `score` between 85 and 100. " +
-      "If the target rule is broken or the prompt word is missing, set `passed: false`, `score` between 20 and 65, give 1 short encouraging `praise`, 1 plain-English `fix` (max 22 words, zero jargon), and a natural `corrected_sentence`. " +
+      "If the target rule is broken or the prompt word/target is missing, set `passed: false`, `score` between 20 and 65, give 1 short encouraging `praise`, 1 plain-English `fix` (max 25 words, zero jargon), and a natural `corrected_sentence`. " +
       "Return ONLY valid JSON: {\"passed\": boolean, \"score\": number, \"praise\": string, \"fix\": string, \"corrected_sentence\": string}.";
 
     const userPayload = {

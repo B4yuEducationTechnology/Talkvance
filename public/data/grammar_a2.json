@@ -1,0 +1,3667 @@
+{
+  "level": "A2",
+  "level_title": "Stage 2 — CEFR A2 Elementary (Modules 17–29)",
+  "level_desc": "13 Micro-Modules for Past, Future, Continuous Tenses, Modals & Connectors",
+  "color_legend": [
+    {
+      "role": "subj",
+      "label": "Subject / Noun",
+      "examples": "I, she, bread, book, people"
+    },
+    {
+      "role": "verb",
+      "label": "Main Verb",
+      "badge": "V1/V2/V3/V-ing",
+      "examples": "eat, went, seen, working"
+    },
+    {
+      "role": "helper",
+      "label": "Helper / Modal / Article",
+      "examples": "am, is, do, will, have, a, the, my"
+    },
+    {
+      "role": "adj",
+      "label": "Adjective",
+      "examples": "big, hot, happy, new, reliable"
+    },
+    {
+      "role": "adv",
+      "label": "Adverb / Discourse",
+      "examples": "now, always, honestly, rarely"
+    },
+    {
+      "role": "prep",
+      "label": "Prep / Connector / Wh-",
+      "examples": "in, on, at, because, although, who"
+    }
+  ],
+  "l1_options": [
+    {
+      "code": "id",
+      "label": "[ID] Indonesian"
+    },
+    {
+      "code": "tr",
+      "label": "[TR] Turkish"
+    }
+  ],
+  "modules": [
+    {
+      "id": "a2_m17",
+      "number": 17,
+      "level": "A2",
+      "title": "Verb Forms Overview (V1, V2, V3, V-ing)",
+      "short_desc": "Every English verb has four core shapes: V1 (Base/Present), V2 (Past Simple), V3 (Past Participle — for later Perfect/Passive), and...",
+      "what_it_is": "Every English verb has four core shapes: V1 (Base/Present), V2 (Past Simple), V3 (Past Participle — for later Perfect/Passive), and V-ing (In Progress). Regular verbs simply add -ed for V2 and V3, while common irregular verbs change spelling.",
+      "formulas": [
+        {
+          "label": "Regular",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "cook",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "verb",
+              "text": "cooked",
+              "badge": "V2"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "verb",
+              "text": "cooked",
+              "badge": "V3"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "verb",
+              "text": "cooking",
+              "badge": "V-ing"
+            }
+          ]
+        },
+        {
+          "label": "Irregular",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "go",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "verb",
+              "text": "went",
+              "badge": "V2"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "verb",
+              "text": "gone",
+              "badge": "V3"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "verb",
+              "text": "going",
+              "badge": "V-ing"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER add -ed to an irregular verb! Say \"I went \" and \"I bought \" — never \"I goed\" or \"I buyed\". Also: worked and cooked are 1 syllable ending in a light /t/ sound (\"workt\", not \"work-ed\").",
+      "visual_cue": {
+        "title": "Verb Forms Overview (V1, V2, V3, V-ing) — Quick Reference",
+        "diagram": "Type V1 (Base) V2 (Past) V3 (Participle) V-ing Meaning (ID / TR) Regular work / play worked / played worked / played working / playing bekerja / bermain • çalışmak / oynamak Irregular go went gone going pergi / gitmek Irregular eat ate eaten eating makan / yemek Irregular buy bou"
+      },
+      "examples": [
+        {
+          "text": "I cook every day, and I cooked soup yesterday.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "cook",
+              "badge": "V1"
+            },
+            {
+              "role": "adv",
+              "text": "every day,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "cooked",
+              "badge": "V2"
+            },
+            {
+              "role": "subj",
+              "text": "soup"
+            },
+            {
+              "role": "adv",
+              "text": "yesterday."
+            }
+          ],
+          "note": "Regular: +ed"
+        },
+        {
+          "text": "We go to work, but yesterday we went to the park.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "verb",
+              "text": "go",
+              "badge": "V1"
+            },
+            {
+              "role": "prep",
+              "text": "to"
+            },
+            {
+              "role": "subj",
+              "text": "work,"
+            },
+            {
+              "role": "prep",
+              "text": "but"
+            },
+            {
+              "role": "adv",
+              "text": "yesterday"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "verb",
+              "text": "went",
+              "badge": "V2"
+            },
+            {
+              "role": "prep",
+              "text": "to"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "park."
+            }
+          ],
+          "note": "Irregular: go → went"
+        },
+        {
+          "text": "She is eating lunch right now.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "verb",
+              "text": "eating",
+              "badge": "V-ing"
+            },
+            {
+              "role": "subj",
+              "text": "lunch"
+            },
+            {
+              "role": "adv",
+              "text": "right now."
+            }
+          ],
+          "note": "V-ing = in progress"
+        }
+      ],
+      "mistake": {
+        "wrong": "Yesterday I eated bread and buyed tea. | \u00031DWXUDO\u0003(QJOLVK Yesterday I ate bread and bought tea.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "I worked hard and cooked dinner.",
+          "tip": "crisp /t/ ending on \"worked\" (/wɜːrkt/) and \"cooked\" (/kʊkt/)."
+        },
+        {
+          "text": "We went home and ate rice.",
+          "tip": "clear /eɪt/ in \"ate\" (sounds like the number \"eight\")."
+        },
+        {
+          "text": "She bought a book and took a photo.",
+          "tip": "silent \"gh\" in \"bought\" (/bɔːt/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Went",
+          "translations": {
+            "id": "pergi [V2]",
+            "tr": "gitti"
+          },
+          "hint": "Use went + to + place: \"I went to...\"",
+          "model": "I went to the market yesterday."
+        },
+        {
+          "word": "Ate",
+          "translations": {
+            "id": "makan [V2]",
+            "tr": "yedi"
+          },
+          "hint": "Use ate + food: \"We ate...\"",
+          "model": "We ate noodles last night."
+        },
+        {
+          "word": "Bought",
+          "translations": {
+            "id": "membeli [V2]",
+            "tr": "satın aldı"
+          },
+          "hint": "Use bought + item: \"She bought a...\"",
+          "model": "She bought a new shirt."
+        },
+        {
+          "word": "Saw",
+          "translations": {
+            "id": "melihat [V2]",
+            "tr": "gördü"
+          },
+          "hint": "Use saw + person/thing: \"I saw my...\"",
+          "model": "I saw my friend at the café."
+        },
+        {
+          "word": "Reading",
+          "translations": {
+            "id": "sedang membaca [V-ing]",
+            "tr": "okuyor"
+          },
+          "hint": "Use am/is/are + reading: \"I am reading...\"",
+          "model": "I am reading a book now."
+        }
+      ],
+      "free_prompt": "Say 3 original sentences using 3 different verb shapes: one regular V2 (-ed), one irregular V2 (went, ate, bought, saw, took), and one V-ing form with am/is/are.",
+      "reference_answers": [
+        "I played football yesterday.",
+        "He took the bus to school.",
+        "We are studying English now."
+      ],
+      "rule_reminder": "Verb Forms Overview (V1, V2, V3, V-ing): NEVER add -ed to an irregular verb! Say \"I went \" and \"I bought \" — never \"I goed\" or \"I buyed\". Also: worked and cooked are 1 syllable ending in a light /t/ sound (\"workt\", not \"work-ed\").",
+      "grading": {
+        "must_check": "Accurate irregular V2 forms (no goed, eated, buyed) and proper BE helper before V-ing.",
+        "ignore_rules": "Minor article or preposition errors.",
+        "sample_strength": "You used irregular V2 forms like 'went' and 'bought' without adding -ed!",
+        "sample_tip": "Keep 'worked' and 'cooked' as one quick syllable ending in /t/."
+      }
+    },
+    {
+      "id": "a2_m18",
+      "number": 18,
+      "level": "A2",
+      "title": "Simple Past Tense (Positive)",
+      "short_desc": "Use Simple Past (Verb 2) for actions that started and completely finished in the past.",
+      "what_it_is": "Use Simple Past (Verb 2) for actions that started and completely finished in the past. Great news: V2 stays the exact same for every subject (I, You, He, She, We, They)—no -s rule!",
+      "formulas": [
+        {
+          "label": "Action",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Any Subject (I/He/We/They)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb 2 (-ed / Irregular)",
+              "badge": "V2"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "Past Time (yesterday / last night)"
+            }
+          ]
+        },
+        {
+          "label": "Past BE",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I / He / She / It"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "You / We / They"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "were"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "$GM\u0003\u0012\u00033ODFH"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Indonesian verbs don't change for past time (kemarin saya pergi), so learners often stay in V1! Whenever you say yesterday, last night, two days ago, switch the verb to V2 (\"Yesterday I went \", NOT \"Yesterday I go\").",
+      "visual_cue": {
+        "title": "Simple Past Tense (Positive) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Simple Past Tense (Positive)."
+      },
+      "examples": [
+        {
+          "text": "I visited my grandmother last Sunday.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "visited",
+              "badge": "V2"
+            },
+            {
+              "role": "helper",
+              "text": "my"
+            },
+            {
+              "role": "subj",
+              "text": "grandmother"
+            },
+            {
+              "role": "adv",
+              "text": "last Sunday."
+            }
+          ],
+          "note": "Regular -ed: visited"
+        },
+        {
+          "text": "She drank KRW tea this morning.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "drank",
+              "badge": "V2"
+            },
+            {
+              "role": "adj",
+              "text": "KRW"
+            },
+            {
+              "role": "subj",
+              "text": "tea"
+            },
+            {
+              "role": "adv",
+              "text": "this morning."
+            }
+          ],
+          "note": "Irregular: drink → drank"
+        },
+        {
+          "text": "We were KDSS\\ at the party last night.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "helper",
+              "text": "were"
+            },
+            {
+              "role": "adj",
+              "text": "KDSS\\"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "party"
+            },
+            {
+              "role": "adv",
+              "text": "last night."
+            }
+          ],
+          "note": "Past BE: we → were"
+        }
+      ],
+      "mistake": {
+        "wrong": "Yesterday I go to school and I am tired. | \u00031DWXUDO\u0003(QJOLVK Yesterday I went to school and I was WLUHG.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "I cleaned my room yesterday morning.",
+          "tip": "voiced /d/ ending on \"cleaned\" (/kliːnd/)."
+        },
+        {
+          "text": "He visited his friend two days ago.",
+          "tip": "extra syllable /ɪd/ on \"VI-si-ted\" (because \"visit\" ends in /t/)."
+        },
+        {
+          "text": "They were late for the bus last night.",
+          "tip": "light \"were\" (/wər/) linked into \"late\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Yesterday",
+          "translations": {
+            "id": "kemarin",
+            "tr": "dün"
+          },
+          "hint": "Use a V2 verb + yesterday: \"I watched...\"",
+          "model": "I watched a movie yesterday."
+        },
+        {
+          "word": "Last night",
+          "translations": {
+            "id": "tadi malam",
+            "tr": "dün gece"
+          },
+          "hint": "Use a V2 verb + last night: \"We ate...\"",
+          "model": "We ate pizza last night."
+        },
+        {
+          "word": "Was",
+          "translations": {
+            "id": "dulu [1]",
+            "tr": "-dı"
+          },
+          "hint": "Use I/He/She + was + adj/place: \"I was tired...\"",
+          "model": "I was at home yesterday."
+        },
+        {
+          "word": "Were",
+          "translations": {
+            "id": "dulu [banyak]",
+            "tr": "- dılar"
+          },
+          "hint": "Use We/They + were + adj/place: \"They were happy...\"",
+          "model": "They were busy last week."
+        },
+        {
+          "word": "Ago",
+          "translations": {
+            "id": "yang lalu",
+            "tr": "önce"
+          },
+          "hint": "Put \"ago\" after a time (two days ago): \"I bought this...\"",
+          "model": "I visited Bali two years ago."
+        }
+      ],
+      "free_prompt": "Tell a mini-story about yesterday! Say 3 original positive Simple Past sentences (use at least one regular -ed verb, one irregular V2 verb, and one was/were sentence).",
+      "reference_answers": [
+        "Yesterday I woke up at seven.",
+        "I walked to the café and drank coffee.",
+        "The weather was very nice."
+      ],
+      "rule_reminder": "Simple Past Tense (Positive): Indonesian verbs don't change for past time (kemarin saya pergi), so learners often stay in V1! Whenever you say yesterday, last night, two days ago, switch the verb to V2 (\"Yesterday I went \", NOT \"Yesterday I go\").",
+      "grading": {
+        "must_check": "Consistent V2 past verbs (flagging V1 verbs used with past time words) and accurate was (I/he/she/it) vs. were (you/we/they).",
+        "ignore_rules": "Minor article slips or negative/question past forms (taught next in Module 19).",
+        "sample_strength": "Great consistency keeping all three sentences cleanly in the past tense!",
+        "sample_tip": "Add the extra /ɪd/ syllable ONLY after -t or -d verbs like 'visited' and 'needed'."
+      }
+    },
+    {
+      "id": "a2_m19",
+      "number": 19,
+      "level": "A2",
+      "title": "Simple Past Negatives & Questions",
+      "short_desc": "To say \"no\" or ask a question about the past with action verbs, bring in the past helper did / didn't.",
+      "what_it_is": "To say \"no\" or ask a question about the past with action verbs, bring in the past helper did / didn't. Because did already carries the past tense, the main verb ALWAYS returns to V1 (Base Form)!",
+      "formulas": [
+        {
+          "label": "Neg (–)",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Any Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "didn't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base Verb (V1!)",
+              "badge": "V1"
+            }
+          ]
+        },
+        {
+          "label": "Ask (?)",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Did"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base Verb (V1!)",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "?"
+            }
+          ]
+        },
+        {
+          "label": "Wh- (?)",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "What / Where / When"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "did"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base Verb (V1!)",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "?"
+            }
+          ]
+        }
+      ],
+      "watch_out": "The #1 A2 trap is double-past! NEVER say \"I didn't went \" or \" Did you ate?\" — once did / didn't appears, reset the main verb back to V1: \"I didn't go \" / \" Did you eat?\"",
+      "visual_cue": {
+        "title": "Simple Past Negatives & Questions — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Simple Past Negatives & Questions."
+      },
+      "examples": [
+        {
+          "text": "I didn't go to the gym yesterday.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "didn't"
+            },
+            {
+              "role": "verb",
+              "text": "go",
+              "badge": "V1"
+            },
+            {
+              "role": "prep",
+              "text": "to"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "gym"
+            },
+            {
+              "role": "adv",
+              "text": "yesterday."
+            }
+          ],
+          "note": "didn't + base \"go\", NOT \"went\""
+        },
+        {
+          "text": "Did you sleep well last night? — Yes, I did. / No, I didn't.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Did"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "verb",
+              "text": "sleep",
+              "badge": "V1"
+            },
+            {
+              "role": "adv",
+              "text": "well"
+            },
+            {
+              "role": "adv",
+              "text": "last night"
+            },
+            {
+              "role": "plain",
+              "text": "? — Yes, I did. / No, I didn't."
+            }
+          ],
+          "note": "Did + base \"sleep\""
+        },
+        {
+          "text": "Where did she buy that bag?",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Where"
+            },
+            {
+              "role": "helper",
+              "text": "did"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "verb",
+              "text": "buy",
+              "badge": "V1"
+            },
+            {
+              "role": "helper",
+              "text": "that"
+            },
+            {
+              "role": "subj",
+              "text": "bag?"
+            }
+          ],
+          "note": "Wh- + did + Subject + V1"
+        }
+      ],
+      "mistake": {
+        "wrong": "I didn't saw him. / What did you ate? | \u00031DWXUDO\u0003(QJOLVK I didn't see him. / What did you eat?",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "I didn't finish my homework yesterday.",
+          "tip": "crisp /d/ in \"didn't\" and base \"finish\" (no -ed!)."
+        },
+        {
+          "text": "Did you watch the match last night?",
+          "tip": "natural \"Did you\" often blends lightly into / ˈdɪdʒu/."
+        },
+        {
+          "text": "Where did they go on vacation?",
+          "tip": "falling pitch on \"vacation\" for Wh- questions."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Didn't go",
+          "translations": {
+            "id": "tidak pergi",
+            "tr": "gitmedi"
+          },
+          "hint": "Use didn't + go (NOT went!): \"I didn't go...\"",
+          "model": "I didn't go to work yesterday."
+        },
+        {
+          "word": "Didn't eat",
+          "translations": {
+            "id": "tidak makan",
+            "tr": "yemedi"
+          },
+          "hint": "Use didn't + eat (NOT ate!): \"She didn't eat...\"",
+          "model": "She didn't eat breakfast this morning."
+        },
+        {
+          "word": "Did you",
+          "translations": {
+            "id": "apakah kamu [lampau]",
+            "tr": "-dın mı"
+          },
+          "hint": "Start with Did you + V1: \"Did you call...?\"",
+          "model": "Did you like the movie last night?"
+        },
+        {
+          "word": "What did",
+          "translations": {
+            "id": "apa yang [lampau]",
+            "tr": "ne -dın"
+          },
+          "hint": "Use What did + subject + V1: \"What did you buy...?\"",
+          "model": "What did you cook for dinner?"
+        },
+        {
+          "word": "Where did",
+          "translations": {
+            "id": "ke mana [lampau]",
+            "tr": "nereye -dın"
+          },
+          "hint": "Use Where did + subject + V1: \"Where did you go...?\"",
+          "model": "Where did you go last weekend?"
+        }
+      ],
+      "free_prompt": "Say 3 original past sentences: one thing you didn't do yesterday, one Yes/No past question with Did you...?, and one Wh- past question (What/Where/When did...?).",
+      "reference_answers": [
+        "I didn't drink coffee yesterday.",
+        "Did you sleep well last night?",
+        "What did you do on Sunday?"
+      ],
+      "rule_reminder": "Simple Past Negatives & Questions: The #1 A2 trap is double-past! NEVER say \"I didn't went \" or \" Did you ate?\" — once did / didn't appears, reset the main verb back to V1: \"I didn't go \" / \" Did you eat?\"",
+      "grading": {
+        "must_check": "Presence of did/didn't and 100% return to base Verb 1 immediately after did/didn't (zero didn't went / did you ate).",
+        "ignore_rules": "Minor article or preposition errors.",
+        "sample_strength": "Zero double-past errors—every verb snapped cleanly back to V1 after 'didn't'!",
+        "sample_tip": "Think of 'did' as a past-tense magnet: it pulls the past off the main verb."
+      }
+    },
+    {
+      "id": "a2_m20",
+      "number": 20,
+      "level": "A2",
+      "title": "Simple Future (will vs. be going to)",
+      "short_desc": "English has two main ways to talk about the future.",
+      "what_it_is": "English has two main ways to talk about the future. Use be going to + V1 for plans and intentions you already decided before speaking. Use will / won't + V1 for instant decisions, offers, and promises made right now.",
+      "formulas": [
+        {
+          "label": "Plan",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "am / is / are going to"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base Verb",
+              "badge": "V1"
+            }
+          ]
+        },
+        {
+          "label": "Promise",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "will / won't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base Verb (NO \"to\")",
+              "badge": "V1"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Watch two opposite traps: (1) NEVER drop am/is/are before going to (say \"I am going to travel\", NOT \"I going to travel\"). (2) NEVER add to after will (say \"I will call you\", NOT \"I will to call you\").",
+      "visual_cue": {
+        "title": "Simple Future (will vs. be going to) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Simple Future (will vs. be going to)."
+      },
+      "examples": [
+        {
+          "text": "We are going to visit Istanbul next summer.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "helper",
+              "text": "are going to"
+            },
+            {
+              "role": "verb",
+              "text": "visit",
+              "badge": "V1"
+            },
+            {
+              "role": "subj",
+              "text": "Istanbul"
+            },
+            {
+              "role": "adv",
+              "text": "next summer."
+            }
+          ],
+          "note": "Already planned → be going to"
+        },
+        {
+          "text": "She is going to start a QHZ job on Monday.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "helper",
+              "text": "is going to"
+            },
+            {
+              "role": "verb",
+              "text": "start",
+              "badge": "V1"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "QHZ"
+            },
+            {
+              "role": "subj",
+              "text": "job"
+            },
+            {
+              "role": "prep",
+              "text": "on"
+            },
+            {
+              "role": "subj",
+              "text": "Monday."
+            }
+          ],
+          "note": "Confirmed intention"
+        },
+        {
+          "text": "I 'll help you carry that box! / I won't be ODWH.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "'ll"
+            },
+            {
+              "role": "verb",
+              "text": "help",
+              "badge": "V1"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "verb",
+              "text": "carry"
+            },
+            {
+              "role": "helper",
+              "text": "that"
+            },
+            {
+              "role": "subj",
+              "text": "box"
+            },
+            {
+              "role": "plain",
+              "text": "! /"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "won't"
+            },
+            {
+              "role": "verb",
+              "text": "be",
+              "badge": "V1"
+            },
+            {
+              "role": "adj",
+              "text": "ODWH."
+            }
+          ],
+          "note": "Instant offer & promise → will/won't"
+        }
+      ],
+      "mistake": {
+        "wrong": "I going to cook tonight. / I will to send it. | \u00031DWXUDO\u0003(QJOLVK I am going to cook tonight. / I will send it.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "I'm going to study tonight.",
+          "tip": "natural flow on \"I'm going to\" (often relaxed to \"gonna\" in casual speech)."
+        },
+        {
+          "text": "Don't worry, I'll call you later.",
+          "tip": "smooth contraction \"I'll\" (/aɪl/)."
+        },
+        {
+          "text": "It won't rain tomorrow afternoon.",
+          "tip": "long /oʊ/ in \"won't\" (/woʊnt/, distinct from \"want\")."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Going to",
+          "translations": {
+            "id": "akan [rencana]",
+            "tr": "-ecek"
+          },
+          "hint": "Include am/is/are before going to: \"I am going to...\"",
+          "model": "I am going to cook pasta tonight."
+        },
+        {
+          "word": "Tomorrow",
+          "translations": {
+            "id": "besok",
+            "tr": "yarın"
+          },
+          "hint": "Share a plan for tomorrow: \"Tomorrow I am going to...\"",
+          "model": "Tomorrow I am going to visit my parents."
+        },
+        {
+          "word": "Will",
+          "translations": {
+            "id": "akan [janji]",
+            "tr": "-ecek"
+          },
+          "hint": "Make a quick promise (NO \"to\"): \"I will help...\"",
+          "model": "I will send you the message tonight."
+        },
+        {
+          "word": "Won't",
+          "translations": {
+            "id": "tidak akan",
+            "tr": "- mayacak"
+          },
+          "hint": "Make a negative promise: \"I won't forget...\"",
+          "model": "I won't be late tomorrow."
+        },
+        {
+          "word": "Next weekend",
+          "translations": {
+            "id": "akhir pekan depan",
+            "tr": "gelecek hafta sonu"
+          },
+          "hint": "Talk about a weekend plan: \"We are going to...\"",
+          "model": "We are going to watch a movie next weekend."
+        }
+      ],
+      "free_prompt": "Talk about your future! Say 3 original sentences: one plan using am/is/are going to, one promise or quick offer using will, and one negative future sentence using won't.",
+      "reference_answers": [
+        "I am going to clean my house on Saturday.",
+        "I will practice English every day.",
+        "I won't stay up late tonight."
+      ],
+      "rule_reminder": "Simple Future (will vs. be going to): Watch two opposite traps: (1) NEVER drop am/is/are before going to (say \"I am going to travel\", NOT \"I going to travel\"). (2) NEVER add to after will (say \"I will call you\", NOT \"I will to call you\").",
+      "grading": {
+        "must_check": "Complete am/is/are + going to + V1, and will/won't + bare V1 (no to or -ing after will).",
+        "ignore_rules": "Minor overlap between will and going to when both make sense in context.",
+        "sample_strength": "Clean future forms—you kept 'am/is/are' before 'going to' and zero 'to' after 'will'!",
+        "sample_tip": "Round your lips on 'won't' (/woʊnt/) so it never sounds like 'want'."
+      }
+    },
+    {
+      "id": "a2_m21",
+      "number": 21,
+      "level": "A2",
+      "title": "Present Continuous (am/is/are + V-ing)",
+      "short_desc": "Use Present Continuous for actions happening right now at the moment of speaking, or temporary projects happening around this...",
+      "what_it_is": "Use Present Continuous for actions happening right now at the moment of speaking, or temporary projects happening around this week/month.",
+      "formulas": [
+        {
+          "label": "Pos (+)",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "am / is / are"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb-ing",
+              "badge": "V-ing"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "right now"
+            }
+          ]
+        },
+        {
+          "label": "Neg/Q",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "isn't / aren't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "helper",
+              "text": "Are / Is"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing"
+            },
+            {
+              "role": "op",
+              "text": "?"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two traps: (1) NEVER drop am/is/are before -ing (say \"I am waiting \", NOT \"I waiting\"). (2) Don't add -ing to state verbs like know, want, like, love, need —say \"I know him\", NOT \"I am knowing him.\"",
+      "visual_cue": {
+        "title": "Present Continuous (am/is/are + V-ing) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Present Continuous (am/is/are + V-ing)."
+      },
+      "examples": [
+        {
+          "text": "I am speaking English right now.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "am"
+            },
+            {
+              "role": "verb",
+              "text": "speaking",
+              "badge": "V-ing"
+            },
+            {
+              "role": "subj",
+              "text": "English"
+            },
+            {
+              "role": "adv",
+              "text": "right now."
+            }
+          ],
+          "note": "Happening at this exact second"
+        },
+        {
+          "text": "She isn't sleeping; she is working on her laptop.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "helper",
+              "text": "isn't"
+            },
+            {
+              "role": "verb",
+              "text": "sleeping;",
+              "badge": "V-ing"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "verb",
+              "text": "working",
+              "badge": "V-ing"
+            },
+            {
+              "role": "prep",
+              "text": "on"
+            },
+            {
+              "role": "helper",
+              "text": "her"
+            },
+            {
+              "role": "subj",
+              "text": "laptop."
+            }
+          ],
+          "note": "Negative + Positive"
+        },
+        {
+          "text": "Are you reading a JRRG book this week?",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Are"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "verb",
+              "text": "reading",
+              "badge": "V-ing"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "JRRG"
+            },
+            {
+              "role": "subj",
+              "text": "book"
+            },
+            {
+              "role": "adv",
+              "text": "this week?"
+            }
+          ],
+          "note": "Temporary current activity"
+        }
+      ],
+      "mistake": {
+        "wrong": "He cooking now. / I am wanting water. | \u00031DWXUDO\u0003(QJOLVK He is cooking now. / I want water.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "I'm practicing my English right now.",
+          "tip": "soft /ŋ/ on \"practicing\" (don't pop a hard /g/)."
+        },
+        {
+          "text": "It's raining outside at the moment.",
+          "tip": "smooth \"It's raining\" with clear /r/."
+        },
+        {
+          "text": "Are they waiting for the bus?",
+          "tip": "rising intonation on \"bus?\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Sitting",
+          "translations": {
+            "id": "sedang duduk",
+            "tr": "oturuyor"
+          },
+          "hint": "Use am/is/are + sitting: \"I am sitting...\"",
+          "model": "I am sitting at my desk right now."
+        },
+        {
+          "word": "Learning",
+          "translations": {
+            "id": "sedang belajar",
+            "tr": "öğreniyor"
+          },
+          "hint": "Use am/is/are + learning: \"We are learning...\"",
+          "model": "I am learning English this year."
+        },
+        {
+          "word": "Wearing",
+          "translations": {
+            "id": "sedang memakai",
+            "tr": "giyiyor"
+          },
+          "hint": "Say what clothes you have on now: \"I am wearing...\"",
+          "model": "I am wearing a blue shirt today."
+        },
+        {
+          "word": "Isn't",
+          "translations": {
+            "id": "tidak sedang",
+            "tr": "- miyor"
+          },
+          "hint": "Negative Present Continuous: \"It isn't raining...\"",
+          "model": "My friend isn't working today."
+        },
+        {
+          "word": "Are you",
+          "translations": {
+            "id": "apakah kamu sedang",
+            "tr": "-yor musun"
+          },
+          "hint": "Ask a now-question: \"Are you listening...?\"",
+          "model": "Are you watching TV right now?"
+        }
+      ],
+      "free_prompt": "Describe what is happening right now around you! Say 3 original Present Continuous sentences (include at least one positive and one negative).",
+      "reference_answers": [
+        "I am looking at my screen now.",
+        "I am drinking warm tea.",
+        "It isn't raining outside right now."
+      ],
+      "rule_reminder": "Present Continuous (am/is/are + V-ing): Two traps: (1) NEVER drop am/is/are before -ing (say \"I am waiting \", NOT \"I waiting\"). (2) Don't add -ing to state verbs like know, want, like, love, need —say \"I know him\", NOT \"I am knowing him.\"",
+      "grading": {
+        "must_check": "Required am/is/are + V-ing pairing, subject agreement, and zero -ing on stative verbs (know, want, like).",
+        "ignore_rules": "Minor article or preposition errors.",
+        "sample_strength": "Every -ing verb had the exact right 'am/is/are' helper in front of it!",
+        "sample_tip": "Keep state verbs like 'want, know, love' in Simple Present even when talking about right now."
+      }
+    },
+    {
+      "id": "a2_m22",
+      "number": 22,
+      "level": "A2",
+      "title": "Past Continuous (was/were + V-ing)",
+      "short_desc": "Use Past Continuous (was/were + V-ing) for an action that was in the middle of happening at a specific moment in the past—or a...",
+      "what_it_is": "Use Past Continuous (was/were + V-ing) for an action that was in the middle of happening at a specific moment in the past—or a longer background action interrupted by a sudden Simple Past action (when + V2).",
+      "formulas": [
+        {
+          "label": "At Time",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I/He/She/It"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "You/We/They"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "were"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing"
+            }
+          ]
+        },
+        {
+          "label": "Interrupt",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Long Action (was/were + V-ing)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "when"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Short Action (V2)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Match the two sides cleanly: the long background action gets was/were + V-ing, and the sudden interruption after when gets V2 (\"I was sleeping when the phone rang \").",
+      "visual_cue": {
+        "title": "Past Continuous (was/were + V-ing) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Past Continuous (was/were + V-ing)."
+      },
+      "examples": [
+        {
+          "text": "At 9 PM last night, I was studying in my room.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "At"
+            },
+            {
+              "role": "subj",
+              "text": "9 PM"
+            },
+            {
+              "role": "adv",
+              "text": "last night,"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "verb",
+              "text": "studying",
+              "badge": "V-ing"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "helper",
+              "text": "my"
+            },
+            {
+              "role": "subj",
+              "text": "room."
+            }
+          ],
+          "note": "In progress at a past clock time"
+        },
+        {
+          "text": "We were walking home when it started to rain.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "helper",
+              "text": "were"
+            },
+            {
+              "role": "verb",
+              "text": "walking",
+              "badge": "V-ing"
+            },
+            {
+              "role": "subj",
+              "text": "home"
+            },
+            {
+              "role": "prep",
+              "text": "when"
+            },
+            {
+              "role": "subj",
+              "text": "it"
+            },
+            {
+              "role": "verb",
+              "text": "started",
+              "badge": "V2"
+            },
+            {
+              "role": "prep",
+              "text": "to"
+            },
+            {
+              "role": "verb",
+              "text": "rain."
+            }
+          ],
+          "note": "Background + interruption"
+        },
+        {
+          "text": "She was cooking while he was cleaning.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "verb",
+              "text": "cooking",
+              "badge": "V-ing"
+            },
+            {
+              "role": "prep",
+              "text": "while"
+            },
+            {
+              "role": "subj",
+              "text": "he"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "verb",
+              "text": "cleaning.",
+              "badge": "V-ing"
+            }
+          ],
+          "note": "Two parallel past actions → while"
+        }
+      ],
+      "mistake": {
+        "wrong": "I was cook when you calling. | \u00031DWXUDO\u0003(QJOLVK I was cooking when you called.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "I was sleeping at midnight last night.",
+          "tip": "light, unstressed \"was\" (/wəz/)."
+        },
+        {
+          "text": "We were having dinner when he arrived.",
+          "tip": "smooth flow across \"were having\"."
+        },
+        {
+          "text": "She wasn't listening when the teacher spoke.",
+          "tip": "silent \"t\" in \"listening\" (/ˈlɪsənɪŋ/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Was + V-ing",
+          "translations": {
+            "id": "sedang [lampau, 1]",
+            "tr": "-yordu"
+          },
+          "hint": "Use I/He/She + was + V-ing + past time: \"I was reading at...\"",
+          "model": "I was watching TV at 8 PM last night."
+        },
+        {
+          "word": "Were + V-ing",
+          "translations": {
+            "id": "sedang [lampau, banyak]",
+            "tr": "- yorlardı"
+          },
+          "hint": "Use We/They + were + V-ing: \"We were talking...\"",
+          "model": "We were eating lunch at noon."
+        },
+        {
+          "word": "When",
+          "translations": {
+            "id": "ketika",
+            "tr": "-dığında"
+          },
+          "hint": "Combine was/were V-ing + when + V2: \"I was showering when...\"",
+          "model": "I was cooking when my friend called."
+        },
+        {
+          "word": "While",
+          "translations": {
+            "id": "sementara",
+            "tr": "- irken"
+          },
+          "hint": "Two actions at the same time: \"I was listening to music while...\"",
+          "model": "I was studying while my brother was playing games."
+        },
+        {
+          "word": "Wasn't",
+          "translations": {
+            "id": "tidak sedang [lampau]",
+            "tr": "-miyordu"
+          },
+          "hint": "Negative Past Continuous: \"I wasn't sleeping at...\"",
+          "model": "I wasn't working at 10 PM yesterday."
+        }
+      ],
+      "free_prompt": "Picture yesterday evening! Say 3 original Past Continuous sentences: one at a specific clock time, one interrupted action using when + V2, and one negative using wasn't / weren't.",
+      "reference_answers": [
+        "At 7 PM yesterday, I was eating dinner.",
+        "I was walking outside when I saw my neighbor.",
+        "I wasn't watching TV at midnight."
+      ],
+      "rule_reminder": "Past Continuous (was/were + V-ing): Match the two sides cleanly: the long background action gets was/were + V-ing, and the sudden interruption after when gets V2 (\"I was sleeping when the phone rang \").",
+      "grading": {
+        "must_check": "Accurate was/were agreement + V-ing, and proper was/were V-ing + when + V2 interruption pairing.",
+        "ignore_rules": "Minor article or preposition errors.",
+        "sample_strength": "Great storytelling contrast between the ongoing 'was walking' and the sudden 'saw'!",
+        "sample_tip": "Use 'was' for I/He/She/It and 'were' for You/We/They—always followed by -ing."
+      }
+    },
+    {
+      "id": "a2_m23",
+      "number": 23,
+      "level": "A2",
+      "title": "Basic Adjectives (Placement & Usage)",
+      "short_desc": "Adjectives paint pictures of nouns (size, color, feeling, quality).",
+      "what_it_is": "Adjectives paint pictures of nouns (size, color, feeling, quality). In English, adjectives sit in ONLY two spots: directly before a noun (a big house) or after the verb BE / sense verbs (The house is big / looks nice). Best of all: adjectives NEVER take a plural -s!",
+      "formulas": [
+        {
+          "label": "Spot 1",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "a / an / the"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "$GMHFWLYH"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Noun"
+            },
+            {
+              "role": "op",
+              "text": "(a clean room, two new phones)"
+            }
+          ]
+        },
+        {
+          "label": "Spot 2",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Noun"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "is / are / looks / feels"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "$GMHFWLYH"
+            },
+            {
+              "role": "op",
+              "text": "(The room is clean)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two easy wins: (1) Always put the adjective before the noun (\" IULHQGO\\ people \", NOT \"people friendly\"). (2) NEVER add -s to an adjective for plural nouns—say \"three UHG apples \", NEVER \"three reds apples.\"",
+      "visual_cue": {
+        "title": "Basic Adjectives (Placement & Usage) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Basic Adjectives (Placement & Usage)."
+      },
+      "examples": [
+        {
+          "text": "They live in a TXLHW neighborhood.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "They"
+            },
+            {
+              "role": "verb",
+              "text": "live"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "TXLHW"
+            },
+            {
+              "role": "subj",
+              "text": "neighborhood."
+            }
+          ],
+          "note": "Spot 1: Adjective before Noun"
+        },
+        {
+          "text": "This soup is GHOLFLRXV and smells DPD]LQJ!",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "This"
+            },
+            {
+              "role": "subj",
+              "text": "soup"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "GHOLFLRXV"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "verb",
+              "text": "smells"
+            },
+            {
+              "role": "adj",
+              "text": "DPD]LQJ!"
+            }
+          ],
+          "note": "Spot 2: After BE / sense verb"
+        },
+        {
+          "text": "She has two FXWH cats.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "has"
+            },
+            {
+              "role": "helper",
+              "text": "two"
+            },
+            {
+              "role": "adj",
+              "text": "FXWH"
+            },
+            {
+              "role": "subj",
+              "text": "cats."
+            }
+          ],
+          "note": "Plural noun \"cats\", but \"cute\" stays singular!"
+        }
+      ],
+      "mistake": {
+        "wrong": "I bought shoes new. / Those are goods books. | \u00031DWXUDO\u0003(QJOLVK I bought QHZ shoes. / Those are JRRG books.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "That is a very comfortable chair.",
+          "tip": "\"comfortable\" has 3 syllables (/ˈkʌmf.tə.bəl/)."
+        },
+        {
+          "text": "The weather feels cool and fresh today.",
+          "tip": "clear /ʃ/ at the end of \"fresh\"."
+        },
+        {
+          "text": "We met some friendly people at the hotel.",
+          "tip": "smooth \"fr\" cluster in \"friendly\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Delicious",
+          "translations": {
+            "id": "lezat",
+            "tr": "lezzetli"
+          },
+          "hint": "Put before food OR after is: \"This pasta is...\"",
+          "model": "We ate a delicious meal last night."
+        },
+        {
+          "word": "Expensive",
+          "translations": {
+            "id": "mahal",
+            "tr": "pahalı"
+          },
+          "hint": "Use Spot 1 or Spot 2: \"That phone is very...\"",
+          "model": "That restaurant is quite expensive."
+        },
+        {
+          "word": "Friendly",
+          "translations": {
+            "id": "ramah",
+            "tr": "arkadaş canlısı"
+          },
+          "hint": "Put before a person: \"He is a friendly...\"",
+          "model": "My new neighbor is very friendly."
+        },
+        {
+          "word": "Quiet",
+          "translations": {
+            "id": "tenang",
+            "tr": "sessiz"
+          },
+          "hint": "Describe a room or place: \"The library is...\"",
+          "model": "I like studying in a quiet café."
+        },
+        {
+          "word": "Busy",
+          "translations": {
+            "id": "sibuk",
+            "tr": "meşgul"
+          },
+          "hint": "Describe a day or street: \"Today is a busy...\"",
+          "model": "This street is always busy in the morning."
+        }
+      ],
+      "free_prompt": "Describe your favorite place or object! Say 3 original sentences: at least one with Adjective + Noun and at least one with Noun + is/are + Adjective.",
+      "reference_answers": [
+        "I love visiting my favorite coffee shop.",
+        "The room is bright and clean.",
+        "They serve warm bread every morning."
+      ],
+      "rule_reminder": "Basic Adjectives (Placement & Usage): Two easy wins: (1) Always put the adjective before the noun (\" IULHQGO\\ people \", NOT \"people friendly\"). (2) NEVER add -s to an adjective for plural nouns—say \"three UHG apples \", NEVER \"three reds apples.\"",
+      "grading": {
+        "must_check": "Correct adjective placement (before noun or after BE/sense verb) and zero plural -s added to adjectives.",
+        "ignore_rules": "Multi-adjective stacking order (explicitly taught next in Module 24).",
+        "sample_strength": "Every adjective sat cleanly before its noun or right after 'is/are'!",
+        "sample_tip": "Adjectives never become plural in English—always 'two big bags', never 'two bigs bags'."
+      }
+    },
+    {
+      "id": "a2_m24",
+      "number": 24,
+      "level": "A2",
+      "title": "Order of Adjectives (OpSASCOMP)",
+      "short_desc": "When you use 2 or 3 adjectives before one noun, English follows a fixed natural order called OpSASCOMP: Opinion → Size → Age →...",
+      "what_it_is": "When you use 2 or 3 adjectives before one noun, English follows a fixed natural order called OpSASCOMP: Opinion → Size → Age → Shape → Color → Origin → Material → Purpose. Put personal feelings (nice, cute) first, and facts (color, origin, material) closest to the noun!",
+      "formulas": [
+        {
+          "label": "Order",
+          "tokens": [
+            {
+              "role": "adj",
+              "text": "\u0014\u0011\u00032SLQLRQ"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "adj",
+              "text": "\u0015\u0011\u00036L]H"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "adj",
+              "text": "\u0016\u0011\u0003$JH"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "adj",
+              "text": "\u0017\u0011\u00036KDSH"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "adj",
+              "text": "\u0018\u0011\u0003&RORU"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "adj",
+              "text": "\u0019\u0011\u00032ULJLQ"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "adj",
+              "text": "\u001a\u0011\u00030DWHULDO"
+            },
+            {
+              "role": "op",
+              "text": "→"
+            },
+            {
+              "role": "subj",
+              "text": "Noun"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Stick to 2 or 3 adjectives max in real speech (more sounds robotic!). Shortcut to remember: Opinion → Size → Age → Color → Material → Noun (e.g., \"a QLFH\u0003VPDOO\u0003ROG\u0003EURZQ\u0003OHDWKHU bag \").",
+      "visual_cue": {
+        "title": "Order of Adjectives (OpSASCOMP) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Order of Adjectives (OpSASCOMP)."
+      },
+      "examples": [
+        {
+          "text": "She bought a EHDXWLIXO VPDOO UHG bag.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "bought"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "EHDXWLIXO"
+            },
+            {
+              "role": "adj",
+              "text": "VPDOO"
+            },
+            {
+              "role": "adj",
+              "text": "UHG"
+            },
+            {
+              "role": "subj",
+              "text": "bag."
+            }
+          ],
+          "note": "Opinion → Size → Color → Noun"
+        },
+        {
+          "text": "He drives an ROG -DSDQHVH car.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "He"
+            },
+            {
+              "role": "verb",
+              "text": "drives"
+            },
+            {
+              "role": "helper",
+              "text": "an"
+            },
+            {
+              "role": "adj",
+              "text": "ROG"
+            },
+            {
+              "role": "adj",
+              "text": "-DSDQHVH"
+            },
+            {
+              "role": "subj",
+              "text": "car."
+            }
+          ],
+          "note": "Age → Origin → Noun"
+        },
+        {
+          "text": "We have a ELJ URXQG ZRRGHQ table.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "verb",
+              "text": "have"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "ELJ"
+            },
+            {
+              "role": "adj",
+              "text": "URXQG"
+            },
+            {
+              "role": "adj",
+              "text": "ZRRGHQ"
+            },
+            {
+              "role": "subj",
+              "text": "table."
+            }
+          ],
+          "note": "Size → Shape → Material → Noun"
+        }
+      ],
+      "mistake": {
+        "wrong": "A red big car. / A wooden nice chair. | \u00031DWXUDO\u0003(QJOLVK A ELJ UHG car. / A QLFH ZRRGHQ chair.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "I want a nice warm cotton jacket.",
+          "tip": "natural grouping without choppy pauses between adjectives."
+        },
+        {
+          "text": "She lives in a lovely old stone house.",
+          "tip": "stress \"LOV-ely\" and \"HOUSE\"."
+        },
+        {
+          "text": "He has two cute little white kittens.",
+          "tip": "crisp /t/ in \"cute\" and \"white\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Big + Black",
+          "translations": {
+            "id": "besar + hitam",
+            "tr": "büyük + siyah"
+          },
+          "hint": "Size BEFORE Color: \"I have a big black...\"",
+          "model": "I have a big black backpack."
+        },
+        {
+          "word": "Nice + New",
+          "translations": {
+            "id": "bagus + baru",
+            "tr": "güzel + yeni"
+          },
+          "hint": "Opinion BEFORE Age: \"She bought a nice new...\"",
+          "model": "She bought a nice new dress."
+        },
+        {
+          "word": "Small + Wooden",
+          "translations": {
+            "id": "kecil + kayu",
+            "tr": "küçük + ahşap"
+          },
+          "hint": "Size BEFORE Material: \"There is a small wooden...\"",
+          "model": "There is a small wooden box on the desk."
+        },
+        {
+          "word": "Delicious + Turkish",
+          "translations": {
+            "id": "lezat + Turki",
+            "tr": "lezzetli + Türk"
+          },
+          "hint": "Opinion BEFORE Origin: \"We drank delicious Turkish...\"",
+          "model": "We drank delicious Turkish tea."
+        },
+        {
+          "word": "Cute + Little + White",
+          "translations": {
+            "id": "lucu + kecil + putih",
+            "tr": "sevimli + küçük + beyaz"
+          },
+          "hint": "Opinion → Size → Color: \"My neighbor has a...\"",
+          "model": "My neighbor has a cute little white dog."
+        }
+      ],
+      "free_prompt": "Describe 3 items you own or see around you—use 2 or 3 stacked adjectives in natural OpSASCOMP order before each noun!",
+      "reference_answers": [
+        "I have a small silver laptop.",
+        "I am wearing a comfortable old cotton shirt.",
+        "There is a big round plastic bottle on my desk."
+      ],
+      "rule_reminder": "Order of Adjectives (OpSASCOMP): Stick to 2 or 3 adjectives max in real speech (more sounds robotic!). Shortcut to remember: Opinion → Size → Age → Color → Material → Noun (e.g., \"a QLFH\u0003VPDOO\u0003ROG\u0003EURZQ\u0003OHDWKHU bag \").",
+      "grading": {
+        "must_check": "Exact OpSASCOMP ordering across all stacked adjectives (flagging swaps like black big, cotton new, or Italian delicious).",
+        "ignore_rules": "Minor tense or preposition slips.",
+        "sample_strength": "Your stacked descriptions like 'small silver laptop' sounded 100% natural!",
+        "sample_tip": "Always put Opinion first and Material/Origin right next to the noun."
+      }
+    },
+    {
+      "id": "a2_m25",
+      "number": 25,
+      "level": "A2",
+      "title": "Comparatives & Superlatives",
+      "short_desc": "Use Comparatives to compare 2 things (bigger than / more expensive than).",
+      "what_it_is": "Use Comparatives to compare 2 things (bigger than / more expensive than). Use Superlatives to crown #1 in a group of 3+ (the biggest / the most expensive). Short adjectives (1 syllable) add -er / -est; long adjectives (2+ syllables) use more / the most.",
+      "formulas": [
+        {
+          "label": "Short",
+          "tokens": [
+            {
+              "role": "adj",
+              "text": "$GM\u0003\u000e\u0003\u0010HU"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "than"
+            },
+            {
+              "role": "op",
+              "text": "(faster than)"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "$GM\u0003\u000e\u0003\u0010HVW"
+            },
+            {
+              "role": "op",
+              "text": "(the fastest)"
+            }
+          ]
+        },
+        {
+          "label": "Long",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "more"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "$GM"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "than"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "helper",
+              "text": "the most"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "$GM"
+            }
+          ]
+        },
+        {
+          "label": "Irregular",
+          "tokens": [
+            {
+              "role": "adj",
+              "text": "JRRG\u0003→\u0003EHWWHU\u0003→\u0003WKH\u0003EHVW"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "adj",
+              "text": "EDG\u0003→\u0003ZRUVH\u0003→\u0003WKH\u0003ZRUVW"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER double-mark! Say \" FKHDSHU \" (NEVER \"more cheaper\") and \" more LQWHUHVWLQJ \" (NEVER \"interestinger\"). And ALWAYS put the before a superlative (\" the EHVW \")!",
+      "visual_cue": {
+        "title": "Comparatives & Superlatives — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Comparatives & Superlatives."
+      },
+      "examples": [
+        {
+          "text": "A train is IDVWHU than a bus.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "A"
+            },
+            {
+              "role": "subj",
+              "text": "train"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "IDVWHU"
+            },
+            {
+              "role": "prep",
+              "text": "than"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "subj",
+              "text": "bus."
+            }
+          ],
+          "note": "Short adj: -er + than"
+        },
+        {
+          "text": "This book is more LQWHUHVWLQJ than the movie.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "This"
+            },
+            {
+              "role": "subj",
+              "text": "book"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adv",
+              "text": "more"
+            },
+            {
+              "role": "adj",
+              "text": "LQWHUHVWLQJ"
+            },
+            {
+              "role": "prep",
+              "text": "than"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "movie."
+            }
+          ],
+          "note": "Long adj: more + adj + than"
+        },
+        {
+          "text": "Jakarta is the ELJJHVW city, and Saturday is the EHVW day!",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Jakarta"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "adj",
+              "text": "ELJJHVW"
+            },
+            {
+              "role": "subj",
+              "text": "city,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "Saturday"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "adj",
+              "text": "EHVW"
+            },
+            {
+              "role": "subj",
+              "text": "day!"
+            }
+          ],
+          "note": "Superlative: the + -est / best"
+        }
+      ],
+      "mistake": {
+        "wrong": "My bag is more heavier than yours. / She is tallest in class. | \u00031DWXUDO (QJOLVK My bag is KHDYLHU than yours. / She is the WDOOHVW in class.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "Coffee is better than tea in the morning.",
+          "tip": "voiced /ð/ in \"than\" (/ðæn/)."
+        },
+        {
+          "text": "This is the most popular café in town.",
+          "tip": "clear /t/ in \"most\" and stress on \"POP-u-lar\"."
+        },
+        {
+          "text": "Today is much hotter than yesterday.",
+          "tip": "crisp /r/ or clean vowel ending on \"hotter\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Bigger",
+          "translations": {
+            "id": "lebih besar",
+            "tr": "daha büyük"
+          },
+          "hint": "Compare 2 items + than: \"A house is bigger than...\"",
+          "model": "A house is bigger than an apartment."
+        },
+        {
+          "word": "More expensive",
+          "translations": {
+            "id": "lebih mahal",
+            "tr": "daha pahalı"
+          },
+          "hint": "Long adj + than: \"A car is more expensive than...\"",
+          "model": "A laptop is more expensive than a phone."
+        },
+        {
+          "word": "Better",
+          "translations": {
+            "id": "lebih baik",
+            "tr": "daha iyi"
+          },
+          "hint": "Irregular (good → better): \"Home food is better than...\"",
+          "model": "Home food is better than fast food."
+        },
+        {
+          "word": "The best",
+          "translations": {
+            "id": "terbaik",
+            "tr": "en iyi"
+          },
+          "hint": "Don't drop \"the\"! \"Pizza is the best...\"",
+          "model": "My mother is the best cook in my family."
+        },
+        {
+          "word": "The most interesting",
+          "translations": {
+            "id": "paling menarik",
+            "tr": "en ilginç"
+          },
+          "hint": "Superlative for long adj: \"History is the most interesting...\"",
+          "model": "This is the most interesting book I own."
+        }
+      ],
+      "free_prompt": "Compare things you know! Say 3 original sentences: one short comparative (-er than), one long comparative (more... than), and one superlative (the -est / the most / the best).",
+      "reference_answers": [
+        "Summer is hotter than winter.",
+        "English is more useful than ever.",
+        "Sunday is the most relaxing day of the week."
+      ],
+      "rule_reminder": "Comparatives & Superlatives: NEVER double-mark! Say \" FKHDSHU \" (NEVER \"more cheaper\") and \" more LQWHUHVWLQJ \" (NEVER \"interestinger\"). And ALWAYS put the before a superlative (\" the EHVW \")!",
+      "grading": {
+        "must_check": "Short (-er/-est) vs. long (more/most) rules, zero double comparatives (more better), presence of than in comparatives, and the before superlatives.",
+        "ignore_rules": "Minor article or tense slips elsewhere in the sentence.",
+        "sample_strength": "Clean irregular forms with 'better than' and 'the best'!",
+        "sample_tip": "One-syllable words take -er/-est; long words take more/most—never both together."
+      }
+    },
+    {
+      "id": "a2_m26",
+      "number": 26,
+      "level": "A2",
+      "title": "Adverbs & How to Form Them",
+      "short_desc": "Adverbs tell how an action happens (usually Adjective + -ly: slow → slowly, careful → carefully) or how often it happens (always,...",
+      "what_it_is": "Adverbs tell how an action happens (usually Adjective + -ly: slow → slowly, careful → carefully) or how often it happens (always, usually, often, sometimes, never).",
+      "formulas": [
+        {
+          "label": "Manner",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Action Verb"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "Adjective + -ly"
+            },
+            {
+              "role": "op",
+              "text": "(speak clearly, walk slowly)"
+            }
+          ]
+        },
+        {
+          "label": "Often (V)",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "always / usually / never"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Main Verb"
+            }
+          ]
+        },
+        {
+          "label": "Often (BE)",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "am / is / are"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "always / usually / never"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "$GMHFWLYH"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Watch frequency-word placement: BEFORE normal verbs (\"I always drink tea\"), but AFTER am/is/are (\"I am never late\"). Also, NEVER use don't + never together!",
+      "visual_cue": {
+        "title": "Adverbs & How to Form Them — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Adverbs & How to Form Them."
+      },
+      "examples": [
+        {
+          "text": "Please speak slowly and clearly.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Please"
+            },
+            {
+              "role": "verb",
+              "text": "speak"
+            },
+            {
+              "role": "adv",
+              "text": "slowly"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "adv",
+              "text": "clearly."
+            }
+          ],
+          "note": "Manner: slow → slowly; clear → clearly"
+        },
+        {
+          "text": "She opened the door quietly.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "opened"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "door"
+            },
+            {
+              "role": "adv",
+              "text": "quietly."
+            }
+          ],
+          "note": "quiet → quietly after the object"
+        },
+        {
+          "text": "I usually wake up early, and I am never ODWH.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "adv",
+              "text": "usually"
+            },
+            {
+              "role": "verb",
+              "text": "wake up"
+            },
+            {
+              "role": "adv",
+              "text": "early,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "am"
+            },
+            {
+              "role": "adv",
+              "text": "never"
+            },
+            {
+              "role": "adj",
+              "text": "ODWH."
+            }
+          ],
+          "note": "Before main verb vs. after BE"
+        }
+      ],
+      "mistake": {
+        "wrong": "I drink always tea. / I don't never smoke. | \u00031DWXUDO\u0003(QJOLVK I always drink tea. / I never smoke.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "He drives carefully in the rain.",
+          "tip": "smooth \"care-ful-ly\" (/ˈkeərfəli/)."
+        },
+        {
+          "text": "I usually cook dinner at home.",
+          "tip": "soft /ʒ/ in \"u-SU-al-ly\" (/ˈjuːʒuəli/)."
+        },
+        {
+          "text": "They are always happy to help.",
+          "tip": "voiced /z/ at the end of \"always\" (/ˈɔːlweɪz/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Slowly",
+          "translations": {
+            "id": "dengan lambat",
+            "tr": "yavaşça"
+          },
+          "hint": "Put after a verb: \"I walk...\" / \"Please speak...\"",
+          "model": "Please speak slowly when we practice."
+        },
+        {
+          "word": "Carefully",
+          "translations": {
+            "id": "dengan hati- hati",
+            "tr": "dikkatlice"
+          },
+          "hint": "Put after a verb: \"I listen...\" / \"She drives...\"",
+          "model": "I always read questions carefully."
+        },
+        {
+          "word": "Quickly",
+          "translations": {
+            "id": "dengan cepat",
+            "tr": "hızlıca"
+          },
+          "hint": "Put after a verb: \"He finished his lunch...\"",
+          "model": "We walked quickly because it was raining."
+        },
+        {
+          "word": "Always",
+          "translations": {
+            "id": "selalu",
+            "tr": "her zaman"
+          },
+          "hint": "Before main verb OR after BE: \"I always...\"",
+          "model": "I always drink water in the morning."
+        },
+        {
+          "word": "Never",
+          "translations": {
+            "id": "tidak pernah",
+            "tr": "asla"
+          },
+          "hint": "NO \"don't\" with never! \"I never...\"",
+          "model": "I am never late for class."
+        }
+      ],
+      "free_prompt": "Say 3 original sentences: one with a manner adverb (-ly), one with a frequency adverb before an action verb, and one with a frequency adverb after am/is/are.",
+      "reference_answers": [
+        "She speaks English clearly.",
+        "I often listen to music while studying.",
+        "My friends are always kind to me."
+      ],
+      "rule_reminder": "Adverbs & How to Form Them: Watch frequency-word placement: BEFORE normal verbs (\"I always drink tea\"), but AFTER am/is/are (\"I am never late\"). Also, NEVER use don't + never together!",
+      "grading": {
+        "must_check": "Correct -ly adverb formation, accurate frequency adverb position (before main verb / after BE), and zero double negatives (don't never).",
+        "ignore_rules": "Irregular adverb swaps (explicitly drilled next in Module 27).",
+        "sample_strength": "Spot-on placement of 'always' and 'never' around both action verbs and 'am/is/are'!",
+        "sample_tip": "Remember: 'never' already means 'not ever', so skip 'don't'."
+      }
+    },
+    {
+      "id": "a2_m27",
+      "number": 27,
+      "level": "A2",
+      "title": "Adjectives vs. Adverbs (good/well, fast, hard, late)",
+      "short_desc": "Check what you are describing! Describing a Noun → use an Adjective (good food, a quick runner).",
+      "what_it_is": "Check what you are describing! Describing a Noun → use an Adjective (good food, a quick runner). Describing a Verb → use an Adverb (cook well, run quickly). Watch the 4 famous irregulars that do NOT add -ly: good → well, and fast, hard, late stay unchanged!",
+      "formulas": [
+        {
+          "label": "Noun",
+          "tokens": [
+            {
+              "role": "adj",
+              "text": "JRRG\u0003\u0012\u0003TXLFN\u0003\u0012\u0003FDUHIXO"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Noun"
+            },
+            {
+              "role": "op",
+              "text": "(a good singer, a fast train)"
+            }
+          ]
+        },
+        {
+          "label": "Verb",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "Action Verb"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "well / quickly / fast / hard / late"
+            },
+            {
+              "role": "op",
+              "text": "(sing well, run fast, study hard)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER say \"You speak English good \" (use well!), and NEVER say \" fastly \" (not a real word!). Also: hard = with effort (\"I work hard \"), while hardly means \"almost not at all\"!",
+      "visual_cue": {
+        "title": "Adjectives vs. Adverbs (good/well, fast, hard, late) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Adjectives vs. Adverbs (good/well, fast, hard, late)."
+      },
+      "examples": [
+        {
+          "text": "She is a JRRG cook. → She cooks very well.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "JRRG"
+            },
+            {
+              "role": "subj",
+              "text": "cook"
+            },
+            {
+              "role": "plain",
+              "text": ". →"
+            },
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "cooks"
+            },
+            {
+              "role": "adv",
+              "text": "very well."
+            }
+          ],
+          "note": "good + noun vs. verb + well"
+        },
+        {
+          "text": "That car is IDVW. → He drives fast.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "That"
+            },
+            {
+              "role": "subj",
+              "text": "car"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "IDVW"
+            },
+            {
+              "role": "plain",
+              "text": ". →"
+            },
+            {
+              "role": "subj",
+              "text": "He"
+            },
+            {
+              "role": "verb",
+              "text": "drives"
+            },
+            {
+              "role": "adv",
+              "text": "fast."
+            }
+          ],
+          "note": "Same word \"fast\"—NO \"fastly\"!"
+        },
+        {
+          "text": "The test was KDUG, so we studied hard and stayed late.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "test"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "adj",
+              "text": "KDUG,"
+            },
+            {
+              "role": "prep",
+              "text": "so"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "verb",
+              "text": "studied"
+            },
+            {
+              "role": "adv",
+              "text": "hard"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "verb",
+              "text": "stayed"
+            },
+            {
+              "role": "adv",
+              "text": "late."
+            }
+          ],
+          "note": "Unchanged adverbs: hard, late"
+        }
+      ],
+      "mistake": {
+        "wrong": "He plays guitar good. / She runs fastly. | \u00031DWXUDO\u0003(QJOLVK He plays guitar well. / She runs fast.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "You speak English very well!",
+          "tip": "rounded /w/ in \"well\" (/wel/)."
+        },
+        {
+          "text": "We work hard every single day.",
+          "tip": "clear /d/ ending on \"hard\"."
+        },
+        {
+          "text": "Don't drive too fast on this road.",
+          "tip": "crisp /st/ cluster at the end of \"fast\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Well",
+          "translations": {
+            "id": "dengan baik",
+            "tr": "iyi"
+          },
+          "hint": "Use \"well\" after an action verb: \"I slept...\" / \"She sings...\"",
+          "model": "My friend speaks English very well."
+        },
+        {
+          "word": "Good",
+          "translations": {
+            "id": "bagus",
+            "tr": "iyi [sıfat]"
+          },
+          "hint": "Use \"good\" with a noun or after BE: \"This is a good...\"",
+          "model": "That was a really good movie."
+        },
+        {
+          "word": "Fast",
+          "translations": {
+            "id": "cepat",
+            "tr": "hızlı"
+          },
+          "hint": "Use \"fast\" after a verb (NO -ly!): \"He runs...\"",
+          "model": "Time goes by very fast."
+        },
+        {
+          "word": "Hard",
+          "translations": {
+            "id": "dengan keras",
+            "tr": "çok çalışmak"
+          },
+          "hint": "Use \"hard\" after work or study: \"I study...\"",
+          "model": "Students work hard before final exams."
+        },
+        {
+          "word": "Late",
+          "translations": {
+            "id": "terlambat",
+            "tr": "geç"
+          },
+          "hint": "Use \"late\" after arrive/sleep/work: \"I arrived...\"",
+          "model": "I went to bed late last night."
+        }
+      ],
+      "free_prompt": "Say 3 original sentences: one pair contrasting good (for a noun) and well (for a verb), plus one sentence using fast, hard, or late as an adverb!",
+      "reference_answers": [
+        "He is a good swimmer.",
+        "He swims very well.",
+        "I always study hard for my English tests."
+      ],
+      "rule_reminder": "Adjectives vs. Adverbs (good/well, fast, hard, late): NEVER say \"You speak English good \" (use well!), and NEVER say \" fastly \" (not a real word!). Also: hard = with effort (\"I work hard \"), while hardly means \"almost not at all\"!",
+      "grading": {
+        "must_check": "Accurate adjective vs. adverb choice (good + noun / BE + good vs. verb + well; zero fastly; zero hardly when meaning effort).",
+        "ignore_rules": "Minor article or tense slips.",
+        "sample_strength": "Clean contrast between 'good swimmer' and 'swims well'!",
+        "sample_tip": "Ask yourself: am I describing a THING (adjective) or an ACTION (adverb)?"
+      }
+    },
+    {
+      "id": "a2_m28",
+      "number": 28,
+      "level": "A2",
+      "title": "Basic Modal Verbs (can, could, should, must, have to)",
+      "short_desc": "Modal verbs add meaning to a main verb: can / can't (ability & casual permission), could (polite requests & past ability), should /...",
+      "what_it_is": "Modal verbs add meaning to a main verb: can / can't (ability & casual permission), could (polite requests & past ability), should / shouldn't (advice), and must / have to (strong rules & obligations).",
+      "formulas": [
+        {
+          "label": "Modal",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Any Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "can / could / should / must"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base Verb (NO \"to\"!)",
+              "badge": "V1"
+            }
+          ]
+        },
+        {
+          "label": "Oblig.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I/We/They"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "have to"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "He/She/It"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "has to"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two unbreakable modal rules: (1) NEVER add to after can, could, should, must (\"I can swim \", NOT \"I can to swim\"). (2) NEVER add -s to modals for He/She/It (\"She should rest \", NOT \"She shoulds rest\").",
+      "visual_cue": {
+        "title": "Basic Modal Verbs (can, could, should, must, have to) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Basic Modal Verbs (can, could, should, must, have to)."
+      },
+      "examples": [
+        {
+          "text": "I can cook, but I can't drive a car.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "can"
+            },
+            {
+              "role": "verb",
+              "text": "cook,",
+              "badge": "V1"
+            },
+            {
+              "role": "prep",
+              "text": "but"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "can't"
+            },
+            {
+              "role": "verb",
+              "text": "drive",
+              "badge": "V1"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "subj",
+              "text": "car."
+            }
+          ],
+          "note": "Ability & inability"
+        },
+        {
+          "text": "Could you open the window, please?",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Could"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "verb",
+              "text": "open",
+              "badge": "V1"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "window,"
+            },
+            {
+              "role": "helper",
+              "text": "please?"
+            }
+          ],
+          "note": "Polite request"
+        },
+        {
+          "text": "You should drink water, and we must wear seatbelts.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "You"
+            },
+            {
+              "role": "helper",
+              "text": "should"
+            },
+            {
+              "role": "verb",
+              "text": "drink",
+              "badge": "V1"
+            },
+            {
+              "role": "subj",
+              "text": "water,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "helper",
+              "text": "must"
+            },
+            {
+              "role": "verb",
+              "text": "wear",
+              "badge": "V1"
+            },
+            {
+              "role": "subj",
+              "text": "seatbelts."
+            }
+          ],
+          "note": "Advice & rule"
+        }
+      ],
+      "mistake": {
+        "wrong": "I must to go now. / He cans swim. | \u00031DWXUDO\u0003(QJOLVK I must go now. / He can swim.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "Could you repeat that, please?",
+          "tip": "silent \"l\" in \"Could\" (/kʊd/)."
+        },
+        {
+          "text": "You should get more sleep tonight.",
+          "tip": "silent \"l\" in \"should\" (/ʃʊd/)."
+        },
+        {
+          "text": "I have to leave early tomorrow.",
+          "tip": "\"have to\" links naturally as /ˈhæftə/."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Can",
+          "translations": {
+            "id": "bisa",
+            "tr": "-ebilir"
+          },
+          "hint": "Modal + Base V1 (NO \"to\"): \"I can speak...\"",
+          "model": "I can speak two languages."
+        },
+        {
+          "word": "Could",
+          "translations": {
+            "id": "bisakah [sopan]",
+            "tr": "-ebilir misiniz"
+          },
+          "hint": "Make a polite request: \"Could you help...?\"",
+          "model": "Could you help me with this bag?"
+        },
+        {
+          "word": "Should",
+          "translations": {
+            "id": "sebaiknya",
+            "tr": "- meli"
+          },
+          "hint": "Give friendly advice: \"You should...\"",
+          "model": "You should eat more vegetables."
+        },
+        {
+          "word": "Must",
+          "translations": {
+            "id": "harus [aturan]",
+            "tr": "zorunlu"
+          },
+          "hint": "State an important rule: \"You must bring...\"",
+          "model": "You must show your ticket at the gate."
+        },
+        {
+          "word": "Have to",
+          "translations": {
+            "id": "harus",
+            "tr": "zorunda"
+          },
+          "hint": "Use have to / has to + V1: \"I have to finish...\"",
+          "model": "I have to finish my homework tonight."
+        }
+      ],
+      "free_prompt": "Say 3 original modal sentences: one skill using can/can't, one piece of advice using should/shouldn't, and one duty using have to or must.",
+      "reference_answers": [
+        "I can play the guitar a little.",
+        "You shouldn't drink too much soda.",
+        "I have to wake up at six tomorrow."
+      ],
+      "rule_reminder": "Basic Modal Verbs (can, could, should, must, have to): Two unbreakable modal rules: (1) NEVER add to after can, could, should, must (\"I can swim \", NOT \"I can to swim\"). (2) NEVER add -s to modals for He/She/It (\"She should rest \", NOT \"She shoulds rest\").",
+      "grading": {
+        "must_check": "Zero to after can/could/should/must, base V1 after every modal (no -s/-ed/-ing), zero -s on modals, and accurate have to / has to agreement.",
+        "ignore_rules": "Subtle nuance between must and have to in positive A2 statements.",
+        "sample_strength": "Clean modal structure with zero extra 'to's!",
+        "sample_tip": "Remember: the 'l' in 'could' and 'should' is completely silent."
+      }
+    },
+    {
+      "id": "a2_m29",
+      "number": 29,
+      "level": "A2",
+      "title": "Basic Conjunctions (and, but, or, so, because)",
+      "short_desc": "Conjunctions glue two short ideas into one smooth sentence: and (adds info), but (shows contrast), or (gives a choice), so (shows...",
+      "what_it_is": "Conjunctions glue two short ideas into one smooth sentence: and (adds info), but (shows contrast), or (gives a choice), so (shows the result), and because (gives the reason).",
+      "formulas": [
+        {
+          "label": "Glue",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Idea 1 (S + V)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "and / but / or / so / because"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Idea 2 (S + V)"
+            }
+          ]
+        },
+        {
+          "label": "Logic",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Result"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "because"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Reason"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "Reason"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "so"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Result"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER put because and so in the same sentence! (A huge trap from Indonesian karena... jadi... and Turkish çünkü... bu yüzden...). Choose ONE: \"I stayed home because it rained\" OR \"It rained, so I stayed home.\"",
+      "visual_cue": {
+        "title": "Basic Conjunctions (and, but, or, so, because) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Basic Conjunctions (and, but, or, so, because)."
+      },
+      "examples": [
+        {
+          "text": "The hotel is QLFH, but it is too H[SHQVLYH.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "hotel"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "QLFH,"
+            },
+            {
+              "role": "prep",
+              "text": "but"
+            },
+            {
+              "role": "subj",
+              "text": "it"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adv",
+              "text": "too"
+            },
+            {
+              "role": "adj",
+              "text": "H[SHQVLYH."
+            }
+          ],
+          "note": "Contrast → but"
+        },
+        {
+          "text": "I was WLUHG, so I went to bed early.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "adj",
+              "text": "WLUHG,"
+            },
+            {
+              "role": "prep",
+              "text": "so"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "went"
+            },
+            {
+              "role": "prep",
+              "text": "to"
+            },
+            {
+              "role": "subj",
+              "text": "bed"
+            },
+            {
+              "role": "adv",
+              "text": "early."
+            }
+          ],
+          "note": "Reason → so → Result"
+        },
+        {
+          "text": "I study English because I want to travel abroad.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "study"
+            },
+            {
+              "role": "subj",
+              "text": "English"
+            },
+            {
+              "role": "prep",
+              "text": "because"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "want"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "verb",
+              "text": "travel"
+            },
+            {
+              "role": "adv",
+              "text": "abroad."
+            }
+          ],
+          "note": "Result → because → Reason"
+        }
+      ],
+      "mistake": {
+        "wrong": "Because I was sick, so I stayed home. | \u00031DWXUDO\u0003(QJOLVK I stayed home because I was VLFN.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "I want to go out, but it's raining.",
+          "tip": "short natural pause before \"but\"."
+        },
+        {
+          "text": "She was hungry, so she made a sandwich.",
+          "tip": "clear long /oʊ/ in \"so\"."
+        },
+        {
+          "text": "We took a taxi because we were late.",
+          "tip": "stress the second syllable of \"be-CAUSE\" (/bɪ ˈkɒz/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "And",
+          "translations": {
+            "id": "dan",
+            "tr": "ve"
+          },
+          "hint": "Join two similar actions: \"I woke up early and...\"",
+          "model": "I made coffee and read the news."
+        },
+        {
+          "word": "But",
+          "translations": {
+            "id": "tetapi",
+            "tr": "ama"
+          },
+          "hint": "Join two opposite ideas: \"I like coffee, but...\"",
+          "model": "I like tea, but I don't like milk."
+        },
+        {
+          "word": "Or",
+          "translations": {
+            "id": "atau",
+            "tr": "veya"
+          },
+          "hint": "Give a choice between two things: \"Do you want... or...?\"",
+          "model": "We can eat rice or noodles tonight."
+        },
+        {
+          "word": "So",
+          "translations": {
+            "id": "jadi",
+            "tr": "bu yüzden"
+          },
+          "hint": "Show a result (NO \"because\"!): \"It was cold, so...\"",
+          "model": "It was cold outside, so I wore a jacket."
+        },
+        {
+          "word": "Because",
+          "translations": {
+            "id": "karena",
+            "tr": "çünkü"
+          },
+          "hint": "Give a reason (NO \"so\"!): \"I am happy because...\"",
+          "model": "I am happy because tomorrow is Saturday."
+        }
+      ],
+      "free_prompt": "Connect your ideas! Say 3 original longer sentences: one using but, one using so, and one using because.",
+      "reference_answers": [
+        "My phone is old, but it works well.",
+        "The café was full, so we walked to another one.",
+        "I practice speaking every day because I want to feel confident."
+      ],
+      "rule_reminder": "Basic Conjunctions (and, but, or, so, because): NEVER put because and so in the same sentence! (A huge trap from Indonesian karena... jadi... and Turkish çünkü... bu yüzden...). Choose ONE: \"I stayed home because it rained\" OR \"It rained, so I stayed home.\"",
+      "grading": {
+        "must_check": "Logical match between conjunction and meaning (but = contrast, so = result, because = reason) and zero double-conjunction errors (because... so...).",
+        "ignore_rules": "Minor article or tense slips elsewhere in the sentence.",
+        "sample_strength": "Your sentences flowed smoothly by linking reasons and results with 'because' and 'so'!",
+        "sample_tip": "Pick either 'because' OR 'so'—never put both in the same sentence."
+      }
+    }
+  ]
+}

@@ -1,0 +1,2094 @@
+{
+  "level": "C2",
+  "level_title": "Stage 6 — CEFR C2 Mastery & Rhetoric (Modules 57–61)",
+  "level_desc": "5 Native-Level Micro-Modules for Register Shifting, Pragmatics, Clause Compression & Discourse",
+  "color_legend": [
+    {
+      "role": "subj",
+      "label": "Subject / Noun",
+      "examples": "I, she, bread, book, people"
+    },
+    {
+      "role": "verb",
+      "label": "Main Verb",
+      "badge": "V1/V2/V3/V-ing",
+      "examples": "eat, went, seen, working"
+    },
+    {
+      "role": "helper",
+      "label": "Helper / Modal / Article",
+      "examples": "am, is, do, will, have, a, the, my"
+    },
+    {
+      "role": "adj",
+      "label": "Adjective",
+      "examples": "big, hot, happy, new, reliable"
+    },
+    {
+      "role": "adv",
+      "label": "Adverb / Discourse",
+      "examples": "now, always, honestly, rarely"
+    },
+    {
+      "role": "prep",
+      "label": "Prep / Connector / Wh-",
+      "examples": "in, on, at, because, although, who"
+    }
+  ],
+  "l1_options": [
+    {
+      "code": "id",
+      "label": "[ID] Indonesian"
+    },
+    {
+      "code": "tr",
+      "label": "[TR] Turkish"
+    }
+  ],
+  "modules": [
+    {
+      "id": "c2_m57",
+      "number": 57,
+      "level": "C2",
+      "title": "Register & Style Shifting",
+      "short_desc": "True C2 mastery isn't speaking like a dictionary all the time—it's matching your register (word choice, contractions, and...",
+      "what_it_is": "True C2 mastery isn't speaking like a dictionary all the time—it's matching your register (word choice, contractions, and directness) to the room. Shift effortlessly between Casual (contractions, phrasal verbs, direct warmth), Diplomatic Corporate (hedged, solution-oriented, polite modals), and Formal Academic (nominalized, objective, impersonal).",
+      "formulas": [
+        {
+          "label": "Casual",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Contractions"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Phrasal Verbs"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "Direct Everyday Words"
+            },
+            {
+              "role": "op",
+              "text": "(\"We've got to fix this fast.\")"
+            }
+          ]
+        },
+        {
+          "label": "Corporate",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Softener / Modal"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Collaborative \"We\""
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Actionable Framing"
+            },
+            {
+              "role": "op",
+              "text": "(\"We may want to"
+            },
+            {
+              "role": "op",
+              "text": "revisit this timeline.\")"
+            }
+          ]
+        },
+        {
+          "label": "Academic",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Nominalized Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Formal Latinate Verb"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "Objective Hedge"
+            },
+            {
+              "role": "op",
+              "text": "(\"The current"
+            },
+            {
+              "role": "op",
+              "text": "timeline warrants revision.\")"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Avoid register clash —mixing slang and hyper-formal words in the same breath (\"Furthermore, this idea is super cool \"). Pick ONE lane for your audience and hold it cleanly from start to finish!",
+      "visual_cue": {
+        "title": "Register & Style Shifting — Quick Reference",
+        "diagram": "Core Meaning Casual (With Friends) Diplomatic Corporate (Client / Boss) Formal Academic (Seminar / Paper) The plan failed The plan totally fell apart. The rollout didn't quite meet expectations. The initiative failed to achieve its intended outcomes. I disagree No way, I don't bu"
+      },
+      "examples": [
+        {
+          "text": "We 'll figure it out before the meeting — no stress!",
+          "tokens": [
+            {
+              "role": "plain",
+              "text": "Casual:"
+            },
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "helper",
+              "text": "'ll"
+            },
+            {
+              "role": "verb",
+              "text": "figure"
+            },
+            {
+              "role": "subj",
+              "text": "it"
+            },
+            {
+              "role": "prep",
+              "text": "out"
+            },
+            {
+              "role": "prep",
+              "text": "before"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "meeting"
+            },
+            {
+              "role": "op",
+              "text": "—"
+            },
+            {
+              "role": "helper",
+              "text": "no"
+            },
+            {
+              "role": "subj",
+              "text": "stress!"
+            }
+          ],
+          "note": "Contraction + phrasal verb"
+        },
+        {
+          "text": "I 'd suggest we align on the key priorities ahead of Friday's review.",
+          "tokens": [
+            {
+              "role": "plain",
+              "text": "Corporate:"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "'d"
+            },
+            {
+              "role": "verb",
+              "text": "suggest"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "verb",
+              "text": "align"
+            },
+            {
+              "role": "prep",
+              "text": "on"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "adj",
+              "text": "key"
+            },
+            {
+              "role": "subj",
+              "text": "priorities"
+            },
+            {
+              "role": "prep",
+              "text": "ahead of"
+            },
+            {
+              "role": "subj",
+              "text": "Friday's"
+            },
+            {
+              "role": "subj",
+              "text": "review."
+            }
+          ],
+          "note": "Polite hedged proposal"
+        },
+        {
+          "text": "The discrepancy in the dataset warrants further empirical investigation.",
+          "tokens": [
+            {
+              "role": "plain",
+              "text": "Academic:"
+            },
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "discrepancy"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "dataset"
+            },
+            {
+              "role": "verb",
+              "text": "warrants"
+            },
+            {
+              "role": "adj",
+              "text": "further"
+            },
+            {
+              "role": "subj",
+              "text": "empirical"
+            },
+            {
+              "role": "subj",
+              "text": "investigation."
+            }
+          ],
+          "note": "Impersonal precision"
+        },
+        {
+          "text": "Register Clash: Moreover, the client was really ticked off about the delay. | Clean Corporate C2: In addition, the client expressed serious concern regarding the delay.",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "Register Clash:"
+            },
+            {
+              "role": "plain",
+              "text": "Moreover, the client was really ticked off about the delay. |"
+            },
+            {
+              "role": "adj",
+              "text": "Clean Corporate"
+            },
+            {
+              "role": "adj",
+              "text": "C2:"
+            },
+            {
+              "role": "adv",
+              "text": "In addition,"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "client"
+            },
+            {
+              "role": "verb",
+              "text": "expressed"
+            },
+            {
+              "role": "adj",
+              "text": "serious"
+            },
+            {
+              "role": "subj",
+              "text": "concern"
+            },
+            {
+              "role": "prep",
+              "text": "regarding"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "delay."
+            }
+          ],
+          "note": "Example of Register & Style Shifting"
+        }
+      ],
+      "mistake": {
+        "wrong": "",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "Honestly, I don't think this approach is going to cut it.",
+          "tip": "relaxed, conversational pace with warm falling cadence."
+        },
+        {
+          "text": "I appreciate the effort here, though we may need to rethink the scope before moving forward.",
+          "tip": "calm, collaborative tone—soften \"though\" so it invites dialogue."
+        },
+        {
+          "text": "Consequently, the proposed framework requires substantial modification to remain viable.",
+          "tip": "measured, crisp articulation with zero contractions."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Warrants [Academic]",
+          "translations": {
+            "id": "memerlukan",
+            "tr": "gerektirir"
+          },
+          "hint": "Use a formal noun subject + warrants + noun: \"This trend warrants...\"",
+          "model": "This unexpected decline in literacy rates warrants immediate policy attention."
+        },
+        {
+          "word": "Revisit [Corporate]",
+          "translations": {
+            "id": "meninjau ulang",
+            "tr": "yeniden gözden geçirmek"
+          },
+          "hint": "Soften with \"may want to / should\": \"We may want to revisit...\"",
+          "model": "Given the updated numbers, we may want to revisit our Q3 forecast."
+        },
+        {
+          "word": "Cut it [Casual]",
+          "translations": {
+            "id": "cukup berhasil",
+            "tr": "yeterli olmak"
+          },
+          "hint": "Informal chat with a friend: \"That quick fix just won't cut it...\"",
+          "model": "Honestly, a five-minute rehearsal isn't going to cut it for tomorrow's pitch."
+        },
+        {
+          "word": "See where you're coming from [Corporate]",
+          "translations": {
+            "id": "paham sudut pandangmu",
+            "tr": "ne demek istediğini anlıyorum"
+          },
+          "hint": "Validate first, then pivot politely: \"I see where you're coming from, though...\"",
+          "model": "I see where you're coming from, though I'm concerned about the rollout cost."
+        },
+        {
+          "word": "Viable [Academic]",
+          "translations": {
+            "id": "layak dijalankan",
+            "tr": "uygulanabilir"
+          },
+          "hint": "Formal evaluation: \"Without funding, the proposal is unlikely to remain viable.\"",
+          "model": "In the long term, relying solely on fossil fuels is no longer economically viable."
+        }
+      ],
+      "free_prompt": "Take ONE single idea—'Our deadline is too tight and we need more time'—and deliver it 3 different ways out loud: (1) Casual to a close friend, (2) Diplomatic Corporate to a client or manager, and (3) Formal Academic in a project review!",
+      "reference_answers": [
+        "There's no way we're finishing by Friday—we've got to push it back.",
+        "To make sure we deliver our best work, I'd recommend extending the timeline by a few days.",
+        "The current schedule is overly compressed and necessitates a brief extension to preserve quality."
+      ],
+      "rule_reminder": "Register & Style Shifting: Avoid register clash —mixing slang and hyper-formal words in the same breath (\"Furthermore, this idea is super cool \"). Pick ONE lane for your audience and hold it cleanly from start to finish!",
+      "grading": {
+        "must_check": "Distinct, consistent register across all 3 versions (vocabulary, contractions, directness) and zero register clash (e.g., no slang inside formal academic sentences, no stiff Latinate jargon in casual friend talk).",
+        "ignore_rules": "Minor lexical preferences as long as the tone clearly matches the target audience.",
+        "sample_strength": "Seamless 3-tier shifting—your corporate version softened the pushback without losing clarity!",
+        "sample_tip": "Check for register clashes: swap 'a lot of' or 'pretty bad' for 'substantial' or 'suboptimal' in formal academic speech."
+      }
+    },
+    {
+      "id": "c2_m58",
+      "number": 58,
+      "level": "C2",
+      "title": "Subtle Modality & Pragmatics",
+      "short_desc": "At C2, tiny modal shifts carry huge unspoken meaning: didn't need to + V1 (it wasn't necessary, so I didn't do it) vs.",
+      "what_it_is": "At C2, tiny modal shifts carry huge unspoken meaning: didn't need to + V1 (it wasn't necessary, so I didn't do it) vs. needn't have + V3 (I DID it, and later found out it was unnecessary!). Use may well (quite likely), might as well (no better option), and litotes / understatement (not without merit, not entirely convinced) to push back with executive tact.",
+      "formulas": [
+        {
+          "label": "Past Need",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "didn't need to"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": "(Didn't do it)"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "helper",
+              "text": "needn't have"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "(Did it unnecessarily!)"
+            }
+          ]
+        },
+        {
+          "label": "Nuance",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "may well"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": "(Strong possibility)"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "might as well"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": "(Pragmatic choice)"
+            }
+          ]
+        },
+        {
+          "label": "Pushback",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "That point"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "not without"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "merit"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "I'm"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "not entirely"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "convinced"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Feel the razor-sharp difference: \"I didn't need to bring my umbrella\" (I saw the sun, so I left it at home) vs. \"I needn't have brought my umbrella\" (I carried it all day, and it never rained!).",
+      "visual_cue": {
+        "title": "Subtle Modality & Pragmatics — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Subtle Modality & Pragmatics."
+      },
+      "examples": [
+        {
+          "text": "You needn't have printed all those handouts — everyone has the PDF!",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "You"
+            },
+            {
+              "role": "helper",
+              "text": "needn't have"
+            },
+            {
+              "role": "verb",
+              "text": "printed",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "all"
+            },
+            {
+              "role": "helper",
+              "text": "those"
+            },
+            {
+              "role": "subj",
+              "text": "handouts"
+            },
+            {
+              "role": "op",
+              "text": "—"
+            },
+            {
+              "role": "subj",
+              "text": "everyone"
+            },
+            {
+              "role": "verb",
+              "text": "has"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "PDF!"
+            }
+          ],
+          "note": "Already printed unnecessarily"
+        },
+        {
+          "text": "That policy may well backfire if customers feel overcharged.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "That"
+            },
+            {
+              "role": "subj",
+              "text": "policy"
+            },
+            {
+              "role": "helper",
+              "text": "may well"
+            },
+            {
+              "role": "verb",
+              "text": "backfire",
+              "badge": "V1"
+            },
+            {
+              "role": "prep",
+              "text": "if"
+            },
+            {
+              "role": "subj",
+              "text": "customers"
+            },
+            {
+              "role": "verb",
+              "text": "feel"
+            },
+            {
+              "role": "adj",
+              "text": "overcharged."
+            }
+          ],
+          "note": "Strong, diplomatic warning"
+        },
+        {
+          "text": "Since we 're already here, we might as well grab lunch nearby.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Since"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "helper",
+              "text": "'re"
+            },
+            {
+              "role": "adv",
+              "text": "already"
+            },
+            {
+              "role": "adv",
+              "text": "here,"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "helper",
+              "text": "might as well"
+            },
+            {
+              "role": "verb",
+              "text": "grab",
+              "badge": "V1"
+            },
+            {
+              "role": "subj",
+              "text": "lunch"
+            },
+            {
+              "role": "adv",
+              "text": "nearby."
+            }
+          ],
+          "note": "Practical resignation"
+        },
+        {
+          "text": "Your proposal is not without merit, though I 'm not entirely convinced about the cost.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Your"
+            },
+            {
+              "role": "subj",
+              "text": "proposal"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adv",
+              "text": "not without"
+            },
+            {
+              "role": "subj",
+              "text": "merit,"
+            },
+            {
+              "role": "prep",
+              "text": "though"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "'m"
+            },
+            {
+              "role": "adv",
+              "text": "not entirely"
+            },
+            {
+              "role": "adj",
+              "text": "convinced"
+            },
+            {
+              "role": "prep",
+              "text": "about"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "cost."
+            }
+          ],
+          "note": "Polite understatement"
+        },
+        {
+          "text": "Blunt / Imprecise: You didn't need to cook (when food is already on the table!). / Your idea is bad. | Pragmatic C2: You needn't have cooked so much! / I'm not entirely convinced this is the right direction.",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "Blunt / Imprecise:"
+            },
+            {
+              "role": "plain",
+              "text": "You didn't need to cook (when food is already on the table!). / Your idea is bad."
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "adj",
+              "text": "Pragmatic C2:"
+            },
+            {
+              "role": "subj",
+              "text": "You"
+            },
+            {
+              "role": "helper",
+              "text": "needn't have"
+            },
+            {
+              "role": "verb",
+              "text": "cooked"
+            },
+            {
+              "role": "adv",
+              "text": "so much"
+            },
+            {
+              "role": "plain",
+              "text": "! /"
+            },
+            {
+              "role": "subj",
+              "text": "I'm"
+            },
+            {
+              "role": "adv",
+              "text": "not entirely"
+            },
+            {
+              "role": "adj",
+              "text": "convinced"
+            },
+            {
+              "role": "subj",
+              "text": "this"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "adj",
+              "text": "right"
+            },
+            {
+              "role": "subj",
+              "text": "direction."
+            }
+          ],
+          "note": "Example of Subtle Modality & Pragmatics"
+        }
+      ],
+      "mistake": {
+        "wrong": "",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "We needn't have rushed—the flight ended up being delayed by an hour.",
+          "tip": "smooth \"needn't_have\" (/ˈniːdəntəv/) with wry, light tone."
+        },
+        {
+          "text": "The new regulations may well reshape how small businesses operate.",
+          "tip": "subtle emphasis on \"WELL\" in \"may WELL\"."
+        },
+        {
+          "text": "While the argument is not without merit, it overlooks a crucial financial risk.",
+          "tip": "measured, diplomatic pitch—zero hostility."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Needn't have",
+          "translations": {
+            "id": "sebenarnya tidak perlu [tapi sudah dilakukan]",
+            "tr": "yapmana gerek yoktu"
+          },
+          "hint": "Use needn't have + V3 for something already done: \"I needn't have worried...\"",
+          "model": "I needn't have worried about the interview—it went smoothly."
+        },
+        {
+          "word": "May well",
+          "translations": {
+            "id": "sangat mungkin",
+            "tr": "pekâlâ...- ebilir"
+          },
+          "hint": "Express a strong, realistic possibility (+ V1): \"This change may well...\"",
+          "model": "Remote work may well remain the default for tech companies."
+        },
+        {
+          "word": "Might as well",
+          "translations": {
+            "id": "sekalian saja",
+            "tr": "bari... yapalım"
+          },
+          "hint": "Suggest a practical choice (+ V1): \"Since it's raining, we might as well...\"",
+          "model": "Since we're already waiting here, we might as well review the slides."
+        },
+        {
+          "word": "Not without merit",
+          "translations": {
+            "id": "bukannya tanpa nilai",
+            "tr": "haklılık payı yok değil"
+          },
+          "hint": "Diplomatic understatement before a counter-point: \"That view is not without merit, however...\"",
+          "model": "That proposal is not without merit, though it may be difficult to scale."
+        },
+        {
+          "word": "Not entirely convinced",
+          "translations": {
+            "id": "belum sepenuhnya yakin",
+            "tr": "tam olarak ikna değilim"
+          },
+          "hint": "Polite executive pushback: \"I'm not entirely convinced that...\"",
+          "model": "I'm not entirely convinced that cutting prices will boost long-term loyalty."
+        }
+      ],
+      "free_prompt": "Show native-level pragmatic control! Say 3 original C2 sentences: one contrasting or using needn't have + V3, one using may well or might as well, and one polite disagreement using understatement (not without merit, not entirely convinced, not uncommon).",
+      "reference_answers": [
+        "We needn't have booked a taxi because the hotel shuttle was free.",
+        "Given the current inflation rate, interest rates may well stay high all year.",
+        "While your timeline is not unrealistic, I'm not entirely convinced we have the staff to hit it."
+      ],
+      "rule_reminder": "Subtle Modality & Pragmatics: Feel the razor-sharp difference: \"I didn't need to bring my umbrella\" (I saw the sun, so I left it at home) vs. \"I needn't have brought my umbrella\" (I carried it all day, and it never rained!).",
+      "grading": {
+        "must_check": "Accurate contextual distinction between needn't have + V3 (done unnecessarily) vs. didn't need to + V1, base V1 after may well / might as well, and genuine diplomatic softening rather than blunt negation.",
+        "ignore_rules": "British vs. American preference for didn't have to in casual speech.",
+        "sample_strength": "Razor-sharp pragmatic nuance—'needn't have booked' captured the exact unspoken context!",
+        "sample_tip": "Double-negative understatement ('not uncommon', 'not without merit') works best in executive pushback—use it sparingly for maximum impact."
+      }
+    },
+    {
+      "id": "c2_m59",
+      "number": 59,
+      "level": "C2",
+      "title": "Clause Compression (Verbless & Absolute Clauses)",
+      "short_desc": "C2 speakers achieve crisp, authoritative rhythm by stripping out predictable filler words.",
+      "what_it_is": "C2 speakers achieve crisp, authoritative rhythm by stripping out predictable filler words. Use Verbless Clauses to drop Subject + BE right after a conjunction (Though [she was] exhausted, she finished...), and Absolute Constructions (Noun + Participle/Adj) to set a scene or condition in just 2–3 words (Weather permitting... / All things considered...).",
+      "formulas": [
+        {
+          "label": "Verbless",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Though / While / If / When"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "Adj / V3 / Phrase"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Main Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Main Verb"
+            }
+          ]
+        },
+        {
+          "label": "Absolute",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Noun (Different Subject)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing / V3"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Main Clause"
+            },
+            {
+              "role": "op",
+              "text": "(Weather permitting,... / That said,"
+            },
+            {
+              "role": "op",
+              "text": "...)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "In a Verbless Clause, the hidden subject MUST match the main clause subject (\"Though exhausted, she kept going\" — NOT \"Though exhausted, the report was finished\"). Only an Absolute Clause (which names its own noun, like Weather permitting) can introduce a different subject!",
+      "visual_cue": {
+        "title": "Clause Compression (Verbless & Absolute Clauses) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Clause Compression (Verbless & Absolute Clauses)."
+      },
+      "examples": [
+        {
+          "text": "Though exhausted from the flight, she delivered a flawless keynote.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Though"
+            },
+            {
+              "role": "adj",
+              "text": "exhausted"
+            },
+            {
+              "role": "prep",
+              "text": "from"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "flight,"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "verb",
+              "text": "delivered"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "flawless"
+            },
+            {
+              "role": "subj",
+              "text": "keynote."
+            }
+          ],
+          "note": "Verbless: drops \"she was\""
+        },
+        {
+          "text": "If handled properly, this transition will strengthen the company.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "verb",
+              "text": "handled",
+              "badge": "V3"
+            },
+            {
+              "role": "adv",
+              "text": "properly,"
+            },
+            {
+              "role": "helper",
+              "text": "this"
+            },
+            {
+              "role": "subj",
+              "text": "transition"
+            },
+            {
+              "role": "helper",
+              "text": "will"
+            },
+            {
+              "role": "verb",
+              "text": "strengthen"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "company."
+            }
+          ],
+          "note": "Compressed passive condition"
+        },
+        {
+          "text": "Weather permitting, we 'll host the event outdoors.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Weather"
+            },
+            {
+              "role": "verb",
+              "text": "permitting,",
+              "badge": "V-ing"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "helper",
+              "text": "'ll"
+            },
+            {
+              "role": "verb",
+              "text": "host"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "event"
+            },
+            {
+              "role": "adv",
+              "text": "outdoors."
+            }
+          ],
+          "note": "Absolute construction — own subject \"Weather\""
+        },
+        {
+          "text": "All things considered, the pilot program was a resounding success.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "All"
+            },
+            {
+              "role": "subj",
+              "text": "things"
+            },
+            {
+              "role": "verb",
+              "text": "considered,",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "pilot"
+            },
+            {
+              "role": "subj",
+              "text": "program"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "resounding"
+            },
+            {
+              "role": "subj",
+              "text": "success."
+            }
+          ],
+          "note": "High-impact summary opener"
+        },
+        {
+          "text": "Dangling Modifier: When fully charged, you can use the device all day. | Crisp C2: When fully charged, the device lasts all day.",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "Dangling Modifier:"
+            },
+            {
+              "role": "plain",
+              "text": "When fully charged, you can use the device all day. |"
+            },
+            {
+              "role": "adj",
+              "text": "Crisp C2:"
+            },
+            {
+              "role": "prep",
+              "text": "When"
+            },
+            {
+              "role": "adv",
+              "text": "fully"
+            },
+            {
+              "role": "verb",
+              "text": "charged,"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "device"
+            },
+            {
+              "role": "verb",
+              "text": "lasts"
+            },
+            {
+              "role": "adv",
+              "text": "all day."
+            }
+          ],
+          "note": "Example of Clause Compression (Verbless & Absolute Clauses)"
+        }
+      ],
+      "mistake": {
+        "wrong": "",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "While initially skeptical, most team members now embrace the new workflow.",
+          "tip": "crisp pause after \"skeptical\" to let the contrast land."
+        },
+        {
+          "text": "Time permitting, I'd like to address two quick questions from the audience.",
+          "tip": "brisk, confident opener—no hesitation on \"Time permitting\"."
+        },
+        {
+          "text": "All things considered, moving the conference online proved to be the smartest choice.",
+          "tip": "slight reflective pause after \"considered\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Though exhausted",
+          "translations": {
+            "id": "meski kelelahan",
+            "tr": "bitkin olmasına rağmen"
+          },
+          "hint": "Match the subject! \"Though exhausted, [Person] still...\"",
+          "model": "Though exhausted after a twelve-hour shift, he still cooked dinner for his family."
+        },
+        {
+          "word": "If necessary",
+          "translations": {
+            "id": "jika perlu",
+            "tr": "gerekirse"
+          },
+          "hint": "Verbless condition: \"We can adjust the schedule if necessary.\"",
+          "model": "If necessary, we can bring in an external consultant to meet the deadline."
+        },
+        {
+          "word": "Weather permitting",
+          "translations": {
+            "id": "jika cuaca mendukung",
+            "tr": "hava elverirse"
+          },
+          "hint": "Absolute opener: \"Weather permitting, we'll...\"",
+          "model": "Weather permitting, the graduation ceremony will take place in the courtyard."
+        },
+        {
+          "word": "All things considered",
+          "translations": {
+            "id": "dengan mempertimbangkan segalanya",
+            "tr": "her şey göz önüne alındığında"
+          },
+          "hint": "Summarize a balanced verdict: \"All things considered,...\"",
+          "model": "All things considered, our first quarter performance exceeded expectations."
+        },
+        {
+          "word": "That said",
+          "translations": {
+            "id": "meski demikian",
+            "tr": "bununla birlikte"
+          },
+          "hint": "Compressed transition to a caveat: \"The tool is fast. That said,...\"",
+          "model": "The design looks sleek. That said, we still need to test its accessibility."
+        }
+      ],
+      "free_prompt": "Compress your syntax for executive clarity! Say 3 original C2 sentences: one opening with a verbless clause (Though / While / When + Adj/V3), one using an absolute opener (Time/Weather permitting, All things considered, Budget allowing), and one compressed pivot using That said or If handled properly.",
+      "reference_answers": [
+        "While small in size, the startup competes directly with global leaders.",
+        "Budget allowing, we plan to expand our engineering team next quarter.",
+        "AI accelerates drafting dramatically; that said, human editors remain indispensable."
+      ],
+      "rule_reminder": "Clause Compression (Verbless & Absolute Clauses): In a Verbless Clause, the hidden subject MUST match the main clause subject (\"Though exhausted, she kept going\" — NOT \"Though exhausted, the report was finished\"). Only an Absolute Clause (which names its own noun, like Weather permitting) can introduce a different subject!",
+      "grading": {
+        "must_check": "True omission of Subj + BE in verbless clauses, zero dangling modifiers (subject match verified), and accurate participle pairing in absolute constructions (Weather permitting, All things considered, never Weather permitted for future conditions).",
+        "ignore_rules": "Spoken punctuation preferences (comma vs. semicolon before that said).",
+        "sample_strength": "Razor-clean compression—'Budget allowing' and 'While small in size' sound effortlessly native!",
+        "sample_tip": "Always double-check that the first noun after a verbless clause is the exact thing being described."
+      }
+    },
+    {
+      "id": "c2_m60",
+      "number": 60,
+      "level": "C2",
+      "title": "Idiomatic Precision & Figurative Discourse",
+      "short_desc": "C2 idiomaticity is NOT cramming clichés like \"raining cats and dogs\" into an exam! Real native precision means deploying fixed...",
+      "what_it_is": "C2 idiomaticity is NOT cramming clichés like \"raining cats and dogs\" into an exam! Real native precision means deploying fixed binomials (by and large, trial and error, give and take, pros and cons), exact collocations (strike a balance, raise concerns, bridge the gap), and subtle figurative metaphors (a double-edged sword, a turning point, lay the groundwork) effortlessly.",
+      "formulas": [
+        {
+          "label": "Binomial",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "By and large / Through trial and error / Give and take"
+            },
+            {
+              "role": "op",
+              "text": "(Fixed word order—NEVER flip!)"
+            }
+          ]
+        },
+        {
+          "label": "Collocate",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "strike / bridge / lay"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "a balance / the gap / the groundwork"
+            }
+          ]
+        },
+        {
+          "label": "Metaphor",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Topic"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "double-edged"
+            },
+            {
+              "role": "subj",
+              "text": "sword"
+            },
+            {
+              "role": "op",
+              "text": "/"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "subj",
+              "text": "turning point"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two C2 traps: (1) NEVER reverse a fixed binomial—always \"trial and error\" (never \"error and trial\") and \"give and take\" (never \"take and give\"). (2) Don't force flashy idioms—one understated collocation like strike a balance scores higher than three forced clichés!",
+      "visual_cue": {
+        "title": "Idiomatic Precision & Figurative Discourse — Quick Reference",
+        "diagram": "High-Value C2 Expression Exact Meaning Natural Spoken Context by and large generally / on the whole By and large, the transition went smoothly. trial and error learning through repeated attempts We refined the recipe through trial and error. give and take mutual compromise Every "
+      },
+      "examples": [
+        {
+          "text": "By and large, employees welcomed the flexible schedule.",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "By and large,"
+            },
+            {
+              "role": "subj",
+              "text": "employees"
+            },
+            {
+              "role": "verb",
+              "text": "welcomed"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "adj",
+              "text": "flexible"
+            },
+            {
+              "role": "subj",
+              "text": "schedule."
+            }
+          ],
+          "note": "Smooth summarizing binomial"
+        },
+        {
+          "text": "Regulators must strike a balance between innovation and consumer privacy.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Regulators"
+            },
+            {
+              "role": "helper",
+              "text": "must"
+            },
+            {
+              "role": "verb",
+              "text": "strike a balance"
+            },
+            {
+              "role": "prep",
+              "text": "between"
+            },
+            {
+              "role": "subj",
+              "text": "innovation"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "consumer"
+            },
+            {
+              "role": "subj",
+              "text": "privacy."
+            }
+          ],
+          "note": "Precision collocation"
+        },
+        {
+          "text": "Automation is a double-edged sword: it boosts output while displacing routine jobs.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Automation"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "double-edged"
+            },
+            {
+              "role": "subj",
+              "text": "sword:"
+            },
+            {
+              "role": "subj",
+              "text": "it"
+            },
+            {
+              "role": "verb",
+              "text": "boosts"
+            },
+            {
+              "role": "subj",
+              "text": "output"
+            },
+            {
+              "role": "prep",
+              "text": "while"
+            },
+            {
+              "role": "verb",
+              "text": "displacing"
+            },
+            {
+              "role": "adj",
+              "text": "routine"
+            },
+            {
+              "role": "subj",
+              "text": "jobs."
+            }
+          ],
+          "note": "Unforced metaphor"
+        },
+        {
+          "text": "Unnatural / Cliché: We need to make a balance, and at the end of the day it's a piece of cake. | Native C2: We need to strike a balance through careful give and take.",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "Unnatural / Cliché:"
+            },
+            {
+              "role": "plain",
+              "text": "We need to make a balance, and at the end of the day it's a piece of cake. |"
+            },
+            {
+              "role": "adj",
+              "text": "Native C2:"
+            },
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "verb",
+              "text": "need"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "verb",
+              "text": "strike a balance"
+            },
+            {
+              "role": "prep",
+              "text": "through"
+            },
+            {
+              "role": "subj",
+              "text": "careful"
+            },
+            {
+              "role": "subj",
+              "text": "give and take."
+            }
+          ],
+          "note": "Example of Idiomatic Precision & Figurative Discourse"
+        }
+      ],
+      "mistake": {
+        "wrong": "",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "By and large, learning a language comes down to consistent trial and error.",
+          "tip": "treat \"by and large\" and \"trial and error\" as single rhythmic chunks."
+        },
+        {
+          "text": "Good leadership means striking a balance between empathy and accountability.",
+          "tip": "subtle contrast stress on \"EM-pathy\" and \"ac-count-a-BIL-ity\"."
+        },
+        {
+          "text": "This early partnership lays the groundwork for long-term regional growth.",
+          "tip": "smooth flow across \"lays the GROUND-work\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "By and large",
+          "translations": {
+            "id": "pada umumnya",
+            "tr": "genel olarak"
+          },
+          "hint": "Open a balanced generalization: \"By and large, people in my city...\"",
+          "model": "By and large, remote education has widened access for rural students."
+        },
+        {
+          "word": "Trial and error",
+          "translations": {
+            "id": "coba- coba",
+            "tr": "deneme yanılma"
+          },
+          "hint": "Keep the exact order: \"I learned this skill through trial and error.\"",
+          "model": "Most entrepreneurs refine their business model through trial and error."
+        },
+        {
+          "word": "Strike a balance",
+          "translations": {
+            "id": "menemukan keseimbangan",
+            "tr": "denge kurmak"
+          },
+          "hint": "Strike a balance between X and Y: \"It's hard to strike a balance between...\"",
+          "model": "Working parents often struggle to strike a balance between career and family."
+        },
+        {
+          "word": "Double-edged sword",
+          "translations": {
+            "id": "pedang bermata dua",
+            "tr": "iki ucu keskin bıçak"
+          },
+          "hint": "Explain both upside and downside: \"Social media is a double-edged sword because...\"",
+          "model": "Generative AI is a double-edged sword: it speeds up research but risks spreading errors."
+        },
+        {
+          "word": "Bridge the gap",
+          "translations": {
+            "id": "menjembatani kesenjangan",
+            "tr": "açığı kapatmak"
+          },
+          "hint": "Connect two divided groups: \"This program helps bridge the gap between...\"",
+          "model": "Practical workshops help bridge the gap between university theory and workplace skills."
+        }
+      ],
+      "free_prompt": "Speak with understated native polish! Say 3 original C2 sentences: one using a fixed binomial (by and large, trial and error, give and take, sooner or later), one using a precision collocation (strike a balance, bridge the gap, lay the groundwork, raise concerns), and one using a natural figurative metaphor (double-edged sword, turning point, ripple effect).",
+      "reference_answers": [
+        "Successful international negotiations always involve a fair amount of give and take.",
+        "Investing in early childhood literacy lays the groundwork for a stronger economy.",
+        "The sudden shift to mobile banking was a major turning point for financial inclusion."
+      ],
+      "rule_reminder": "Idiomatic Precision & Figurative Discourse: Two C2 traps: (1) NEVER reverse a fixed binomial—always \"trial and error\" (never \"error and trial\") and \"give and take\" (never \"take and give\"). (2) Don't force flashy idioms—one understated collocation like strike a balance scores higher than three forced clichés!",
+      "grading": {
+        "must_check": "Exact fixed word order in binomials, accurate verb-noun collocation pairing (strike a balance, not do/make a balance; bridge the gap, not close the bridge), and natural, context-appropriate figurative use (flagging forced or mismatched idioms).",
+        "ignore_rules": "Choice of equally natural C2 collocations outside the table.",
+        "sample_strength": "Unforced, authentic idiomaticity—'lays the groundwork' and 'give and take' sounded 100% natural!",
+        "sample_tip": "Keep binomials locked in their native order: 'trial and error', 'pros and cons', 'by and large'."
+      }
+    },
+    {
+      "id": "c2_m61",
+      "number": 61,
+      "level": "C2",
+      "title": "Spontaneous Discourse Control",
+      "short_desc": "Native C2 speakers don't sound like robots who never pause or rethink —they manage live conversation flow seamlessly! Master three...",
+      "what_it_is": "Native C2 speakers don't sound like robots who never pause or rethink —they manage live conversation flow seamlessly! Master three elite rhetorical moves: (1) Conceding & Pivoting (Granted,...; nevertheless,...) to disarm counter-arguments, (2) Holding the Floor (To put that into perspective... / Which brings me to...) during extended answers, and (3) Smooth Mid-Sentence Self-Correction (or rather... / to put it more precisely...) without losing rhythm.",
+      "formulas": [
+        {
+          "label": "Concede",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "Granted / Admittedly"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Counter-Point"
+            },
+            {
+              "role": "op",
+              "text": ";"
+            },
+            {
+              "role": "adv",
+              "text": "however / that said"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Your Stronger Point"
+            }
+          ]
+        },
+        {
+          "label": "Hold Floor",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "To put that into perspective"
+            },
+            {
+              "role": "op",
+              "text": ",... |"
+            }
+          ]
+        },
+        {
+          "label": "Which brings me to my main point",
+          "tokens": [
+            {
+              "role": "op",
+              "text": "..."
+            }
+          ]
+        },
+        {
+          "label": "Self-Fix",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Initial Phrase"
+            },
+            {
+              "role": "op",
+              "text": "—"
+            },
+            {
+              "role": "adv",
+              "text": "or rather / to put it more accurately"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Sharper Phrase"
+            }
+          ]
+        }
+      ],
+      "watch_out": "When you misspeak mid-sentence, NEVER freeze or say \" sorry, wrong word \"! Native speakers pivot smoothly in under half a second using or rather or what I mean to say is —turning a slip into a display of precision!",
+      "visual_cue": {
+        "title": "Spontaneous Discourse Control — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Spontaneous Discourse Control."
+      },
+      "examples": [
+        {
+          "text": "Granted, upfront costs are steep; nevertheless, the long-term savings far outweigh them.",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "Granted,"
+            },
+            {
+              "role": "adj",
+              "text": "upfront"
+            },
+            {
+              "role": "subj",
+              "text": "costs"
+            },
+            {
+              "role": "helper",
+              "text": "are"
+            },
+            {
+              "role": "adj",
+              "text": "steep;"
+            },
+            {
+              "role": "adv",
+              "text": "nevertheless,"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "adj",
+              "text": "long-term"
+            },
+            {
+              "role": "subj",
+              "text": "savings"
+            },
+            {
+              "role": "adv",
+              "text": "far"
+            },
+            {
+              "role": "verb",
+              "text": "outweigh"
+            },
+            {
+              "role": "subj",
+              "text": "them."
+            }
+          ],
+          "note": "Disarming concession"
+        },
+        {
+          "text": "To put that into perspective, we processed twice as many orders with the same team.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "To put that into perspective,"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "verb",
+              "text": "processed"
+            },
+            {
+              "role": "adv",
+              "text": "twice"
+            },
+            {
+              "role": "adv",
+              "text": "as"
+            },
+            {
+              "role": "adj",
+              "text": "many"
+            },
+            {
+              "role": "subj",
+              "text": "orders"
+            },
+            {
+              "role": "prep",
+              "text": "with"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "adj",
+              "text": "same"
+            },
+            {
+              "role": "subj",
+              "text": "team."
+            }
+          ],
+          "note": "Holding the floor"
+        },
+        {
+          "text": "The policy failed — or rather, it fell short of its initial targets.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "policy"
+            },
+            {
+              "role": "verb",
+              "text": "failed"
+            },
+            {
+              "role": "op",
+              "text": "—"
+            },
+            {
+              "role": "adv",
+              "text": "or rather,"
+            },
+            {
+              "role": "subj",
+              "text": "it"
+            },
+            {
+              "role": "verb",
+              "text": "fell"
+            },
+            {
+              "role": "adj",
+              "text": "short"
+            },
+            {
+              "role": "prep",
+              "text": "of"
+            },
+            {
+              "role": "helper",
+              "text": "its"
+            },
+            {
+              "role": "adj",
+              "text": "initial"
+            },
+            {
+              "role": "subj",
+              "text": "targets."
+            }
+          ],
+          "note": "Seamless mid-sentence upgrade"
+        },
+        {
+          "text": "Awkward Recovery: The app is slow—uh, sorry, I mean not slow, just takes time to load. | Seamless C2: The app is slow — or rather, the initial loading time needs optimization.",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "Awkward Recovery:"
+            },
+            {
+              "role": "plain",
+              "text": "The app is slow—uh, sorry, I mean not slow, just takes time to load. |"
+            },
+            {
+              "role": "adj",
+              "text": "Seamless C2:"
+            },
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "app"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "slow"
+            },
+            {
+              "role": "op",
+              "text": "—"
+            },
+            {
+              "role": "adv",
+              "text": "or rather,"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "initial"
+            },
+            {
+              "role": "subj",
+              "text": "loading"
+            },
+            {
+              "role": "subj",
+              "text": "time"
+            },
+            {
+              "role": "verb",
+              "text": "needs"
+            },
+            {
+              "role": "subj",
+              "text": "optimization."
+            }
+          ],
+          "note": "Example of Spontaneous Discourse Control"
+        }
+      ],
+      "mistake": {
+        "wrong": "",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "Admittedly, the transition took longer than expected; however, the payoff has been undeniable.",
+          "tip": "steady, calm authority—don't rush past \"Admittedly\"."
+        },
+        {
+          "text": "Which brings me to a broader question: how do we measure real learning rather than memorization?",
+          "tip": "pause half a second after \"question\" to pull the listener in."
+        },
+        {
+          "text": "Most people hate change—or rather, they resist change when they aren't consulted first.",
+          "tip": "crisp, unhurried pivot on \"or RA-ther\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Granted... however",
+          "translations": {
+            "id": "memang benar... namun",
+            "tr": "kabul,... ancak"
+          },
+          "hint": "Concede one point, then pivot to your stronger point: \"Granted,...; however,...\"",
+          "model": "Granted, public transit requires heavy funding; however, it cuts urban pollution dramatically."
+        },
+        {
+          "word": "Or rather",
+          "translations": {
+            "id": "atau lebih tepatnya",
+            "tr": "daha doğrusu"
+          },
+          "hint": "Refine your first phrasing smoothly: \"I don't dislike travel—or rather, I dislike...\"",
+          "model": "I don't hate public speaking—or rather, I hate speaking without preparing first."
+        },
+        {
+          "word": "To put that into perspective",
+          "translations": {
+            "id": "sebagai gambaran",
+            "tr": "bunu perspektife oturtmak gerekirse"
+          },
+          "hint": "Clarify a big claim with a concrete comparison: \"To put that into perspective,...\"",
+          "model": "To put that into perspective, ten minutes of daily speaking equals sixty hours a year."
+        },
+        {
+          "word": "Which brings me to",
+          "translations": {
+            "id": "yang membawa saya pada",
+            "tr": "bu da beni... getiriyor"
+          },
+          "hint": "Bridge smoothly to your next point: \"... which brings me to my main point:...\"",
+          "model": "Costs are rising rapidly, which brings me to my main recommendation: we need to automate."
+        },
+        {
+          "word": "Admittedly",
+          "translations": {
+            "id": "harus diakui",
+            "tr": "kabul etmek gerekir ki"
+          },
+          "hint": "Acknowledge a limitation before defending your view: \"Admittedly,..., yet...\"",
+          "model": "Admittedly, our prototype still has minor bugs, yet user feedback has been overwhelmingly positive."
+        }
+      ],
+      "free_prompt": "Deliver a 3-part live rhetorical showcase on ANY complex topic (AI, education, climate, or work): (1) Concede a counter-argument and pivot (Granted / Admittedly... however...), (2) Hold the floor with a framing bridge (To put that into perspective... / Which brings me to...), and (3) Deliberately refine a claim mid-sentence using or rather or to put it more precisely!",
+      "reference_answers": [
+        "Granted, standardized tests offer a quick benchmark; however, they rarely capture real-world creativity.",
+        "To put that into perspective, a student can score 95% on a grammar test and still freeze in a five-minute interview.",
+        "Traditional schooling fails speakers—or rather, it prioritizes passive recognition over active spoken production."
+      ],
+      "rule_reminder": "Spontaneous Discourse Control: When you misspeak mid-sentence, NEVER freeze or say \" sorry, wrong word \"! Native speakers pivot smoothly in under half a second using or rather or what I mean to say is —turning a slip into a display of precision!",
+      "grading": {
+        "must_check": "Complete two-sided concession-pivot logic (validating the counter-point before turning), genuine rhetorical framing that sustains momentum, and crisp mid-sentence self-refinement (or rather / to put it more accurately) without awkward apologizing.",
+        "ignore_rules": "Natural brief thinking pauses that enhance rhetorical pacing rather than signaling hesitation.",
+        "sample_strength": "Band 9 discourse control—your concession-pivot and smooth 'or rather' refinement sounded completely effortless!",
+        "sample_tip": "Use 'or rather' anytime you want to sharpen a vague word in real time—it signals mastery, not error."
+      }
+    }
+  ]
+}

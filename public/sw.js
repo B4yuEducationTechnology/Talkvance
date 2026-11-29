@@ -1,4 +1,4 @@
-const CACHE_NAME = "talkvance-v10";
+const CACHE_NAME = "talkvance-v11";
 const TTS_CACHE_NAME = "talkvance-tts-v1";
 const SHELL_ASSETS = [
   "/",
@@ -7,13 +7,15 @@ const SHELL_ASSETS = [
   "/frameworks",
   "/grammar",
   "/conversations",
+  "/ielts",
   "/manifest.json",
-  "/static/css/style-new.css?v=13",
+  "/static/css/style-new.css?v=14",
   "/static/javascript/talkvance-engine.js?v=5",
   "/static/javascript/phoneme-diagnostics.js?v=1",
   "/static/javascript/callbacks.js?v=11",
-  "/static/javascript/grammar.js?v=2",
+  "/static/javascript/grammar.js?v=3",
   "/static/javascript/conversations.js?v=2",
+  "/static/javascript/ielts.js?v=1",
   "/static/images/talkvance_logo_v2.png?v=3",
   "/static/images/talkvance_logo_v2_dark.png?v=3",
   "/static/images/whatsapp_circle.png",
@@ -23,7 +25,13 @@ const SHELL_ASSETS = [
   "/data/stories_az.json",
   "/data/az_word_audio.json",
   "/data/grammar_a1.json",
-  "/data/conversations_data.json"
+  "/data/grammar_a2.json",
+  "/data/grammar_b1.json",
+  "/data/grammar_b2.json",
+  "/data/grammar_c1.json",
+  "/data/grammar_c2.json",
+  "/data/conversations_data.json",
+  "/data/ielts_data.json"
 ];
 
 // Deduplicate concurrent fetches for the exact same audio URL so preload + tap never race
@@ -156,7 +164,8 @@ self.addEventListener("fetch", (event) => {
     url.pathname === "/stories" ||
     url.pathname === "/frameworks" ||
     url.pathname === "/grammar" ||
-    url.pathname === "/conversations";
+    url.pathname === "/conversations" ||
+    url.pathname === "/ielts";
 
   if (isHtmlNav) {
     event.respondWith(

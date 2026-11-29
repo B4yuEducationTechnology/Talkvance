@@ -1,0 +1,3076 @@
+{
+  "level": "C1",
+  "level_title": "Stage 5 — CEFR C1 Advanced (Modules 50–56)",
+  "level_desc": "7 Micro-Modules for Inversion, Clefts, Hedging, Subjunctive, Ellipsis & Nominalization",
+  "color_legend": [
+    {
+      "role": "subj",
+      "label": "Subject / Noun",
+      "examples": "I, she, bread, book, people"
+    },
+    {
+      "role": "verb",
+      "label": "Main Verb",
+      "badge": "V1/V2/V3/V-ing",
+      "examples": "eat, went, seen, working"
+    },
+    {
+      "role": "helper",
+      "label": "Helper / Modal / Article",
+      "examples": "am, is, do, will, have, a, the, my"
+    },
+    {
+      "role": "adj",
+      "label": "Adjective",
+      "examples": "big, hot, happy, new, reliable"
+    },
+    {
+      "role": "adv",
+      "label": "Adverb / Discourse",
+      "examples": "now, always, honestly, rarely"
+    },
+    {
+      "role": "prep",
+      "label": "Prep / Connector / Wh-",
+      "examples": "in, on, at, because, although, who"
+    }
+  ],
+  "l1_options": [
+    {
+      "code": "id",
+      "label": "[ID] Indonesian"
+    },
+    {
+      "code": "tr",
+      "label": "[TR] Turkish"
+    }
+  ],
+  "modules": [
+    {
+      "id": "c1_m50",
+      "number": 50,
+      "level": "C1",
+      "title": "Inversion for Emphasis",
+      "short_desc": "In normal English, the subject comes before the verb (I have rarely seen.",
+      "what_it_is": "In normal English, the subject comes before the verb (I have rarely seen...). To add dramatic, persuasive, or formal punch in a speech, presentation, or IELTS Part 3 answer, move a negative or restrictive adverb to the very front—and flip the helper verb before the subject just like a question!",
+      "formulas": [
+        {
+          "label": "Core",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "Rarely / Never / Seldom / Little"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "Helper (do/did/have/had/can)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Main Verb"
+            }
+          ]
+        },
+        {
+          "label": "Pair",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "Not only"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "Helper"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "prep",
+              "text": "but"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "also"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb"
+            }
+          ]
+        },
+        {
+          "label": "Delay",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "Only after / Only when"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Clause 1"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "helper",
+              "text": "did / can"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": "(Invert the SECOND"
+            },
+            {
+              "role": "op",
+              "text": "clause!)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two classic C1 traps: (1) Forgetting to insert do / does / did when the original sentence has no helper (\"Rarely do I see...\", NEVER \"Rarely I see...\"). (2) With Only when / Only after, keep normal order in the first half and invert the second half: \"Only after I moved abroad did I appreciate home.\"",
+      "visual_cue": {
+        "title": "Inversion for Emphasis — Key Pattern Shift",
+        "diagram": "Avoid: Not only she passed the exam, but she got top marks. / Never I have seen that.   ->   Speak naturally: Not only did she pass the exam, but she got top marks. / Never have I seen that."
+      },
+      "examples": [
+        {
+          "text": "Not only did she win the award, but she also broke the record.",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "Not only"
+            },
+            {
+              "role": "helper",
+              "text": "did"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "verb",
+              "text": "win",
+              "badge": "V1"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "award,"
+            },
+            {
+              "role": "prep",
+              "text": "but"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "adv",
+              "text": "also"
+            },
+            {
+              "role": "verb",
+              "text": "broke"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "record."
+            }
+          ],
+          "note": "Not only + did + Subj + V1"
+        },
+        {
+          "text": "Rarely have I seen such strong teamwork.",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "Rarely"
+            },
+            {
+              "role": "helper",
+              "text": "have"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "seen",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "such"
+            },
+            {
+              "role": "adj",
+              "text": "strong"
+            },
+            {
+              "role": "subj",
+              "text": "teamwork."
+            }
+          ],
+          "note": "Rarely + have + I + V3"
+        },
+        {
+          "text": "Little did they know that the project would go viral.",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "Little"
+            },
+            {
+              "role": "helper",
+              "text": "did"
+            },
+            {
+              "role": "subj",
+              "text": "they"
+            },
+            {
+              "role": "verb",
+              "text": "know",
+              "badge": "V1"
+            },
+            {
+              "role": "prep",
+              "text": "that"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "project"
+            },
+            {
+              "role": "helper",
+              "text": "would"
+            },
+            {
+              "role": "verb",
+              "text": "go"
+            },
+            {
+              "role": "adj",
+              "text": "viral."
+            }
+          ],
+          "note": "Storytelling punch"
+        },
+        {
+          "text": "Under no circumstances should you share your password.",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "Under no circumstances"
+            },
+            {
+              "role": "helper",
+              "text": "should"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "verb",
+              "text": "share",
+              "badge": "V1"
+            },
+            {
+              "role": "helper",
+              "text": "your"
+            },
+            {
+              "role": "subj",
+              "text": "password."
+            }
+          ],
+          "note": "Formal warning"
+        }
+      ],
+      "mistake": {
+        "wrong": "Not only she passed the exam, but she got top marks. / Never I have seen that.",
+        "right_tokens": [
+          {
+            "role": "adv",
+            "text": "Not only"
+          },
+          {
+            "role": "helper",
+            "text": "did"
+          },
+          {
+            "role": "subj",
+            "text": "she"
+          },
+          {
+            "role": "verb",
+            "text": "pass"
+          },
+          {
+            "role": "helper",
+            "text": "the"
+          },
+          {
+            "role": "subj",
+            "text": "exam,"
+          },
+          {
+            "role": "prep",
+            "text": "but"
+          },
+          {
+            "role": "subj",
+            "text": "she"
+          },
+          {
+            "role": "verb",
+            "text": "got"
+          },
+          {
+            "role": "adj",
+            "text": "top"
+          },
+          {
+            "role": "subj",
+            "text": "marks"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "adv",
+            "text": "Never"
+          },
+          {
+            "role": "helper",
+            "text": "have"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "seen"
+          },
+          {
+            "role": "subj",
+            "text": "that."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "Not only does this tool save time, but it also improves accuracy.",
+          "tip": "place strong rhetorical stress on \"Not ON-ly\" and \"AL-so\"."
+        },
+        {
+          "text": "Rarely have I encountered such a well-organized presentation.",
+          "tip": "smooth link across \"have_I\" with falling authoritative cadence."
+        },
+        {
+          "text": "Little did we realize how quickly technology would transform education.",
+          "tip": "crisp \"LIT-tle did we\" followed by a slight storytelling pause."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Not only",
+          "translations": {
+            "id": "tidak hanya",
+            "tr": "sadece... değil"
+          },
+          "hint": "Put helper right after \"Not only\": \"Not only does/did [Subj]..., but... also...\"",
+          "model": "Not only does exercise boost energy, but it also reduces stress."
+        },
+        {
+          "word": "Rarely",
+          "translations": {
+            "id": "jarang sekali",
+            "tr": "nadiren"
+          },
+          "hint": "Rarely + do/have + Subject + Verb: \"Rarely have I seen...\"",
+          "model": "Rarely have I tasted coffee this fresh."
+        },
+        {
+          "word": "Never before",
+          "translations": {
+            "id": "belum pernah sebelumnya",
+            "tr": "daha önce hiç"
+          },
+          "hint": "Never before + have/has + Subject + V3: \"Never before have we...\"",
+          "model": "Never before have we seen such rapid climate change."
+        },
+        {
+          "word": "Little did",
+          "translations": {
+            "id": "tidak menyangka sama sekali",
+            "tr": "hiç bilmiyordu"
+          },
+          "hint": "Little did + Subject + know/realize: \"Little did I know that...\"",
+          "model": "Little did I know that this small habit would change my life."
+        },
+        {
+          "word": "Only after",
+          "translations": {
+            "id": "baru setelah",
+            "tr": "ancak...-dikten sonra"
+          },
+          "hint": "Invert the SECOND half: \"Only after I tried it did I...\"",
+          "model": "Only after moving abroad did she realize how much she missed home."
+        }
+      ],
+      "free_prompt": "Deliver 3 impactful C1 sentences using negative inversion: one with Not only... but also..., one with Rarely / Never before / Seldom, and one with Little did... or Only after/when...",
+      "reference_answers": [
+        "Not only did the team meet the deadline, but they also stayed under budget.",
+        "Rarely do people stop to appreciate quiet moments in modern cities.",
+        "Only when you teach a topic do you truly understand it."
+      ],
+      "rule_reminder": "Inversion for Emphasis: Two classic C1 traps: (1) Forgetting to insert do / does / did when the original sentence has no helper (\"Rarely do I see...\", NEVER \"Rarely I see...\"). (2) With Only when / Only after, keep normal order in the first half and invert the second half: \"Only after I moved abroad did I appreciate home.\"",
+      "grading": {
+        "must_check": "Mandatory auxiliary-subject inversion immediately after negative/restrictive openers (Not only did she...), base V1 after do/does/did, and second-clause inversion after Only after/when.",
+        "ignore_rules": "Minor article slips or stylistic synonym choices.",
+        "sample_strength": "Commanding Band 8 emphasis—your auxiliary inversion after 'Not only' and 'Rarely' was spotless!",
+        "sample_tip": "Remember: after 'Only when/after', hold the inversion until the second clause starts."
+      }
+    },
+    {
+      "id": "c1_m51",
+      "number": 51,
+      "level": "C1",
+      "title": "Cleft Sentences & Fronting",
+      "short_desc": "A Cleft Sentence splits one plain sentence into two halves to shine a bright spotlight on the exact fact, reason, or person you...",
+      "what_it_is": "A Cleft Sentence splits one plain sentence into two halves to shine a bright spotlight on the exact fact, reason, or person you want your listener to notice. Use What- clefts to build suspense in spoken opinions, It-clefts to correct a misunderstanding or pinpoint a single cause, and The reason why / The thing that... for crisp structure.",
+      "formulas": [
+        {
+          "label": "What-Cleft",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "What"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "is / was"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Spotlighted Focus"
+            }
+          ]
+        },
+        {
+          "label": "It-Cleft",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "It"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "is / was"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Spotlighted Focus"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "that / who"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Rest of Clause"
+            }
+          ]
+        },
+        {
+          "label": "All / Reason",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "All I need / The reason why I called"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Focus"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER put because after \"The reason why... is\"! Say \"The reason why I called is that I need help\" (NOT \"The reason why is because \"). And in What-clefts, don't forget the linking verb is / was right before your focus!",
+      "visual_cue": {
+        "title": "Cleft Sentences & Fronting — Key Pattern Shift",
+        "diagram": "Avoid: What I like that the friendly vibe. / The reason is because I was sick.   ->   Speak naturally: What I like is the friendly vibe. / The reason is that I was sick."
+      },
+      "examples": [
+        {
+          "text": "What surprises me most is how fast AI has evolved.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "What"
+            },
+            {
+              "role": "verb",
+              "text": "surprises"
+            },
+            {
+              "role": "subj",
+              "text": "me"
+            },
+            {
+              "role": "adv",
+              "text": "most"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "helper",
+              "text": "how"
+            },
+            {
+              "role": "adv",
+              "text": "fast"
+            },
+            {
+              "role": "subj",
+              "text": "AI"
+            },
+            {
+              "role": "helper",
+              "text": "has"
+            },
+            {
+              "role": "verb",
+              "text": "evolved."
+            }
+          ],
+          "note": "What-cleft builds suspense"
+        },
+        {
+          "text": "It was the budget that delayed the launch, not the design.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "It"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "budget"
+            },
+            {
+              "role": "prep",
+              "text": "that"
+            },
+            {
+              "role": "verb",
+              "text": "delayed"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "launch,"
+            },
+            {
+              "role": "adv",
+              "text": "not"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "design."
+            }
+          ],
+          "note": "It-cleft corrects a false assumption"
+        },
+        {
+          "text": "All I want is a clear answer. / The thing that matters is consistency.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "All"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "want"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "clear"
+            },
+            {
+              "role": "subj",
+              "text": "answer"
+            },
+            {
+              "role": "plain",
+              "text": ". /"
+            },
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "thing"
+            },
+            {
+              "role": "prep",
+              "text": "that"
+            },
+            {
+              "role": "verb",
+              "text": "matters"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "subj",
+              "text": "consistency."
+            }
+          ],
+          "note": "Persuasive framing"
+        }
+      ],
+      "mistake": {
+        "wrong": "What I like that the friendly vibe. / The reason is because I was sick.",
+        "right_tokens": [
+          {
+            "role": "prep",
+            "text": "What"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "like"
+          },
+          {
+            "role": "helper",
+            "text": "is"
+          },
+          {
+            "role": "helper",
+            "text": "the"
+          },
+          {
+            "role": "adj",
+            "text": "friendly"
+          },
+          {
+            "role": "subj",
+            "text": "vibe"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "helper",
+            "text": "The"
+          },
+          {
+            "role": "subj",
+            "text": "reason"
+          },
+          {
+            "role": "helper",
+            "text": "is"
+          },
+          {
+            "role": "prep",
+            "text": "that"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "was"
+          },
+          {
+            "role": "adj",
+            "text": "sick."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "What really matters to employers is problem-solving ability.",
+          "tip": "pause lightly on \"is\" and punch \"PROB-lem-solving\"."
+        },
+        {
+          "text": "It was lack of communication that caused the mistake.",
+          "tip": "strong focus stress on \"LACK of comm-u-ni-CA-tion\"."
+        },
+        {
+          "text": "The main reason I chose this program is that it offers hands-on practice.",
+          "tip": "smooth flow across \"is that it offers\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "What surprises me",
+          "translations": {
+            "id": "yang mengejutkan saya",
+            "tr": "beni şaşırtan şey"
+          },
+          "hint": "Add \"is\" right after: \"What surprises me is...\"",
+          "model": "What surprises me is how quickly children pick up new technology."
+        },
+        {
+          "word": "It was... that",
+          "translations": {
+            "id": "itu adalah... yang",
+            "tr": "... olan şey... idi"
+          },
+          "hint": "Pinpoint a cause or thing: \"It was the weather that...\"",
+          "model": "It was the heavy traffic that made us miss the flight."
+        },
+        {
+          "word": "What we need",
+          "translations": {
+            "id": "yang kita butuhkan",
+            "tr": "ihtiyacımız olan şey"
+          },
+          "hint": "Follow with \"is\" + noun/to V1: \"What we need is...\"",
+          "model": "What we need is a more practical approach to education."
+        },
+        {
+          "word": "The reason why",
+          "translations": {
+            "id": "alasan mengapa",
+            "tr": "sebebi"
+          },
+          "hint": "Use \"is that\" (NEVER \"is because\"!): \"The reason why I study English is that...\"",
+          "model": "The reason why I prefer remote work is that it saves two hours a day."
+        },
+        {
+          "word": "All I want",
+          "translations": {
+            "id": "satu-satunya yang kuinginkan",
+            "tr": "tek istediğim"
+          },
+          "hint": "Follow with \"is\" + noun/to V1: \"All I want is...\"",
+          "model": "All I want is a peaceful weekend to recharge."
+        }
+      ],
+      "free_prompt": "Spotlight your ideas! Say 3 original cleft sentences: one What-cleft (What I love / What bothers me / What matters is...), one It-cleft (It was X that/who...), and one using The reason why... is that...",
+      "reference_answers": [
+        "What I appreciate most about my job is the supportive team.",
+        "It was my high school teacher who inspired me to learn English.",
+        "The reason why many startups fail is that they run out of cash too early."
+      ],
+      "rule_reminder": "Cleft Sentences & Fronting: NEVER put because after \"The reason why... is\"! Say \"The reason why I called is that I need help\" (NOT \"The reason why is because \"). And in What-clefts, don't forget the linking verb is / was right before your focus!",
+      "grading": {
+        "must_check": "Presence of linking verb is/was in What-clefts, exact It is/was + Focus + that/who + Clause structure, and is that (zero redundant is because) after The reason why.",
+        "ignore_rules": "Optional omission of why in The reason I called is that... (equally natural).",
+        "sample_strength": "Spot-on persuasive spotlighting—'It was my teacher who...' sounded crisp and natural!",
+        "sample_tip": "Always link 'The reason is' with 'that', never 'because'."
+      }
+    },
+    {
+      "id": "c1_m52",
+      "number": 52,
+      "level": "C1",
+      "title": "Inverted & Advanced Conditionals",
+      "short_desc": "In executive emails, negotiations, and C1 speaking, you can drop if completely and invert the helper verb for sleek formal...",
+      "what_it_is": "In executive emails, negotiations, and C1 speaking, you can drop if completely and invert the helper verb for sleek formal authority: Should you need... (1st), Were we to... (2nd), and Had I known... (3rd). You can also replace plain if with precise connectors: provided that / as long as (strict condition), unless (if not), and supposing (what if).",
+      "formulas": [
+        {
+          "label": "Formal 1st",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Should"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Imperative / will + V1"
+            },
+            {
+              "role": "op",
+              "text": "(Should you need help, call me.)"
+            }
+          ]
+        },
+        {
+          "label": "Formal 2nd",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Were"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "would"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": "(Were we to invest, costs"
+            },
+            {
+              "role": "op",
+              "text": "would...)"
+            }
+          ]
+        },
+        {
+          "label": "Formal 3rd",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Had"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "(not)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "would have"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            }
+          ]
+        },
+        {
+          "label": "Alt-If",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Provided that / As long as / Unless / Supposing"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Clause"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER contract negative inverted conditionals! Say \" Had I not checked...\" — NEVER \" Hadn't I checked...\"! Also, never pair unless with a negative verb when you mean \"if not\" (say \" Unless we act now\", NOT \"Unless we don't act \").",
+      "visual_cue": {
+        "title": "Inverted & Advanced Conditionals — Key Pattern Shift",
+        "diagram": "Avoid: Hadn't I seen the email, I would have missed it. / Unless you don't hurry...   ->   Speak naturally: Had I not seen the email, I would have missed it. / Unless you hurry..."
+      },
+      "examples": [
+        {
+          "text": "Should you have any questions, please feel free to reach out.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Should"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "verb",
+              "text": "have",
+              "badge": "V1"
+            },
+            {
+              "role": "helper",
+              "text": "any"
+            },
+            {
+              "role": "subj",
+              "text": "questions,"
+            },
+            {
+              "role": "helper",
+              "text": "please"
+            },
+            {
+              "role": "verb",
+              "text": "feel"
+            },
+            {
+              "role": "adj",
+              "text": "free"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "verb",
+              "text": "reach out."
+            }
+          ],
+          "note": "Polite formal 1st"
+        },
+        {
+          "text": "Were we to cut research funding, innovation would slow down.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Were"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "verb",
+              "text": "cut",
+              "badge": "V1"
+            },
+            {
+              "role": "subj",
+              "text": "research funding,"
+            },
+            {
+              "role": "subj",
+              "text": "innovation"
+            },
+            {
+              "role": "helper",
+              "text": "would"
+            },
+            {
+              "role": "verb",
+              "text": "slow down."
+            }
+          ],
+          "note": "Formal hypothetical 2nd"
+        },
+        {
+          "text": "Had I not backed up the data, we would have lost everything.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Had"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "adv",
+              "text": "not"
+            },
+            {
+              "role": "verb",
+              "text": "backed up",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "data,"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "helper",
+              "text": "would have"
+            },
+            {
+              "role": "verb",
+              "text": "lost"
+            },
+            {
+              "role": "subj",
+              "text": "everything."
+            }
+          ],
+          "note": "Inverted 3rd — uncontracted \"not\""
+        },
+        {
+          "text": "We can approve the plan provided that it stays within budget.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "helper",
+              "text": "can"
+            },
+            {
+              "role": "verb",
+              "text": "approve"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "plan"
+            },
+            {
+              "role": "prep",
+              "text": "provided that"
+            },
+            {
+              "role": "subj",
+              "text": "it"
+            },
+            {
+              "role": "verb",
+              "text": "stays"
+            },
+            {
+              "role": "prep",
+              "text": "within"
+            },
+            {
+              "role": "subj",
+              "text": "budget."
+            }
+          ],
+          "note": "Strict condition"
+        }
+      ],
+      "mistake": {
+        "wrong": "Hadn't I seen the email, I would have missed it. / Unless you don't hurry...",
+        "right_tokens": [
+          {
+            "role": "helper",
+            "text": "Had"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "adv",
+            "text": "not"
+          },
+          {
+            "role": "verb",
+            "text": "seen"
+          },
+          {
+            "role": "helper",
+            "text": "the"
+          },
+          {
+            "role": "subj",
+            "text": "email,"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "would have"
+          },
+          {
+            "role": "verb",
+            "text": "missed"
+          },
+          {
+            "role": "subj",
+            "text": "it"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "prep",
+            "text": "Unless"
+          },
+          {
+            "role": "subj",
+            "text": "you"
+          },
+          {
+            "role": "verb",
+            "text": "hurry..."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "Should any issues arise, don't hesitate to contact our team.",
+          "tip": "confident, crisp \"Should AN-y issues a-RISE\"."
+        },
+        {
+          "text": "Were governments to invest more in public transit, traffic would drop sharply.",
+          "tip": "smooth \"Were... to\" with a clear pause at \"transit\"."
+        },
+        {
+          "text": "Had they acted sooner, the crisis could have been avoided altogether.",
+          "tip": "slight emphasis on \"HAD they acted SOON-er\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Should you",
+          "translations": {
+            "id": "jika Anda perlu",
+            "tr": "gerekirse"
+          },
+          "hint": "Drop \"if\"! Start with \"Should you need / have..., please...\"",
+          "model": "Should you need any further details, please let me know."
+        },
+        {
+          "word": "Were we to",
+          "translations": {
+            "id": "seandainya kita",
+            "tr": "eğer biz...-sek"
+          },
+          "hint": "Formal 2nd: \"Were we to + V1..., [Subj] would + V1...\"",
+          "model": "Were we to delay the launch, we would lose our market advantage."
+        },
+        {
+          "word": "Had I known",
+          "translations": {
+            "id": "seandainya saya tahu",
+            "tr": "bilseydim"
+          },
+          "hint": "Formal 3rd (NO \"if\"!): \"Had I known..., I would have + V3...\"",
+          "model": "Had I known the road was closed, I would have taken another route."
+        },
+        {
+          "word": "Provided that",
+          "translations": {
+            "id": "dengan syarat bahwa",
+            "tr": "şartıyla"
+          },
+          "hint": "Set a strict condition: \"You can succeed provided that...\"",
+          "model": "I will accept the offer provided that I can work remotely twice a week."
+        },
+        {
+          "word": "Unless",
+          "translations": {
+            "id": "kecuali jika",
+            "tr": "- medikçe"
+          },
+          "hint": "Use a POSITIVE verb after unless: \"Unless we reduce waste...\"",
+          "model": "Unless we address climate change now, future generations will suffer."
+        }
+      ],
+      "free_prompt": "Speak like an executive or IELTS Band 8 candidate! Say 3 original sentences: two inverted conditionals (choose from Should..., Were... to..., or Had... V3) and one advanced conditional using provided that, as long as, unless, or supposing.",
+      "reference_answers": [
+        "Had we tested the app earlier, we would have caught that bug before launch.",
+        "Were companies to offer four-day workweeks, employee burnout would likely decrease.",
+        "Supposing you could redesign your city, what would you change first?"
+      ],
+      "rule_reminder": "Inverted & Advanced Conditionals: NEVER contract negative inverted conditionals! Say \" Had I not checked...\" — NEVER \" Hadn't I checked...\"! Also, never pair unless with a negative verb when you mean \"if not\" (say \" Unless we act now\", NOT \"Unless we don't act \").",
+      "grading": {
+        "must_check": "Zero if in inverted conditionals, uncontracted not (Had I not..., never Hadn't I...), accurate Were + Subj + to V1, and positive verb inside unless clauses.",
+        "ignore_rules": "Minor register variations between provided that and as long as.",
+        "sample_strength": "Executive-level precision—'Were companies to offer...' immediately commands attention!",
+        "sample_tip": "In negative inverted conditionals, never contract 'not'—always say 'Had I not...', never 'Hadn't I...'."
+      }
+    },
+    {
+      "id": "c1_m53",
+      "number": 53,
+      "level": "C1",
+      "title": "Hedging, Distancing & Passive Reporting",
+      "short_desc": "In academic discussions, business meetings, and IELTS Part 3, absolute claims like \"Social media ruins everyone's mental health\"...",
+      "what_it_is": "In academic discussions, business meetings, and IELTS Part 3, absolute claims like \"Social media ruins everyone's mental health\" sound blunt and easy to attack. Use Hedging (tend to, arguably, to some extent, appear to) and Passive Reporting (It is widely believed that... / X is thought to have...) to sound objective, diplomatic, and nuanced.",
+      "formulas": [
+        {
+          "label": "Impers.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "It"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "widely / generally"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "believed / thought / argued",
+              "badge": "V3"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "that"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Clause"
+            }
+          ]
+        },
+        {
+          "label": "Personal",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Topic"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "is / are"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "thought / expected",
+              "badge": "V3"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": "/"
+            },
+            {
+              "role": "helper",
+              "text": "to have"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3 (Past)"
+            }
+          ]
+        },
+        {
+          "label": "Soften",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "tend(s) to / appear(s) to"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "adv",
+              "text": "Arguably / To some extent / In many cases"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Watch the tense shift in personal passive reporting! For a present belief about a present situation, use to + V1 (\"He is believed to live abroad\"). For a present belief about a past event, use to have + V3 (\"The policy is thought to have failed \").",
+      "visual_cue": {
+        "title": "Hedging, Distancing & Passive Reporting — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Hedging, Distancing & Passive Reporting."
+      },
+      "examples": [
+        {
+          "text": "It is widely believed that early education shapes lifelong habits.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "It"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adv",
+              "text": "widely"
+            },
+            {
+              "role": "verb",
+              "text": "believed",
+              "badge": "V3"
+            },
+            {
+              "role": "prep",
+              "text": "that"
+            },
+            {
+              "role": "adj",
+              "text": "early"
+            },
+            {
+              "role": "subj",
+              "text": "education"
+            },
+            {
+              "role": "verb",
+              "text": "shapes"
+            },
+            {
+              "role": "adj",
+              "text": "lifelong"
+            },
+            {
+              "role": "subj",
+              "text": "habits."
+            }
+          ],
+          "note": "Impersonal reporting"
+        },
+        {
+          "text": "The new regulation is thought to have reduced emissions by 15%.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "new"
+            },
+            {
+              "role": "subj",
+              "text": "regulation"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "verb",
+              "text": "thought",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "to have"
+            },
+            {
+              "role": "verb",
+              "text": "reduced",
+              "badge": "V3"
+            },
+            {
+              "role": "subj",
+              "text": "emissions"
+            },
+            {
+              "role": "prep",
+              "text": "by"
+            },
+            {
+              "role": "subj",
+              "text": "15%."
+            }
+          ],
+          "note": "Distancing a past result"
+        },
+        {
+          "text": "Consumers tend to prioritize convenience over price, to some extent.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Consumers"
+            },
+            {
+              "role": "verb",
+              "text": "tend to"
+            },
+            {
+              "role": "verb",
+              "text": "prioritize",
+              "badge": "V1"
+            },
+            {
+              "role": "subj",
+              "text": "convenience"
+            },
+            {
+              "role": "prep",
+              "text": "over"
+            },
+            {
+              "role": "subj",
+              "text": "price,"
+            },
+            {
+              "role": "adv",
+              "text": "to some extent."
+            }
+          ],
+          "note": "Diplomatic hedging"
+        },
+        {
+          "text": "Arguably, hybrid work offers the best balance for modern teams.",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "Arguably,"
+            },
+            {
+              "role": "adj",
+              "text": "hybrid"
+            },
+            {
+              "role": "subj",
+              "text": "work"
+            },
+            {
+              "role": "verb",
+              "text": "offers"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "adj",
+              "text": "best"
+            },
+            {
+              "role": "subj",
+              "text": "balance"
+            },
+            {
+              "role": "prep",
+              "text": "for"
+            },
+            {
+              "role": "adj",
+              "text": "modern"
+            },
+            {
+              "role": "subj",
+              "text": "teams."
+            }
+          ],
+          "note": "Balanced opinion opener"
+        },
+        {
+          "text": "Blunt / Overstated: Social media always destroys focus. | C1 Hedged: Social media tends to undermine deep focus to some extent.",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "Blunt / Overstated:"
+            },
+            {
+              "role": "plain",
+              "text": "Social media always destroys focus. |"
+            },
+            {
+              "role": "adj",
+              "text": "C1 Hedged:"
+            },
+            {
+              "role": "subj",
+              "text": "Social"
+            },
+            {
+              "role": "subj",
+              "text": "media"
+            },
+            {
+              "role": "verb",
+              "text": "tends"
+            },
+            {
+              "role": "verb",
+              "text": "to"
+            },
+            {
+              "role": "verb",
+              "text": "undermine"
+            },
+            {
+              "role": "subj",
+              "text": "deep"
+            },
+            {
+              "role": "subj",
+              "text": "focus"
+            },
+            {
+              "role": "adv",
+              "text": "to some extent."
+            }
+          ],
+          "note": "Example of Hedging, Distancing & Passive Reporting"
+        }
+      ],
+      "mistake": {
+        "wrong": "",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "It is widely accepted that sleep plays a vital role in memory.",
+          "tip": "calm, measured pace with stress on \"WIDE-ly ac-CEP-ted\"."
+        },
+        {
+          "text": "The company is rumored to have been negotiating a major merger.",
+          "tip": "link \"to_have_been\" lightly (/tə əv bɪn/)."
+        },
+        {
+          "text": "Arguably, automation tends to create new roles even as it replaces old ones.",
+          "tip": "clear 4 syllables on \"AR-gu-a-bly\" (/ˈɑːrɡjuəbli/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Widely believed",
+          "translations": {
+            "id": "diyakini secara luas",
+            "tr": "yaygın olarak inanılır"
+          },
+          "hint": "Start with \"It is widely believed that...\"",
+          "model": "It is widely believed that bilingualism strengthens brain health."
+        },
+        {
+          "word": "Tend to",
+          "translations": {
+            "id": "cenderung",
+            "tr": "eğilimindedir"
+          },
+          "hint": "Soften a generalization (+ V1): \"Young professionals tend to...\"",
+          "model": "People tend to spend more money when they pay by card."
+        },
+        {
+          "word": "Is thought to have",
+          "translations": {
+            "id": "diperkirakan telah",
+            "tr": "-dığı düşünülüyor"
+          },
+          "hint": "Distancing about a past event (+ V3): \"The delay is thought to have...\"",
+          "model": "The policy is thought to have lowered urban pollution significantly."
+        },
+        {
+          "word": "Arguably",
+          "translations": {
+            "id": "bisa dibilang",
+            "tr": "tartışmasız olarak"
+          },
+          "hint": "Open a strong yet diplomatic opinion: \"Arguably,... is the most...\"",
+          "model": "Arguably, clear communication is the most valuable skill at work."
+        },
+        {
+          "word": "To some extent",
+          "translations": {
+            "id": "sampai batas tertentu",
+            "tr": "bir dereceye kadar"
+          },
+          "hint": "Show balanced agreement: \"I agree with that view to some extent,...\"",
+          "model": "To some extent, online classes can replace traditional lectures."
+        }
+      ],
+      "free_prompt": "Give 3 nuanced, diplomatic C1 opinions on technology, education, or society: one using It is widely believed/argued that..., one using [Topic] is thought/expected to (have)..., and one hedged claim using tend to, arguably, or to some extent.",
+      "reference_answers": [
+        "It is generally agreed that renewable energy will dominate the next decade.",
+        "Housing prices are expected to remain high in major capitals.",
+        "While AI tools tend to boost speed, human judgment arguably remains irreplaceable."
+      ],
+      "rule_reminder": "Hedging, Distancing & Passive Reporting: Watch the tense shift in personal passive reporting! For a present belief about a present situation, use to + V1 (\"He is believed to live abroad\"). For a present belief about a past event, use to have + V3 (\"The policy is thought to have failed \").",
+      "grading": {
+        "must_check": "Accurate passive reporting syntax (It is + adv + V3 + that... and Subj + is + V3 + to V1 / to have V3), base V1 after tend to / appear to, and avoidance of blunt absolute language (always, everyone, proves 100%).",
+        "ignore_rules": "Acceptable hedging synonyms (seem to, likely to, by and large).",
+        "sample_strength": "Balanced, academic tone—'is thought to have lowered' sounds straight out of a Band 8.5 response!",
+        "sample_tip": "Use 'to have + V3' whenever the reported action happened in the past."
+      }
+    },
+    {
+      "id": "c1_m54",
+      "number": 54,
+      "level": "C1",
+      "title": "Unreal Past & The Subjunctive",
+      "short_desc": "English uses Unreal Past (past verb forms with present/future meaning) to express strong wishes, regrets, and urgency: I wish / If...",
+      "what_it_is": "English uses Unreal Past (past verb forms with present/future meaning) to express strong wishes, regrets, and urgency: I wish / If only + V2 (wish about now), I wish / If only + had V3 (regret about the past), and It's high time + Subj + V2 (urgent \"we should have done this already!\"). In formal recommendations, use the Subjunctive: insist / suggest / recommend + that + Subj + Base V1 (no -s, even for he/she!).",
+      "formulas": [
+        {
+          "label": "Wish Now",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I wish / If only"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V2 / were / could"
+            },
+            {
+              "role": "op",
+              "text": "(Imaginary present)"
+            }
+          ]
+        },
+        {
+          "label": "Regret",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I wish / If only"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "had / hadn't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "(Past regret)"
+            }
+          ]
+        },
+        {
+          "label": "Urgency",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "It's high time"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V2 (Past form, Present urgency!)"
+            }
+          ]
+        },
+        {
+          "label": "Formal",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "insist / recommend / suggest"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "that"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "he / she / it"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base V1 / be Subj"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two classic C1 traps: (1) Saying \"I wish I will have\" — after wish, step the verb back to V2 / could / had V3! (2) Adding -s or is in the formal Subjunctive: say \"I insist that he be informed\" and \"She suggested that he apply \" (NEVER \"he is informed\" or \"he applies\" in strict C1 style).",
+      "visual_cue": {
+        "title": "Unreal Past & The Subjunctive — Key Pattern Shift",
+        "diagram": "Avoid: It's high time we leave. / I insist that he attends.   ->   Speak naturally: It's high time we left. / I insist that he attend."
+      },
+      "examples": [
+        {
+          "text": "I wish I had started investing in my twenties.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "wish"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "had"
+            },
+            {
+              "role": "verb",
+              "text": "started",
+              "badge": "V3"
+            },
+            {
+              "role": "verb",
+              "text": "investing"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "helper",
+              "text": "my"
+            },
+            {
+              "role": "subj",
+              "text": "twenties."
+            }
+          ],
+          "note": "Sharp past regret"
+        },
+        {
+          "text": "If only we had more hours in the day!",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If only"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "verb",
+              "text": "had",
+              "badge": "V2"
+            },
+            {
+              "role": "adj",
+              "text": "more"
+            },
+            {
+              "role": "subj",
+              "text": "hours"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "day!"
+            }
+          ],
+          "note": "Stronger, more emotional \"I wish\""
+        },
+        {
+          "text": "It's high time governments took plastic waste seriously.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "It's high time"
+            },
+            {
+              "role": "subj",
+              "text": "governments"
+            },
+            {
+              "role": "verb",
+              "text": "took",
+              "badge": "V2"
+            },
+            {
+              "role": "adj",
+              "text": "plastic"
+            },
+            {
+              "role": "subj",
+              "text": "waste"
+            },
+            {
+              "role": "adv",
+              "text": "seriously."
+            }
+          ],
+          "note": "Urgent call to action"
+        },
+        {
+          "text": "The board recommended that the policy be Subj reviewed immediately.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "board"
+            },
+            {
+              "role": "verb",
+              "text": "recommended"
+            },
+            {
+              "role": "prep",
+              "text": "that"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "policy"
+            },
+            {
+              "role": "verb",
+              "text": "be"
+            },
+            {
+              "role": "verb",
+              "text": "Subj"
+            },
+            {
+              "role": "verb",
+              "text": "reviewed"
+            },
+            {
+              "role": "adv",
+              "text": "immediately."
+            }
+          ],
+          "note": "Formal Subjunctive \"be\""
+        }
+      ],
+      "mistake": {
+        "wrong": "It's high time we leave. / I insist that he attends.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "It's"
+          },
+          {
+            "role": "adj",
+            "text": "high"
+          },
+          {
+            "role": "subj",
+            "text": "time"
+          },
+          {
+            "role": "subj",
+            "text": "we"
+          },
+          {
+            "role": "verb",
+            "text": "left"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "insist"
+          },
+          {
+            "role": "prep",
+            "text": "that"
+          },
+          {
+            "role": "subj",
+            "text": "he"
+          },
+          {
+            "role": "verb",
+            "text": "attend."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "If only I'd listened to your advice before signing that contract!",
+          "tip": "expressive rising- falling emphasis on \"If ON-ly\"."
+        },
+        {
+          "text": "It's high time we addressed the root cause of this problem.",
+          "tip": "stress \"HIGH time\" and crisp /t/ ending on \"addressed\" (/əˈdrest/)."
+        },
+        {
+          "text": "It is essential that every applicant be notified before Friday.",
+          "tip": "crisp, clear \"be NO-ti- fied\" (don't swallow \"be\")."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "I wish I had",
+          "translations": {
+            "id": "andainya dulu aku",
+            "tr": "keşke...- seydim"
+          },
+          "hint": "Past regret (+ V3): \"I wish I had + V3...\"",
+          "model": "I wish I had learned to code when I was in high school."
+        },
+        {
+          "word": "If only",
+          "translations": {
+            "id": "seandainya saja",
+            "tr": "keşke"
+          },
+          "hint": "Strong present wish (+ V2/were/could): \"If only I could...\"",
+          "model": "If only there were less traffic during rush hour!"
+        },
+        {
+          "word": "It's high time",
+          "translations": {
+            "id": "sudah saatnya",
+            "tr": "artık... zamanı geldi"
+          },
+          "hint": "Follow with Subject + V2 (past form!): \"It's high time we...\"",
+          "model": "It's high time we upgraded our outdated office software."
+        },
+        {
+          "word": "Insist that",
+          "translations": {
+            "id": "bersikeras agar",
+            "tr": "... konusunda ısrar etmek"
+          },
+          "hint": "Subjunctive (that + he/she + bare V1 / be): \"I insist that he...\"",
+          "model": "The client insisted that the report be delivered by noon."
+        },
+        {
+          "word": "Essential that",
+          "translations": {
+            "id": "sangat penting agar",
+            "tr": "... olması şart"
+          },
+          "hint": "It is essential that + Subj + bare V1 / be: \"It is essential that everyone...\"",
+          "model": "It is essential that every employee follow the new safety rules."
+        }
+      ],
+      "free_prompt": "Say 3 expressive C1 sentences: one past regret using I wish / If only + had V3, one urgent push using It's high time + Subj + V2, and one formal recommendation using the Subjunctive (recommend / suggest / insist / essential that + Subj + bare V1 / be).",
+      "reference_answers": [
+        "If only I hadn't procrastinated so much before finals.",
+        "It's high time companies took employee mental health seriously.",
+        "I strongly recommend that the committee review the budget before voting."
+      ],
+      "rule_reminder": "Unreal Past & The Subjunctive: Two classic C1 traps: (1) Saying \"I wish I will have\" — after wish, step the verb back to V2 / could / had V3! (2) Adding -s or is in the formal Subjunctive: say \"I insist that he be informed\" and \"She suggested that he apply \" (NEVER \"he is informed\" or \"he applies\" in strict C1 style).",
+      "grading": {
+        "must_check": "Accurate tense backshift after wish / If only (V2 for present, had + V3 for past), mandatory V2 after It's high time + Subject, and bare base verb / be (no -s / is / are) in Subjunctive that-clauses.",
+        "ignore_rules": "British should + V1 alternative in recommendations (e.g., recommend that he should review is also valid).",
+        "sample_strength": "Clean Subjunctive 'that the committee review' and sharp urgency with 'It's high time'!",
+        "sample_tip": "Always use a past-tense verb (V2) right after 'It's high time + Subject' even though you mean right now."
+      }
+    },
+    {
+      "id": "c1_m55",
+      "number": 55,
+      "level": "C1",
+      "title": "Ellipsis & Substitution",
+      "short_desc": "Textbook English repeats too many words (\"Do you want to come? Yes, I want to come!\").",
+      "what_it_is": "Textbook English repeats too many words (\"Do you want to come? Yes, I want to come!\"). Native C1 speakers sound effortless by cutting repeated words (Ellipsis: \"I'd love to!\") or swapping them for tiny placeholders (Substitution: so / not for whole clauses, one / ones for nouns, and So / Neither + Helper + Subject to agree).",
+      "formulas": [
+        {
+          "label": "Inf. Cut",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I'd love / I meant / I tried"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "op",
+              "text": "(Stop at \"to\"—drop the repeated verb!)"
+            }
+          ]
+        },
+        {
+          "label": "Clause Sub",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I hope / think / suppose / assume"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "so (Yes) / not (No)"
+            }
+          ]
+        },
+        {
+          "label": "Agree",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "So"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "do / did / have / can"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "op",
+              "text": "(Positive)"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "adv",
+              "text": "Neither / Nor"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "Helper"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "op",
+              "text": "(Negative)"
+            }
+          ]
+        },
+        {
+          "label": "Noun Sub",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "new / red"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "one (singular) / ones (plural)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two quick traps: (1) NEVER say \"I don't hope so\" — say \"I hope not \" (and \"I'm afraid not \"). (2) NEVER say \"I'd love\" alone — always keep the final to (\"I'd love to!\"). And NEVER use one for uncountable nouns like water or coffee!",
+      "visual_cue": {
+        "title": "Ellipsis & Substitution — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Ellipsis & Substitution."
+      },
+      "examples": [
+        {
+          "text": "\"Did you call the client?\" → I meant to, but I ran out of time.",
+          "tokens": [
+            {
+              "role": "plain",
+              "text": "\"Did you call the client?\" →"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "meant"
+            },
+            {
+              "role": "helper",
+              "text": "to,"
+            },
+            {
+              "role": "prep",
+              "text": "but"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "ran"
+            },
+            {
+              "role": "prep",
+              "text": "out of"
+            },
+            {
+              "role": "subj",
+              "text": "time."
+            }
+          ],
+          "note": "Ellipsis: stops cleanly at \"to\""
+        },
+        {
+          "text": "\"Will the flight be delayed?\" → I hope not, though I suspect so.",
+          "tokens": [
+            {
+              "role": "plain",
+              "text": "\"Will the flight be delayed?\" →"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "hope"
+            },
+            {
+              "role": "adv",
+              "text": "not,"
+            },
+            {
+              "role": "prep",
+              "text": "though"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "suspect"
+            },
+            {
+              "role": "adv",
+              "text": "so."
+            }
+          ],
+          "note": "so / not replaces whole clause"
+        },
+        {
+          "text": "\"I haven't seen the new policy.\" → Neither have I! / \"I prefer the blue jacket.\" → I like the black one. Clunky / Incorrect: I don't hope so. / I haven't been there—So haven't I. | Natural C1: I hope not. / Neither have I.",
+          "tokens": [
+            {
+              "role": "plain",
+              "text": "\"I haven't seen the new policy.\" →"
+            },
+            {
+              "role": "adv",
+              "text": "Neither"
+            },
+            {
+              "role": "helper",
+              "text": "have"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "plain",
+              "text": "! / \"I prefer the blue jacket.\" →"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "like"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "adj",
+              "text": "black"
+            },
+            {
+              "role": "subj",
+              "text": "one."
+            },
+            {
+              "role": "verb",
+              "text": "Clunky / Incorrect:"
+            },
+            {
+              "role": "plain",
+              "text": "I don't hope so. / I haven't been there—So haven't I. |"
+            },
+            {
+              "role": "adj",
+              "text": "Natural C1:"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "hope"
+            },
+            {
+              "role": "adv",
+              "text": "not"
+            },
+            {
+              "role": "plain",
+              "text": ". /"
+            },
+            {
+              "role": "adv",
+              "text": "Neither"
+            },
+            {
+              "role": "helper",
+              "text": "have"
+            },
+            {
+              "role": "subj",
+              "text": "I."
+            }
+          ],
+          "note": "Example of Ellipsis & Substitution"
+        }
+      ],
+      "mistake": {
+        "wrong": "",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "I didn't finish the book, though I really wanted to.",
+          "tip": "keep \"to\" clearly pronounced (/tuː/) at the end of a sentence!"
+        },
+        {
+          "text": "She hasn't received the update yet, and neither have I.",
+          "tip": "put final stress on \"I\" in \"neither have I\"."
+        },
+        {
+          "text": "These headphones are better than the old ones, don't you think so?",
+          "tip": "smooth linking on \"old_ones\" (/oʊld wʌnz/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "I'd love to",
+          "translations": {
+            "id": "saya mau sekali",
+            "tr": "çok isterim"
+          },
+          "hint": "Keep \"to\" and drop the repeated verb: \"I'd love to, but...\"",
+          "model": "I'd love to join you tonight, or actually —I'd love to!"
+        },
+        {
+          "word": "I hope not",
+          "translations": {
+            "id": "semoga tidak",
+            "tr": "umarım öyle olmaz"
+          },
+          "hint": "Never say \"don't hope so\"! React to a worry: \"Will it rain? I hope not...\"",
+          "model": "Some people think prices will rise again, though I certainly hope not."
+        },
+        {
+          "word": "Neither did I",
+          "translations": {
+            "id": "saya juga tidak [lampau]",
+            "tr": "ben de - madım"
+          },
+          "hint": "Agree with a negative past statement: \"He didn't expect that, and neither did I.\"",
+          "model": "She didn't enjoy the long commute, and neither did I."
+        },
+        {
+          "word": "The new one",
+          "translations": {
+            "id": "yang baru",
+            "tr": "yenisi"
+          },
+          "hint": "Replace a singular countable noun: \"My old laptop broke, so I bought the new one.\"",
+          "model": "I sold my old phone and switched to the new one."
+        },
+        {
+          "word": "I suppose so",
+          "translations": {
+            "id": "kurasa begitu",
+            "tr": "sanırım öyle"
+          },
+          "hint": "Agree mildly without repeating the clause: \"Is it worth trying? I suppose so.\"",
+          "model": "We might have to work overtime this week—I suppose so if we want to finish."
+        }
+      ],
+      "free_prompt": "Trim the fat from your speech! Say 3 natural conversational sentences: one ending with an ellipsis to (wanted to, meant to, love to), one using So / Neither + Helper + Subject, and one using so / not or one / ones to avoid repeating words.",
+      "reference_answers": [
+        "I tried to call you back earlier, even though I barely had time to.",
+        "My coworker loves working early in the morning, and so do I.",
+        "Do we need to print the slides? I'm afraid so, because the projector isn't working."
+      ],
+      "rule_reminder": "Ellipsis & Substitution: Two quick traps: (1) NEVER say \"I don't hope so\" — say \"I hope not \" (and \"I'm afraid not \"). (2) NEVER say \"I'd love\" alone — always keep the final to (\"I'd love to!\"). And NEVER use one for uncountable nouns like water or coffee!",
+      "grading": {
+        "must_check": "Retained to in infinitive ellipsis, exact helper-verb matching in So/Neither + Helper + Subj (matching tense/auxiliary of the first clause), accurate hope not / afraid not (zero don't hope so), and countable- only use of one/ones.",
+        "ignore_rules": "British vs. American pronunciation of neither (/ˈnaɪðər/ vs. /ˈniːðər/).",
+        "sample_strength": "Effortless native rhythm—matching the exact helper in 'and neither did I' sounds completely natural!",
+        "sample_tip": "Always match the helper verb: 'I haven't... → Neither have I'; 'I didn't... → Neither did I'."
+      }
+    },
+    {
+      "id": "c1_m56",
+      "number": 56,
+      "level": "C1",
+      "title": "Nominalization & Complex Noun Phrases",
+      "short_desc": "Nominalization turns clunky verb or adjective clauses into crisp, high- impact noun phrases (e.",
+      "what_it_is": "Nominalization turns clunky verb or adjective clauses into crisp, high- impact noun phrases (e.g., \"Because companies adopted AI rapidly...\" → \"The rapid adoption of AI...\"). In university seminars, executive briefings, and IELTS Band 8 responses, complex noun phrases let you pack more meaning into fewer, more authoritative words.",
+      "formulas": [
+        {
+          "label": "Build",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "Adjective (rapid / growing)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Nominalized Noun (-tion / -ment / -ity)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "of / in"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Topic"
+            }
+          ]
+        },
+        {
+          "label": "Link",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "[Complex Noun Phrase]"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "has led to / resulted in / transformed"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "[Result Noun Phrase]"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Watch subject-verb agreement with long noun phrases! The verb matches the head noun BEFORE of, NOT the plural noun at the end: \"The rapid adoption of new tools has changed...\" (SINGULAR has, because adoption is singular!).",
+      "visual_cue": {
+        "title": "Nominalization & Complex Noun Phrases — Quick Reference",
+        "diagram": "Wordy Verb / Adj Clause (B1) Nominalized Noun Phrase (C1) Key Suffix adopt AI rapidly the rapid adoption of AI -tion improve public transit the improvement of public transit -ment cities grow quickly the rapid growth of cities -th be flexible at work greater flexibility at work -"
+      },
+      "examples": [
+        {
+          "text": "The rapid adoption of AI has transformed the global job market.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "adj",
+              "text": "rapid"
+            },
+            {
+              "role": "subj",
+              "text": "adoption"
+            },
+            {
+              "role": "prep",
+              "text": "of"
+            },
+            {
+              "role": "subj",
+              "text": "AI"
+            },
+            {
+              "role": "helper",
+              "text": "has"
+            },
+            {
+              "role": "verb",
+              "text": "transformed"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "adj",
+              "text": "global"
+            },
+            {
+              "role": "subj",
+              "text": "job market."
+            }
+          ],
+          "note": "Head noun \"adoption\" → singular \"has\""
+        },
+        {
+          "text": "A lack of affordable housing has led to growing frustration.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "A"
+            },
+            {
+              "role": "subj",
+              "text": "lack"
+            },
+            {
+              "role": "prep",
+              "text": "of"
+            },
+            {
+              "role": "adj",
+              "text": "affordable"
+            },
+            {
+              "role": "subj",
+              "text": "housing"
+            },
+            {
+              "role": "helper",
+              "text": "has"
+            },
+            {
+              "role": "verb",
+              "text": "led to"
+            },
+            {
+              "role": "adj",
+              "text": "growing"
+            },
+            {
+              "role": "subj",
+              "text": "frustration."
+            }
+          ],
+          "note": "Noun Phrase + led to + Noun Phrase"
+        },
+        {
+          "text": "The steady rise in remote work offers greater flexibility for families.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "adj",
+              "text": "steady"
+            },
+            {
+              "role": "subj",
+              "text": "rise"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "subj",
+              "text": "remote work"
+            },
+            {
+              "role": "verb",
+              "text": "offers"
+            },
+            {
+              "role": "adj",
+              "text": "greater"
+            },
+            {
+              "role": "subj",
+              "text": "flexibility"
+            },
+            {
+              "role": "prep",
+              "text": "for"
+            },
+            {
+              "role": "subj",
+              "text": "families."
+            }
+          ],
+          "note": "Clean academic & corporate flow"
+        },
+        {
+          "text": "Wordy B1: Because people use smartphones too much, they sleep worse. | Crisp C1: The excessive use of smartphones has resulted in poorer sleep quality.",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "Wordy B1:"
+            },
+            {
+              "role": "plain",
+              "text": "Because people use smartphones too much, they sleep worse. |"
+            },
+            {
+              "role": "adj",
+              "text": "Crisp C1:"
+            },
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "adj",
+              "text": "excessive"
+            },
+            {
+              "role": "subj",
+              "text": "use"
+            },
+            {
+              "role": "prep",
+              "text": "of"
+            },
+            {
+              "role": "subj",
+              "text": "smartphones"
+            },
+            {
+              "role": "helper",
+              "text": "has"
+            },
+            {
+              "role": "verb",
+              "text": "resulted in"
+            },
+            {
+              "role": "adj",
+              "text": "poorer"
+            },
+            {
+              "role": "subj",
+              "text": "sleep quality."
+            }
+          ],
+          "note": "Example of Nominalization & Complex Noun Phrases"
+        }
+      ],
+      "mistake": {
+        "wrong": "",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "The widespread adoption of digital payments has simplified everyday life.",
+          "tip": "group \"The widespread adoption of digital payments\" as one smooth breath unit."
+        },
+        {
+          "text": "A sharp increase in living costs has forced many families to budget carefully.",
+          "tip": "stress the noun \"IN-crease\" on the first syllable (/ˈɪnkriːs/)."
+        },
+        {
+          "text": "The expansion of public transport is essential for sustainable urban growth.",
+          "tip": "clear /ʃən/ ending on \"ex-PAN-sion\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Adoption",
+          "translations": {
+            "id": "penerapan",
+            "tr": "benimsenmesi"
+          },
+          "hint": "Start with \"The rapid adoption of [topic] has...\"",
+          "model": "The rapid adoption of online learning has made education more accessible."
+        },
+        {
+          "word": "Improvement",
+          "translations": {
+            "id": "peningkatan",
+            "tr": "iyileştirilmesi"
+          },
+          "hint": "Build a noun subject: \"The improvement of [topic] requires...\"",
+          "model": "The improvement of healthcare access should be a top priority."
+        },
+        {
+          "word": "Growth",
+          "translations": {
+            "id": "pertumbuhan",
+            "tr": "büyümesi"
+          },
+          "hint": "Use \"The steady growth of / in... has led to...\"",
+          "model": "The rapid growth of e-commerce has reshaped retail stores."
+        },
+        {
+          "word": "Lack of",
+          "translations": {
+            "id": "kurangnya",
+            "tr": "eksikliği"
+          },
+          "hint": "Use \"A lack of [noun] often results in...\"",
+          "model": "A lack of clear communication often leads to costly delays."
+        },
+        {
+          "word": "Flexibility",
+          "translations": {
+            "id": "fleksibilitas",
+            "tr": "esneklik"
+          },
+          "hint": "Turn \"being flexible\" into a noun: \"Greater flexibility in...\"",
+          "model": "Greater flexibility in working hours has boosted employee satisfaction."
+        }
+      ],
+      "free_prompt": "Speak like a keynote speaker or Band 8.5 candidate! Build 3 original sentences that START with a nominalized complex noun phrase (e.g., The rise in..., The expansion of..., A lack of..., The growing popularity of...) linked to a strong verb (has led to, has transformed, requires, undermines).",
+      "reference_answers": [
+        "The growing popularity of short-form videos has shortened people's attention spans.",
+        "The introduction of stricter privacy laws has increased consumer trust.",
+        "A lack of green spaces in dense cities negatively affects mental well-being."
+      ],
+      "rule_reminder": "Nominalization & Complex Noun Phrases: Watch subject-verb agreement with long noun phrases! The verb matches the head noun BEFORE of, NOT the plural noun at the end: \"The rapid adoption of new tools has changed...\" (SINGULAR has, because adoption is singular!).",
+      "grading": {
+        "must_check": "Genuine nominalization (action/quality converted into a noun phrase rather than a wordy Because people... clause), accurate preposition pairing (adoption of, rise in, lack of), and exact verb agreement with the head noun (singular The rise in prices has..., not have).",
+        "ignore_rules": "Minor stylistic variations in strong linking verbs (led to, caused, resulted in, driven).",
+        "sample_strength": "Crisp, high-density C1 phrasing—opening with 'The growing popularity of...' immediately sounds authoritative!",
+        "sample_tip": "Match your verb to the main noun BEFORE 'of/in': 'The rise in prices IS', not 'ARE'."
+      }
+    }
+  ]
+}

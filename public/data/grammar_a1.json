@@ -1,0 +1,4746 @@
+{
+  "level": "A1",
+  "level_title": "Stage 1 — CEFR A1 Beginner (Modules 1–16)",
+  "level_desc": "16 Focused Quick-Win Micro-Modules for Core Sentence Structure",
+  "color_legend": [
+    {
+      "role": "subj",
+      "label": "Subject / Noun",
+      "examples": "I, she, bread, book, people"
+    },
+    {
+      "role": "verb",
+      "label": "Main Verb",
+      "badge": "V1/V2/V3/V-ing",
+      "examples": "eat, went, seen, working"
+    },
+    {
+      "role": "helper",
+      "label": "Helper / Modal / Article",
+      "examples": "am, is, do, will, have, a, the, my"
+    },
+    {
+      "role": "adj",
+      "label": "Adjective",
+      "examples": "big, hot, happy, new, reliable"
+    },
+    {
+      "role": "adv",
+      "label": "Adverb / Discourse",
+      "examples": "now, always, honestly, rarely"
+    },
+    {
+      "role": "prep",
+      "label": "Prep / Connector / Wh-",
+      "examples": "in, on, at, because, although, who"
+    }
+  ],
+  "l1_options": [
+    {
+      "code": "id",
+      "label": "[ID] Indonesian"
+    },
+    {
+      "code": "tr",
+      "label": "[TR] Turkish"
+    }
+  ],
+  "modules": [
+    {
+      "id": "a1_m1",
+      "number": 1,
+      "level": "A1",
+      "title": "Word Classes (Parts of Speech)",
+      "short_desc": "Every English word has a job: Nouns name people or things, Verbs show actions, Adjectives describe nouns, and Adverbs/Prepositions...",
+      "what_it_is": "Every English word has a job: Nouns name people or things, Verbs show actions, Adjectives describe nouns, and Adverbs/Prepositions tell when or where. Knowing word jobs lets you snap sentences together cleanly.",
+      "formulas": [
+        {
+          "label": "Core",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Noun (Who)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb (Action)",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "Adjective"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Noun (Thing)"
+            }
+          ]
+        },
+        {
+          "label": "Extra",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "Preposition"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Place"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "Adverb (When)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Describing words (Adjectives) ALWAYS come before the noun in English—say \" hot tea \", never \" tea hot \" (a classic Indonesian L1 trap!).",
+      "visual_cue": {
+        "title": "Word Classes (Parts of Speech) — Key Pattern Shift",
+        "diagram": "Avoid: I want water cold.   ->   Speak naturally: I want cold water."
+      },
+      "examples": [
+        {
+          "text": "I drink hot coffee now.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "drink"
+            },
+            {
+              "role": "adj",
+              "text": "hot"
+            },
+            {
+              "role": "subj",
+              "text": "coffee"
+            },
+            {
+              "role": "adv",
+              "text": "now."
+            }
+          ],
+          "note": "Pronoun + Verb + Adjective + Noun + Adverb"
+        },
+        {
+          "text": "We eat fresh bread at home.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "verb",
+              "text": "eat"
+            },
+            {
+              "role": "adj",
+              "text": "fresh"
+            },
+            {
+              "role": "subj",
+              "text": "bread"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "subj",
+              "text": "home."
+            }
+          ],
+          "note": "\"fresh\" comes right before \"bread\""
+        },
+        {
+          "text": "They read good books every day.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "They"
+            },
+            {
+              "role": "verb",
+              "text": "read"
+            },
+            {
+              "role": "adj",
+              "text": "good"
+            },
+            {
+              "role": "subj",
+              "text": "books"
+            },
+            {
+              "role": "adv",
+              "text": "every day."
+            }
+          ],
+          "note": "Action + Description + Thing + Time"
+        }
+      ],
+      "mistake": {
+        "wrong": "I want water cold.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "want"
+          },
+          {
+            "role": "adj",
+            "text": "cold"
+          },
+          {
+            "role": "subj",
+            "text": "water."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I drink hot coffee.",
+          "tip": "crisp /h/ in \"hot\" and clear /f/ in \"coffee\"."
+        },
+        {
+          "text": "We eat fresh bread.",
+          "tip": "long /iː/ in \"eat\" and clear final /d/ in \"bread\"."
+        },
+        {
+          "text": "I have a small bag.",
+          "tip": "voiced /v/ in \"have\" (touch top teeth to bottom lip)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Water",
+          "translations": {
+            "id": "air",
+            "tr": "su"
+          },
+          "hint": "Add a verb and an adjective before water: \"I drink cold...\"",
+          "model": "I drink cold water."
+        },
+        {
+          "word": "Big",
+          "translations": {
+            "id": "besar",
+            "tr": "büyük"
+          },
+          "hint": "Put \"big\" BEFORE a noun: \"I have a big...\"",
+          "model": "I have a big bag."
+        },
+        {
+          "word": "Sweet",
+          "translations": {
+            "id": "manis",
+            "tr": "tatlı"
+          },
+          "hint": "Put \"sweet\" BEFORE a drink or fruit: \"I like sweet...\"",
+          "model": "I like sweet tea."
+        },
+        {
+          "word": "Read",
+          "translations": {
+            "id": "membaca",
+            "tr": "okumak"
+          },
+          "hint": "Use Who + read + Thing: \"We read...\"",
+          "model": "We read good books."
+        },
+        {
+          "word": "New",
+          "translations": {
+            "id": "baru",
+            "tr": "yeni"
+          },
+          "hint": "Put \"new\" BEFORE a thing: \"You have a new...\"",
+          "model": "You have a new phone."
+        }
+      ],
+      "free_prompt": "Say 3 short sentences about things you eat, drink, or have—put one describing word (like hot, cold, big, small, new) before a noun.",
+      "reference_answers": [
+        "I like cold milk.",
+        "We eat hot rice.",
+        "I have a small car."
+      ],
+      "rule_reminder": "Word Classes (Parts of Speech): Describing words (Adjectives) ALWAYS come before the noun in English—say \" hot tea \", never \" tea hot \" (a classic Indonesian L1 trap!).",
+      "grading": {
+        "must_check": "Subject + Verb + Noun presence, and Adjective placed before its noun.",
+        "ignore_rules": "Missing articles (a/the), plural -s, or 3rd-person -s.",
+        "sample_strength": "Great job putting describing words right before your nouns!",
+        "sample_tip": "Always say 'cold water', never 'water cold'."
+      }
+    },
+    {
+      "id": "a1_m2",
+      "number": 2,
+      "level": "A1",
+      "title": "Basic Word Order (SVO)",
+      "short_desc": "English uses a strict Subject → Verb → Object (SVO) order.",
+      "what_it_is": "English uses a strict Subject → Verb → Object (SVO) order. Unlike SOV languages (such as Turkish or Japanese), the action verb always comes right after the person, and Place and Time go at the end.",
+      "formulas": [
+        {
+          "label": "Core",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subject (Who)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb (Action)",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Object (What)"
+            }
+          ]
+        },
+        {
+          "label": "Full",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Object"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "Place"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "Time"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Never push the verb to the end (\"I bread eat\"), and never drop a time word between the verb and object (\"I eat every day bread\"). Keep Verb + Object glued together!",
+      "visual_cue": {
+        "title": "Basic Word Order (SVO) — Key Pattern Shift",
+        "diagram": "Avoid: I an apple want. / I drink every morning tea.   ->   Speak naturally: I want an apple. / I drink tea every morning."
+      },
+      "examples": [
+        {
+          "text": "I want an apple.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "want"
+            },
+            {
+              "role": "helper",
+              "text": "an"
+            },
+            {
+              "role": "subj",
+              "text": "apple."
+            }
+          ],
+          "note": "Subject → Verb → Object"
+        },
+        {
+          "text": "We study English every day.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "verb",
+              "text": "study"
+            },
+            {
+              "role": "subj",
+              "text": "English"
+            },
+            {
+              "role": "adv",
+              "text": "every day."
+            }
+          ],
+          "note": "Time goes at the very end"
+        },
+        {
+          "text": "They play football at school every week.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "They"
+            },
+            {
+              "role": "verb",
+              "text": "play"
+            },
+            {
+              "role": "subj",
+              "text": "football"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "subj",
+              "text": "school"
+            },
+            {
+              "role": "adv",
+              "text": "every week."
+            }
+          ],
+          "note": "S → V → O → Place → Time"
+        }
+      ],
+      "mistake": {
+        "wrong": "I an apple want. / I drink every morning tea.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "want"
+          },
+          {
+            "role": "helper",
+            "text": "an"
+          },
+          {
+            "role": "subj",
+            "text": "apple"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "drink"
+          },
+          {
+            "role": "subj",
+            "text": "tea"
+          },
+          {
+            "role": "adv",
+            "text": "every morning."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I want an apple.",
+          "tip": "link \"want_an_apple\" smoothly without stopping."
+        },
+        {
+          "text": "We study English every day.",
+          "tip": "stress first syllable of \"STUd-y\" and \"ENG-lish\"."
+        },
+        {
+          "text": "They watch TV at home.",
+          "tip": "voiced /ð/ in \"They\" and crisp /tʃ/ in \"watch\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Bread",
+          "translations": {
+            "id": "roti",
+            "tr": "ekmek"
+          },
+          "hint": "Follow S + V + O: \"I eat...\"",
+          "model": "I eat bread every morning."
+        },
+        {
+          "word": "Music",
+          "translations": {
+            "id": "musik",
+            "tr": "müzik"
+          },
+          "hint": "Start with Who + Verb + music: \"We like...\"",
+          "model": "We like music."
+        },
+        {
+          "word": "Buy",
+          "translations": {
+            "id": "membeli",
+            "tr": "satın almak"
+          },
+          "hint": "Put \"buy\" right after the person: \"I buy...\"",
+          "model": "I buy fruit at the market."
+        },
+        {
+          "word": "Cook",
+          "translations": {
+            "id": "memasak",
+            "tr": "pişirmek"
+          },
+          "hint": "Person + cook + food: \"We cook...\"",
+          "model": "We cook dinner at home."
+        },
+        {
+          "word": "English",
+          "translations": {
+            "id": "Bahasa Inggris",
+            "tr": "İngilizce"
+          },
+          "hint": "Put \"English\" directly after the verb: \"I speak...\"",
+          "model": "I speak English every day."
+        }
+      ],
+      "free_prompt": "Say 3 original sentences about your daily activities using strict Subject + Verb + Object order.",
+      "reference_answers": [
+        "I drink coffee at home.",
+        "We love our family.",
+        "I play games every night."
+      ],
+      "rule_reminder": "Basic Word Order (SVO): Never push the verb to the end (\"I bread eat\"), and never drop a time word between the verb and object (\"I eat every day bread\"). Keep Verb + Object glued together!",
+      "grading": {
+        "must_check": "Strict SVO order (Subject → Verb → Object), with Place/Time placed after the Object.",
+        "ignore_rules": "Articles, preposition choice, or 3rd-person singular -s.",
+        "sample_strength": "Your Subject-Verb-Object flow sounded completely natural!",
+        "sample_tip": "Save time words like 'every day' for the very end of the sentence."
+      }
+    },
+    {
+      "id": "a1_m3",
+      "number": 3,
+      "level": "A1",
+      "title": "Subject & Object Pronouns",
+      "short_desc": "Pronouns replace names so you don't repeat them.",
+      "what_it_is": "Pronouns replace names so you don't repeat them. Use Subject Pronouns (I, you, he, she, it, we, they) for the doer before the verb, and Object Pronouns (me, you, him, her, it, us, them) for the receiver after the verb.",
+      "formulas": [
+        {
+          "label": "S → O",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Doer (I / He / She / We / They)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Receiver (me / him / her / us / them)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Never start a sentence with an Object Pronoun (\"Me like coffee\"). Also watch he/him (male) vs. she/her (female)—Indonesian dia and Turkish o don't split gender!",
+      "visual_cue": {
+        "title": "Subject & Object Pronouns — Key Pattern Shift",
+        "diagram": "Avoid: Me help he. / Call they now.   ->   Speak naturally: I help him. / Call them now."
+      },
+      "examples": [
+        {
+          "text": "I know him, and he knows me.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "know"
+            },
+            {
+              "role": "subj",
+              "text": "him,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "he"
+            },
+            {
+              "role": "verb",
+              "text": "knows"
+            },
+            {
+              "role": "subj",
+              "text": "me."
+            }
+          ],
+          "note": "Before verb = I/he; after verb = him/me"
+        },
+        {
+          "text": "We call them every Sunday.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "verb",
+              "text": "call"
+            },
+            {
+              "role": "subj",
+              "text": "them"
+            },
+            {
+              "role": "adv",
+              "text": "every Sunday."
+            }
+          ],
+          "note": "They → them after the verb"
+        },
+        {
+          "text": "She helps us at school.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "helps"
+            },
+            {
+              "role": "subj",
+              "text": "us"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "subj",
+              "text": "school."
+            }
+          ],
+          "note": "We → us after the verb"
+        }
+      ],
+      "mistake": {
+        "wrong": "Me help he. / Call they now.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "help"
+          },
+          {
+            "role": "subj",
+            "text": "him"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "verb",
+            "text": "Call"
+          },
+          {
+            "role": "subj",
+            "text": "them"
+          },
+          {
+            "role": "adv",
+            "text": "now."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I see him every day.",
+          "tip": "crisp /h/ in \"him\" and closed lips on final /m/."
+        },
+        {
+          "text": "They help us at home.",
+          "tip": "short /ʌ/ in \"us\" (rhymes with \"bus\")."
+        },
+        {
+          "text": "She calls me every night.",
+          "tip": "\"sh\" /ʃ/ in \"She\" and long /iː/ in \"me\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Me",
+          "translations": {
+            "id": "saya [objek]",
+            "tr": "beni"
+          },
+          "hint": "Put \"me\" AFTER a verb: \"My friend helps...\"",
+          "model": "My friend helps me."
+        },
+        {
+          "word": "Him",
+          "translations": {
+            "id": "dia [lk, objek]",
+            "tr": "onu"
+          },
+          "hint": "Put \"him\" AFTER a verb: \"I know...\"",
+          "model": "I know him well."
+        },
+        {
+          "word": "Her",
+          "translations": {
+            "id": "dia [pr, objek]",
+            "tr": "onu"
+          },
+          "hint": "Put \"her\" AFTER a verb: \"We like...\"",
+          "model": "We call her every week."
+        },
+        {
+          "word": "Us",
+          "translations": {
+            "id": "kami [objek]",
+            "tr": "bizi"
+          },
+          "hint": "Put \"us\" AFTER a verb: \"They visit...\"",
+          "model": "They visit us on Sunday."
+        },
+        {
+          "word": "Them",
+          "translations": {
+            "id": "mereka [objek]",
+            "tr": "onları"
+          },
+          "hint": "Put \"them\" AFTER a verb: \"I see...\"",
+          "model": "I see them at school."
+        }
+      ],
+      "free_prompt": "Say 3 original sentences using both a Subject Pronoun before the verb and an Object Pronoun after the verb (me, him, her, us, them).",
+      "reference_answers": [
+        "I love them.",
+        "We help her every day.",
+        "You know me well."
+      ],
+      "rule_reminder": "Subject & Object Pronouns: Never start a sentence with an Object Pronoun (\"Me like coffee\"). Also watch he/him (male) vs. she/her (female)—Indonesian dia and Turkish o don't split gender!",
+      "grading": {
+        "must_check": "Subject Pronoun used before the verb and Object Pronoun used after the verb/preposition.",
+        "ignore_rules": "3rd-person singular -s (taught in Module 12) or minor article slips.",
+        "sample_strength": "You switched cleanly from 'they' to 'them' after the verb!",
+        "sample_tip": "Before the action = I/he/she/we/they; after the action = me/him/her/us/them."
+      }
+    },
+    {
+      "id": "a1_m4",
+      "number": 4,
+      "level": "A1",
+      "title": "Possessive Adjectives & Pronouns",
+      "short_desc": "Possessives show who owns something.",
+      "what_it_is": "Possessives show who owns something. Use Possessive Adjectives (my, your, his, her, our, their) before a noun. Use Possessive Pronouns (mine, yours, his, hers, ours, theirs) alone at the end so you don't repeat the noun.",
+      "formulas": [
+        {
+          "label": "With Noun",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "my / your / his / her / our / their"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Noun"
+            },
+            {
+              "role": "op",
+              "text": "(my phone, her bag)"
+            }
+          ]
+        },
+        {
+          "label": "Alone",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "This / It"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "mine / yours / his / hers / ours / theirs"
+            },
+            {
+              "role": "op",
+              "text": "(NO noun after!)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER put a noun after mine / yours / hers (\"This is mine bag \"). Say \"This is my bag \" OR \"This bag is mine.\"",
+      "visual_cue": {
+        "title": "Possessive Adjectives & Pronouns — Key Pattern Shift",
+        "diagram": "Avoid: This is mine phone. / That book is my.   ->   Speak naturally: This is my phone. / That book is mine."
+      },
+      "examples": [
+        {
+          "text": "I love my family and my home.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "love"
+            },
+            {
+              "role": "helper",
+              "text": "my"
+            },
+            {
+              "role": "subj",
+              "text": "family"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "helper",
+              "text": "my"
+            },
+            {
+              "role": "subj",
+              "text": "home."
+            }
+          ],
+          "note": "my + noun"
+        },
+        {
+          "text": "This bag is mine, and that bag is yours.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "This"
+            },
+            {
+              "role": "subj",
+              "text": "bag"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "subj",
+              "text": "mine,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "helper",
+              "text": "that"
+            },
+            {
+              "role": "subj",
+              "text": "bag"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "subj",
+              "text": "yours."
+            }
+          ],
+          "note": "Stand-alone at the end"
+        },
+        {
+          "text": "We like her car and his house.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "verb",
+              "text": "like"
+            },
+            {
+              "role": "helper",
+              "text": "her"
+            },
+            {
+              "role": "subj",
+              "text": "car"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "helper",
+              "text": "his"
+            },
+            {
+              "role": "subj",
+              "text": "house."
+            }
+          ],
+          "note": "her = female owner; his = male owner"
+        }
+      ],
+      "mistake": {
+        "wrong": "This is mine phone. / That book is my.",
+        "right_tokens": [
+          {
+            "role": "helper",
+            "text": "This"
+          },
+          {
+            "role": "helper",
+            "text": "is"
+          },
+          {
+            "role": "helper",
+            "text": "my"
+          },
+          {
+            "role": "subj",
+            "text": "phone"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "helper",
+            "text": "That"
+          },
+          {
+            "role": "subj",
+            "text": "book"
+          },
+          {
+            "role": "helper",
+            "text": "is"
+          },
+          {
+            "role": "subj",
+            "text": "mine."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "My phone is on the desk.",
+          "tip": "clear /f/ in \"phone\" and final /sk/ in \"desk\"."
+        },
+        {
+          "text": "That blue cup is mine.",
+          "tip": "glide smoothly on /aɪ/ in \"mine\"."
+        },
+        {
+          "text": "Their house is very big.",
+          "tip": "voiced /ð/ at the start of \"Their\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "My",
+          "translations": {
+            "id": "milikku",
+            "tr": "benim"
+          },
+          "hint": "Put \"my\" right before a noun: \"My name is...\" / \"I love my...\"",
+          "model": "I love my city."
+        },
+        {
+          "word": "Mine",
+          "translations": {
+            "id": "milikku [tanpa benda]",
+            "tr": "benimki"
+          },
+          "hint": "Put \"mine\" alone at the end: \"This pen is...\"",
+          "model": "This laptop is mine."
+        },
+        {
+          "word": "His",
+          "translations": {
+            "id": "miliknya [lk]",
+            "tr": "onun"
+          },
+          "hint": "Put \"his\" before a noun: \"His car is...\"",
+          "model": "His shoes are new."
+        },
+        {
+          "word": "Our",
+          "translations": {
+            "id": "milik kami",
+            "tr": "bizim"
+          },
+          "hint": "Put \"our\" before a noun: \"Our teacher is...\"",
+          "model": "Our house is near the park."
+        },
+        {
+          "word": "Yours",
+          "translations": {
+            "id": "milikmu [tanpa benda]",
+            "tr": "seninki"
+          },
+          "hint": "Put \"yours\" alone at the end: \"Is this bag...?\"",
+          "model": "That coffee is yours."
+        }
+      ],
+      "free_prompt": "Talk about things around you. Say 3 original sentences: two using my/your/his/her/our/their + noun, and one ending with mine/yours/hers/ours.",
+      "reference_answers": [
+        "My bag is black.",
+        "Her room is clean.",
+        "This notebook is mine."
+      ],
+      "rule_reminder": "Possessive Adjectives & Pronouns: NEVER put a noun after mine / yours / hers (\"This is mine bag \"). Say \"This is my bag \" OR \"This bag is mine.\"",
+      "grading": {
+        "must_check": "Possessive adjective (my/our/their) followed by a noun, and possessive pronoun (mine/yours/ours) standing alone without a noun after it.",
+        "ignore_rules": "Minor verb tense or article slips.",
+        "sample_strength": "Clean separation between 'my + noun' and stand-alone 'mine'!",
+        "sample_tip": "Never add a noun after 'mine' or 'yours' — they already replace the noun."
+      }
+    },
+    {
+      "id": "a1_m5",
+      "number": 5,
+      "level": "A1",
+      "title": "Demonstratives (this, that, these, those)",
+      "short_desc": "Demonstratives are pointing words that show distance (near vs.",
+      "what_it_is": "Demonstratives are pointing words that show distance (near vs. far) and number (one vs. many). Near: this (1) / these (2+). Far: that (1) / those (2+).",
+      "formulas": [
+        {
+          "label": "1 Thing",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "This (near) / That (far)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Singular Noun"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "Adjective"
+            }
+          ]
+        },
+        {
+          "label": "2+ Things",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "These (near) / Those (far)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Plural Noun (-s)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "are"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "Adjective"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Always match singular with singular (this book is) and plural with plural (these books are). Never say \" this books \" or \" those book \"!",
+      "visual_cue": {
+        "title": "Demonstratives (this, that, these, those) — Key Pattern Shift",
+        "diagram": "Avoid: This shoes is nice. / Those car are fast.   ->   Speak naturally: These shoes are nice. / That car is fast."
+      },
+      "examples": [
+        {
+          "text": "This coffee is hot.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "This"
+            },
+            {
+              "role": "subj",
+              "text": "coffee"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "hot."
+            }
+          ],
+          "note": "1 thing right here → This + is"
+        },
+        {
+          "text": "That building is tall.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "That"
+            },
+            {
+              "role": "subj",
+              "text": "building"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "tall."
+            }
+          ],
+          "note": "1 thing over there → That + is"
+        },
+        {
+          "text": "These apples are sweet. / Those shoes are new.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "These"
+            },
+            {
+              "role": "subj",
+              "text": "apples"
+            },
+            {
+              "role": "helper",
+              "text": "are"
+            },
+            {
+              "role": "adj",
+              "text": "sweet"
+            },
+            {
+              "role": "plain",
+              "text": ". /"
+            },
+            {
+              "role": "helper",
+              "text": "Those"
+            },
+            {
+              "role": "subj",
+              "text": "shoes"
+            },
+            {
+              "role": "helper",
+              "text": "are"
+            },
+            {
+              "role": "adj",
+              "text": "new."
+            }
+          ],
+          "note": "2+ things → These/Those + are"
+        }
+      ],
+      "mistake": {
+        "wrong": "This shoes is nice. / Those car are fast.",
+        "right_tokens": [
+          {
+            "role": "helper",
+            "text": "These"
+          },
+          {
+            "role": "subj",
+            "text": "shoes"
+          },
+          {
+            "role": "helper",
+            "text": "are"
+          },
+          {
+            "role": "adj",
+            "text": "nice"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "helper",
+            "text": "That"
+          },
+          {
+            "role": "subj",
+            "text": "car"
+          },
+          {
+            "role": "helper",
+            "text": "is"
+          },
+          {
+            "role": "adj",
+            "text": "fast."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "This phone is new.",
+          "tip": "short /ɪ/ and sharp /s/ in \"This\" (/ðɪs/)."
+        },
+        {
+          "text": "These apples are fresh.",
+          "tip": "LONG /iː/ and buzzing /z/ in \"These\" (/ðiːz/)."
+        },
+        {
+          "text": "Those bags are heavy.",
+          "tip": "long /oʊ/ + buzzing /z/ in \"Those\" (/ðoʊz/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "This",
+          "translations": {
+            "id": "ini [1]",
+            "tr": "bu"
+          },
+          "hint": "Point to 1 near item: \"This... is...\"",
+          "model": "This chair is comfortable."
+        },
+        {
+          "word": "That",
+          "translations": {
+            "id": "itu [1]",
+            "tr": "şu / o"
+          },
+          "hint": "Point to 1 far item: \"That... is...\"",
+          "model": "That house is big."
+        },
+        {
+          "word": "These",
+          "translations": {
+            "id": "ini [banyak]",
+            "tr": "bunlar"
+          },
+          "hint": "Use a plural noun (-s) + are: \"These... are...\"",
+          "model": "These books are good."
+        },
+        {
+          "word": "Those",
+          "translations": {
+            "id": "itu [banyak]",
+            "tr": "şunlar"
+          },
+          "hint": "Use a plural noun (-s) + are: \"Those... are...\"",
+          "model": "Those flowers are beautiful."
+        },
+        {
+          "word": "Shoes",
+          "translations": {
+            "id": "sepatu",
+            "tr": "ayakkabılar"
+          },
+          "hint": "Shoes come in pairs (plural!): \"These shoes are...\"",
+          "model": "These shoes are very comfortable."
+        }
+      ],
+      "free_prompt": "Look around your room and point to things near and far. Say 3 original sentences using at least one singular (this/that) and one plural (these/those).",
+      "reference_answers": [
+        "This desk is clean.",
+        "That window is open.",
+        "These pens are blue."
+      ],
+      "rule_reminder": "Demonstratives (this, that, these, those): Always match singular with singular (this book is) and plural with plural (these books are). Never say \" this books \" or \" those book \"!",
+      "grading": {
+        "must_check": "Number agreement between demonstrative, noun, and verb (this/that + singular + is vs. these/those + plural + are).",
+        "ignore_rules": "Minor vocabulary or word-order issues outside the demonstrative phrase.",
+        "sample_strength": "Spot-on plural matching with 'these/those + are'!",
+        "sample_tip": "Stretch the vowel in 'theeeese' so it sounds clearly different from short 'this'."
+      }
+    },
+    {
+      "id": "a1_m6",
+      "number": 6,
+      "level": "A1",
+      "title": "Verb to be (am, is, are)",
+      "short_desc": "Use am, is, are to talk about identity (who you are), feelings (how you feel), and locations (where you are) whenever there is no...",
+      "what_it_is": "Use am, is, are to talk about identity (who you are), feelings (how you feel), and locations (where you are) whenever there is no action verb. Flip am/is/are to the front to ask a question!",
+      "formulas": [
+        {
+          "label": "Pos (+)",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "am"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "He/She/It"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "You/We/They"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "are"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "Adj / Noun / Place"
+            }
+          ]
+        },
+        {
+          "label": "Neg (–)",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "am not / isn't / aren't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "Adj / Noun / Place"
+            }
+          ]
+        },
+        {
+          "label": "Ask (?)",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Am / Is / Are"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adj",
+              "text": "Adj / Noun / Place"
+            },
+            {
+              "role": "op",
+              "text": "?"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER drop am / is / are before an adjective! Indonesian (\"Saya lapar\") and Turkish (\"Ben açım\") don't use a separate word for \"am\", so always check: \" I am hungry \", never \"I hungry.\"",
+      "visual_cue": {
+        "title": "Verb to be (am, is, are) — Key Pattern Shift",
+        "diagram": "Avoid: She busy today. / You is my friend.   ->   Speak naturally: She is busy today. / You are my friend."
+      },
+      "examples": [
+        {
+          "text": "I am a student, and I am happy today.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "am"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "subj",
+              "text": "student,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "am"
+            },
+            {
+              "role": "adj",
+              "text": "happy"
+            },
+            {
+              "role": "adv",
+              "text": "today."
+            }
+          ],
+          "note": "Identity & feeling"
+        },
+        {
+          "text": "She isn't tired; she is at work.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "helper",
+              "text": "isn't"
+            },
+            {
+              "role": "adj",
+              "text": "tired;"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "subj",
+              "text": "work."
+            }
+          ],
+          "note": "Negative & location"
+        },
+        {
+          "text": "Are you ready? — Yes, I am! / No, I'm not.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Are"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "adj",
+              "text": "ready"
+            },
+            {
+              "role": "plain",
+              "text": "? — Yes, I am! / No, I'm not."
+            }
+          ],
+          "note": "BE moves to the front for questions"
+        }
+      ],
+      "mistake": {
+        "wrong": "She busy today. / You is my friend.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "She"
+          },
+          {
+            "role": "helper",
+            "text": "is"
+          },
+          {
+            "role": "adj",
+            "text": "busy"
+          },
+          {
+            "role": "adv",
+            "text": "today."
+          },
+          {
+            "role": "op",
+            "text": "/"
+          },
+          {
+            "role": "subj",
+            "text": "You"
+          },
+          {
+            "role": "helper",
+            "text": "are"
+          },
+          {
+            "role": "helper",
+            "text": "my"
+          },
+          {
+            "role": "subj",
+            "text": "friend."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I'm ready for class.",
+          "tip": "smooth contraction \"I'm\" (/aɪm/)."
+        },
+        {
+          "text": "He isn't at home right now.",
+          "tip": "voiced /z/ in \"isn't\" (/ˈɪzənt/)."
+        },
+        {
+          "text": "Are you hungry today?",
+          "tip": "rising pitch at the end of Yes/No questions."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Happy",
+          "translations": {
+            "id": "senang",
+            "tr": "mutlu"
+          },
+          "hint": "Don't forget am/is/are: \"I am...\"",
+          "model": "I am happy today."
+        },
+        {
+          "word": "Teacher",
+          "translations": {
+            "id": "guru",
+            "tr": "öğretmen"
+          },
+          "hint": "Use is + a + teacher: \"She is a...\"",
+          "model": "She is a kind teacher."
+        },
+        {
+          "word": "Isn't",
+          "translations": {
+            "id": "bukan",
+            "tr": "tidak / değil"
+          },
+          "hint": "Use He/She/It + isn't + adjective: \"It isn't...\"",
+          "model": "It isn't cold today."
+        },
+        {
+          "word": "At home",
+          "translations": {
+            "id": "di rumah",
+            "tr": "evde"
+          },
+          "hint": "Use am/is/are + at home: \"We are...\"",
+          "model": "We are at home right now."
+        },
+        {
+          "word": "Are you",
+          "translations": {
+            "id": "apakah kamu",
+            "tr": "misin"
+          },
+          "hint": "Start your question with \"Are you...?\"",
+          "model": "Are you tired today?"
+        }
+      ],
+      "free_prompt": "Introduce yourself and someone you know! Say 3 original sentences using am/is/are: one positive, one negative (isn't/aren't), and one question (Are you...? / Is he...?).",
+      "reference_answers": [
+        "I am from Indonesia.",
+        "My brother isn't tall.",
+        "Is your sister a student?"
+      ],
+      "rule_reminder": "Verb to be (am, is, are): NEVER drop am / is / are before an adjective! Indonesian (\"Saya lapar\") and Turkish (\"Ben açım\") don't use a separate word for \"am\", so always check: \" I am hungry \", never \"I hungry.\"",
+      "grading": {
+        "must_check": "Presence and exact agreement of am / is / are, proper negative forms, and front-position inversion in questions.",
+        "ignore_rules": "Missing articles before professions unless it blocks comprehension.",
+        "sample_strength": "Zero missing 'am/is/are' verbs—every sentence was complete!",
+        "sample_tip": "Never pair 'am/is/are' with a base action verb like 'I am like'."
+      }
+    },
+    {
+      "id": "a1_m7",
+      "number": 7,
+      "level": "A1",
+      "title": "Verb to have (have, has)",
+      "short_desc": "Use have and has to talk about things you own, your family members, and physical features (like eye or hair color).",
+      "what_it_is": "Use have and has to talk about things you own, your family members, and physical features (like eye or hair color). Only He, She, It (or one person/thing) takes has; everyone else takes have.",
+      "formulas": [
+        {
+          "label": "Group A",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I / You / We / They"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "have",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Noun"
+            }
+          ]
+        },
+        {
+          "label": "Group B",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "He / She / It"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "has",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Noun"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER say \"She have \" or \"My brother have \" — any single person (he, she, my mother, Ali) MUST use has!",
+      "visual_cue": {
+        "title": "Verb to have (have, has) — Key Pattern Shift",
+        "diagram": "Avoid: My father have a car. / They has a big house.   ->   Speak naturally: My father has a car. / They have a big house."
+      },
+      "examples": [
+        {
+          "text": "I have two sisters and one brother.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "have"
+            },
+            {
+              "role": "helper",
+              "text": "two"
+            },
+            {
+              "role": "subj",
+              "text": "sisters"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "helper",
+              "text": "one"
+            },
+            {
+              "role": "subj",
+              "text": "brother."
+            }
+          ],
+          "note": "I → have"
+        },
+        {
+          "text": "She has long black hair.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "has"
+            },
+            {
+              "role": "adj",
+              "text": "long"
+            },
+            {
+              "role": "adj",
+              "text": "black"
+            },
+            {
+              "role": "subj",
+              "text": "hair."
+            }
+          ],
+          "note": "She → has"
+        },
+        {
+          "text": "My friend has a cute cat, and we have a dog.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "My"
+            },
+            {
+              "role": "subj",
+              "text": "friend"
+            },
+            {
+              "role": "verb",
+              "text": "has"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "cute"
+            },
+            {
+              "role": "subj",
+              "text": "cat,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "verb",
+              "text": "have"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "subj",
+              "text": "dog."
+            }
+          ],
+          "note": "1 person → has; we → have"
+        }
+      ],
+      "mistake": {
+        "wrong": "My father have a car. / They has a big house.",
+        "right_tokens": [
+          {
+            "role": "helper",
+            "text": "My"
+          },
+          {
+            "role": "subj",
+            "text": "father"
+          },
+          {
+            "role": "verb",
+            "text": "has"
+          },
+          {
+            "role": "helper",
+            "text": "a"
+          },
+          {
+            "role": "subj",
+            "text": "car"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "They"
+          },
+          {
+            "role": "verb",
+            "text": "have"
+          },
+          {
+            "role": "helper",
+            "text": "a"
+          },
+          {
+            "role": "adj",
+            "text": "big"
+          },
+          {
+            "role": "subj",
+            "text": "house."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I have a small laptop.",
+          "tip": "clear /v/ in \"have\" (/hæv/)."
+        },
+        {
+          "text": "He has a blue bicycle.",
+          "tip": "buzzing /z/ at the end of \"has\" (/hæz/)."
+        },
+        {
+          "text": "They have three children.",
+          "tip": "crisp \"ch\" /tʃ/ in \"children\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Phone",
+          "translations": {
+            "id": "ponsel",
+            "tr": "telefon"
+          },
+          "hint": "Use I/We + have: \"I have a...\"",
+          "model": "I have a new phone."
+        },
+        {
+          "word": "She + Has",
+          "translations": {
+            "id": "dia [pr] punya",
+            "tr": "onun var"
+          },
+          "hint": "Use \"She has\" + a thing: \"She has a...\"",
+          "model": "She has a red bag."
+        },
+        {
+          "word": "Brother",
+          "translations": {
+            "id": "saudara laki- laki",
+            "tr": "erkek kardeş"
+          },
+          "hint": "Talk about family: \"I have one...\"",
+          "model": "I have one brother."
+        },
+        {
+          "word": "My father",
+          "translations": {
+            "id": "ayah saya",
+            "tr": "babam"
+          },
+          "hint": "\"My father\" = He → use \"has\": \"My father has...\"",
+          "model": "My father has a black car."
+        },
+        {
+          "word": "Time",
+          "translations": {
+            "id": "waktu",
+            "tr": "zaman"
+          },
+          "hint": "Use have/has + time: \"We have time...\"",
+          "model": "We have time today."
+        }
+      ],
+      "free_prompt": "Say 3 original sentences about things you or your family own—use have at least once and has at least once.",
+      "reference_answers": [
+        "I have two notebooks.",
+        "My sister has a white cat.",
+        "We have a nice kitchen."
+      ],
+      "rule_reminder": "Verb to have (have, has): NEVER say \"She have \" or \"My brother have \" — any single person (he, she, my mother, Ali) MUST use has!",
+      "grading": {
+        "must_check": "Exact match between subject and have (I/you/we/they/plurals) vs. has (he/she/it/singular nouns).",
+        "ignore_rules": "Minor article slips or adjective order.",
+        "sample_strength": "You nailed 'My sister has' without slipping into 'have'!",
+        "sample_tip": "Think: 1 other person = HAS; everyone else = HAVE."
+      }
+    },
+    {
+      "id": "a1_m8",
+      "number": 8,
+      "level": "A1",
+      "title": "Singular & Plural Nouns",
+      "short_desc": "In English, you MUST change the noun when there are 2 or more! Most nouns add -s (books), nouns ending in -s, -sh, -ch, -x add -es...",
+      "what_it_is": "In English, you MUST change the noun when there are 2 or more! Most nouns add -s (books), nouns ending in -s, -sh, -ch, -x add -es (boxes), consonant + -y changes to -ies (cities), and a few common words change completely.",
+      "formulas": [
+        {
+          "label": "Regular",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "book → books"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "box → boxes"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "city → cities"
+            }
+          ]
+        },
+        {
+          "label": "Irregular",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "man → men"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "woman → women"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "child → children"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "person → people"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Indonesian (dua buku) and Turkish (iki kitap) do NOT add a plural ending after numbers—so remember in English to ALWAYS say \"two book s \", and NEVER say \" childrens \" or \" peoples \"!",
+      "visual_cue": {
+        "title": "Singular & Plural Nouns — Key Pattern Shift",
+        "diagram": "Avoid: I have two sister. / Many childrens are here.   ->   Speak naturally: I have two sisters. / Many children are here."
+      },
+      "examples": [
+        {
+          "text": "I have three books and two boxes.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "have"
+            },
+            {
+              "role": "helper",
+              "text": "three"
+            },
+            {
+              "role": "subj",
+              "text": "books"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "helper",
+              "text": "two"
+            },
+            {
+              "role": "subj",
+              "text": "boxes."
+            }
+          ],
+          "note": "Number 2+ → always plural!"
+        },
+        {
+          "text": "Many people live in big cities.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Many"
+            },
+            {
+              "role": "subj",
+              "text": "people"
+            },
+            {
+              "role": "verb",
+              "text": "live"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "adj",
+              "text": "big"
+            },
+            {
+              "role": "subj",
+              "text": "cities."
+            }
+          ],
+          "note": "person → people; city → cities"
+        },
+        {
+          "text": "The children are happy at school.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "children"
+            },
+            {
+              "role": "helper",
+              "text": "are"
+            },
+            {
+              "role": "adj",
+              "text": "happy"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "subj",
+              "text": "school."
+            }
+          ],
+          "note": "Irregular plural \"children\" + are"
+        }
+      ],
+      "mistake": {
+        "wrong": "I have two sister. / Many childrens are here.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "have"
+          },
+          {
+            "role": "helper",
+            "text": "two"
+          },
+          {
+            "role": "subj",
+            "text": "sisters"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "helper",
+            "text": "Many"
+          },
+          {
+            "role": "subj",
+            "text": "children"
+          },
+          {
+            "role": "helper",
+            "text": "are"
+          },
+          {
+            "role": "adv",
+            "text": "here."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I have two bags and three keys.",
+          "tip": "clearly pronounce the final /z/ on \"bags\" and \"keys\"."
+        },
+        {
+          "text": "There are five boxes on the floor.",
+          "tip": "\"boxes\" has two syllables (/ˈbɒksɪz/)."
+        },
+        {
+          "text": "Many women and men work here.",
+          "tip": "\"women\" sounds like \"WI-min\" (/ˈwɪmɪn/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Two + Apple",
+          "translations": {
+            "id": "dua apel",
+            "tr": "iki elma"
+          },
+          "hint": "Add -s after two: \"I eat two...\"",
+          "model": "I eat two apples every day."
+        },
+        {
+          "word": "Children",
+          "translations": {
+            "id": "anak-anak",
+            "tr": "çocuklar"
+          },
+          "hint": "Already plural—do NOT add -s: \"The children are...\"",
+          "model": "The children are in the park."
+        },
+        {
+          "word": "People",
+          "translations": {
+            "id": "orang-orang",
+            "tr": "insanlar"
+          },
+          "hint": "Use people + are / like (NO -s): \"Many people like...\"",
+          "model": "Many people like coffee."
+        },
+        {
+          "word": "Boxes",
+          "translations": {
+            "id": "kotak-kotak",
+            "tr": "kutular"
+          },
+          "hint": "Add -es to box: \"I have three...\"",
+          "model": "I have three boxes in my room."
+        },
+        {
+          "word": "Cities",
+          "translations": {
+            "id": "kota-kota",
+            "tr": "şehirler"
+          },
+          "hint": "city → cities: \"Big cities are...\"",
+          "model": "Big cities are very busy."
+        }
+      ],
+      "free_prompt": "Say 3 original sentences using plural nouns: two with numbers (like two, three, five) and one using an irregular plural (people, children, men, or women).",
+      "reference_answers": [
+        "I have four pens on my desk.",
+        "She has two cats at home.",
+        "People in my city are very friendly."
+      ],
+      "rule_reminder": "Singular & Plural Nouns: Indonesian (dua buku) and Turkish (iki kitap) do NOT add a plural ending after numbers—so remember in English to ALWAYS say \"two book s \", and NEVER say \" childrens \" or \" peoples \"!",
+      "grading": {
+        "must_check": "Audible plural endings after numbers 2+ or many, and accurate irregular plurals (flagging peoples, childrens, womans).",
+        "ignore_rules": "Minor preposition or article errors.",
+        "sample_strength": "You clearly pronounced the plural -s endings after every number!",
+        "sample_tip": "'People' and 'children' are already plural—never add an extra -s."
+      }
+    },
+    {
+      "id": "a1_m9",
+      "number": 9,
+      "level": "A1",
+      "title": "Articles (a, an, the & Zero Article)",
+      "short_desc": "Singular countable nouns hate standing alone—give them an article! Use a before consonant sounds (a book), an before vowel sounds...",
+      "what_it_is": "Singular countable nouns hate standing alone—give them an article! Use a before consonant sounds (a book), an before vowel sounds (an egg) for any 1 general thing, the for a specific thing both people know (the sun, the door), and no article for general plurals or names (I like cats).",
+      "formulas": [
+        {
+          "label": "General 1",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Consonant Sound (a car)"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "helper",
+              "text": "an"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Vowel Sound (an orange)"
+            }
+          ]
+        },
+        {
+          "label": "Specific",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Specific / Unique Noun"
+            },
+            {
+              "role": "op",
+              "text": "(the moon, the teacher here)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Listen to the sound, not just the letter! Say \" an hour \" (silent h → vowel sound) and \" a university \" (starts with /y/ sound). Never leave a singular noun bare: say \"I am a student\", not \"I am student.\"",
+      "visual_cue": {
+        "title": "Articles (a, an, the & Zero Article) — Key Pattern Shift",
+        "diagram": "Avoid: I have a orange. / She is doctor.   ->   Speak naturally: I have an orange. / She is a doctor."
+      },
+      "examples": [
+        {
+          "text": "I want an apple and a banana.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "want"
+            },
+            {
+              "role": "helper",
+              "text": "an"
+            },
+            {
+              "role": "subj",
+              "text": "apple"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "subj",
+              "text": "banana."
+            }
+          ],
+          "note": "Vowel sound → an; consonant sound → a"
+        },
+        {
+          "text": "The sun is bright today.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "sun"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "bright"
+            },
+            {
+              "role": "adv",
+              "text": "today."
+            }
+          ],
+          "note": "Only one sun → the"
+        },
+        {
+          "text": "I like cats, and the cat on the sofa is cute.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "like"
+            },
+            {
+              "role": "subj",
+              "text": "cats,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "cat"
+            },
+            {
+              "role": "prep",
+              "text": "on"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "sofa"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "cute."
+            }
+          ],
+          "note": "General plural = Ø; specific = the"
+        }
+      ],
+      "mistake": {
+        "wrong": "I have a orange. / She is doctor.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "have"
+          },
+          {
+            "role": "helper",
+            "text": "an"
+          },
+          {
+            "role": "subj",
+            "text": "orange"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "She"
+          },
+          {
+            "role": "helper",
+            "text": "is"
+          },
+          {
+            "role": "helper",
+            "text": "a"
+          },
+          {
+            "role": "subj",
+            "text": "doctor."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I eat an egg for breakfast.",
+          "tip": "link \"an_egg\" smoothly together."
+        },
+        {
+          "text": "She is an engineer at a bank.",
+          "tip": "light schwa on \"a\" (/ə/) before \"bank\"."
+        },
+        {
+          "text": "Please open the window.",
+          "tip": "voiced /ð/ in \"the\" (/ðə/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Umbrella",
+          "translations": {
+            "id": "payung",
+            "tr": "şemsiye"
+          },
+          "hint": "Starts with vowel sound /ʌ/ → use \"an\": \"I need an...\"",
+          "model": "I have an umbrella in my bag."
+        },
+        {
+          "word": "Book",
+          "translations": {
+            "id": "buku",
+            "tr": "kitap"
+          },
+          "hint": "Consonant sound → use \"a\": \"I read a...\"",
+          "model": "I read a good book every month."
+        },
+        {
+          "word": "Sun",
+          "translations": {
+            "id": "matahari",
+            "tr": "güneş"
+          },
+          "hint": "Unique thing → use \"the\": \"The sun is...\"",
+          "model": "The sun is very hot today."
+        },
+        {
+          "word": "Doctor",
+          "translations": {
+            "id": "dokter",
+            "tr": "doktor"
+          },
+          "hint": "Jobs need \"a/an\": \"My uncle is a...\"",
+          "model": "My aunt is a doctor."
+        },
+        {
+          "word": "Music",
+          "translations": {
+            "id": "musik",
+            "tr": "müzik"
+          },
+          "hint": "General concept → NO article (Ø): \"I love...\"",
+          "model": "I love music."
+        }
+      ],
+      "free_prompt": "Say 3 original sentences: one using a, one using an (with a vowel-sound word like apple, egg, orange, idea), and one using the for a specific thing.",
+      "reference_answers": [
+        "I have a blue pen.",
+        "That is an easy question.",
+        "The door is closed."
+      ],
+      "rule_reminder": "Articles (a, an, the & Zero Article): Listen to the sound, not just the letter! Say \" an hour \" (silent h → vowel sound) and \" a university \" (starts with /y/ sound). Never leave a singular noun bare: say \"I am a student\", not \"I am student.\"",
+      "grading": {
+        "must_check": "Accurate a vs. an sound rule, no missing article before singular countable nouns, and appropriate use of the for specific/unique nouns.",
+        "ignore_rules": "Minor verb-form or preposition errors.",
+        "sample_strength": "Great ear—you used 'an' before every vowel sound!",
+        "sample_tip": "Always put 'a' or 'an' before a single job title: 'a teacher', 'an artist'."
+      }
+    },
+    {
+      "id": "a1_m10",
+      "number": 10,
+      "level": "A1",
+      "title": "Countable vs. Uncountable Nouns",
+      "short_desc": "Countable nouns can be counted (1 egg, 2 eggs) and use many.",
+      "what_it_is": "Countable nouns can be counted (1 egg, 2 eggs) and use many. Uncountable nouns (liquids, powders, ideas: water, rice, milk, bread, money, time) cannot be counted—they NEVER take a/an or plural -s, and use some, any, much, a lot of.",
+      "formulas": [
+        {
+          "label": "Pos (+)",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "some / a lot of"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Uncountable (water) OR Plural (eggs)"
+            }
+          ]
+        },
+        {
+          "label": "Neg/Q",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "any / much"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Uncountable"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "helper",
+              "text": "any / many"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Plural Countable (-s)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER put a/an or -s on uncountable words like rice, bread, water, milk, money, sugar! Say \" some bread \", never \"a bread\" or \"breads\".",
+      "visual_cue": {
+        "title": "Countable vs. Uncountable Nouns — Key Pattern Shift",
+        "diagram": "Avoid: I drink a milk. / I don't have many money.   ->   Speak naturally: I drink some milk. / I don't have much money."
+      },
+      "examples": [
+        {
+          "text": "We need some rice and some water.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "verb",
+              "text": "need"
+            },
+            {
+              "role": "helper",
+              "text": "some"
+            },
+            {
+              "role": "subj",
+              "text": "rice"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "helper",
+              "text": "some"
+            },
+            {
+              "role": "subj",
+              "text": "water."
+            }
+          ],
+          "note": "Positive → some + uncountable"
+        },
+        {
+          "text": "I don't have any sugar or much time.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "don't"
+            },
+            {
+              "role": "verb",
+              "text": "have"
+            },
+            {
+              "role": "helper",
+              "text": "any"
+            },
+            {
+              "role": "subj",
+              "text": "sugar"
+            },
+            {
+              "role": "prep",
+              "text": "or"
+            },
+            {
+              "role": "helper",
+              "text": "much"
+            },
+            {
+              "role": "subj",
+              "text": "time."
+            }
+          ],
+          "note": "Negative → any / much + uncountable"
+        },
+        {
+          "text": "She has many friends and a lot of books.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "has"
+            },
+            {
+              "role": "helper",
+              "text": "many"
+            },
+            {
+              "role": "subj",
+              "text": "friends"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "helper",
+              "text": "a lot of"
+            },
+            {
+              "role": "subj",
+              "text": "books."
+            }
+          ],
+          "note": "Plural countable → many / a lot of"
+        }
+      ],
+      "mistake": {
+        "wrong": "I drink a milk. / I don't have many money.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "drink"
+          },
+          {
+            "role": "helper",
+            "text": "some"
+          },
+          {
+            "role": "subj",
+            "text": "milk"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "don't"
+          },
+          {
+            "role": "verb",
+            "text": "have"
+          },
+          {
+            "role": "helper",
+            "text": "much"
+          },
+          {
+            "role": "subj",
+            "text": "money."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I want some warm milk.",
+          "tip": "clear /k/ at the end of \"milk\"."
+        },
+        {
+          "text": "We don't have much time today.",
+          "tip": "crisp \"ch\" /tʃ/ in \"much\"."
+        },
+        {
+          "text": "There are many students in this room.",
+          "tip": "clear plural /s/ on \"students\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Some",
+          "translations": {
+            "id": "beberapa",
+            "tr": "sedikit / biraz"
+          },
+          "hint": "Use some + uncountable food/drink: \"I want some...\"",
+          "model": "I want some rice and tea."
+        },
+        {
+          "word": "Any",
+          "translations": {
+            "id": "sedikit pun [negatif]",
+            "tr": "hiç"
+          },
+          "hint": "Use in a negative sentence: \"I don't have any...\"",
+          "model": "I don't have any cash today."
+        },
+        {
+          "word": "Much",
+          "translations": {
+            "id": "banyak [tak terhitung]",
+            "tr": "çok"
+          },
+          "hint": "Pair \"much\" with time, money, or water: \"We don't have much...\"",
+          "model": "We don't have much time."
+        },
+        {
+          "word": "Many",
+          "translations": {
+            "id": "banyak [terhitung]",
+            "tr": "birçok"
+          },
+          "hint": "Pair \"many\" with a plural noun (-s): \"I have many...\"",
+          "model": "I have many friends at school."
+        },
+        {
+          "word": "A lot of",
+          "translations": {
+            "id": "banyak sekali",
+            "tr": "bir sürü"
+          },
+          "hint": "Works with ANY noun: \"I drink a lot of...\"",
+          "model": "I drink a lot of water every day."
+        }
+      ],
+      "free_prompt": "Talk about food, drinks, or daily life. Say 3 original sentences using some, much (with an uncountable noun), and many (with a plural noun).",
+      "reference_answers": [
+        "I eat some bread in the morning.",
+        "I don't drink much coffee.",
+        "There are many shops near my house."
+      ],
+      "rule_reminder": "Countable vs. Uncountable Nouns: NEVER put a/an or -s on uncountable words like rice, bread, water, milk, money, sugar! Say \" some bread \", never \"a bread\" or \"breads\".",
+      "grading": {
+        "must_check": "No a/an or plural -s on uncountable nouns, accurate much (uncountable) vs. many (plural countable), and some (positive) vs. any (negative/question).",
+        "ignore_rules": "Minor preposition or verb-tense slips.",
+        "sample_strength": "You paired 'much' with uncountable nouns and 'many' with plurals accurately!",
+        "sample_tip": "When in doubt in positive sentences, 'a lot of' works safely for both countable and uncountable nouns."
+      }
+    },
+    {
+      "id": "a1_m11",
+      "number": 11,
+      "level": "A1",
+      "title": "Simple Present Tense (V1)",
+      "short_desc": "Use Simple Present (Verb 1) for daily routines, habits you repeat, and facts that are always true.",
+      "what_it_is": "Use Simple Present (Verb 1) for daily routines, habits you repeat, and facts that are always true. Pair it with routine time words like every day, every morning, on weekends.",
+      "formulas": [
+        {
+          "label": "Routine",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I / You / We / They"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb 1 (Base)",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Object"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "every day"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Do NOT put am / are in front of a base action verb! Say \" I wake up at 7\", NEVER \"I am wake up at 7.\"",
+      "visual_cue": {
+        "title": "Simple Present Tense (V1) — Key Pattern Shift",
+        "diagram": "Avoid: I am work every day. / We studying English every night.   ->   Speak naturally: I work every day. / We study English every night."
+      },
+      "examples": [
+        {
+          "text": "I wake up at six o'clock every morning.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "wake up",
+              "badge": "V1"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "subj",
+              "text": "six o'clock"
+            },
+            {
+              "role": "adv",
+              "text": "every morning."
+            }
+          ],
+          "note": "Daily routine"
+        },
+        {
+          "text": "We walk to school together.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "verb",
+              "text": "walk",
+              "badge": "V1"
+            },
+            {
+              "role": "prep",
+              "text": "to"
+            },
+            {
+              "role": "subj",
+              "text": "school"
+            },
+            {
+              "role": "adv",
+              "text": "together."
+            }
+          ],
+          "note": "Repeated habit"
+        },
+        {
+          "text": "They work in an office from Monday to Friday.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "They"
+            },
+            {
+              "role": "verb",
+              "text": "work",
+              "badge": "V1"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "helper",
+              "text": "an"
+            },
+            {
+              "role": "subj",
+              "text": "office"
+            },
+            {
+              "role": "prep",
+              "text": "from"
+            },
+            {
+              "role": "subj",
+              "text": "Monday"
+            },
+            {
+              "role": "prep",
+              "text": "to"
+            },
+            {
+              "role": "subj",
+              "text": "Friday."
+            }
+          ],
+          "note": "Regular schedule"
+        }
+      ],
+      "mistake": {
+        "wrong": "I am work every day. / We studying English every night.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "work"
+          },
+          {
+            "role": "adv",
+            "text": "every day"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "We"
+          },
+          {
+            "role": "verb",
+            "text": "study"
+          },
+          {
+            "role": "subj",
+            "text": "English"
+          },
+          {
+            "role": "adv",
+            "text": "every night."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I wake up early every day.",
+          "tip": "link \"wake_up\" smoothly together."
+        },
+        {
+          "text": "We eat lunch together at noon.",
+          "tip": "clear \"ch\" /tʃ/ in \"lunch\"."
+        },
+        {
+          "text": "They live near the city center.",
+          "tip": "short /ɪ/ in \"live\" (not long \"leave\")."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Wake up",
+          "translations": {
+            "id": "bangun tidur",
+            "tr": "uyanmak"
+          },
+          "hint": "Use I + wake up + time (NO \"am\"!): \"I wake up...\"",
+          "model": "I wake up at seven every morning."
+        },
+        {
+          "word": "Work",
+          "translations": {
+            "id": "bekerja",
+            "tr": "çalışmak"
+          },
+          "hint": "Use I/We/They + work: \"We work...\"",
+          "model": "I work from home every day."
+        },
+        {
+          "word": "Study",
+          "translations": {
+            "id": "belajar",
+            "tr": "ders çalışmak"
+          },
+          "hint": "Use I + study + subject: \"I study...\"",
+          "model": "I study English every night."
+        },
+        {
+          "word": "Sleep",
+          "translations": {
+            "id": "tidur",
+            "tr": "uyumak"
+          },
+          "hint": "Use I/We + sleep + time: \"I sleep at...\"",
+          "model": "I sleep at eleven every night."
+        },
+        {
+          "word": "Every day",
+          "translations": {
+            "id": "setiap hari",
+            "tr": "her gün"
+          },
+          "hint": "Put \"every day\" at the end: \"I exercise...\"",
+          "model": "I drink tea every day."
+        }
+      ],
+      "free_prompt": "Describe your normal day! Say 3 original Simple Present sentences using I or We + base Verb 1.",
+      "reference_answers": [
+        "I brush my teeth every morning.",
+        "I take the bus to work.",
+        "We cook dinner every evening."
+      ],
+      "rule_reminder": "Simple Present Tense (V1): Do NOT put am / are in front of a base action verb! Say \" I wake up at 7\", NEVER \"I am wake up at 7.\"",
+      "grading": {
+        "must_check": "Clean base Verb 1 with I/You/We/They and zero unnecessary am/are before base action verbs.",
+        "ignore_rules": "3rd-person singular -s (explicitly trained next in Module 12).",
+        "sample_strength": "Smooth daily-routine sentences with zero extra 'am' before action verbs!",
+        "sample_tip": "Use plain V1 directly after 'I / We / They' for habits."
+      }
+    },
+    {
+      "id": "a1_m12",
+      "number": 12,
+      "level": "A1",
+      "title": "Subject-Verb Agreement (He / She / It + -s / -es)",
+      "short_desc": "In Simple Present, the verb MUST match its subject! Whenever the subject is He, She, It, or one person/thing (my mother, Ali, the...",
+      "what_it_is": "In Simple Present, the verb MUST match its subject! Whenever the subject is He, She, It, or one person/thing (my mother, Ali, the cat), add -s (works), -es (after -ch, - sh, -o, -x: goes, watches), or -ies (studies) to the verb.",
+      "formulas": [
+        {
+          "label": "No -s",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I / You / We / They / Plurals"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base Verb",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "(work, go, study)"
+            }
+          ]
+        },
+        {
+          "label": "Add -s",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "He / She / It / 1 Person"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb + -s / -es / -ies V1+s"
+            },
+            {
+              "role": "op",
+              "text": "(works, goes, studies)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Dropping the final -s when speaking is the #1 beginner habit! Train your mouth to actually sound the ending: \"She work s \" (/s/), \"He goe s \" (/z/), \"She watch es \" (/ɪz/).",
+      "visual_cue": {
+        "title": "Subject-Verb Agreement (He / She / It + -s / -es) — Key Pattern Shift",
+        "diagram": "Avoid: She like tea. / My brother go to work.   ->   Speak naturally: She likes tea. / My brother goes to work."
+      },
+      "examples": [
+        {
+          "text": "I work here, and she works V1+s at a bank.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "work"
+            },
+            {
+              "role": "adv",
+              "text": "here,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "verb",
+              "text": "works"
+            },
+            {
+              "role": "verb",
+              "text": "V1+s"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "subj",
+              "text": "bank."
+            }
+          ],
+          "note": "Compare: I work vs. she works"
+        },
+        {
+          "text": "My father drinks V1+s coffee every morning.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "My"
+            },
+            {
+              "role": "subj",
+              "text": "father"
+            },
+            {
+              "role": "verb",
+              "text": "drinks"
+            },
+            {
+              "role": "verb",
+              "text": "V1+s"
+            },
+            {
+              "role": "subj",
+              "text": "coffee"
+            },
+            {
+              "role": "adv",
+              "text": "every morning."
+            }
+          ],
+          "note": "\"My father\" = He → +s"
+        },
+        {
+          "text": "He goes V1+es to school and studies V1+ies hard.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "He"
+            },
+            {
+              "role": "verb",
+              "text": "goes"
+            },
+            {
+              "role": "verb",
+              "text": "V1+es"
+            },
+            {
+              "role": "prep",
+              "text": "to"
+            },
+            {
+              "role": "subj",
+              "text": "school"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "verb",
+              "text": "studies"
+            },
+            {
+              "role": "verb",
+              "text": "V1+ies"
+            },
+            {
+              "role": "adv",
+              "text": "hard."
+            }
+          ],
+          "note": "go → goes; study → studies"
+        }
+      ],
+      "mistake": {
+        "wrong": "She like tea. / My brother go to work.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "She"
+          },
+          {
+            "role": "verb",
+            "text": "likes"
+          },
+          {
+            "role": "subj",
+            "text": "tea"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "helper",
+            "text": "My"
+          },
+          {
+            "role": "subj",
+            "text": "brother"
+          },
+          {
+            "role": "verb",
+            "text": "goes"
+          },
+          {
+            "role": "prep",
+            "text": "to"
+          },
+          {
+            "role": "subj",
+            "text": "work."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "She works every day.",
+          "tip": "hiss the crisp final /s/ in \"works\"."
+        },
+        {
+          "text": "He goes to school by bus.",
+          "tip": "voiced /z/ ending on \"goes\" (/ɡoʊz/)."
+        },
+        {
+          "text": "My sister watches movies on Friday.",
+          "tip": "2 syllables on \"WATCH-es\" (/ˈwɒtʃɪz/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "She + Cook",
+          "translations": {
+            "id": "dia [pr] memasak",
+            "tr": "o pişirir"
+          },
+          "hint": "Add -s to cook: \"She cooks...\"",
+          "model": "She cooks dinner every night."
+        },
+        {
+          "word": "He + Go",
+          "translations": {
+            "id": "dia [lk] pergi",
+            "tr": "o gider"
+          },
+          "hint": "go → goes: \"He goes to...\"",
+          "model": "He goes to work at eight."
+        },
+        {
+          "word": "My mother",
+          "translations": {
+            "id": "ibu saya",
+            "tr": "annem"
+          },
+          "hint": "1 person → add -s to the verb: \"My mother drinks...\"",
+          "model": "My mother loves flowers."
+        },
+        {
+          "word": "Studies",
+          "translations": {
+            "id": "belajar [dia]",
+            "tr": "ders çalışır"
+          },
+          "hint": "Use He/She + studies: \"She studies...\"",
+          "model": "She studies English every evening."
+        },
+        {
+          "word": "Watches",
+          "translations": {
+            "id": "menonton [dia]",
+            "tr": "izler"
+          },
+          "hint": "Use He/She + watches: \"He watches...\"",
+          "model": "He watches football on Sunday."
+        }
+      ],
+      "free_prompt": "Talk about one family member or friend (use He, She, My mother, My friend). Say 3 original sentences about their habits—make sure every verb has -s / -es / -ies!",
+      "reference_answers": [
+        "My father drives to work.",
+        "My best friend speaks English.",
+        "She drinks green tea every morning."
+      ],
+      "rule_reminder": "Subject-Verb Agreement (He / She / It + -s / -es): Dropping the final -s when speaking is the #1 beginner habit! Train your mouth to actually sound the ending: \"She work s \" (/s/), \"He goe s \" (/z/), \"She watch es \" (/ɪz/).",
+      "grading": {
+        "must_check": "100% accuracy on 3rd-person singular -s / -es / -ies endings (and no extra -s on I/You/We/They).",
+        "ignore_rules": "Minor article or preposition errors.",
+        "sample_strength": "You hit every single -s and -es ending cleanly out loud!",
+        "sample_tip": "Any single person ('my friend', 'the teacher') counts as He/She—always add -s!"
+      }
+    },
+    {
+      "id": "a1_m13",
+      "number": 13,
+      "level": "A1",
+      "title": "Verb to do (do / does for Negatives & Yes/No Questions)",
+      "short_desc": "Action verbs in Simple Present need the helper do / does to say \"no\" or ask a Yes/No question! Use don't / Do for I, You, We, They,...",
+      "what_it_is": "Action verbs in Simple Present need the helper do / does to say \"no\" or ask a Yes/No question! Use don't / Do for I, You, We, They, and doesn't / Does for He, She, It.",
+      "formulas": [
+        {
+          "label": "Neg (–)",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I/You/We/They"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "don't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "He/She/It"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "doesn't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base V1 (NO -s!)"
+            }
+          ]
+        },
+        {
+          "label": "Ask (?)",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Do"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "you/we/they"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": "? |"
+            },
+            {
+              "role": "helper",
+              "text": "Does"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "he/she/it"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base V1 (NO -s!)"
+            },
+            {
+              "role": "op",
+              "text": "?"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Once does / doesn't enters the sentence, it steals the -s from the main verb! Say \"She doesn't like tea\" and \" Does he work?\" — NEVER \"doesn't likes\" or \"I am not like.\"",
+      "visual_cue": {
+        "title": "Verb to do (do / does for Negatives & Yes/No Questions) — Key Pattern Shift",
+        "diagram": "Avoid: I am not like fish. / Does he works here?   ->   Speak naturally: I don't like fish. / Does he work here?"
+      },
+      "examples": [
+        {
+          "text": "I don't drink coffee at night.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "don't"
+            },
+            {
+              "role": "verb",
+              "text": "drink",
+              "badge": "V1"
+            },
+            {
+              "role": "subj",
+              "text": "coffee"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "subj",
+              "text": "night."
+            }
+          ],
+          "note": "I → don't + V1"
+        },
+        {
+          "text": "He doesn't eat meat.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "He"
+            },
+            {
+              "role": "helper",
+              "text": "doesn't"
+            },
+            {
+              "role": "verb",
+              "text": "eat",
+              "badge": "V1"
+            },
+            {
+              "role": "subj",
+              "text": "meat."
+            }
+          ],
+          "note": "NO -s on \"eat\" after \"doesn't\"!"
+        },
+        {
+          "text": "Do you speak English? / Does she live here?",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Do"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "verb",
+              "text": "speak",
+              "badge": "V1"
+            },
+            {
+              "role": "subj",
+              "text": "English"
+            },
+            {
+              "role": "plain",
+              "text": "? /"
+            },
+            {
+              "role": "helper",
+              "text": "Does"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "verb",
+              "text": "live",
+              "badge": "V1"
+            },
+            {
+              "role": "adv",
+              "text": "here?"
+            }
+          ],
+          "note": "Do/Does moves to the front"
+        }
+      ],
+      "mistake": {
+        "wrong": "I am not like fish. / Does he works here?",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "don't"
+          },
+          {
+            "role": "verb",
+            "text": "like"
+          },
+          {
+            "role": "subj",
+            "text": "fish"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "helper",
+            "text": "Does"
+          },
+          {
+            "role": "subj",
+            "text": "he"
+          },
+          {
+            "role": "verb",
+            "text": "work"
+          },
+          {
+            "role": "adv",
+            "text": "here?"
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I don't like spicy food.",
+          "tip": "long /oʊ/ in \"don't\" (/doʊnt/)."
+        },
+        {
+          "text": "She doesn't have a car.",
+          "tip": "voiced /z/ in \"doesn't\" (/ˈdʌzənt/)."
+        },
+        {
+          "text": "Do you play football on weekends?",
+          "tip": "rising intonation at the end on \"weekends?\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Don't",
+          "translations": {
+            "id": "tidak",
+            "tr": "-ma/-me"
+          },
+          "hint": "Use I/We + don't + base verb: \"I don't eat...\"",
+          "model": "I don't drink soda."
+        },
+        {
+          "word": "Doesn't",
+          "translations": {
+            "id": "tidak [dia]",
+            "tr": "- maz/-mez"
+          },
+          "hint": "Use He/She + doesn't + base verb (NO -s): \"He doesn't...\"",
+          "model": "He doesn't like rain."
+        },
+        {
+          "word": "Do you",
+          "translations": {
+            "id": "apakah kamu",
+            "tr": "-yor musun"
+          },
+          "hint": "Start with Do you + verb: \"Do you like...?\"",
+          "model": "Do you like music?"
+        },
+        {
+          "word": "Does she",
+          "translations": {
+            "id": "apakah dia [pr]",
+            "tr": "-yor mu"
+          },
+          "hint": "Start with Does she + base verb (NO -s): \"Does she work...?\"",
+          "model": "Does she speak English?"
+        },
+        {
+          "word": "Have",
+          "translations": {
+            "id": "punya [negatif]",
+            "tr": "yok"
+          },
+          "hint": "Use don't/doesn't + have (NOT has!): \"He doesn't have...\"",
+          "model": "I don't have a pet."
+        }
+      ],
+      "free_prompt": "Say 3 original sentences using the do helper: one negative with don't, one negative with doesn't, and one Yes/No question with Do or Does.",
+      "reference_answers": [
+        "I don't watch TV at night.",
+        "My brother doesn't cook dinner.",
+        "Do you live near here?"
+      ],
+      "rule_reminder": "Verb to do (do / does for Negatives & Yes/No Questions): Once does / doesn't enters the sentence, it steals the -s from the main verb! Say \"She doesn't like tea\" and \" Does he work?\" — NEVER \"doesn't likes\" or \"I am not like.\"",
+      "grading": {
+        "must_check": "Correct don't/doesn't and Do/Does choice, zero am not/is not before base action verbs, and base V1 (no -s) after does/doesn't.",
+        "ignore_rules": "Minor article or preposition errors.",
+        "sample_strength": "Awesome—you remembered to drop the -s on the main verb after 'doesn't'!",
+        "sample_tip": "With 'doesn't', 'has' also flips back to 'have': 'She doesn't have'."
+      }
+    },
+    {
+      "id": "a1_m14",
+      "number": 14,
+      "level": "A1",
+      "title": "Prepositions of Place",
+      "short_desc": "Prepositions of Place tell you where something or someone is: in (inside a space), on (touching a surface), at (a specific spot),...",
+      "what_it_is": "Prepositions of Place tell you where something or someone is: in (inside a space), on (touching a surface), at (a specific spot), under (below), next to (beside), behind (at the back), in front of (facing), and between (in the middle of two).",
+      "formulas": [
+        {
+          "label": "Place",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Thing / Person"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "is / are"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "in / on / under / next to / between"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Location"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Indonesian di and Turkish -de/-da cover almost every location—in English, picture the exact shape: inside a box/room = in; touching a flat top/wall = on; exact address or home/work/school = at!",
+      "visual_cue": {
+        "title": "Prepositions of Place — Key Pattern Shift",
+        "diagram": "Avoid: My book is in the table. / I sit next my friend.   ->   Speak naturally: My book is on the table. / I sit next to my friend."
+      },
+      "examples": [
+        {
+          "text": "The phone is on the table, and the keys are in my bag.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "phone"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "prep",
+              "text": "on"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "table,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "keys"
+            },
+            {
+              "role": "helper",
+              "text": "are"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "helper",
+              "text": "my"
+            },
+            {
+              "role": "subj",
+              "text": "bag."
+            }
+          ],
+          "note": "Surface vs. inside"
+        },
+        {
+          "text": "The cat is under the chair.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "cat"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "prep",
+              "text": "under"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "chair."
+            }
+          ],
+          "note": "Directly below"
+        },
+        {
+          "text": "The café is between the bank and the hotel.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "café"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "prep",
+              "text": "between"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "bank"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "hotel."
+            }
+          ],
+          "note": "Between A and B"
+        }
+      ],
+      "mistake": {
+        "wrong": "My book is in the table. / I sit next my friend.",
+        "right_tokens": [
+          {
+            "role": "helper",
+            "text": "My"
+          },
+          {
+            "role": "subj",
+            "text": "book"
+          },
+          {
+            "role": "helper",
+            "text": "is"
+          },
+          {
+            "role": "prep",
+            "text": "on"
+          },
+          {
+            "role": "helper",
+            "text": "the"
+          },
+          {
+            "role": "subj",
+            "text": "table"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "sit"
+          },
+          {
+            "role": "prep",
+            "text": "next to"
+          },
+          {
+            "role": "helper",
+            "text": "my"
+          },
+          {
+            "role": "subj",
+            "text": "friend."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "The cup is on the desk.",
+          "tip": "smooth link on \"is_on_the\"."
+        },
+        {
+          "text": "My bag is next to the door.",
+          "tip": "link \"next to\" as /nekst tuː/."
+        },
+        {
+          "text": "The park is behind our school.",
+          "tip": "stress the second syllable in \"be-HIND\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "On",
+          "translations": {
+            "id": "di atas",
+            "tr": "üstünde"
+          },
+          "hint": "Something touching a surface: \"My laptop is on...\"",
+          "model": "My laptop is on the desk."
+        },
+        {
+          "word": "In",
+          "translations": {
+            "id": "di dalam",
+            "tr": "içinde"
+          },
+          "hint": "Something inside a bag, box, or room: \"My pen is in...\"",
+          "model": "My wallet is in my pocket."
+        },
+        {
+          "word": "Under",
+          "translations": {
+            "id": "di bawah",
+            "tr": "altında"
+          },
+          "hint": "Something below a bed/chair: \"My shoes are under...\"",
+          "model": "My shoes are under the bed."
+        },
+        {
+          "word": "Next to",
+          "translations": {
+            "id": "di sebelah",
+            "tr": "yanında"
+          },
+          "hint": "Don't drop \"to\"! \"I sit next to...\"",
+          "model": "I sit next to my friend."
+        },
+        {
+          "word": "Between",
+          "translations": {
+            "id": "di antara",
+            "tr": "arasında"
+          },
+          "hint": "Name TWO places with \"and\": \"My house is between... and...\"",
+          "model": "The shop is between the bank and the café."
+        }
+      ],
+      "free_prompt": "Look around your room right now! Describe where 3 objects are using 3 different prepositions of place (in, on, under, next to, behind, in front of, between).",
+      "reference_answers": [
+        "My phone is on the table.",
+        "My chair is in front of the desk.",
+        "My backpack is next to the bed."
+      ],
+      "rule_reminder": "Prepositions of Place: Indonesian di and Turkish -de/-da cover almost every location—in English, picture the exact shape: inside a box/room = in; touching a flat top/wall = on; exact address or home/work/school = at!",
+      "grading": {
+        "must_check": "Spatial accuracy (on for surfaces, in for enclosed spaces), complete multi-word prepositions (next to, in front of), and two items paired with between... and....",
+        "ignore_rules": "Minor article slips unless they distort the location.",
+        "sample_strength": "Clear spatial accuracy with 'on', 'under', and 'next to'!",
+        "sample_tip": "Always keep 'next to' together—never say 'next the door'."
+      }
+    },
+    {
+      "id": "a1_m15",
+      "number": 15,
+      "level": "A1",
+      "title": "Prepositions of Time (in, on, at)",
+      "short_desc": "Use the In → On → At triangle from biggest to smallest time units: IN for long blocks (months, years, seasons, the...",
+      "what_it_is": "Use the In → On → At triangle from biggest to smallest time units: IN for long blocks (months, years, seasons, the morning/afternoon/evening), ON for specific days & dates (Monday, May 5th), and AT for exact clock times (7:00, noon, night).",
+      "formulas": [
+        {
+          "label": "Big (IN)",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "May / 2026 / summer / the morning"
+            }
+          ]
+        },
+        {
+          "label": "Day (ON)",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "on"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Monday / Friday night / June 10th / my birthday"
+            }
+          ]
+        },
+        {
+          "label": "Exact (AT)",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "7:30 / noon / midnight / night"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Memorize the 1 famous exception: in the morning, in the afternoon, in the evening — BUT at night (never \"in night\")! And NEVER use in/on/at before every day, today, tomorrow.",
+      "visual_cue": {
+        "title": "Prepositions of Time (in, on, at) — Key Pattern Shift",
+        "diagram": "Avoid: I work in Monday in 9 AM. / I sleep in night.   ->   Speak naturally: I work on Monday at 9 AM. / I sleep at night."
+      },
+      "examples": [
+        {
+          "text": "I wake up at seven o'clock in the morning.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "wake up"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "subj",
+              "text": "seven o'clock"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "morning."
+            }
+          ],
+          "note": "Clock time → at; morning → in"
+        },
+        {
+          "text": "We have English class on Monday and Wednesday.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "verb",
+              "text": "have"
+            },
+            {
+              "role": "subj",
+              "text": "English class"
+            },
+            {
+              "role": "prep",
+              "text": "on"
+            },
+            {
+              "role": "subj",
+              "text": "Monday"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "Wednesday."
+            }
+          ],
+          "note": "Days of the week → on"
+        },
+        {
+          "text": "My birthday is in October, and I rest at night.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "My"
+            },
+            {
+              "role": "subj",
+              "text": "birthday"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "subj",
+              "text": "October,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "rest"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "subj",
+              "text": "night."
+            }
+          ],
+          "note": "Month → in; night → at"
+        }
+      ],
+      "mistake": {
+        "wrong": "I work in Monday in 9 AM. / I sleep in night.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "work"
+          },
+          {
+            "role": "prep",
+            "text": "on"
+          },
+          {
+            "role": "subj",
+            "text": "Monday"
+          },
+          {
+            "role": "prep",
+            "text": "at"
+          },
+          {
+            "role": "subj",
+            "text": "9 AM"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "sleep"
+          },
+          {
+            "role": "prep",
+            "text": "at"
+          },
+          {
+            "role": "subj",
+            "text": "night."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I start work at nine o'clock.",
+          "tip": "stress \"NINE o'CLOCK\" with a light \"at\" (/ət/)."
+        },
+        {
+          "text": "We visit our family on Sunday.",
+          "tip": "clear /n/ in \"on\" linked into \"Sunday\"."
+        },
+        {
+          "text": "It rains a lot in December.",
+          "tip": "stress the middle syllable in \"De-CEM-ber\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "7 o'clock",
+          "translations": {
+            "id": "jam 7",
+            "tr": "saat 7"
+          },
+          "hint": "Clock time → use \"at\": \"I eat dinner at...\"",
+          "model": "I wake up at 7 o'clock."
+        },
+        {
+          "word": "Monday",
+          "translations": {
+            "id": "hari Senin",
+            "tr": "Pazartesi"
+          },
+          "hint": "Day of the week → use \"on\": \"I go to work on...\"",
+          "model": "I have a meeting on Monday."
+        },
+        {
+          "word": "The morning",
+          "translations": {
+            "id": "pagi hari",
+            "tr": "sabah"
+          },
+          "hint": "Part of day → use \"in\": \"I drink coffee in...\"",
+          "model": "I exercise in the morning."
+        },
+        {
+          "word": "Night",
+          "translations": {
+            "id": "malam hari",
+            "tr": "gece"
+          },
+          "hint": "Exception → use \"at night\": \"I read books at...\"",
+          "model": "I study English at night."
+        },
+        {
+          "word": "August",
+          "translations": {
+            "id": "bulan Agustus",
+            "tr": "Ağustos"
+          },
+          "hint": "Month → use \"in\": \"My birthday is in...\"",
+          "model": "My birthday is in August."
+        }
+      ],
+      "free_prompt": "Share your weekly schedule! Say 3 original sentences: one with at (clock time or night), one with on (a day or date), and one with in (a month, season, or part of day).",
+      "reference_answers": [
+        "I eat lunch at twelve o'clock.",
+        "I play football on Saturday.",
+        "I love traveling in July."
+      ],
+      "rule_reminder": "Prepositions of Time (in, on, at): Memorize the 1 famous exception: in the morning, in the afternoon, in the evening — BUT at night (never \"in night\")! And NEVER use in/on/at before every day, today, tomorrow.",
+      "grading": {
+        "must_check": "Strict at (clock time/night), on (days/dates), and in (months/years/morning/afternoon/evening), plus zero preposition before every day / today.",
+        "ignore_rules": "Minor verb-agreement or article slips.",
+        "sample_strength": "You mastered the In-On-At triangle—including 'at night'!",
+        "sample_tip": "Quick check: AT = clock, ON = calendar day, IN = big block (month/year/morning)."
+      }
+    },
+    {
+      "id": "a1_m16",
+      "number": 16,
+      "level": "A1",
+      "title": "Question Words (Wh- Questions)",
+      "short_desc": "Use Wh- Question Words at the very start of a question to ask for specific information: What (thing), Where (place), When (time),...",
+      "what_it_is": "Use Wh- Question Words at the very start of a question to ask for specific information: What (thing), Where (place), When (time), Who (person), Why (reason), and How (way/feeling). Always place a helper verb (do/does or am/is/are) right after the Wh- word!",
+      "formulas": [
+        {
+          "label": "Action (?)",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Wh- Word"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "do / does"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base Verb",
+              "badge": "V1"
+            },
+            {
+              "role": "op",
+              "text": "?"
+            }
+          ]
+        },
+        {
+          "label": "BE (?)",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Wh- Word"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "am / is / are"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "?"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER drop do / does in an action question! Say \" Where do you live?\" — NEVER \"Where you live?\" And remember: Wh- questions end with a falling voice tone, not a rising one!",
+      "visual_cue": {
+        "title": "Question Words (Wh- Questions) — Key Pattern Shift",
+        "diagram": "Avoid: Where you work? / What your name is?   ->   Speak naturally: Where do you work? / What is your name?"
+      },
+      "examples": [
+        {
+          "text": "Where do you live? / What does she want?",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Where"
+            },
+            {
+              "role": "helper",
+              "text": "do"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "verb",
+              "text": "live"
+            },
+            {
+              "role": "plain",
+              "text": "? /"
+            },
+            {
+              "role": "prep",
+              "text": "What"
+            },
+            {
+              "role": "helper",
+              "text": "does"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "verb",
+              "text": "want?"
+            }
+          ],
+          "note": "Wh- + do/does + Subject + Base V1"
+        },
+        {
+          "text": "When do we start class? / Why do you study English?",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "When"
+            },
+            {
+              "role": "helper",
+              "text": "do"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "verb",
+              "text": "start"
+            },
+            {
+              "role": "subj",
+              "text": "class"
+            },
+            {
+              "role": "plain",
+              "text": "? /"
+            },
+            {
+              "role": "prep",
+              "text": "Why"
+            },
+            {
+              "role": "helper",
+              "text": "do"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "verb",
+              "text": "study"
+            },
+            {
+              "role": "subj",
+              "text": "English?"
+            }
+          ],
+          "note": "Time & Reason"
+        },
+        {
+          "text": "Who is your teacher? / How are you today?",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "Who"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "helper",
+              "text": "your"
+            },
+            {
+              "role": "subj",
+              "text": "teacher"
+            },
+            {
+              "role": "plain",
+              "text": "? /"
+            },
+            {
+              "role": "prep",
+              "text": "How"
+            },
+            {
+              "role": "helper",
+              "text": "are"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "adv",
+              "text": "today?"
+            }
+          ],
+          "note": "Wh- + BE + Subject"
+        }
+      ],
+      "mistake": {
+        "wrong": "Where you work? / What your name is?",
+        "right_tokens": [
+          {
+            "role": "prep",
+            "text": "Where"
+          },
+          {
+            "role": "helper",
+            "text": "do"
+          },
+          {
+            "role": "subj",
+            "text": "you"
+          },
+          {
+            "role": "verb",
+            "text": "work"
+          },
+          {
+            "role": "plain",
+            "text": "? /"
+          },
+          {
+            "role": "prep",
+            "text": "What"
+          },
+          {
+            "role": "helper",
+            "text": "is"
+          },
+          {
+            "role": "helper",
+            "text": "your"
+          },
+          {
+            "role": "subj",
+            "text": "name?"
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "Where do you live?",
+          "tip": "falling pitch on \"live\" (Wh- question rhythm)."
+        },
+        {
+          "text": "What time does the class start?",
+          "tip": "smooth link on \"What time\" and base \"start\"."
+        },
+        {
+          "text": "Why do you want to learn English?",
+          "tip": "stress \"WHY\" and \"ENG-lish\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Where",
+          "translations": {
+            "id": "di mana",
+            "tr": "nerede"
+          },
+          "hint": "Add \"do/does\" right after Where: \"Where do you...?\"",
+          "model": "Where do you work?"
+        },
+        {
+          "word": "What",
+          "translations": {
+            "id": "apa",
+            "tr": "ne"
+          },
+          "hint": "Use What + do/does + subject + verb: \"What do you eat...?\"",
+          "model": "What do you eat for breakfast?"
+        },
+        {
+          "word": "When",
+          "translations": {
+            "id": "kapan",
+            "tr": "ne zaman"
+          },
+          "hint": "Ask about a time: \"When do you wake up?\"",
+          "model": "When do you go to bed?"
+        },
+        {
+          "word": "Who",
+          "translations": {
+            "id": "siapa",
+            "tr": "kim"
+          },
+          "hint": "Ask about a person with \"is\": \"Who is your...?\"",
+          "model": "Who is your best friend?"
+        },
+        {
+          "word": "Why",
+          "translations": {
+            "id": "mengapa",
+            "tr": "neden"
+          },
+          "hint": "Use Why + do/does + subject + verb: \"Why do you like...?\"",
+          "model": "Why do you like coffee?"
+        }
+      ],
+      "free_prompt": "Imagine you just met a new friend from another country! Ask 3 original Wh- questions using 3 different question words (What, Where, When, Who, Why, How).",
+      "reference_answers": [
+        "Where are you from?",
+        "What do you do for fun?",
+        "How do you go to work?"
+      ],
+      "rule_reminder": "Question Words (Wh- Questions): NEVER drop do / does in an action question! Say \" Where do you live?\" — NEVER \"Where you live?\" And remember: Wh- questions end with a falling voice tone, not a rising one!",
+      "grading": {
+        "must_check": "Correct Wh- word meaning, presence of do/does or am/is/are right after the Wh- word, proper subject-helper inversion, and base V1 (no -s) after does.",
+        "ignore_rules": "Minor article or preposition errors.",
+        "sample_strength": "Every single question had the right helper word right after the Wh- word!",
+        "sample_tip": "Formula check: Wh- + do/does + Subject + Verb ('Where do you live?')."
+      }
+    }
+  ]
+}

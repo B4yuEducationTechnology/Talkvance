@@ -1,0 +1,4031 @@
+{
+  "level": "B1",
+  "level_title": "Stage 3 — CEFR B1 Intermediate (Modules 30–40)",
+  "level_desc": "11 Micro-Modules for Perfect Tenses, Conditionals, Passives, Relatives & Reported Speech",
+  "color_legend": [
+    {
+      "role": "subj",
+      "label": "Subject / Noun",
+      "examples": "I, she, bread, book, people"
+    },
+    {
+      "role": "verb",
+      "label": "Main Verb",
+      "badge": "V1/V2/V3/V-ing",
+      "examples": "eat, went, seen, working"
+    },
+    {
+      "role": "helper",
+      "label": "Helper / Modal / Article",
+      "examples": "am, is, do, will, have, a, the, my"
+    },
+    {
+      "role": "adj",
+      "label": "Adjective",
+      "examples": "big, hot, happy, new, reliable"
+    },
+    {
+      "role": "adv",
+      "label": "Adverb / Discourse",
+      "examples": "now, always, honestly, rarely"
+    },
+    {
+      "role": "prep",
+      "label": "Prep / Connector / Wh-",
+      "examples": "in, on, at, because, although, who"
+    }
+  ],
+  "l1_options": [
+    {
+      "code": "id",
+      "label": "[ID] Indonesian"
+    },
+    {
+      "code": "tr",
+      "label": "[TR] Turkish"
+    }
+  ],
+  "modules": [
+    {
+      "id": "b1_m30",
+      "number": 30,
+      "level": "B1",
+      "title": "Present Perfect Tense (have/has + V3)",
+      "short_desc": "Present Perfect is the bridge between the past and now.",
+      "what_it_is": "Present Perfect is the bridge between the past and now. Use it for three everyday situations: (1) life experiences up to today (ever / never), (2) recent news that matters right now (just / already / yet), and (3) unfinished duration that started earlier and is still true today (for / since).",
+      "formulas": [
+        {
+          "label": "Pos (+)",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I/You/We/They"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "have"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "He/She/It"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "has"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            }
+          ]
+        },
+        {
+          "label": "Neg (–)",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "haven't / hasn't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "yet"
+            }
+          ]
+        },
+        {
+          "label": "Ask (?)",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Have / Has"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "(ever)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "?"
+            }
+          ]
+        },
+        {
+          "label": "Time",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "for"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Length (3 years)"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "prep",
+              "text": "since"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Start Point (2022 / Monday)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Always use V3 (Past Participle), NOT V2! Say \"I have eaten / seen / been \" — never \"have ate\" or \"have saw.\" Also remember: for = how long (for 2 months), since = when it started (since May).",
+      "visual_cue": {
+        "title": "Present Perfect Tense (have/has + V3) — Key Pattern Shift",
+        "diagram": "Avoid: I have went to Bali. / She live here since 3 years.   ->   Speak naturally: I have been to Bali. / She has lived here for 3 years."
+      },
+      "examples": [
+        {
+          "text": "Have you ever tried Turkish coffee? — No, I have never tried it!",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Have"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "adv",
+              "text": "ever"
+            },
+            {
+              "role": "verb",
+              "text": "tried",
+              "badge": "V3"
+            },
+            {
+              "role": "adj",
+              "text": "Turkish"
+            },
+            {
+              "role": "subj",
+              "text": "coffee"
+            },
+            {
+              "role": "plain",
+              "text": "? — No, I have never tried it!"
+            }
+          ],
+          "note": "Life experience"
+        },
+        {
+          "text": "She has just finished her report, but I haven't started yet.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "helper",
+              "text": "has"
+            },
+            {
+              "role": "adv",
+              "text": "just"
+            },
+            {
+              "role": "verb",
+              "text": "finished",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "her"
+            },
+            {
+              "role": "subj",
+              "text": "report,"
+            },
+            {
+              "role": "prep",
+              "text": "but"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "haven't"
+            },
+            {
+              "role": "verb",
+              "text": "started",
+              "badge": "V3"
+            },
+            {
+              "role": "adv",
+              "text": "yet."
+            }
+          ],
+          "note": "just / yet"
+        },
+        {
+          "text": "We have lived here for four years / since 2022.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "helper",
+              "text": "have"
+            },
+            {
+              "role": "verb",
+              "text": "lived",
+              "badge": "V3"
+            },
+            {
+              "role": "adv",
+              "text": "here"
+            },
+            {
+              "role": "prep",
+              "text": "for"
+            },
+            {
+              "role": "subj",
+              "text": "four years"
+            },
+            {
+              "role": "op",
+              "text": "/"
+            },
+            {
+              "role": "prep",
+              "text": "since"
+            },
+            {
+              "role": "subj",
+              "text": "2022."
+            }
+          ],
+          "note": "Still live here now"
+        }
+      ],
+      "mistake": {
+        "wrong": "I have went to Bali. / She live here since 3 years.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "have"
+          },
+          {
+            "role": "verb",
+            "text": "been"
+          },
+          {
+            "role": "prep",
+            "text": "to"
+          },
+          {
+            "role": "subj",
+            "text": "Bali"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "She"
+          },
+          {
+            "role": "helper",
+            "text": "has"
+          },
+          {
+            "role": "verb",
+            "text": "lived"
+          },
+          {
+            "role": "adv",
+            "text": "here"
+          },
+          {
+            "role": "prep",
+            "text": "for"
+          },
+          {
+            "role": "subj",
+            "text": "3 years."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I've already sent the email.",
+          "tip": "smooth contraction \"I've\" (/aɪv/) linked into \"already\"."
+        },
+        {
+          "text": "He hasn't arrived at the office yet.",
+          "tip": "voiced /z/ in \"hasn't\" and crisp /t/ in \"yet\"."
+        },
+        {
+          "text": "We've known each other since high school.",
+          "tip": "silent \"k\" in \"known\" (/noʊn/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Ever",
+          "translations": {
+            "id": "pernah",
+            "tr": "hiç"
+          },
+          "hint": "Ask a question: \"Have you ever + V3...?\"",
+          "model": "Have you ever visited another country?"
+        },
+        {
+          "word": "Already",
+          "translations": {
+            "id": "sudah",
+            "tr": "çoktan"
+          },
+          "hint": "Put \"already\" between have/has and V3: \"I have already...\"",
+          "model": "I have already eaten breakfast today."
+        },
+        {
+          "word": "Yet",
+          "translations": {
+            "id": "belum",
+            "tr": "henüz"
+          },
+          "hint": "Put \"yet\" at the end of a negative: \"I haven't + V3... yet.\"",
+          "model": "I haven't finished my homework yet."
+        },
+        {
+          "word": "For",
+          "translations": {
+            "id": "selama",
+            "tr": "boyunca"
+          },
+          "hint": "Use have/has + V3 + for + duration: \"I have studied English for...\"",
+          "model": "I have studied English for two years."
+        },
+        {
+          "word": "Since",
+          "translations": {
+            "id": "sejak",
+            "tr": "-den beri"
+          },
+          "hint": "Use have/has + V3 + since + start point: \"She has worked here since...\"",
+          "model": "She has worked here since 2023."
+        }
+      ],
+      "free_prompt": "Say 3 original Present Perfect sentences: one life experience (ever/never), one recent update (just/already/yet), and one duration sentence (for or since).",
+      "reference_answers": [
+        "I have never seen snow in real life.",
+        "I have just made a cup of tea.",
+        "I have owned this phone for one year."
+      ],
+      "rule_reminder": "Present Perfect Tense (have/has + V3): Always use V3 (Past Participle), NOT V2! Say \"I have eaten / seen / been \" — never \"have ate\" or \"have saw.\" Also remember: for = how long (for 2 months), since = when it started (since May).",
+      "grading": {
+        "must_check": "Correct have/has + V3 structure (flagging V1/V2 like have ate), accurate placement of just/already/yet, and accurate for (length) vs. since (start point).",
+        "ignore_rules": "Minor article slips or simple past contrasts (explicitly drilled next in Module 31).",
+        "sample_strength": "Clean irregular V3 forms and exact 'for vs. since' usage!",
+        "sample_tip": "Put 'just' and 'already' in the middle (have already done), and save 'yet' for the very end."
+      }
+    },
+    {
+      "id": "b1_m31",
+      "number": 31,
+      "level": "B1",
+      "title": "Present Perfect vs. Simple Past",
+      "short_desc": "Both tenses talk about the past, so ask one simple question: \"Is the time finished?\" If you name a finished past timestamp...",
+      "what_it_is": "Both tenses talk about the past, so ask one simple question: \"Is the time finished?\" If you name a finished past timestamp (yesterday, last week, in 2021, two days ago), ALWAYS use Simple Past (V2). If the time is unfinished (today, this week, in my life) or you only care about the result right now, use Present Perfect (have/has + V3).",
+      "formulas": [
+        {
+          "label": "Open Now",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "have / has"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "this week / today / ever / (no date)"
+            }
+          ]
+        },
+        {
+          "label": "Closed",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V2"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "yesterday / last night / in 2020 / 2 days ago"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER put a finished past time word inside a Present Perfect sentence! Say \"I saw him yesterday \" (Simple Past), NEVER \"I have seen him yesterday.\" In real conversations, start with Present Perfect for news, then switch to Simple Past for the story details!",
+      "visual_cue": {
+        "title": "Present Perfect vs. Simple Past — Key Pattern Shift",
+        "diagram": "Avoid: I have bought this laptop last month. / Did you ever been to London?   ->   Speak naturally: I bought this laptop last month. / Have you ever been to London?"
+      },
+      "examples": [
+        {
+          "text": "I have visited Japan. → I went there in 2023.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "have visited",
+              "badge": "V3"
+            },
+            {
+              "role": "subj",
+              "text": "Japan"
+            },
+            {
+              "role": "plain",
+              "text": ". →"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "went",
+              "badge": "V2"
+            },
+            {
+              "role": "adv",
+              "text": "there"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "subj",
+              "text": "2023."
+            }
+          ],
+          "note": "General experience → Specific finished year"
+        },
+        {
+          "text": "I have drunk two coffees today.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "have drunk",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "two"
+            },
+            {
+              "role": "subj",
+              "text": "coffees"
+            },
+            {
+              "role": "adv",
+              "text": "today."
+            }
+          ],
+          "note": "Today is not finished yet!"
+        },
+        {
+          "text": "I drank two coffees yesterday.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "drank",
+              "badge": "V2"
+            },
+            {
+              "role": "helper",
+              "text": "two"
+            },
+            {
+              "role": "subj",
+              "text": "coffees"
+            },
+            {
+              "role": "adv",
+              "text": "yesterday."
+            }
+          ],
+          "note": "Yesterday is completely finished!"
+        }
+      ],
+      "mistake": {
+        "wrong": "I have bought this laptop last month. / Did you ever been to London?",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "bought"
+          },
+          {
+            "role": "helper",
+            "text": "this"
+          },
+          {
+            "role": "subj",
+            "text": "laptop"
+          },
+          {
+            "role": "adv",
+            "text": "last month"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "helper",
+            "text": "Have"
+          },
+          {
+            "role": "subj",
+            "text": "you"
+          },
+          {
+            "role": "adv",
+            "text": "ever"
+          },
+          {
+            "role": "verb",
+            "text": "been"
+          },
+          {
+            "role": "prep",
+            "text": "to"
+          },
+          {
+            "role": "subj",
+            "text": "London?"
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I've lost my keys—I think I dropped them at the café.",
+          "tip": "Present result ('ve lost) → past moment (dropped)."
+        },
+        {
+          "text": "She's read three books this month, and she finished one yesterday.",
+          "tip": "\"read\" (V3) sounds like the color \"red\" (/red/)."
+        },
+        {
+          "text": "Have you seen that new movie? Yes, I watched it last Friday.",
+          "tip": "clear /t/ ending on \"watched\" (/wɒtʃt/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "This week",
+          "translations": {
+            "id": "minggu ini",
+            "tr": "bu hafta"
+          },
+          "hint": "Unfinished time → Present Perfect: \"I have worked hard...\"",
+          "model": "I have practiced English four times this week."
+        },
+        {
+          "word": "Last week",
+          "translations": {
+            "id": "minggu lalu",
+            "tr": "geçen hafta"
+          },
+          "hint": "Finished time → Simple Past (V2): \"I visited...\"",
+          "model": "I visited my cousin last week."
+        },
+        {
+          "word": "In 2022",
+          "translations": {
+            "id": "pada tahun 2022",
+            "tr": "2022'de"
+          },
+          "hint": "Finished year → Simple Past (V2, NOT have!): \"I graduated...\"",
+          "model": "I moved to this city in 2022."
+        },
+        {
+          "word": "Never",
+          "translations": {
+            "id": "tidak pernah",
+            "tr": "hiç"
+          },
+          "hint": "Whole life up to now → Present Perfect: \"I have never...\"",
+          "model": "I have never ridden a horse."
+        },
+        {
+          "word": "Two days ago",
+          "translations": {
+            "id": "dua hari lalu",
+            "tr": "iki gün önce"
+          },
+          "hint": "\"Ago\" ALWAYS uses Simple Past (V2): \"I bought...\"",
+          "model": "I bought new shoes two days ago."
+        }
+      ],
+      "free_prompt": "Tell a 3-sentence mini-story! Sentence 1: share a life experience or news in Present Perfect (no date). Sentence 2: give the exact past detail in Simple Past (with a finished time). Sentence 3: share something you've done today or this week.",
+      "reference_answers": [
+        "I have visited Singapore twice.",
+        "I went there last August with my sister.",
+        "This week I have studied every evening."
+      ],
+      "rule_reminder": "Present Perfect vs. Simple Past: NEVER put a finished past time word inside a Present Perfect sentence! Say \"I saw him yesterday \" (Simple Past), NEVER \"I have seen him yesterday.\" In real conversations, start with Present Perfect for news, then switch to Simple Past for the story details!",
+      "grading": {
+        "must_check": "Strict alignment between tense and time marker—zero finished past timestamps (yesterday, ago, last..., in 2020) paired with Present Perfect, and Present Perfect used for ever/never/this week.",
+        "ignore_rules": "Minor article or preposition errors.",
+        "sample_strength": "You nailed the natural switch from Present Perfect news to Simple Past details!",
+        "sample_tip": "Whenever you hear yourself say 'yesterday', 'last...', or 'ago', jump straight to Simple Past (V2)."
+      }
+    },
+    {
+      "id": "b1_m32",
+      "number": 32,
+      "level": "B1",
+      "title": "Past Perfect Tense (had + V3)",
+      "short_desc": "Past Perfect (had + V3) is the \"past before the past.",
+      "what_it_is": "Past Perfect (had + V3) is the \"past before the past.\" When you tell a story with two past events, put had + V3 on the action that happened first, and Simple Past (V2) on the action that happened second.",
+      "formulas": [
+        {
+          "label": "Order 1",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "had / hadn't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3 (Happened 1st)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "before / when"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V2 (Happened 2nd)"
+            }
+          ]
+        },
+        {
+          "label": "Order 2",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "By the time"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V2 (2nd)"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "had"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3 (1st)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER put had + V3 on BOTH halves of the sentence! Only the earlier event gets had + V3; the later event stays in Simple Past (V2): \"The bus had left before I arrived.\"",
+      "visual_cue": {
+        "title": "Past Perfect Tense (had + V3) — Key Pattern Shift",
+        "diagram": "Avoid: When I got home, they had ate already. / She had left before I had arrived.   ->   Speak naturally: When I got home, they had eaten already. / She had left before I arrived."
+      },
+      "examples": [
+        {
+          "text": "When we arrived at the cinema, the movie had already started.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "When"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "verb",
+              "text": "arrived",
+              "badge": "V2"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "cinema,"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "movie"
+            },
+            {
+              "role": "helper",
+              "text": "had already"
+            },
+            {
+              "role": "verb",
+              "text": "started.",
+              "badge": "V3"
+            }
+          ],
+          "note": "Movie started 1st → had started"
+        },
+        {
+          "text": "I was hungry because I hadn't eaten breakfast.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "adj",
+              "text": "hungry"
+            },
+            {
+              "role": "prep",
+              "text": "because"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "hadn't"
+            },
+            {
+              "role": "verb",
+              "text": "eaten",
+              "badge": "V3"
+            },
+            {
+              "role": "subj",
+              "text": "breakfast."
+            }
+          ],
+          "note": "Earlier past reason"
+        },
+        {
+          "text": "By the time she called, I had finished the report.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "By the time"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "verb",
+              "text": "called,",
+              "badge": "V2"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "had"
+            },
+            {
+              "role": "verb",
+              "text": "finished",
+              "badge": "V3"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "report."
+            }
+          ],
+          "note": "Finished 1st → had finished"
+        }
+      ],
+      "mistake": {
+        "wrong": "When I got home, they had ate already. / She had left before I had arrived.",
+        "right_tokens": [
+          {
+            "role": "prep",
+            "text": "When"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "got"
+          },
+          {
+            "role": "subj",
+            "text": "home,"
+          },
+          {
+            "role": "subj",
+            "text": "they"
+          },
+          {
+            "role": "helper",
+            "text": "had"
+          },
+          {
+            "role": "verb",
+            "text": "eaten"
+          },
+          {
+            "role": "adv",
+            "text": "already"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "She"
+          },
+          {
+            "role": "helper",
+            "text": "had"
+          },
+          {
+            "role": "verb",
+            "text": "left"
+          },
+          {
+            "role": "prep",
+            "text": "before"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "arrived."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "The train had already left when we reached the station.",
+          "tip": "light, unstressed \"had\" (/həd/) before \"already\"."
+        },
+        {
+          "text": "She had never flown on a plane before that trip.",
+          "tip": "clear /n/ at the end of \"flown\" (/floʊn/)."
+        },
+        {
+          "text": "I realized I'd forgotten my wallet at home.",
+          "tip": "smooth contraction \"I'd\" (/aɪd/) for \"I had\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Had already",
+          "translations": {
+            "id": "sudah [sebelum]",
+            "tr": "çoktan - mıştı"
+          },
+          "hint": "Event 1 (had already + V3) + when + Event 2 (V2): \"He had already left when...\"",
+          "model": "He had already gone home when I arrived."
+        },
+        {
+          "word": "Hadn't",
+          "translations": {
+            "id": "belum [lampau]",
+            "tr": "-mamıştı"
+          },
+          "hint": "Give an earlier cause: \"I was tired because I hadn't...\"",
+          "model": "I was tired because I hadn't slept well."
+        },
+        {
+          "word": "Before",
+          "translations": {
+            "id": "sebelum",
+            "tr": "önce"
+          },
+          "hint": "Use had + V3 + before + V2: \"I had cleaned my room before...\"",
+          "model": "I had finished dinner before my friend called."
+        },
+        {
+          "word": "By the time",
+          "translations": {
+            "id": "saat... tiba",
+            "tr": "-diğinde"
+          },
+          "hint": "By the time + V2, + had + V3: \"By the time I woke up,...\"",
+          "model": "By the time I woke up, the rain had stopped."
+        },
+        {
+          "word": "Forgotten",
+          "translations": {
+            "id": "lupa [V3]",
+            "tr": "unutmuştu"
+          },
+          "hint": "Use realized + had forgotten: \"I realized I had forgotten...\"",
+          "model": "I realized I had forgotten my keys inside."
+        }
+      ],
+      "free_prompt": "Tell 3 short past-sequence stories using Past Perfect (had/hadn't + V3) paired with Simple Past (V2) to clearly show which action happened first.",
+      "reference_answers": [
+        "When I opened the fridge, someone had eaten my cake.",
+        "She passed the exam easily because she had studied for weeks.",
+        "By the time we got to the shop, it had already closed."
+      ],
+      "rule_reminder": "Past Perfect Tense (had + V3): NEVER put had + V3 on BOTH halves of the sentence! Only the earlier event gets had + V3; the later event stays in Simple Past (V2): \"The bus had left before I arrived.\"",
+      "grading": {
+        "must_check": "Accurate had/hadn't + V3 on the chronologically earlier action paired with Simple Past (V2) on the later action (zero double Past Perfect).",
+        "ignore_rules": "Minor article or preposition errors.",
+        "sample_strength": "Crystal-clear past sequencing—your listener immediately knew what happened first!",
+        "sample_tip": "Always double-check irregular V3 forms after 'had' (e.g., 'had eaten', 'had gone', 'had forgotten')."
+      }
+    },
+    {
+      "id": "b1_m33",
+      "number": 33,
+      "level": "B1",
+      "title": "Future Continuous (will be + V-ing)",
+      "short_desc": "Use Future Continuous (will be + V-ing) to picture an action that will already be in progress at a specific moment in the future...",
+      "what_it_is": "Use Future Continuous (will be + V-ing) to picture an action that will already be in progress at a specific moment in the future (at 8 PM tonight, this time tomorrow), or to politely ask about someone's plans.",
+      "formulas": [
+        {
+          "label": "Pos (+)",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Any Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "will be"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb-ing",
+              "badge": "V-ing"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "adv",
+              "text": "at 8 PM / this time tomorrow"
+            }
+          ]
+        },
+        {
+          "label": "Neg/Q",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "won't be"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "helper",
+              "text": "Will"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "be"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing"
+            },
+            {
+              "role": "op",
+              "text": "?"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER drop be! Every Future Continuous verb needs all 3 pieces: will + be + V- ing. Say \"I will be working \" — NEVER \"I will working.\"",
+      "visual_cue": {
+        "title": "Future Continuous (will be + V-ing) — Key Pattern Shift",
+        "diagram": "Avoid: Tomorrow at 9 AM I will studying. / I won't work at 10 PM (when meaning in progress).   ->   Speak naturally: Tomorrow at 9 AM I will be studying. / I won't be working at 10 PM."
+      },
+      "examples": [
+        {
+          "text": "This time tomorrow, I will be flying to Bali!",
+          "tokens": [
+            {
+              "role": "adv",
+              "text": "This time tomorrow,"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "will be"
+            },
+            {
+              "role": "verb",
+              "text": "flying",
+              "badge": "V-ing"
+            },
+            {
+              "role": "prep",
+              "text": "to"
+            },
+            {
+              "role": "subj",
+              "text": "Bali!"
+            }
+          ],
+          "note": "In the middle of the flight"
+        },
+        {
+          "text": "Don't call at 7 PM — we will be having dinner.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Don't"
+            },
+            {
+              "role": "verb",
+              "text": "call"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "subj",
+              "text": "7 PM"
+            },
+            {
+              "role": "op",
+              "text": "—"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "helper",
+              "text": "will be"
+            },
+            {
+              "role": "verb",
+              "text": "having",
+              "badge": "V-ing"
+            },
+            {
+              "role": "subj",
+              "text": "dinner."
+            }
+          ],
+          "note": "Busy at a specific future hour"
+        },
+        {
+          "text": "Will you be using the car tonight?",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Will"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "helper",
+              "text": "be"
+            },
+            {
+              "role": "verb",
+              "text": "using",
+              "badge": "V-ing"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "car"
+            },
+            {
+              "role": "adv",
+              "text": "tonight?"
+            }
+          ],
+          "note": "Polite question about plans"
+        }
+      ],
+      "mistake": {
+        "wrong": "Tomorrow at 9 AM I will studying. / I won't work at 10 PM (when meaning in progress).",
+        "right_tokens": [
+          {
+            "role": "adv",
+            "text": "Tomorrow"
+          },
+          {
+            "role": "prep",
+            "text": "at"
+          },
+          {
+            "role": "subj",
+            "text": "9 AM"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "will be"
+          },
+          {
+            "role": "verb",
+            "text": "studying"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "won't be"
+          },
+          {
+            "role": "verb",
+            "text": "working"
+          },
+          {
+            "role": "prep",
+            "text": "at"
+          },
+          {
+            "role": "subj",
+            "text": "10"
+          },
+          {
+            "role": "subj",
+            "text": "PM."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "This time next week, I'll be relaxing on the beach.",
+          "tip": "smooth \"I'll be\" (/aɪl bi/) into \"relaxing\"."
+        },
+        {
+          "text": "At ten o'clock tomorrow, we'll be taking our exam.",
+          "tip": "clear /w/ in \"we'll be\" (/wiːl bi/)."
+        },
+        {
+          "text": "Will you be staying at the hotel tonight?",
+          "tip": "rising pitch at the end on \"tonight?\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "This time tomorrow",
+          "translations": {
+            "id": "jam segini besok",
+            "tr": "yarın bu saatte"
+          },
+          "hint": "Start with \"This time tomorrow, I will be + V-ing...\"",
+          "model": "This time tomorrow, I will be working at my office."
+        },
+        {
+          "word": "At 8 PM tonight",
+          "translations": {
+            "id": "jam 8 malam ini",
+            "tr": "bu akşam saat 8'de"
+          },
+          "hint": "Picture what you'll be doing at 8 PM: \"At 8 PM tonight, I will be...\"",
+          "model": "At 8 PM tonight, I will be watching a movie."
+        },
+        {
+          "word": "Won't be",
+          "translations": {
+            "id": "tidak akan sedang",
+            "tr": "-miyor olacak"
+          },
+          "hint": "Negative Future Continuous: \"I won't be sleeping at...\"",
+          "model": "I won't be working this Sunday afternoon."
+        },
+        {
+          "word": "Will you be",
+          "translations": {
+            "id": "apakah kamu akan sedang",
+            "tr": "-yor olacak mısın"
+          },
+          "hint": "Ask a polite question: \"Will you be coming...?\"",
+          "model": "Will you be joining us for lunch tomorrow?"
+        },
+        {
+          "word": "Next summer",
+          "translations": {
+            "id": "musim panas depan",
+            "tr": "gelecek yaz"
+          },
+          "hint": "Use will be + V-ing: \"Next summer, we will be...\"",
+          "model": "Next summer, we will be traveling around Europe."
+        }
+      ],
+      "free_prompt": "Picture your upcoming week! Say 3 original Future Continuous sentences: one positive (will be + V-ing), one negative (won't be + V-ing), and one polite question (Will you be + V- ing?).",
+      "reference_answers": [
+        "Tomorrow at noon, I will be eating lunch with my colleagues.",
+        "I won't be checking my phone during the meeting.",
+        "Will you be using your laptop this evening?"
+      ],
+      "rule_reminder": "Future Continuous (will be + V-ing): NEVER drop be! Every Future Continuous verb needs all 3 pieces: will + be + V- ing. Say \"I will be working \" — NEVER \"I will working.\"",
+      "grading": {
+        "must_check": "All 3 required pieces (will/won't + be + V-ing), no stative verbs in continuous form, and proper question inversion (Will + Subject + be + V-ing?).",
+        "ignore_rules": "Minor article or preposition slips.",
+        "sample_strength": "Every sentence included all three parts—will + be + verb-ing!",
+        "sample_tip": "Use 'Will you be + V-ing?' to ask about someone's schedule without sounding pushy."
+      }
+    },
+    {
+      "id": "b1_m34",
+      "number": 34,
+      "level": "B1",
+      "title": "Gerunds vs. Infinitives (V-ing vs. to + V1)",
+      "short_desc": "When one verb follows another, the second verb becomes either a Gerund (V-ing) or an Infinitive (to + V1)—depending on the first verb.",
+      "what_it_is": "When one verb follows another, the second verb becomes either a Gerund (V-ing) or an Infinitive (to + V1)—depending on the first verb. Plus, remember two 100% reliable rules: after ANY preposition (in, on, at, for, about, before), ALWAYS use V-ing; after an adjective (easy, happy, important), ALWAYS use to + V1.",
+      "formulas": [
+        {
+          "label": "Gerund",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "enjoy / finish / avoid / mind / keep"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "prep",
+              "text": "Preposition"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V-ing"
+            }
+          ]
+        },
+        {
+          "label": "Infinitive",
+          "tokens": [
+            {
+              "role": "verb",
+              "text": "want / decide / plan / hope / promise"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "adj",
+              "text": "Adjective"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two classic B1 traps: (1) Saying \"I enjoy to cook \" — enjoy, finish, avoid, and keep ALWAYS take V-ing (\"I enjoy cooking \"). (2) Dropping -ing after prepositions — say \"interested in learning \" and \"thank you for helping \"!",
+      "visual_cue": {
+        "title": "Gerunds vs. Infinitives (V-ing vs. to + V1) — Key Pattern Shift",
+        "diagram": "Avoid: I want order pasta. / I'm interested in learn.   ->   Speak naturally: I want to order pasta. / I'm interested in learning."
+      },
+      "examples": [
+        {
+          "text": "I enjoy listening to podcasts, and I avoid drinking soda.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "enjoy"
+            },
+            {
+              "role": "verb",
+              "text": "listening",
+              "badge": "V-ing"
+            },
+            {
+              "role": "prep",
+              "text": "to"
+            },
+            {
+              "role": "subj",
+              "text": "podcasts,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "avoid"
+            },
+            {
+              "role": "verb",
+              "text": "drinking",
+              "badge": "V-ing"
+            },
+            {
+              "role": "subj",
+              "text": "soda."
+            }
+          ],
+          "note": "Gerund verbs"
+        },
+        {
+          "text": "We decided to move to a quieter street.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "We"
+            },
+            {
+              "role": "verb",
+              "text": "decided"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "verb",
+              "text": "move",
+              "badge": "V1"
+            },
+            {
+              "role": "prep",
+              "text": "to"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "adj",
+              "text": "quieter"
+            },
+            {
+              "role": "subj",
+              "text": "street."
+            }
+          ],
+          "note": "decide + to V1"
+        },
+        {
+          "text": "She is good at cooking, and it 's easy to follow her recipes.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "good"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "verb",
+              "text": "cooking,",
+              "badge": "V-ing"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "it"
+            },
+            {
+              "role": "helper",
+              "text": "'s"
+            },
+            {
+              "role": "adj",
+              "text": "easy"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "verb",
+              "text": "follow",
+              "badge": "V1"
+            },
+            {
+              "role": "helper",
+              "text": "her"
+            },
+            {
+              "role": "subj",
+              "text": "recipes."
+            }
+          ],
+          "note": "Prep + V-ing; Adj + to V1"
+        }
+      ],
+      "mistake": {
+        "wrong": "I want order pasta. / I'm interested in learn.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "want"
+          },
+          {
+            "role": "helper",
+            "text": "to"
+          },
+          {
+            "role": "verb",
+            "text": "order"
+          },
+          {
+            "role": "subj",
+            "text": "pasta"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "I'm"
+          },
+          {
+            "role": "adj",
+            "text": "interested"
+          },
+          {
+            "role": "prep",
+            "text": "in"
+          },
+          {
+            "role": "verb",
+            "text": "learning."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "I really enjoy practicing with my friends.",
+          "tip": "stress \"en-JOY\" and soft /ŋ/ on \"practicing\"."
+        },
+        {
+          "text": "She promised to call me after the meeting.",
+          "tip": "light \"to\" (/tə/) linked smoothly into \"call\"."
+        },
+        {
+          "text": "Thank you for helping me fix this problem.",
+          "tip": "smooth flow across \"for helping me\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Enjoy",
+          "translations": {
+            "id": "menikmati",
+            "tr": "keyif almak"
+          },
+          "hint": "Always V-ing after enjoy: \"I enjoy + V-ing...\"",
+          "model": "I enjoy walking in the park every morning."
+        },
+        {
+          "word": "Decide",
+          "translations": {
+            "id": "memutuskan",
+            "tr": "karar vermek"
+          },
+          "hint": "Always to + V1 after decide: \"I decided to...\"",
+          "model": "I decided to wake up earlier this month."
+        },
+        {
+          "word": "Finish",
+          "translations": {
+            "id": "selesai",
+            "tr": "bitirmek"
+          },
+          "hint": "Always V-ing after finish: \"He finished + V-ing...\"",
+          "model": "She finished writing her essay at nine."
+        },
+        {
+          "word": "Good at",
+          "translations": {
+            "id": "pandai dalam",
+            "tr": "-de iyi"
+          },
+          "hint": "Preposition \"at\" → ALWAYS V-ing: \"I'm good at + V-ing...\"",
+          "model": "He is good at explaining difficult topics."
+        },
+        {
+          "word": "Important",
+          "translations": {
+            "id": "penting",
+            "tr": "önemli"
+          },
+          "hint": "Adjective → ALWAYS to + V1: \"It is important to...\"",
+          "model": "It is important to drink enough water every day."
+        }
+      ],
+      "free_prompt": "Say 3 original sentences: one using a Gerund verb (enjoy, finish, avoid, keep), one using an Infinitive verb (want, plan, hope, decide, promise + to V1), and one using a preposition + V- ing (like good at, interested in, before, after).",
+      "reference_answers": [
+        "I avoid checking my phone before sleeping.",
+        "I hope to travel abroad next year.",
+        "I'm interested in learning how to cook Italian food."
+      ],
+      "rule_reminder": "Gerunds vs. Infinitives (V-ing vs. to + V1): Two classic B1 traps: (1) Saying \"I enjoy to cook \" — enjoy, finish, avoid, and keep ALWAYS take V-ing (\"I enjoy cooking \"). (2) Dropping -ing after prepositions — say \"interested in learning \" and \"thank you for helping \"!",
+      "grading": {
+        "must_check": "Exact Gerund (V-ing) after enjoy, finish, avoid, mind, keep, practice and all prepositions; exact Infinitive (to + V1) after want, decide, plan, hope, promise and adjectives (zero bare verb like want go).",
+        "ignore_rules": "Flexible verbs where both forms are natural (like, love, start, begin, continue).",
+        "sample_strength": "Spot-on 'preposition + V-ing' with 'before sleeping' and 'interested in learning'!",
+        "sample_tip": "Whenever you see a preposition before a verb, automatically add -ing."
+      }
+    },
+    {
+      "id": "b1_m35",
+      "number": 35,
+      "level": "B1",
+      "title": "Passive Voice (Core Tenses)",
+      "short_desc": "In an Active sentence, the doer is the star (\"Farmers grow coffee here\").",
+      "what_it_is": "In an Active sentence, the doer is the star (\"Farmers grow coffee here\"). Switch to Passive Voice when the object, product, or result is more important—or when you don't know who did it (\"Coffee is grown here\"). Every Passive verb has two required parts: BE + V3.",
+      "formulas": [
+        {
+          "label": "Present",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Receiver / Object"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "am / is / are"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "(by Doer)"
+            }
+          ]
+        },
+        {
+          "label": "Past",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Receiver / Object"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "was / were"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "(by Doer)"
+            }
+          ]
+        },
+        {
+          "label": "Future",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Receiver / Object"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "will be"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V3"
+            }
+          ]
+        }
+      ],
+      "watch_out": "Two classic Passive errors: (1) Dropping BE (say \"This phone is made in Korea\", NOT \"This phone made in Korea\"). (2) Using V-ing instead of V3 (say \"Rice is grown here\", NOT \"is growing\").",
+      "visual_cue": {
+        "title": "Passive Voice (Core Tenses) — Key Pattern Shift",
+        "diagram": "Avoid: My bike stolen yesterday. / The letters was sent.   ->   Speak naturally: My bike was stolen yesterday. / The letters were sent."
+      },
+      "examples": [
+        {
+          "text": "English is spoken in many countries.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "English"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "verb",
+              "text": "spoken",
+              "badge": "V3"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "adj",
+              "text": "many"
+            },
+            {
+              "role": "subj",
+              "text": "countries."
+            }
+          ],
+          "note": "Present Passive — general fact"
+        },
+        {
+          "text": "The bridge was built in 1998, and the roads were repaired last year.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "bridge"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "verb",
+              "text": "built",
+              "badge": "V3"
+            },
+            {
+              "role": "prep",
+              "text": "in"
+            },
+            {
+              "role": "subj",
+              "text": "1998,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "roads"
+            },
+            {
+              "role": "helper",
+              "text": "were"
+            },
+            {
+              "role": "verb",
+              "text": "repaired",
+              "badge": "V3"
+            },
+            {
+              "role": "adv",
+              "text": "last year."
+            }
+          ],
+          "note": "Singular vs. Plural Past"
+        },
+        {
+          "text": "Your order will be delivered tomorrow morning.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "Your"
+            },
+            {
+              "role": "subj",
+              "text": "order"
+            },
+            {
+              "role": "helper",
+              "text": "will be"
+            },
+            {
+              "role": "verb",
+              "text": "delivered",
+              "badge": "V3"
+            },
+            {
+              "role": "adv",
+              "text": "tomorrow morning."
+            }
+          ],
+          "note": "Future Passive — will be + V3"
+        }
+      ],
+      "mistake": {
+        "wrong": "My bike stolen yesterday. / The letters was sent.",
+        "right_tokens": [
+          {
+            "role": "helper",
+            "text": "My"
+          },
+          {
+            "role": "subj",
+            "text": "bike"
+          },
+          {
+            "role": "helper",
+            "text": "was"
+          },
+          {
+            "role": "verb",
+            "text": "stolen"
+          },
+          {
+            "role": "adv",
+            "text": "yesterday"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "helper",
+            "text": "The"
+          },
+          {
+            "role": "subj",
+            "text": "letters"
+          },
+          {
+            "role": "helper",
+            "text": "were"
+          },
+          {
+            "role": "verb",
+            "text": "sent."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "This tea is grown in the mountains.",
+          "tip": "clear /n/ at the end of \"grown\" (/ɡroʊn/)."
+        },
+        {
+          "text": "The museum was opened twenty years ago.",
+          "tip": "voiced /d/ ending on \"opened\" (/ ˈoʊpənd/)."
+        },
+        {
+          "text": "The winners will be announced tonight.",
+          "tip": "crisp /t/ ending on \"announced\" (/əˈnaʊnst/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Made",
+          "translations": {
+            "id": "dibuat",
+            "tr": "yapılmış"
+          },
+          "hint": "Use is/are + made + in: \"This jacket is made...\"",
+          "model": "This jacket is made in Indonesia."
+        },
+        {
+          "word": "Cleaned",
+          "translations": {
+            "id": "dibersihkan",
+            "tr": "temizlenir"
+          },
+          "hint": "Present Passive: \"The office is cleaned...\"",
+          "model": "The rooms are cleaned every morning."
+        },
+        {
+          "word": "Built",
+          "translations": {
+            "id": "dibangun",
+            "tr": "inşa edildi"
+          },
+          "hint": "Past Passive (was/were + built): \"This school was built...\"",
+          "model": "This bridge was built thirty years ago."
+        },
+        {
+          "word": "Stolen",
+          "translations": {
+            "id": "dicuri",
+            "tr": "çalındı"
+          },
+          "hint": "Past Passive (was/were + stolen): \"His phone was stolen...\"",
+          "model": "His bicycle was stolen last weekend."
+        },
+        {
+          "word": "Sent",
+          "translations": {
+            "id": "akan dikirim",
+            "tr": "gönderilecek"
+          },
+          "hint": "Future Passive (will be + sent): \"The email will be...\"",
+          "model": "The results will be sent tomorrow afternoon."
+        }
+      ],
+      "free_prompt": "Say 3 original Passive Voice sentences: one Present Passive (is/are + V3), one Past Passive (was/were + V3), and one Future Passive (will be + V3).",
+      "reference_answers": [
+        "Rice is eaten every day in my country.",
+        "That song was written by a famous singer.",
+        "The new metro station will be opened next year."
+      ],
+      "rule_reminder": "Passive Voice (Core Tenses): Two classic Passive errors: (1) Dropping BE (say \"This phone is made in Korea\", NOT \"This phone made in Korea\"). (2) Using V-ing instead of V3 (say \"Rice is grown here\", NOT \"is growing\").",
+      "grading": {
+        "must_check": "Complete BE + V3 structure, singular/plural BE agreement (is/are, was/were), and accurate V3 participle (flagging V1/V2/V-ing).",
+        "ignore_rules": "Omitting by + doer when the doer is obvious or unknown (this is natural English).",
+        "sample_strength": "Clean BE + V3 control across present, past, and future passive!",
+        "sample_tip": "Never forget the BE helper—'was built', 'is made', 'will be sent'."
+      }
+    },
+    {
+      "id": "b1_m36",
+      "number": 36,
+      "level": "B1",
+      "title": "Zero & 1st Conditionals (Facts & Real Future)",
+      "short_desc": "Conditionals are If → Result sentences.",
+      "what_it_is": "Conditionals are If → Result sentences. Use the Zero Conditional for facts, science, and personal habits that are always 100% true. Use the 1st Conditional for real, likely future plans and promises.",
+      "formulas": [
+        {
+          "label": "Zero",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If / When"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1 (Present)"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1 (Present)"
+            },
+            {
+              "role": "op",
+              "text": "(Always true)"
+            }
+          ]
+        },
+        {
+          "label": "1st",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1 (Present!)"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "will / won't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            },
+            {
+              "role": "op",
+              "text": "(Real future)"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER put will inside the If half! Even though you are talking about tomorrow, the If-clause stays in Present Simple: \" If it rains tomorrow, I will stay home\" — NEVER \"If it will rain tomorrow.\"",
+      "visual_cue": {
+        "title": "Zero & 1st Conditionals (Facts & Real Future) — Key Pattern Shift",
+        "diagram": "Avoid: If I will have time tomorrow, I call you.   ->   Speak naturally: If I have time tomorrow, I will call you."
+      },
+      "examples": [
+        {
+          "text": "If you heat ice, it melts V1+s.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "verb",
+              "text": "heat",
+              "badge": "V1"
+            },
+            {
+              "role": "subj",
+              "text": "ice,"
+            },
+            {
+              "role": "subj",
+              "text": "it"
+            },
+            {
+              "role": "verb",
+              "text": "melts"
+            },
+            {
+              "role": "verb",
+              "text": "V1+s."
+            }
+          ],
+          "note": "Zero — 100% scientific fact"
+        },
+        {
+          "text": "If I drink coffee at night, I can't sleep.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "drink",
+              "badge": "V1"
+            },
+            {
+              "role": "subj",
+              "text": "coffee"
+            },
+            {
+              "role": "prep",
+              "text": "at"
+            },
+            {
+              "role": "subj",
+              "text": "night,"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "can't"
+            },
+            {
+              "role": "verb",
+              "text": "sleep.",
+              "badge": "V1"
+            }
+          ],
+          "note": "Zero — personal habit"
+        },
+        {
+          "text": "If we leave now, we will catch the bus.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "verb",
+              "text": "leave",
+              "badge": "V1"
+            },
+            {
+              "role": "adv",
+              "text": "now,"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "helper",
+              "text": "will"
+            },
+            {
+              "role": "verb",
+              "text": "catch",
+              "badge": "V1"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "bus."
+            }
+          ],
+          "note": "1st — real future possibility"
+        }
+      ],
+      "mistake": {
+        "wrong": "If I will have time tomorrow, I call you.",
+        "right_tokens": [
+          {
+            "role": "prep",
+            "text": "If"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "have"
+          },
+          {
+            "role": "subj",
+            "text": "time"
+          },
+          {
+            "role": "adv",
+            "text": "tomorrow,"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "will"
+          },
+          {
+            "role": "verb",
+            "text": "call"
+          },
+          {
+            "role": "subj",
+            "text": "you."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "If you practice every day, your English improves fast.",
+          "tip": "slight upward tone at \"day\", then fall at \"fast\"."
+        },
+        {
+          "text": "If it rains this evening, we'll order food at home.",
+          "tip": "smooth \"we'll\" (/wiːl/) into \"order\"."
+        },
+        {
+          "text": "You'll miss the flight if you don't hurry.",
+          "tip": "you can also put \"if\" in the middle with no pause!"
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Rain",
+          "translations": {
+            "id": "hujan",
+            "tr": "yağmur yağmak"
+          },
+          "hint": "1st Cond (If + rains, will + V1): \"If it rains tomorrow...\"",
+          "model": "If it rains tomorrow, I will take an umbrella."
+        },
+        {
+          "word": "Study hard",
+          "translations": {
+            "id": "belajar giat",
+            "tr": "çok çalışmak"
+          },
+          "hint": "1st Cond: \"If I study hard, I will...\"",
+          "model": "If I study hard, I will pass the exam."
+        },
+        {
+          "word": "Tired",
+          "translations": {
+            "id": "lelah",
+            "tr": "yorgun"
+          },
+          "hint": "Zero Cond habit (Present + Present): \"If I feel tired, I...\"",
+          "model": "If I feel tired, I take a short nap."
+        },
+        {
+          "word": "Free time",
+          "translations": {
+            "id": "waktu luang",
+            "tr": "boş zaman"
+          },
+          "hint": "1st Cond: \"If I have free time this weekend, I will...\"",
+          "model": "If I have free time this weekend, I will visit my friend."
+        },
+        {
+          "word": "Late",
+          "translations": {
+            "id": "terlambat",
+            "tr": "geç kalmak"
+          },
+          "hint": "1st Cond with negative: \"If we don't hurry, we will be...\"",
+          "model": "If you leave late, you will miss the train."
+        }
+      ],
+      "free_prompt": "Say 3 original conditional sentences: one Zero Conditional (a habit or truth about yourself) and two 1st Conditionals (real plans or results for this week using will/won't).",
+      "reference_answers": [
+        "If I don't eat breakfast, I feel sleepy.",
+        "If I finish work early today, I will go to the gym.",
+        "If the weather is sunny on Sunday, we will go to the beach."
+      ],
+      "rule_reminder": "Zero & 1st Conditionals (Facts & Real Future): NEVER put will inside the If half! Even though you are talking about tomorrow, the If-clause stays in Present Simple: \" If it rains tomorrow, I will stay home\" — NEVER \"If it will rain tomorrow.\"",
+      "grading": {
+        "must_check": "Strict Present Simple (no will) inside the If-clause, Present Simple in Zero result, and will/won't + V1 (or modal can/might + V1) in 1st Conditional result.",
+        "ignore_rules": "Clause order (either If A, B or B if A is 100% valid).",
+        "sample_strength": "You kept 'will' completely out of the If-clause—that's the golden rule!",
+        "sample_tip": "Remember: 1st Conditional = If + Present, then Will + Base Verb."
+      }
+    },
+    {
+      "id": "b1_m37",
+      "number": 37,
+      "level": "B1",
+      "title": "2nd Conditional (Imaginary Situations & Advice)",
+      "short_desc": "Use the 2nd Conditional to step into an imaginary, unlikely, or dream world right now—or to give friendly advice with \"If I were you.",
+      "what_it_is": "Use the 2nd Conditional to step into an imaginary, unlikely, or dream world right now—or to give friendly advice with \"If I were you...\" Even though we use V2 (Past) in the If-clause, the meaning is present or future, not past!",
+      "formulas": [
+        {
+          "label": "Dream",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V2 / were"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "would / wouldn't / could"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            }
+          ]
+        },
+        {
+          "label": "Advice",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "were"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "you"
+            },
+            {
+              "role": "op",
+              "text": ","
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "would / wouldn't"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "V1"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER put would inside the If half! Say \" If I had a million dollars, I would travel\" — NEVER \"If I would have a million dollars.\" And use were for advice: \"If I were you...\"",
+      "visual_cue": {
+        "title": "2nd Conditional (Imaginary Situations & Advice) — Key Pattern Shift",
+        "diagram": "Avoid: If I would have wings, I will fly.   ->   Speak naturally: If I had wings, I would fly."
+      },
+      "examples": [
+        {
+          "text": "If I won the lottery, I would buy a house by the sea.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "won",
+              "badge": "V2"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "lottery,"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "would"
+            },
+            {
+              "role": "verb",
+              "text": "buy",
+              "badge": "V1"
+            },
+            {
+              "role": "helper",
+              "text": "a"
+            },
+            {
+              "role": "subj",
+              "text": "house"
+            },
+            {
+              "role": "prep",
+              "text": "by"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "sea."
+            }
+          ],
+          "note": "Unlikely dream"
+        },
+        {
+          "text": "If she lived closer, we could meet every week.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "verb",
+              "text": "lived",
+              "badge": "V2"
+            },
+            {
+              "role": "adv",
+              "text": "closer,"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "helper",
+              "text": "could"
+            },
+            {
+              "role": "verb",
+              "text": "meet",
+              "badge": "V1"
+            },
+            {
+              "role": "adv",
+              "text": "every week."
+            }
+          ],
+          "note": "Imaginary present"
+        },
+        {
+          "text": "If I were you, I would accept that job offer.",
+          "tokens": [
+            {
+              "role": "prep",
+              "text": "If"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "were"
+            },
+            {
+              "role": "subj",
+              "text": "you,"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "would"
+            },
+            {
+              "role": "verb",
+              "text": "accept",
+              "badge": "V1"
+            },
+            {
+              "role": "helper",
+              "text": "that"
+            },
+            {
+              "role": "subj",
+              "text": "job offer."
+            }
+          ],
+          "note": "Polite advice frame"
+        }
+      ],
+      "mistake": {
+        "wrong": "If I would have wings, I will fly.",
+        "right_tokens": [
+          {
+            "role": "prep",
+            "text": "If"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "verb",
+            "text": "had"
+          },
+          {
+            "role": "subj",
+            "text": "wings,"
+          },
+          {
+            "role": "subj",
+            "text": "I"
+          },
+          {
+            "role": "helper",
+            "text": "would"
+          },
+          {
+            "role": "verb",
+            "text": "fly."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "If I had more free time, I'd learn to play the piano.",
+          "tip": "smooth contraction \"I'd\" (/aɪd/) for \"I would\"."
+        },
+        {
+          "text": "If I were you, I wouldn't worry about it.",
+          "tip": "silent \"l\" in \"wouldn't\" (/ˈwʊdənt/)."
+        },
+        {
+          "text": "What would you do if you could live anywhere?",
+          "tip": "natural blend on \"would you\" (/ ˈwʊdʒu/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Rich",
+          "translations": {
+            "id": "kaya",
+            "tr": "zengin"
+          },
+          "hint": "Use If I were rich, I would + V1: \"If I were rich...\"",
+          "model": "If I were rich, I would travel around the world."
+        },
+        {
+          "word": "If I were you",
+          "translations": {
+            "id": "jika aku jadi kamu",
+            "tr": "senin yerinde olsam"
+          },
+          "hint": "Give friendly advice: \"If I were you, I would...\"",
+          "model": "If I were you, I would talk to the teacher."
+        },
+        {
+          "word": "Had",
+          "translations": {
+            "id": "punya [andaikan]",
+            "tr": "olsaydı"
+          },
+          "hint": "Imaginary possession: \"If I had a car, I would...\"",
+          "model": "If I had more time, I would read more books."
+        },
+        {
+          "word": "Could fly",
+          "translations": {
+            "id": "bisa terbang",
+            "tr": "uçabilseydim"
+          },
+          "hint": "Use If I could fly, I would + V1: \"If I could fly...\"",
+          "model": "If I could fly, I would visit my friends in minutes."
+        },
+        {
+          "word": "Wouldn't",
+          "translations": {
+            "id": "tidak akan [andaikan]",
+            "tr": "-mazdım"
+          },
+          "hint": "Negative imaginary result: \"If I lived near work, I wouldn't...\"",
+          "model": "If I were you, I wouldn't buy that expensive phone."
+        }
+      ],
+      "free_prompt": "Dream big and give advice! Say 3 original 2nd Conditional sentences: two about imaginary dreams (If + V2/were, would/could + V1) and one piece of advice starting with If I were you...",
+      "reference_answers": [
+        "If I spoke five languages, I could work anywhere in the world.",
+        "If I owned a café, I would serve fresh bread every morning.",
+        "If I were you, I would take a short break and rest."
+      ],
+      "rule_reminder": "2nd Conditional (Imaginary Situations & Advice): NEVER put would inside the If half! Say \" If I had a million dollars, I would travel\" — NEVER \"If I would have a million dollars.\" And use were for advice: \"If I were you...\"",
+      "grading": {
+        "must_check": "V2 or were in the If-clause (zero would in the If-clause), and would/wouldn't/could + bare V1 in the result clause.",
+        "ignore_rules": "Casual If I was instead of If I were (accept in speech, gently noting If I were you as polished standard).",
+        "sample_strength": "Natural imaginary storytelling with clean V2 → would + V1 pairing!",
+        "sample_tip": "Silent 'l' check: 'would' sounds just like 'wood' (/wʊd/)."
+      }
+    },
+    {
+      "id": "b1_m38",
+      "number": 38,
+      "level": "B1",
+      "title": "Defining Relative Clauses (who, which, that, where, whose)",
+      "short_desc": "Stop speaking in short, choppy sentences (\"I know a chef.",
+      "what_it_is": "Stop speaking in short, choppy sentences (\"I know a chef. He makes great pasta\"). Use a Defining Relative Clause right after a noun to explain which exact person, thing, or place you mean: who/that (people), which/that (things), where (places), and whose (ownership).",
+      "formulas": [
+        {
+          "label": "People",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Person"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "who / that"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb / Clause"
+            },
+            {
+              "role": "op",
+              "text": "(the friend who helps me)"
+            }
+          ]
+        },
+        {
+          "label": "Things",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Thing"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "which / that"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Verb / Clause"
+            },
+            {
+              "role": "op",
+              "text": "(the app which I use)"
+            }
+          ]
+        },
+        {
+          "label": "Place/Own",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "Place"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "where"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj + Verb"
+            },
+            {
+              "role": "op",
+              "text": "|"
+            },
+            {
+              "role": "subj",
+              "text": "Person"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "whose"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Noun"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER repeat the pronoun at the end of the relative clause! Say \"The book that I bought is great\" — NEVER \"The book that I bought it is great.\" And never use which for people!",
+      "visual_cue": {
+        "title": "Defining Relative Clauses (who, which, that, where, whose) — Key Pattern Shift",
+        "diagram": "Notice how each colored block maps directly to its spoken slot in Defining Relative Clauses (who, which, that, where, whose)."
+      },
+      "examples": [
+        {
+          "text": "She is the teacher who helped me pass the test.",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "teacher"
+            },
+            {
+              "role": "prep",
+              "text": "who"
+            },
+            {
+              "role": "verb",
+              "text": "helped"
+            },
+            {
+              "role": "subj",
+              "text": "me"
+            },
+            {
+              "role": "verb",
+              "text": "pass"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "test."
+            }
+          ],
+          "note": "Person → who"
+        },
+        {
+          "text": "This is the laptop which I use every day.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "This"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "laptop"
+            },
+            {
+              "role": "prep",
+              "text": "which"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "use"
+            },
+            {
+              "role": "adv",
+              "text": "every day."
+            }
+          ],
+          "note": "Thing → which/that; NO \"it\" after \"use\""
+        },
+        {
+          "text": "That is the café where we met, and he 's the owner whose coffee is famous.",
+          "tokens": [
+            {
+              "role": "helper",
+              "text": "That"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "café"
+            },
+            {
+              "role": "prep",
+              "text": "where"
+            },
+            {
+              "role": "subj",
+              "text": "we"
+            },
+            {
+              "role": "verb",
+              "text": "met,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "subj",
+              "text": "he"
+            },
+            {
+              "role": "helper",
+              "text": "'s"
+            },
+            {
+              "role": "helper",
+              "text": "the"
+            },
+            {
+              "role": "subj",
+              "text": "owner"
+            },
+            {
+              "role": "prep",
+              "text": "whose"
+            },
+            {
+              "role": "subj",
+              "text": "coffee"
+            },
+            {
+              "role": "helper",
+              "text": "is"
+            },
+            {
+              "role": "adj",
+              "text": "famous."
+            }
+          ],
+          "note": "where + whose"
+        }
+      ],
+      "mistake": {
+        "wrong": "The man which works here. / The park where I jog there. | Natural English: The man who works here. / The park where I jog.",
+        "right_tokens": []
+      },
+      "read_aloud": [
+        {
+          "text": "I love working with people who are positive.",
+          "tip": "smooth link across \"people who\"."
+        },
+        {
+          "text": "This is the city where I grew up.",
+          "tip": "clear /w/ in \"where\" and natural flow on \"grew up\"."
+        },
+        {
+          "text": "I met a designer whose sister lives in Jakarta.",
+          "tip": "voiced /z/ ending on \"whose\" (/huːz/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Who",
+          "translations": {
+            "id": "yang [orang]",
+            "tr": "-en [kişi]"
+          },
+          "hint": "Describe a person: \"I have a friend who...\"",
+          "model": "I have a friend who speaks three languages."
+        },
+        {
+          "word": "Which",
+          "translations": {
+            "id": "yang [benda]",
+            "tr": "- en [şey]"
+          },
+          "hint": "Describe a thing (NO extra \"it\"!): \"This is the app which...\"",
+          "model": "This is the book which helped me improve."
+        },
+        {
+          "word": "Where",
+          "translations": {
+            "id": "tempat di mana",
+            "tr": "-diği yer"
+          },
+          "hint": "Place + where + Subject + Verb (NO \"there\"): \"That is the restaurant where...\"",
+          "model": "That is the restaurant where we ate last Friday."
+        },
+        {
+          "word": "Whose",
+          "translations": {
+            "id": "yang [miliknya]",
+            "tr": "-i olan"
+          },
+          "hint": "Put a noun right after whose: \"I know a student whose...\"",
+          "model": "I have a neighbor whose dog is very friendly."
+        },
+        {
+          "word": "That",
+          "translations": {
+            "id": "yang",
+            "tr": "ki"
+          },
+          "hint": "Join two ideas about a movie or food: \"The movie that...\"",
+          "model": "The movie that we watched last night was brilliant."
+        }
+      ],
+      "free_prompt": "Define 3 things from your life in single smooth sentences: one person with who, one object with which/that, and one place with where.",
+      "reference_answers": [
+        "My mother is the person who inspires me most.",
+        "Tea is a drink that helps me relax.",
+        "My bedroom is the place where I study every night."
+      ],
+      "rule_reminder": "Defining Relative Clauses (who, which, that, where, whose): NEVER repeat the pronoun at the end of the relative clause! Say \"The book that I bought is great\" — NEVER \"The book that I bought it is great.\" And never use which for people!",
+      "grading": {
+        "must_check": "Correct relative pronoun match (who/that = people, which/that = things, where = places, whose + noun) and zero duplicate pronouns (the bag that I bought it / where I live there).",
+        "ignore_rules": "Optional dropping of object relative pronouns (the book I bought is also natural).",
+        "sample_strength": "Smooth sentence combining with zero extra 'it' or 'there' pronouns!",
+        "sample_tip": "Always use 'who' (never 'which') when describing a person."
+      }
+    },
+    {
+      "id": "b1_m39",
+      "number": 39,
+      "level": "B1",
+      "title": "Reported Speech — Statements (said vs. told)",
+      "short_desc": "Use Reported Speech to tell someone what another person said earlier.",
+      "what_it_is": "Use Reported Speech to tell someone what another person said earlier. Two easy shifts happen: (1) update the pronouns (I → he/she), and (2) step the tense one step back (am/is → was, V1 → V2, will → would, can → could). Know the #1 verb rule: told ALWAYS needs a listener right after it (told me); said goes straight to the message!",
+      "formulas": [
+        {
+          "label": "Say",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "He / She"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "said (that)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Backshifted Verb"
+            },
+            {
+              "role": "op",
+              "text": "(NO person right after \"said\"!)"
+            }
+          ]
+        },
+        {
+          "label": "Tell",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "He / She"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "told"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "me / us / him (that)"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subj"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Backshifted Verb"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER say \"He said me...\" or \"She told that...\"! Quick shortcut: said + that (or said to me), vs. told + person (told me, told her, told us).",
+      "visual_cue": {
+        "title": "Reported Speech — Statements (said vs. told) — Key Pattern Shift",
+        "diagram": "Avoid: She said me she will come. / He told that he was busy.   ->   Speak naturally: She told me she would come. / He said that he was busy."
+      },
+      "examples": [
+        {
+          "text": "\"I am tired.\" → He said that he was tired.",
+          "tokens": [
+            {
+              "role": "plain",
+              "text": "\"I am tired.\" →"
+            },
+            {
+              "role": "subj",
+              "text": "He"
+            },
+            {
+              "role": "verb",
+              "text": "said"
+            },
+            {
+              "role": "prep",
+              "text": "that"
+            },
+            {
+              "role": "subj",
+              "text": "he"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "adj",
+              "text": "tired."
+            }
+          ],
+          "note": "am → was"
+        },
+        {
+          "text": "\"I will send it tonight.\" → She told me that she would send it that night.",
+          "tokens": [
+            {
+              "role": "plain",
+              "text": "\"I will send it tonight.\" →"
+            },
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "told"
+            },
+            {
+              "role": "subj",
+              "text": "me"
+            },
+            {
+              "role": "prep",
+              "text": "that"
+            },
+            {
+              "role": "subj",
+              "text": "she"
+            },
+            {
+              "role": "helper",
+              "text": "would"
+            },
+            {
+              "role": "verb",
+              "text": "send"
+            },
+            {
+              "role": "subj",
+              "text": "it"
+            },
+            {
+              "role": "adv",
+              "text": "that night."
+            }
+          ],
+          "note": "told + me; will → would"
+        },
+        {
+          "text": "\"We can help you.\" → They said they could help me.",
+          "tokens": [
+            {
+              "role": "plain",
+              "text": "\"We can help you.\" →"
+            },
+            {
+              "role": "subj",
+              "text": "They"
+            },
+            {
+              "role": "verb",
+              "text": "said"
+            },
+            {
+              "role": "subj",
+              "text": "they"
+            },
+            {
+              "role": "helper",
+              "text": "could"
+            },
+            {
+              "role": "verb",
+              "text": "help"
+            },
+            {
+              "role": "subj",
+              "text": "me."
+            }
+          ],
+          "note": "can → could; \"that\" is optional"
+        }
+      ],
+      "mistake": {
+        "wrong": "She said me she will come. / He told that he was busy.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "She"
+          },
+          {
+            "role": "verb",
+            "text": "told"
+          },
+          {
+            "role": "subj",
+            "text": "me"
+          },
+          {
+            "role": "subj",
+            "text": "she"
+          },
+          {
+            "role": "helper",
+            "text": "would"
+          },
+          {
+            "role": "verb",
+            "text": "come"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "He"
+          },
+          {
+            "role": "verb",
+            "text": "said"
+          },
+          {
+            "role": "prep",
+            "text": "that"
+          },
+          {
+            "role": "subj",
+            "text": "he"
+          },
+          {
+            "role": "helper",
+            "text": "was"
+          },
+          {
+            "role": "adj",
+            "text": "busy."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "He said that he was running late.",
+          "tip": "short /e/ in \"said\" (/sed/, NEVER \"sayed\")."
+        },
+        {
+          "text": "My friend told me she loved the restaurant.",
+          "tip": "clear /d/ in \"told me\" and \"loved\"."
+        },
+        {
+          "text": "They said they would call us back soon.",
+          "tip": "silent \"l\" in \"would\" (/wʊd/)."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Said",
+          "translations": {
+            "id": "mengatakan",
+            "tr": "söyledi"
+          },
+          "hint": "NO \"me\" right after said; step tense back: \"He said that he was...\"",
+          "model": "He said that he was very busy today."
+        },
+        {
+          "word": "Told me",
+          "translations": {
+            "id": "memberitahuku",
+            "tr": "bana söyledi"
+          },
+          "hint": "Include \"me\" after told + backshifted verb: \"She told me she...\"",
+          "model": "She told me she liked my new jacket."
+        },
+        {
+          "word": "Would",
+          "translations": {
+            "id": "akan [lampau]",
+            "tr": "- eceğini"
+          },
+          "hint": "Report a future promise (will → would): \"He said he would...\"",
+          "model": "He said he would meet me at six."
+        },
+        {
+          "word": "Could",
+          "translations": {
+            "id": "bisa [lampau]",
+            "tr": "- ebileceğini"
+          },
+          "hint": "Report ability/offer (can → could): \"My friend told me he could...\"",
+          "model": "My friend told me she could help with the project."
+        },
+        {
+          "word": "Had",
+          "translations": {
+            "id": "punya [lampau]",
+            "tr": "olduğunu"
+          },
+          "hint": "Report \"have\" (have → had): \"They said they had...\"",
+          "model": "They said they had a great time on holiday."
+        }
+      ],
+      "free_prompt": "Think of 3 things friends, family, or coworkers told you recently. Report them out loud: use said at least once, told me at least once, and step each verb tense back!",
+      "reference_answers": [
+        "My mother said that dinner was ready.",
+        "My manager told me the meeting was moved to Friday.",
+        "My friend said she would visit me next weekend."
+      ],
+      "rule_reminder": "Reported Speech — Statements (said vs. told): NEVER say \"He said me...\" or \"She told that...\"! Quick shortcut: said + that (or said to me), vs. told + person (told me, told her, told us).",
+      "grading": {
+        "must_check": "Exact said (that) vs. told + listener (zero said me or told that), accurate pronoun updates, and natural tense backshifting (is → was, will → would, can → could).",
+        "ignore_rules": "Keeping present tense for universal facts still true right now (e.g., He said he lives in Ankara).",
+        "sample_strength": "Clean 'said vs. told' control and smooth backshifting to 'would' and 'was'!",
+        "sample_tip": "Pronounce 'said' like 'red' (/sed/), and always follow 'told' with a person."
+      }
+    },
+    {
+      "id": "b1_m40",
+      "number": 40,
+      "level": "B1",
+      "title": "Reported Speech — Questions & Commands",
+      "short_desc": "When reporting a question, it is no longer a direct question—so drop do/does/did and return to normal Subject + Verb (SVO) order!...",
+      "what_it_is": "When reporting a question, it is no longer a direct question—so drop do/does/did and return to normal Subject + Verb (SVO) order! Use if / whether for Yes/No questions, and keep the Wh- word for open questions. When reporting a command or polite request, use told / asked + person + (not) to + V1.",
+      "formulas": [
+        {
+          "label": "Yes/No",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "asked me"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "if / whether"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Backshifted Verb"
+            }
+          ]
+        },
+        {
+          "label": "Wh- Q",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "He"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "asked me"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "prep",
+              "text": "where / what / why"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "Subject"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Backshifted Verb"
+            }
+          ]
+        },
+        {
+          "label": "Command",
+          "tokens": [
+            {
+              "role": "subj",
+              "text": "He / She"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "told / asked"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "subj",
+              "text": "me / us"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "helper",
+              "text": "(not) to"
+            },
+            {
+              "role": "op",
+              "text": "+"
+            },
+            {
+              "role": "verb",
+              "text": "Base Verb",
+              "badge": "V1"
+            }
+          ]
+        }
+      ],
+      "watch_out": "NEVER keep question word order inside a reported question! Say \"He asked where I lived \" — NEVER \"He asked where did I live.\" And for negative commands, put not BEFORE to: \"She told me not to forget \" (NEVER \"to not\" or \"don't\").",
+      "visual_cue": {
+        "title": "Reported Speech — Questions & Commands — Key Pattern Shift",
+        "diagram": "Avoid: He asked what was my name. / She told me don't go.   ->   Speak naturally: He asked what my name was. / She told me not to go."
+      },
+      "examples": [
+        {
+          "text": "\"Do you have any allergies?\" → The waiter asked me if I had any allergies.",
+          "tokens": [
+            {
+              "role": "plain",
+              "text": "\"Do you have any allergies?\" →"
+            },
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "waiter"
+            },
+            {
+              "role": "verb",
+              "text": "asked me"
+            },
+            {
+              "role": "prep",
+              "text": "if"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "verb",
+              "text": "had"
+            },
+            {
+              "role": "helper",
+              "text": "any"
+            },
+            {
+              "role": "subj",
+              "text": "allergies."
+            }
+          ],
+          "note": "Drop \"do\"; add \"if\" + SVO"
+        },
+        {
+          "text": "\"Where are you staying?\" → The officer asked where I was staying.",
+          "tokens": [
+            {
+              "role": "plain",
+              "text": "\"Where are you staying?\" →"
+            },
+            {
+              "role": "helper",
+              "text": "The"
+            },
+            {
+              "role": "subj",
+              "text": "officer"
+            },
+            {
+              "role": "verb",
+              "text": "asked"
+            },
+            {
+              "role": "prep",
+              "text": "where"
+            },
+            {
+              "role": "subj",
+              "text": "I"
+            },
+            {
+              "role": "helper",
+              "text": "was"
+            },
+            {
+              "role": "verb",
+              "text": "staying."
+            }
+          ],
+          "note": "Subject \"I\" comes before \"was\""
+        },
+        {
+          "text": "\"Please wait here. / Don't be late!\" → She asked me to wait, and told me not to be late.",
+          "tokens": [
+            {
+              "role": "plain",
+              "text": "\"Please wait here. / Don't be late!\" →"
+            },
+            {
+              "role": "subj",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "asked me"
+            },
+            {
+              "role": "helper",
+              "text": "to"
+            },
+            {
+              "role": "verb",
+              "text": "wait,"
+            },
+            {
+              "role": "prep",
+              "text": "and"
+            },
+            {
+              "role": "verb",
+              "text": "told me"
+            },
+            {
+              "role": "helper",
+              "text": "not to"
+            },
+            {
+              "role": "verb",
+              "text": "be"
+            },
+            {
+              "role": "adj",
+              "text": "late."
+            }
+          ],
+          "note": "Requests & commands"
+        }
+      ],
+      "mistake": {
+        "wrong": "He asked what was my name. / She told me don't go.",
+        "right_tokens": [
+          {
+            "role": "subj",
+            "text": "He"
+          },
+          {
+            "role": "verb",
+            "text": "asked"
+          },
+          {
+            "role": "prep",
+            "text": "what"
+          },
+          {
+            "role": "helper",
+            "text": "my"
+          },
+          {
+            "role": "subj",
+            "text": "name"
+          },
+          {
+            "role": "helper",
+            "text": "was"
+          },
+          {
+            "role": "plain",
+            "text": ". /"
+          },
+          {
+            "role": "subj",
+            "text": "She"
+          },
+          {
+            "role": "verb",
+            "text": "told"
+          },
+          {
+            "role": "subj",
+            "text": "me"
+          },
+          {
+            "role": "helper",
+            "text": "not to"
+          },
+          {
+            "role": "verb",
+            "text": "go."
+          }
+        ]
+      },
+      "read_aloud": [
+        {
+          "text": "She asked me if I could help her tomorrow.",
+          "tip": "falling pitch at the end (it's a statement, not a direct question!)."
+        },
+        {
+          "text": "He asked where the nearest subway station was.",
+          "tip": "smooth flow with \"was\" tucked neatly at the end."
+        },
+        {
+          "text": "The doctor told me to drink plenty of water and not to stay up late.",
+          "tip": "clear contrast stress on \"NOT to stay up late\"."
+        }
+      ],
+      "guided_prompts": [
+        {
+          "word": "Asked if",
+          "translations": {
+            "id": "bertanya apakah",
+            "tr": "-ip -mediğini sordu"
+          },
+          "hint": "Use asked + if + Subject + Verb (NO do/did): \"She asked me if I...\"",
+          "model": "She asked me if I liked spicy food."
+        },
+        {
+          "word": "Asked where",
+          "translations": {
+            "id": "bertanya di mana",
+            "tr": "nerede olduğunu sordu"
+          },
+          "hint": "Keep SVO order after where: \"He asked me where I...\"",
+          "model": "He asked me where I worked."
+        },
+        {
+          "word": "Asked what",
+          "translations": {
+            "id": "bertanya apa",
+            "tr": "ne olduğunu sordu"
+          },
+          "hint": "Keep SVO order after what: \"My friend asked what I...\"",
+          "model": "My friend asked what I was doing this weekend."
+        },
+        {
+          "word": "Asked me to",
+          "translations": {
+            "id": "memintaku untuk",
+            "tr": "benden...-memi istedi"
+          },
+          "hint": "Polite request (asked + me + to + V1): \"She asked me to...\"",
+          "model": "She asked me to open the window."
+        },
+        {
+          "word": "Told me not to",
+          "translations": {
+            "id": "melarangku untuk",
+            "tr": "bana...-mememi söyledi"
+          },
+          "hint": "Negative command (told + me + not to + V1): \"The teacher told us not to...\"",
+          "model": "The doctor told me not to drink cold water."
+        }
+      ],
+      "free_prompt": "Report 3 real or imagined interactions: one Yes/No question using asked me if, one Wh- question using asked where/what/when, and one request or warning using asked/told me (not) to + V1.",
+      "reference_answers": [
+        "The receptionist asked me if I had a reservation.",
+        "My coworker asked when the meeting started.",
+        "My mother told me not to forget my umbrella."
+      ],
+      "rule_reminder": "Reported Speech — Questions & Commands: NEVER keep question word order inside a reported question! Say \"He asked where I lived \" — NEVER \"He asked where did I live.\" And for negative commands, put not BEFORE to: \"She told me not to forget \" (NEVER \"to not\" or \"don't\").",
+      "grading": {
+        "must_check": "Strict SVO statement order in reported questions (zero do/does/did or inverted was/were before subject), presence of if/whether for Yes/No questions, and exact asked/told + object + (not) to + V1 for commands/requests.",
+        "ignore_rules": "Minor article or vocabulary slips outside the reported structure.",
+        "sample_strength": "Spot-on SVO word order in your reported questions and clean 'not to' placement!",
+        "sample_tip": "Drop 'do/did' completely when reporting a question—say 'asked where I lived', not 'asked where did I live'."
+      }
+    }
+  ]
+}
