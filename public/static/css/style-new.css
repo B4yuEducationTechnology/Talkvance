@@ -7177,3 +7177,421 @@ button, a, select, input {
         padding: 14px;
     }
 }
+/* ==========================================================================
+   V12: BLUE MINIMALIST SVG ICON SYSTEM, ARENA PHONEME DIAGNOSTICS & SEQUENTIAL GRAMMAR
+   ========================================================================== */
+
+.tv-ico {
+    display: inline-block;
+    vertical-align: -0.18em;
+    flex-shrink: 0;
+    color: #3cb1f5;
+    stroke: currentColor;
+}
+
+.nav-tab.active .tv-ico,
+.nav-tab-arena .arena-mic-badge .tv-ico,
+.mobile-drawer-item.active .tv-ico,
+.action-btn.next-btn .tv-ico,
+.cv-level-tab.active .tv-ico,
+.gm-level-tab.active .tv-ico,
+.welcome-cta-btn .tv-ico,
+.trans-mode-pill.active .tv-ico,
+.fw-tab-btn.active .tv-ico {
+    color: #ffffff;
+}
+
+.switch-icon .tv-ico {
+    width: 13px;
+    height: 13px;
+}
+
+.modal-icon .tv-ico,
+.modal-icon-badge .tv-ico {
+    width: 22px;
+    height: 22px;
+    color: #3cb1f5;
+}
+
+.tv-lang-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 6px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: rgba(60, 177, 245, 0.14);
+    color: #0284c7;
+    border: 1px solid rgba(60, 177, 245, 0.35);
+    vertical-align: middle;
+}
+
+[data-theme="dark"] .tv-lang-pill {
+    background: rgba(60, 177, 245, 0.18);
+    color: #7dd3fc;
+    border-color: rgba(60, 177, 245, 0.4);
+}
+
+/* About Modal — What Makes TalkVance Unique Cards */
+.about-unique-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 10px 0 18px;
+}
+
+.about-unique-card {
+    background: rgba(60, 177, 245, 0.06);
+    border: 1px solid rgba(60, 177, 245, 0.24);
+    border-radius: 14px;
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.about-unique-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+}
+
+.about-unique-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.52;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 680px) {
+    .about-unique-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Arena — Phoneme Weakness Diagnostic & Session Tracker (Below Mic Button) */
+.phoneme-diagnostic-panel {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+}
+
+.pd-sentence-box,
+.pd-session-box {
+    background: var(--card-bg);
+    border: 1px solid rgba(60, 177, 245, 0.26);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pd-sentence-box:empty {
+    display: none;
+}
+
+.pd-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pd-title-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.pd-badge {
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.pd-badge.good {
+    background: rgba(16, 185, 129, 0.14);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.pd-badge.warn {
+    background: rgba(60, 177, 245, 0.14);
+    color: #0284c7;
+    border: 1px solid rgba(60, 177, 245, 0.35);
+}
+
+[data-theme="dark"] .pd-badge.good { color: #34d399; }
+[data-theme="dark"] .pd-badge.warn { color: #7dd3fc; }
+
+.pd-clean-msg,
+.pd-session-sub {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.pd-issue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pd-issue-card {
+    background: rgba(60, 177, 245, 0.05);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid #3cb1f5;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pd-issue-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pd-ipa-chip {
+    font-family: var(--font-mono);
+    font-size: 0.94rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 8px;
+    background: rgba(60, 177, 245, 0.16);
+    color: #0284c7;
+    border: 1px solid rgba(60, 177, 245, 0.35);
+}
+
+.pd-ipa-chip.sm {
+    font-size: 0.84rem;
+    padding: 2px 8px;
+}
+
+[data-theme="dark"] .pd-ipa-chip {
+    color: #7dd3fc;
+}
+
+.pd-cue-tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.pd-miss-count {
+    margin-left: auto;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.pd-explain,
+.pd-tip {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.54;
+    color: var(--text-primary);
+}
+
+.pd-tip {
+    color: var(--text-secondary);
+}
+
+.pd-word-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 2px;
+}
+
+.pd-word-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(60, 177, 245, 0.35);
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.pd-word-btn:hover {
+    border-color: #3cb1f5;
+    background: rgba(60, 177, 245, 0.12);
+}
+
+.pd-word-btn.mini {
+    padding: 3px 9px;
+    font-size: 0.76rem;
+}
+
+.pd-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pd-reset-btn:hover {
+    color: #3cb1f5;
+    border-color: #3cb1f5;
+}
+
+.pd-session-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pd-session-row {
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    background: rgba(60, 177, 245, 0.03);
+}
+
+.pd-session-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.84rem;
+}
+
+.pd-session-summary::-webkit-details-marker {
+    display: none;
+}
+
+.pd-rank {
+    font-weight: 800;
+    color: #3cb1f5;
+    min-width: 22px;
+}
+
+.pd-session-cue {
+    color: var(--text-secondary);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 170px;
+}
+
+.pd-bar-wrap {
+    flex: 1;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(60, 177, 245, 0.14);
+    overflow: hidden;
+    min-width: 50px;
+}
+
+.pd-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3cb1f5, #1e88e5);
+}
+
+.pd-session-cnt {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.pd-session-body {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Sequential Turn-by-Turn Grammar Locks & Toast */
+.gm-module-card.locked {
+    opacity: 0.62;
+    cursor: not-allowed;
+    border-style: dashed;
+}
+
+.gm-module-card.locked:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--card-border);
+}
+
+.gm-mod-locked-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(60, 177, 245, 0.1);
+    color: var(--text-muted);
+    border: 1px solid var(--card-border);
+}
+
+.gm-stepper-item.locked {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.gm-lock-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid rgba(60, 177, 245, 0.45);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.32);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 9999;
+    max-width: 92vw;
+    text-align: center;
+}
+
+.gm-lock-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}

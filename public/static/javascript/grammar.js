@@ -15,6 +15,8 @@
     let selectedL1 = localStorage.getItem(L1_KEY) || 'id';
     let activeModule = null;
     let currentStep = 1; // 1..6
+    let maxUnlockedStep = 1; // Strictly sequential turn-by-turn progression (1 -> 6)
+    let lockToastTimer = null;
 
     // Per-lesson runtime state
     let step3Index = 0;
@@ -212,7 +214,7 @@
     }
 
     function populateL1Selectors() {
-        const opts = (curriculumA1 && curriculumA1.l1_options) || [{ code: 'id', label: '🇮🇩 Indonesian' }, { code: 'tr', label: '🇹🇷 Turkish' }];
+        const opts = (curriculumA1 && curriculumA1.l1_options) || [{ code: 'id', label: '[ID] Indonesian' }, { code: 'tr', label: '[TR] Turkish' }];
         const html = opts.map(o => `<option value="${o.code}" ${o.code === selectedL1 ? 'selected' : ''}>${esc(o.label)}</option>`).join('');
         ['hubL1Select', 'step4L1Select'].forEach(id => {
             const el = document.getElementById(id);
@@ -254,7 +256,7 @@
             }
             grid.innerHTML = `
                 <div class="gm-coming-soon-card">
-                    <div class="gm-cs-icon">🚀</div>
+                    <div class="gm-cs-icon"><svg class="tv-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></div>
                     <h3>${esc(level)} Implementative Grammar — Coming Soon!</h3>
                     <p>${esc(meta.desc)}</p>
                     <p class="gm-cs-sub">Start with <strong>Stage 1 (A1 — 8 Live Speaking Modules)</strong> right now to build automatic spoken sentence structure.</p>
@@ -267,41 +269,74 @@
         const prog = loadProgress();
         const mods = (curriculumA1 && curriculumA1.modules) || [];
         const completedCount = mods.filter(m => prog[m.id] && prog[m.id].completed).length;
-        if (banner) {
-            banner.innerHTML = `<strong>${esc(curriculumA1.level_title)}</strong> <span>${completedCount} / ${mods.length} modules completed • 6-step speaking loop per rule</span>`;
+        const SVG_LOCK = '<svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+
+        function isModuleUnlocked(modIdx) {
+            if (modIdx <= 0) return true;
+            const prevMod = mods[modIdx - 1];
+            return Boolean(prevMod && prog[prevMod.id] && prog[prevMod.id].completed);
         }
 
-        grid.innerHTML = mods.map(m => {
+        if (banner) {
+            banner.innerHTML = `<strong>${esc(curriculumA1.level_title)}</strong> <span>${completedCount} / ${mods.length} modules completed &bull; Sequential turn-by-turn mastery path</span>`;
+        }
+
+        grid.innerHTML = mods.map((m, idx) => {
             const p = prog[m.id];
+            const unlocked = isModuleUnlocked(idx);
             const badge = p && p.completed
-                ? `<span class="gm-mod-done">✓ Best ${p.best}%</span>`
-                : `<span class="gm-mod-tag">6 Slides • Mic Practice</span>`;
+                ? `<span class="gm-mod-done">Best ${p.best}%</span>`
+                : unlocked
+                ? `<span class="gm-mod-tag">6 Guided Slides</span>`
+                : `<span class="gm-mod-locked-pill">${SVG_LOCK} Locked</span>`;
             return `
-                <article class="gm-module-card" onclick="openGrammarModule('${m.id}')">
+                <article class="gm-module-card ${unlocked ? '' : 'locked'}" onclick="openGrammarModule('${m.id}')" title="${unlocked ? esc(m.title) : `Complete Module ${idx} first to unlock`}">
                     <div class="gm-mod-top">
-                        <span class="gm-mod-num">${m.icon} Module ${m.number}</span>
+                        <span class="gm-mod-num">Module ${m.number}</span>
                         ${badge}
                     </div>
                     <h3 class="gm-mod-title">${esc(m.title)}</h3>
                     <p class="gm-mod-desc">${esc(m.short_desc)}</p>
                     <div class="gm-mod-footer">
-                        <span class="gm-mod-cta">${p && p.completed ? 'Practice Again →' : 'Start Lesson →'}</span>
+                        <span class="gm-mod-cta">${!unlocked ? `Complete Module ${idx} to Unlock` : (p && p.completed ? 'Practice Again →' : 'Start Lesson →')}</span>
                     </div>
                 </article>
             `;
         }).join('');
     };
 
+    function showGrammarLockToast(msg) {
+        let toast = document.getElementById('gmLockToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'gmLockToast';
+            toast.className = 'gm-lock-toast';
+            document.body.appendChild(toast);
+        }
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(lockToastTimer);
+        lockToastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
     // -------------------------------------------------------------------------
-    // Lesson Studio Open / Close & 6-Slide Navigation
+    // Lesson Studio Open / Close & Sequential 6-Slide Navigation
     // -------------------------------------------------------------------------
     window.openGrammarModule = function (moduleId) {
         const mods = (curriculumA1 && curriculumA1.modules) || [];
-        const mod = mods.find(m => m.id === moduleId);
-        if (!mod) return;
+        const modIdx = mods.findIndex(m => m.id === moduleId);
+        if (modIdx < 0) return;
+        const mod = mods[modIdx];
+
+        const prog = loadProgress();
+        if (modIdx > 0 && !(prog[mods[modIdx - 1].id] && prog[mods[modIdx - 1].id].completed)) {
+            showGrammarLockToast(`Complete Module ${mods[modIdx - 1].number} (${mods[modIdx - 1].title}) first to unlock Module ${mod.number}.`);
+            return;
+        }
 
         activeModule = mod;
         currentStep = 1;
+        maxUnlockedStep = 1;
 
         step3Index = 0;
         step3Scores = [null, null, null];
@@ -325,7 +360,7 @@
 
         populateSlide1();
         populateSlide2();
-        goToGrammarStep(1);
+        goToGrammarStep(1, true);
 
         // Preload first read-aloud audio silently
         if (mod.read_aloud && mod.read_aloud[0]) {
@@ -347,15 +382,27 @@
         if (d) d.classList.toggle('hidden');
     };
 
-    window.goToGrammarStep = function (stepNum) {
-        stopRecordingIfActive();
-        currentStep = Math.max(1, Math.min(6, stepNum));
+    window.goToGrammarStep = function (stepNum, unlockNext = false) {
+        const target = Math.max(1, Math.min(6, stepNum));
+        if (unlockNext && target > maxUnlockedStep) {
+            maxUnlockedStep = target;
+        }
+        if (target > maxUnlockedStep) {
+            showGrammarLockToast(`Complete Step ${maxUnlockedStep} first before moving to Step ${target}.`);
+            return;
+        }
 
-        // Update 6-step progress stepper
+        stopRecordingIfActive();
+        currentStep = target;
+
+        // Update 6-step sequential progress stepper (lock future steps)
         document.querySelectorAll('.gm-stepper-item').forEach(el => {
             const s = parseInt(el.dataset.step, 10);
+            const isLocked = s > maxUnlockedStep;
             el.classList.toggle('active', s === currentStep);
-            el.classList.toggle('done', s < currentStep);
+            el.classList.toggle('done', s < maxUnlockedStep && s !== currentStep);
+            el.classList.toggle('locked', isLocked);
+            el.setAttribute('aria-disabled', isLocked ? 'true' : 'false');
         });
 
         // Show ONLY the active step's slide
@@ -396,7 +443,7 @@
         const cueEl = document.getElementById('s2VisualCue');
         if (cueEl && mod.visual_cue) {
             cueEl.innerHTML = `
-                <div class="gm-cue-title">✨ ${esc(mod.visual_cue.title)}</div>
+                <div class="gm-cue-title"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> ${esc(mod.visual_cue.title)}</div>
                 <div class="gm-cue-diagram">${esc(mod.visual_cue.diagram)}</div>
             `;
         }
@@ -409,7 +456,7 @@
                         ${(ex.tokens || []).map(tok => renderTokenHtml(tok, false)).join(' ')}
                     </div>
                     <button type="button" class="gm-mini-speak-btn" onclick="speakGrammarExample(${idx})" title="Listen to example">
-                        🔊 Listen
+                        <svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Listen
                     </button>
                 </div>
                 <div class="gm-example-note">${esc(ex.note)}</div>
@@ -486,7 +533,7 @@
             step3Index++;
             renderStep3Drill();
         } else {
-            goToGrammarStep(4);
+            goToGrammarStep(4, true);
         }
     };
 
@@ -563,7 +610,7 @@
             step4Index++;
             renderStep4Prompt();
         } else {
-            goToGrammarStep(5);
+            goToGrammarStep(5, true);
         }
     };
 
@@ -581,7 +628,7 @@
             completedEl.classList.remove('hidden');
             completedEl.innerHTML = step5Sentences.map((s, idx) => `
                 <div class="gm-done-sent-row">
-                    <span class="gm-done-check">✅ #${idx + 1}</span>
+                    <span class="gm-done-check"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> #${idx + 1}</span>
                     <span>"${esc(s)}"</span>
                 </div>
             `).join('');
@@ -620,7 +667,7 @@
             step5Index++;
             renderStep5Challenge();
         } else {
-            goToGrammarStep(6);
+            goToGrammarStep(6, true);
         }
     };
 
@@ -857,7 +904,7 @@
         fb.classList.add(acc >= 70 ? 'gm-fb-pass' : 'gm-fb-retry');
         fb.innerHTML = `
             <div class="gm-fb-head">
-                <strong>${acc >= 80 ? '🌟 Great clarity!' : acc >= 60 ? '👍 Good effort!' : '🎯 Try once more!'}</strong>
+                <strong>${acc >= 80 ? 'Great clarity!' : acc >= 60 ? 'Good effort!' : 'Try once more!'}</strong>
                 <span class="gm-fb-score">${acc}%</span>
             </div>
             <div class="gm-pron-words">${highlighted}</div>
@@ -908,7 +955,7 @@
             fb.classList.add('gm-fb-pass');
             fb.innerHTML = `
                 <div class="gm-fb-head">
-                    <strong>✅ ${esc(grade.praise || 'Spot on!')}</strong>
+                    <strong><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> ${esc(grade.praise || 'Spot on!')}</strong>
                     <span class="gm-fb-score">${finalPromptScore}%</span>
                 </div>
                 <div class="gm-heard-line">I heard: <em>"${esc(transcript)}"</em></div>
@@ -926,7 +973,7 @@
             fb.classList.add('gm-fb-retry');
             fb.innerHTML = `
                 <div class="gm-fb-head">
-                    <strong>💪 ${esc(grade.praise || 'Almost there!')}</strong>
+                    <strong>${esc(grade.praise || 'Almost there!')}</strong>
                     <span class="gm-fb-attempt">Try #${step4Attempts[step4Index]}</span>
                 </div>
                 <div class="gm-heard-line">I heard: <em>"${esc(transcript || '(no clear speech)')}"</em></div>
@@ -953,7 +1000,7 @@
             fb.classList.remove('hidden', 'gm-fb-pass');
             fb.classList.add('gm-fb-retry');
             fb.innerHTML = `
-                <div class="gm-fb-head"><strong>🔁 Try a new idea!</strong></div>
+                <div class="gm-fb-head"><strong>Try a new idea!</strong></div>
                 <div class="gm-heard-line">I heard: <em>"${esc(transcript)}"</em></div>
                 <div class="gm-fb-tip">You already used that sentence — invent a brand-new original one!</div>
             `;
@@ -987,7 +1034,7 @@
             fb.classList.add('gm-fb-pass');
             fb.innerHTML = `
                 <div class="gm-fb-head">
-                    <strong>🌟 ${esc(grade.praise || 'Awesome original sentence!')}</strong>
+                    <strong><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> ${esc(grade.praise || 'Awesome original sentence!')}</strong>
                     <span class="gm-fb-score">${sc}%</span>
                 </div>
                 <div class="gm-heard-line">I heard: <em>"${esc(transcript)}"</em></div>
@@ -1001,7 +1048,7 @@
             fb.classList.add('gm-fb-retry');
             fb.innerHTML = `
                 <div class="gm-fb-head">
-                    <strong>💪 ${esc(grade.praise || 'Nice attempt!')}</strong>
+                    <strong>${esc(grade.praise || 'Nice attempt!')}</strong>
                     <span class="gm-fb-attempt">Try #${step5Attempts[step5Index]}</span>
                 </div>
                 <div class="gm-heard-line">I heard: <em>"${esc(transcript || '(no clear speech)')}"</em></div>

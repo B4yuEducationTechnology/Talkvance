@@ -128,7 +128,7 @@ function copyPrivateEmail() {
             const btnText = document.getElementById('copyEmailBtnText');
             if (btnText) {
                 btnText.innerText = '✓ Copied!';
-                setTimeout(() => { btnText.innerText = '📋 Copy'; }, 2500);
+                setTimeout(() => { btnText.innerText = 'Copy'; }, 2500);
             }
         }).catch(() => {
             prompt('Contact email for TalkVance Private Course:', email);
@@ -337,23 +337,23 @@ function selectLanguage(lang, fetchNew = true) {
     const text = document.getElementById('currentLangText');
 
     const langLabels = {
-        en: ['🇬🇧', 'English'],
-        de: ['🇩🇪', 'German'],
-        az: ['🇦🇿', 'Azerbaijani'],
-        id: ['🇮🇩', 'Indonesian'],
-        es: ['🇪🇸', 'Spanish'],
-        zh: ['🇨🇳', 'Mandarin'],
-        tr: ['🇹🇷', 'Turkish'],
-        it: ['🇮🇹', 'Italian'],
-        ru: ['🇷🇺', 'Russian'],
-        fr: ['🇫🇷', 'French'],
-        hi: ['🇮🇳', 'Hindi'],
-        ur: ['🇵🇰', 'Urdu'],
-        ja: ['🇯🇵', 'Japanese'],
-        ko: ['🇰🇷', 'Korean'],
+        en: ['EN', 'English'],
+        de: ['DE', 'German'],
+        az: ['AZ', 'Azerbaijani'],
+        id: ['ID', 'Indonesian'],
+        es: ['ES', 'Spanish'],
+        zh: ['ZH', 'Mandarin'],
+        tr: ['TR', 'Turkish'],
+        it: ['IT', 'Italian'],
+        ru: ['RU', 'Russian'],
+        fr: ['FR', 'French'],
+        hi: ['HI', 'Hindi'],
+        ur: ['UR', 'Urdu'],
+        ja: ['JA', 'Japanese'],
+        ko: ['KO', 'Korean'],
     };
-    const [flagEmoji, labelText] = langLabels[lang] || ['🌐', lang.toUpperCase()];
-    if (flag) flag.innerText = flagEmoji;
+    const [flagEmoji, labelText] = langLabels[lang] || [lang.toUpperCase(), lang.toUpperCase()];
+    if (flag) flag.innerHTML = `<span class="tv-lang-pill">${flagEmoji}</span>`;
     if (text) text.innerText = labelText;
 
     // Set RTL direction for Urdu
@@ -364,6 +364,7 @@ function selectLanguage(lang, fetchNew = true) {
 
     // Update Offline pill label immediately (English -> Indonesian, all others -> English)
     updateOfflineTargetLabels(lang);
+    if (window.TalkVanceDiagnostics) window.TalkVanceDiagnostics.renderSessionWeaknessTracker(lang);
 
     // Update active highlight in menu items
     const menu = document.getElementById('langMenu');
@@ -398,7 +399,7 @@ function updateOfflineTargetLabels(lang, targetName = null) {
     const isEn = (lang || currentLanguage) === 'en';
     const labelName = targetName || (isEn ? 'Indonesian' : 'English');
     const pillLabel = document.getElementById('offlineModePillLabel');
-    if (pillLabel) pillLabel.innerText = `📖 ${labelName} (Offline)`;
+    if (pillLabel) pillLabel.innerHTML = `<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> ${labelName} (Offline)`;
     const inspectLabel = document.getElementById('inspectMeaningLabel');
     if (inspectLabel) inspectLabel.innerText = isEn ? 'Meaning (ID)' : 'Meaning (EN)';
 }
@@ -484,6 +485,9 @@ function resetUserFeedback() {
     document.getElementById('displayAccuracy').innerText = '-';
     document.getElementById('displayAccuracy').style.color = 'var(--accent-cyan)';
     recordedAudioPlayer = null;
+    if (window.TalkVanceDiagnostics && typeof window.TalkVanceDiagnostics.clearCurrentSentenceDiag === 'function') {
+        window.TalkVanceDiagnostics.clearCurrentSentenceDiag(currentLanguage);
+    }
 }
 
 function setLoadingState(loading) {
@@ -512,7 +516,7 @@ function renderInteractivePhrase(sentence, ipaText = '') {
 
     const editBtn = document.getElementById('btnToggleEditScript');
     if (editBtn) {
-        editBtn.innerText = '✏️ Edit text';
+        editBtn.innerHTML = '<svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg> Edit text';
         editBtn.classList.remove('editing');
     }
     const instrText = document.getElementById('promptInstructionText');
@@ -1132,6 +1136,18 @@ function displayAccuracyResults(data, originalSentence) {
 
     document.getElementById('original_script').innerHTML = parts.join(joiner);
     document.getElementById('recordStatusLabel').innerText = `Completed! Score: ${accuracy}% - Tap any word to inspect`;
+
+    // Render sentence phoneme diagnostic & update per-session weakness tracker
+    if (window.TalkVanceDiagnostics && typeof window.TalkVanceDiagnostics.analyzeAndRender === 'function') {
+        window.TalkVanceDiagnostics.analyzeAndRender({
+            lang: currentLanguage,
+            wordsReal,
+            wordsIpaReal,
+            wordsIpaSpoken,
+            wordsCategories,
+            accuracy,
+        });
+    }
 }
 
 // --- Inspect Specific Word ---
@@ -1492,7 +1508,7 @@ function setShadowSpeed(speed) {
     });
 }
 
-function updateShadowBanner(status, title, desc, icon = '💡') {
+function updateShadowBanner(status, title, desc, icon = '') {
     const banner = document.getElementById('shadowStatusBanner');
     const iconEl = document.getElementById('shadowBannerIcon');
     const titleEl = document.getElementById('shadowBannerTitle');
@@ -1522,7 +1538,7 @@ async function startShadowingFlow() {
     document.getElementById('shadowCountdownOverlay').classList.add('hidden');
 
     // Stage 1: Play Native Speech Model
-    updateShadowBanner('listening', 'Step 1: Listening to Native Model', 'Focus on native rhythm, syllable stress, and vowel pauses...', '🔊');
+    updateShadowBanner('listening', 'Step 1: Listening to Native Model', 'Focus on native rhythm, syllable stress, and vowel pauses...', '');
 
     const shadowAudioUrl = (currentSampleAudioUrl && !isEditingScript)
         ? currentSampleAudioUrl
@@ -1581,7 +1597,7 @@ async function startShadowingFlow() {
 }
 
 function startShadowCountdown() {
-    updateShadowBanner('countdown', 'Step 2: Get Ready...', 'Inhale gently and prepare your mouth to shadow the phrase.', '⏱️');
+    updateShadowBanner('countdown', 'Step 2: Get Ready...', 'Inhale gently and prepare your mouth to shadow the phrase.', '');
     const overlay = document.getElementById('shadowCountdownOverlay');
     const digitEl = document.getElementById('countdownNumber');
     const captionEl = document.getElementById('countdownText');
@@ -1636,7 +1652,7 @@ async function startShadowRecording() {
         shadowMediaRecorder.start(100);
         isShadowRecording = true;
 
-        updateShadowBanner('recording', 'Step 3: Recording Shadow Repetition', 'Speak naturally, matching the native tempo...', '🎙️');
+        updateShadowBanner('recording', 'Step 3: Recording Shadow Repetition', 'Speak naturally, matching the native tempo...', '');
         document.getElementById('btnStopShadowEarly').classList.remove('hidden');
 
         // Auto-stop after native duration + 1.8s cushion (or 12s max)
@@ -1664,7 +1680,7 @@ function stopShadowRecordingEarly() {
 
 function finishShadowSession() {
     resetShadowControls();
-    updateShadowBanner('finished', 'Shadow Complete! Review Your Prosody', 'Compare your recording with the native speaker below.', '✨');
+    updateShadowBanner('finished', 'Shadow Complete! Review Your Prosody', 'Compare your recording with the native speaker below.', '');
 
     shadowLearnerBlob = new Blob(shadowAudioChunks, { type: 'audio/wav' });
     shadowLearnerAudio = new Audio(URL.createObjectURL(shadowLearnerBlob));
@@ -1704,15 +1720,15 @@ function calculateCadenceMetrics() {
     const diagDetails = document.getElementById('diagDetails');
 
     if (ratio >= 0.85 && ratio <= 1.15) {
-        diagIcon.innerText = '🎯';
+        diagIcon.innerText = '';
         diagHeadline.innerText = 'Outstanding Cadence & Rhythm!';
         diagDetails.innerText = 'Your speech tempo closely mirrors the native speaker. Great control of pauses and vowel elongation!';
     } else if (ratio > 1.15) {
-        diagIcon.innerText = '🐢';
+        diagIcon.innerText = '';
         diagHeadline.innerText = 'Slightly Slower Than Native';
         diagDetails.innerText = 'Try connecting words more fluidly (linking / liaison) and reducing unstressed grammatical function words.';
     } else {
-        diagIcon.innerText = '🐇';
+        diagIcon.innerText = '';
         diagHeadline.innerText = 'A Bit Rushed';
         diagDetails.innerText = 'Give full duration to stressed vowel sounds and ensure consonant clusters are clearly articulated without rushing.';
     }

@@ -717,6 +717,52 @@
     };
   }
 
+  const sampleDecks = new Map(); // key: `${lang}:${cat}` -> shuffled queue of indices
+  const lastSampleText = new Map(); // key: `${lang}:${cat}` -> last served text
+
+  function shuffleIndicesPhonemeBalanced(bucket) {
+    // Fisher-Yates shuffle, then greedily promote early cards that maximize unique IPA phoneme coverage
+    const idxs = bucket.map((_, i) => i);
+    for (let i = idxs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = idxs[i];
+      idxs[i] = idxs[j];
+      idxs[j] = tmp;
+    }
+    if (idxs.length <= 6) return idxs;
+
+    const seenPhones = new Set();
+    const ordered = [];
+    const remaining = idxs.slice();
+    const frontCount = Math.min(24, remaining.length);
+
+    for (let step = 0; step < frontCount; step++) {
+      let bestPos = 0;
+      let bestGain = -1;
+      const scanLimit = Math.min(remaining.length, 30);
+      for (let k = 0; k < scanLimit; k++) {
+        const ipa = String(bucket[remaining[k]]?.ipa || "").replace(/[\sˈˌ.,!?;:'"()-]/g, "");
+        let gain = 0;
+        const localSeen = new Set();
+        for (const ch of ipa) {
+          if (!seenPhones.has(ch) && !localSeen.has(ch)) {
+            localSeen.add(ch);
+            gain++;
+          }
+        }
+        if (gain > bestGain) {
+          bestGain = gain;
+          bestPos = k;
+        }
+      }
+      const pickedIdx = remaining.splice(bestPos, 1)[0];
+      ordered.push(pickedIdx);
+      const ipa = String(bucket[pickedIdx]?.ipa || "").replace(/[\sˈˌ.,!?;:'"()-]/g, "");
+      for (const ch of ipa) seenPhones.add(ch);
+    }
+    return ordered.concat(remaining);
+  }
+
   async function getNextSample(language, category) {
     const lang = (language || "en").toLowerCase();
     const cat = parseInt(category, 10) || 0;
@@ -734,7 +780,21 @@
       bucket = cat === 3 ? all.filter((s) => s.cat === 2) : [];
       if (!bucket.length) bucket = all;
     }
-    const chosen = bucket[Math.floor(Math.random() * bucket.length)] || { text: "Hello world.", ipa: "" };
+
+    const deckKey = `${lang}:${cat}:${bucket.length}`;
+    let deck = sampleDecks.get(deckKey);
+    if (!deck || deck.length === 0) {
+      deck = shuffleIndicesPhonemeBalanced(bucket);
+      const prevText = lastSampleText.get(deckKey);
+      if (deck.length > 1 && prevText && bucket[deck[0]]?.text === prevText) {
+        deck.push(deck.shift());
+      }
+      sampleDecks.set(deckKey, deck);
+    }
+
+    const chosenIdx = deck.shift();
+    const chosen = bucket[chosenIdx] || { text: "Hello world.", ipa: "" };
+    lastSampleText.set(deckKey, chosen.text);
     const offlineTrans = await getOfflineTranslation(chosen.text, lang);
 
     return {

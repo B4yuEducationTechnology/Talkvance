@@ -263,7 +263,7 @@
                     <div class="cv-card-persona"><strong>${esc(sc.persona_name)}</strong> &bull; ${esc(sc.persona_role)}</div>
                     <p class="cv-card-goal">${esc(sc.goal)}</p>
                     <div class="cv-card-footer">
-                        <span class="cv-card-meta">🎙️ ${sc.questions.length} turns &bull; ${esc(sc.target_response.split('(')[0].trim())}</span>
+                        <span class="cv-card-meta"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg> ${sc.questions.length} turns &bull; ${esc(sc.target_response.split('(')[0].trim())}</span>
                         <span class="gm-start-cta">${p && p.completed ? 'Practice Again →' : 'Start Roleplay →'}</span>
                     </div>
                 </article>
@@ -304,7 +304,7 @@
         if (chipsWrap) {
             chipsWrap.innerHTML = (sc.cheat_sheet || []).map(phrase => `
                 <button type="button" class="cv-cheat-chip" onclick="playConvPhrase(${JSON.stringify(phrase).replace(/"/g, '&quot;')})" title="Tap to hear pronunciation">
-                    <span>🔊</span><span>${esc(phrase)}</span>
+                    <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span><span>${esc(phrase)}</span>
                 </button>
             `).join('');
         }
@@ -322,7 +322,7 @@
         const box = document.getElementById('cvCheatDrawer');
         const btn = document.getElementById('cvCheatToggleBtn');
         if (box) box.classList.toggle('hidden', !show);
-        if (btn) btn.innerText = show ? '💡 Hide Phrases' : '💡 Phrase Cheat Sheet';
+        if (btn) btn.innerHTML = show ? '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Hide Phrases' : '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Phrase Cheat Sheet';
     }
 
     window.toggleCheatSheet = function () {
@@ -355,9 +355,9 @@
         if (!activeScenario) return;
         const q = activeScenario.questions[currentTurnIndex];
         const btn = document.getElementById('cvListenBtn');
-        if (btn) btn.innerText = '🔊 Speaking...';
+        if (btn) btn.innerHTML = '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Speaking...';
         playTts(q, partnerSpeed, () => {
-            if (btn) btn.innerText = '🔊 Listen Again';
+            if (btn) btn.innerHTML = '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Listen Again';
         });
     };
 
@@ -395,7 +395,7 @@
         if (nameEl) nameEl.innerText = sc.persona_name;
         if (roleEl) roleEl.innerText = sc.persona_role;
         if (qTextEl) qTextEl.innerText = q;
-        if (listenBtn) listenBtn.innerText = '🔊 Listen';
+        if (listenBtn) listenBtn.innerHTML = '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Listen';
 
         // Preload current and next question audio cleanly (no burst)
         preloadAudio(q);
@@ -708,15 +708,15 @@
 
         const relClass = data.relevant === 'yes' ? 'rel-yes' : (data.relevant === 'partial' ? 'rel-partial' : 'rel-no');
         const relLabel = data.relevant === 'yes'
-            ? '✅ On-Topic'
-            : (data.relevant === 'partial' ? '⚠️ Partially Relevant' : '❌ Off-Topic');
+            ? '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> On-Topic'
+            : (data.relevant === 'partial' ? '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Partially Relevant' : '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Off-Topic');
 
         const wpmBadge = data.wpm > 0
-            ? `<span class="cv-meta-chip">⏱️ ${data.durationSec.toFixed(1)}s &bull; ${data.wpm} WPM</span>`
+            ? `<span class="cv-meta-chip"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${data.durationSec.toFixed(1)}s &bull; ${data.wpm} WPM</span>`
             : '';
 
         const replayBtn = data.audioUrl
-            ? `<button type="button" class="cv-mini-btn" onclick="replayUserTurnAudio()">▶️ Replay My Voice</button>`
+            ? `<button type="button" class="cv-mini-btn" onclick="replayUserTurnAudio()"><svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg> Replay My Voice</button>`
             : '';
 
         const impHtml = (data.improvements && data.improvements.length > 0)
@@ -728,10 +728,10 @@
                     </div>
                 `).join('')}
                </div>`
-            : `<div class="cv-perfect-note">🌟 Natural, polite, and right on target for ${esc(activeScenario.level)}!</div>`;
+            : `<div class="cv-perfect-note"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Natural, polite, and right on target for ${esc(activeScenario.level)}!</div>`;
 
         const offTopicHint = (data.relevant === 'no' && data.attempts < 2)
-            ? `<div class="cv-offtopic-warn">💡 Your reply didn't match the question yet. Tap <strong>Try Again</strong> to answer what ${esc(activeScenario.persona_name)} asked!</div>`
+            ? `<div class="cv-offtopic-warn"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Your reply didn't match the question yet. Tap <strong>Try Again</strong> to answer what ${esc(activeScenario.persona_name)} asked!</div>`
             : '';
 
         const rewriteEsc = JSON.stringify(data.natural_rewrite || '').replace(/"/g, '&quot;');
@@ -747,7 +747,7 @@
 
             <div class="cv-said-box">
                 <div class="cv-said-head">
-                    <span class="gm-box-label">🎙️ What You Said</span>
+                    <span class="gm-box-label"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg> What You Said</span>
                     ${replayBtn}
                 </div>
                 <div class="cv-said-text">“${esc(data.transcript)}”</div>
@@ -763,8 +763,8 @@
             ${data.natural_rewrite ? `
                 <div class="cv-rewrite-box">
                     <div class="cv-rewrite-head">
-                        <span class="gm-box-label">✨ Natural Native Version</span>
-                        <button type="button" class="cv-mini-btn hear-btn" onclick="playConvPhrase(${rewriteEsc})">🔊 Hear Native</button>
+                        <span class="gm-box-label"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> Natural Native Version</span>
+                        <button type="button" class="cv-mini-btn hear-btn" onclick="playConvPhrase(${rewriteEsc})"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Hear Native</button>
                     </div>
                     <div class="cv-rewrite-text">“${esc(data.natural_rewrite)}”</div>
                 </div>
@@ -881,15 +881,15 @@
         if (transcriptEl) {
             transcriptEl.innerHTML = validTurns.map((t, i) => {
                 const rwEsc = JSON.stringify(t.natural_rewrite || '').replace(/"/g, '&quot;');
-                const relIcon = t.relevant === 'yes' ? '✅' : (t.relevant === 'partial' ? '⚠️' : '❌');
+                const relIcon = t.relevant === 'yes' ? '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>' : (t.relevant === 'partial' ? '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' : '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>');
                 return `
                     <div class="cv-review-item">
                         <div class="cv-review-q"><strong>Q${i + 1} (${esc(sc.persona_name)}):</strong> ${esc(t.question)}</div>
                         <div class="cv-review-you"><span>${relIcon} <strong>You:</strong></span> “${esc(t.transcript)}” <span class="cv-review-sc">(${t.score}%)</span></div>
                         ${t.natural_rewrite ? `
                             <div class="cv-review-native">
-                                <span>✨ <strong>Native:</strong> “${esc(t.natural_rewrite)}”</span>
-                                <button type="button" class="cv-mini-btn hear-btn" onclick="playConvPhrase(${rwEsc})">🔊</button>
+                                <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> <strong>Native:</strong> “${esc(t.natural_rewrite)}”</span>
+                                <button type="button" class="cv-mini-btn hear-btn" onclick="playConvPhrase(${rwEsc})"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
                             </div>
                         ` : ''}
                     </div>
