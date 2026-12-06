@@ -473,9 +473,9 @@
 
     function getGuideForPhoneme(sym) {
         const direct = PHONEME_GUIDE[sym];
-        if (direct) return { symbol: sym...direct };
+        if (direct) return { symbol: sym, ...direct };
         const base = sym.replace(/[ːʲʰ\u0300-\u036f]/g, '');
-        if (PHONEME_GUIDE[base]) return { symbol: sym...PHONEME_GUIDE[base] };
+        if (PHONEME_GUIDE[base]) return { symbol: sym, ...PHONEME_GUIDE[base] };
         return {
             symbol: sym,
             cue: sym,
@@ -710,7 +710,7 @@
         const stats = loadSessionStats(lang);
         const hasSession = Object.keys(stats).length > 0;
         const panel = document.getElementById('phonemeDiagnosticSection');
-        if (panel) panel.classList.toggle('hidden'!hasSession);
+        if (panel) panel.classList.toggle('hidden', !hasSession);
         renderSessionWeaknessTracker(lang);
     }
 

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalkVance | Live Phone Simulator</title>
+    <link rel="icon" type="image/png" href="/static/images/talkvance_logo_v2.png?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(60, 177, 245, 0.22), transparent 40%),
+                radial-gradient(circle at 82% 88%, rgba(99, 102, 241, 0.2), transparent 42%),
+                #0f172a;
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 20px 28px;
+            gap: 14px;
+            overflow-x: hidden;
+        }
+
+        .sim-toolbar {
+            width: 100%;
+            max-width: 1180px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 18px;
+            padding: 12px 16px;
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .sim-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sim-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sim-brand img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .sim-brand h1 {
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #f8fafc;
+        }
+
+        .sim-brand h1 span {
+            color: #3cb1f5;
+        }
+
+        .sim-dim-badge {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: rgba(60, 177, 245, 0.16);
+            color: #7dd3fc;
+            border: 1px solid rgba(60, 177, 245, 0.32);
+        }
+
+        .sim-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sim-select,
+        .sim-btn {
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 10px;
+            padding: 7px 11px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .sim-select:hover,
+        .sim-btn:hover {
+            background: rgba(51, 65, 85, 0.95);
+            border-color: #3cb1f5;
+        }
+
+        .sim-routes {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding-top: 8px;
+            border-top: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .sim-route-btn {
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 999px;
+            padding: 6px 13px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .sim-route-btn:hover {
+            border-color: #3cb1f5;
+            color: #ffffff;
+        }
+
+        .sim-route-btn.active {
+            background: linear-gradient(135deg, #3cb1f5, #2196e3);
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(60, 177, 245, 0.35);
+        }
+
+        .sim-stage {
+            flex: 1 1 auto;
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 4px;
+        }
+
+        .phone-scaler {
+            transform-origin: top center;
+            transition: transform 0.2s ease;
+        }
+
+        .phone-shell {
+            position: relative;
+            background: linear-gradient(145deg, #1e293b, #020617);
+            border-radius: 50px;
+            padding: 13px;
+            border: 3px solid #334155;
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.62),
+                0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+                0 0 40px rgba(60, 177, 245, 0.15);
+            transition: width 0.22s ease, height 0.22s ease;
+        }
+
+        .phone-screen {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #effafc;
+            border-radius: 38px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-statusbar {
+            height: 36px;
+            padding: 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.76rem;
+            font-weight: 800;
+            background: #ffffff;
+            color: #0f172a;
+            flex-shrink: 0;
+            position: relative;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+            user-select: none;
+        }
+
+        .phone-statusbar.dark {
+            background: #22092b;
+            color: #e2f4fd;
+            border-bottom-color: rgba(60, 177, 245, 0.14);
+        }
+
+        .phone-island {
+            position: absolute;
+            left: 50%;
+            top: 7px;
+            transform: translateX(-50%);
+            width: 96px;
+            height: 22px;
+            background: #020617;
+            border-radius: 999px;
+        }
+
+        .phone-status-icons {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .phone-iframe {
+            width: 100%;
+            flex: 1 1 auto;
+            border: none;
+            background: #effafc;
+        }
+
+        .phone-homebar {
+            height: 18px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .phone-homebar.dark {
+            background: #22092b;
+        }
+
+        .phone-homebar::after {
+            content: "";
+            width: 118px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(100, 116, 139, 0.55);
+        }
+    </style>
+</head>
+<body>
+    <header class="sim-toolbar">
+        <div class="sim-row">
+            <div class="sim-brand">
+                <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance">
+                <h1>Talk<span>Vance</span> Phone Simulator</h1>
+                <span id="simDimBadge" class="sim-dim-badge">393 &times; 852 px</span>
+            </div>
+
+            <div class="sim-controls">
+                <select id="simDeviceSel" class="sim-select" onchange="applyDevicePreset()" aria-label="Phone device preset">
+                    <option value="393x852" selected>iPhone 15 Pro (393 &times; 852)</option>
+                    <option value="375x667">iPhone SE (375 &times; 667)</option>
+                    <option value="412x915">Pixel 8 (412 &times; 915)</option>
+                    <option value="360x780">Galaxy S24 (360 &times; 780)</option>
+                </select>
+
+                <select id="simZoomSel" class="sim-select" onchange="applyZoom()" aria-label="Simulator zoom">
+                    <option value="auto" selected>Fit Screen</option>
+                    <option value="0.75">75%</option>
+                    <option value="0.85">85%</option>
+                    <option value="1">100%</option>
+                </select>
+
+                <button type="button" class="sim-btn" onclick="toggleOrientation()" title="Rotate portrait or landscape">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                    <span>Rotate</span>
+                </button>
+
+                <button type="button" id="simThemeBtn" class="sim-btn" onclick="togglePhoneTheme()" title="Switch phone Light or Dark theme">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+                    <span id="simThemeLbl">Theme: Light</span>
+                </button>
+
+                <button type="button" class="sim-btn" onclick="reloadPhoneFrame()" title="Reload frame">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    <span>Reload</span>
+                </button>
+
+                <a id="simOpenTabLink" href="/" target="_blank" rel="noopener noreferrer" class="sim-btn">
+                    <span>Open Desktop &nearr;</span>
+                </a>
+            </div>
+        </div>
+
+        <nav class="sim-routes" aria-label="Phone Preview Pages">
+            <button type="button" class="sim-route-btn active" data-route="/" onclick="navigatePhone('/', this)">Home</button>
+            <button type="button" class="sim-route-btn" data-route="/arena" onclick="navigatePhone('/arena', this)">Practice Arena</button>
+            <button type="button" class="sim-route-btn" data-route="/ielts" onclick="navigatePhone('/ielts', this)">IELTS</button>
+            <button type="button" class="sim-route-btn" data-route="/conversations" onclick="navigatePhone('/conversations', this)">Roleplay</button>
+            <button type="button" class="sim-route-btn" data-route="/grammar" onclick="navigatePhone('/grammar', this)">Grammar</button>
+            <button type="button" class="sim-route-btn" data-route="/phonics" onclick="navigatePhone('/phonics', this)">Phonemes</button>
+            <button type="button" class="sim-route-btn" data-route="/frameworks" onclick="navigatePhone('/frameworks', this)">Frameworks</button>
+            <button type="button" class="sim-route-btn" data-route="/stories" onclick="navigatePhone('/stories', this)">Stories</button>
+        </nav>
+    </header>
+
+    <main class="sim-stage">
+        <div id="phoneScaler" class="phone-scaler">
+            <div id="phoneShell" class="phone-shell">
+                <div class="phone-screen">
+                    <div id="phoneStatusbar" class="phone-statusbar">
+                        <span id="phoneClock">9:41</span>
+                        <div class="phone-island" aria-hidden="true"></div>
+                        <span class="phone-status-icons" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="2" y="14" width="3" height="6" rx="1"/><rect x="7" y="10" width="3" height="10" rx="1"/><rect x="12" y="6" width="3" height="14" rx="1"/><rect x="17" y="2" width="3" height="18" rx="1"/></svg>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><rect x="4" y="9" width="12" height="6" fill="currentColor" stroke="none"/></svg>
+                        </span>
+                    </div>
+                    <iframe id="phoneIframe" class="phone-iframe" src="/" title="TalkVance Mobile Preview" allow="microphone; autoplay; clipboard-write"></iframe>
+                    <div id="phoneHomebar" class="phone-homebar"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let phoneW = 393;
+        let phoneH = 852;
+        let isLandscape = false;
+        let currentRoute = '/';
+
+        function syncClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const el = document.getElementById('phoneClock');
+            if (el) el.textContent = `${hh}:${mm}`;
+        }
+
+        function updatePhoneShellSize() {
+            const w = isLandscape ? phoneH : phoneW;
+            const h = isLandscape ? phoneW : phoneH;
+            const shell = document.getElementById('phoneShell');
+            // Add bezel (26px) + statusbar/homebar (54px) so iframe matches exact CSS pixels!
+            shell.style.width = `${w + 26}px`;
+            shell.style.height = `${h + 80}px`;
+            document.getElementById('simDimBadge').textContent = `${w} \u00d7 ${h} px`;
+            applyZoom();
+        }
+
+        function applyDevicePreset() {
+            const val = document.getElementById('simDeviceSel').value;
+            const parts = val.split('x').map(Number);
+            phoneW = parts[0] || 393;
+            phoneH = parts[1] || 852;
+            updatePhoneShellSize();
+        }
+
+        function toggleOrientation() {
+            isLandscape = !isLandscape;
+            updatePhoneShellSize();
+        }
+
+        function applyZoom() {
+            const sel = document.getElementById('simZoomSel').value;
+            const scaler = document.getElementById('phoneScaler');
+            const w = (isLandscape ? phoneH : phoneW) + 26;
+            const h = (isLandscape ? phoneW : phoneH) + 80;
+            let scale = 1;
+            if (sel === 'auto') {
+                const availH = Math.max(360, window.innerHeight - 170);
+                const availW = Math.max(320, window.innerWidth - 48);
+                scale = Math.min(1, availH / h, availW / w);
+            } else {
+                scale = parseFloat(sel) || 1;
+            }
+            scaler.style.transform = `scale(${scale.toFixed(3)})`;
+            scaler.style.height = `${Math.round(h * scale)}px`;
+        }
+
+        function navigatePhone(route, btn) {
+            currentRoute = route;
+            const iframe = document.getElementById('phoneIframe');
+            iframe.src = route;
+            document.getElementById('simOpenTabLink').href = route;
+            document.querySelectorAll('.sim-route-btn').forEach(b => {
+                b.classList.toggle('active', b === btn || b.getAttribute('data-route') === route);
+            });
+        }
+
+        function reloadPhoneFrame() {
+            const iframe = document.getElementById('phoneIframe');
+            try { iframe.contentWindow.location.reload(); } catch (e) { iframe.src = currentRoute; }
+        }
+
+        function syncFrameChromeTheme(theme) {
+            const isDark = theme === 'dark';
+            document.getElementById('phoneStatusbar').classList.toggle('dark', isDark);
+            document.getElementById('phoneHomebar').classList.toggle('dark', isDark);
+            document.getElementById('simThemeLbl').textContent = isDark ? 'Theme: Dark' : 'Theme: Light';
+        }
+
+        function togglePhoneTheme() {
+            const cur = localStorage.getItem('talkvance_theme') || 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('talkvance_theme', next);
+            syncFrameChromeTheme(next);
+            const iframe = document.getElementById('phoneIframe');
+            try {
+                iframe.contentDocument.documentElement.setAttribute('data-theme', next);
+                if (typeof iframe.contentWindow.updateThemeUI === 'function') {
+                    iframe.contentWindow.updateThemeUI(next);
+                }
+            } catch (e) {
+                reloadPhoneFrame();
+            }
+        }
+
+        document.getElementById('phoneIframe').addEventListener('load', () => {
+            try {
+                const loc = document.getElementById('phoneIframe').contentWindow.location.pathname;
+                if (loc) {
+                    currentRoute = loc;
+                    document.getElementById('simOpenTabLink').href = loc;
+                    document.querySelectorAll('.sim-route-btn').forEach(b => {
+                        b.classList.toggle('active', b.getAttribute('data-route') === loc);
+                    });
+                }
+                const t = document.getElementById('phoneIframe').contentDocument.documentElement.getAttribute('data-theme') || 'light';
+                syncFrameChromeTheme(t);
+            } catch (e) {}
+        });
+
+        window.addEventListener('resize', applyZoom);
+        syncClock();
+        setInterval(syncClock, 30000);
+        syncFrameChromeTheme(localStorage.getItem('talkvance_theme') || 'light');
+        updatePhoneShellSize();
+    </script>
+</body>
+</html>

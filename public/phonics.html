@@ -24,7 +24,7 @@
         <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3cb1f5">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="stylesheet" href="/static/css/style-new.css?v=15">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=55">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
@@ -331,6 +331,12 @@
             border: 1px solid rgba(245, 158, 11, 0.3);
         }
     </style>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Phonemes & 16-Language Alphabets Studio | TalkVance">
+    <meta name="twitter:description" content="Master every sound and writing system with articulatory guides, speech organ videos, and interactive alphabets across 16 languages.">
+    <meta name="twitter:image" content="https://talkvance.netlify.app/static/images/talkvance_hero_stack_light.webp">
+    <script src="/static/javascript/talkvance-mascots.js?v=55"></script>
 </head>
 <body>
     <div class="bg-glow bg-glow-1"></div>
@@ -355,45 +361,72 @@
                 </div>
 
                 <!-- Desktop Master Navbar (Symbols & Middle Practice Arena) -->
-                <nav class="main-navbar" aria-label="Main Navigation">
-                    <a href="/phonics" class="nav-tab active" title="Phonemes & IPA Soundboard">
-                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 5v14"/><path d="M14 9v6"/><path d="M18 7v10"/><path d="M22 12h-2"/></svg></span>
-                        <span>Phonemes</span>
+                <nav class="main-navbar" aria-label="Primary Navigation">
+                    <a href="/" class="nav-tab" title="Home">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                        <span>Home</span>
                     </a>
-                    <a href="/grammar" class="nav-tab" title="Implementative Grammar Studio (A1–C2)">
-                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg></span>
-                        <span>Grammar</span>
-                    </a>
-                    <a href="/conversations" class="nav-tab" title="Real-Life Conversations & Roleplay (A1–B2)">
-                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></span>
-                        <span>Roleplay</span>
-                    </a>
-                    <a href="/frameworks" class="nav-tab" title="Communication Framework Coach">
-                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
-                        <span>Frameworks</span>
-                    </a>
-                    <a href="/stories" class="nav-tab" title="Story-based Shadowing Studio">
-                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-                        <span>Stories</span>
-                    </a>
-
-                    <!-- MIDDLE: Practice Arena with Mic Logo -->
-                    <a href="/" class="nav-tab nav-tab-arena" title="Practice Arena">
-                        <div class="arena-mic-badge">
-                            <span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span>
-                        </div>
-                        <span>Practice Arena</span>
-                    </a>
-
-                    <a href="/ielts" class="nav-tab" title="IELTS Speaking Coach & 2026 Mock Tests">
+                    <a href="/ielts" class="nav-tab" title="IELTS Speaking Coach">
                         <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
                         <span>IELTS</span>
                     </a>
-
-                    <button type="button" class="nav-tab" onclick="openPrivateCourseModal()" title="Private 1-on-1 Classes (talkvance@gmail.com)">
-                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-                        <span>Private Classes</span>
-                    </button>
+                    <div class="nav-more-wrap nav-speaking-wrap">
+                        <button type="button" class="nav-tab nav-more-btn nav-speaking-btn active" onclick="toggleNavMoreMenu(this)" aria-expanded="false" aria-haspopup="true" title="Speaking Studios">
+                            <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span>
+                            <span class="nav-speaking-lbl">Speaking</span>
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="nav-more-menu nav-speaking-menu hidden" role="menu">
+                            <a href="/arena" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+                                <span>Speaking Accuracy</span>
+                            </a>
+                            <a href="/phonics" class="nav-more-item active-sub" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 4v16"/><path d="M14 7v10"/><path d="M18 10v4"/><path d="M22 12h-2"/></svg>
+                                <span>Phonemes</span>
+                            </a>
+                            <a href="/conversations" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+                                <span>Roleplay</span>
+                            </a>
+                            <a href="/frameworks" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                                <span>Frameworks</span>
+                            </a>
+                            <a href="/stories" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Stories</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="/grammar" class="nav-tab" title="Speaking-First Grammar Curriculum">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7"/><path d="M14 17.5h7"/></svg></span>
+                        <span>Grammar</span>
+                    </a>
+                    <a href="/vocabulary" class="nav-tab" title="Vocabulary Acquisition Science &amp; Anki Guide">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span>
+                        <span>Vocabulary</span>
+                    </a>
+                    <div class="nav-more-wrap">
+                        <button type="button" class="nav-tab nav-more-btn nav-more-only-btn" onclick="toggleNavMoreMenu(this)" aria-expanded="false" aria-haspopup="true" title="More">
+                            <span class="nav-more-lbl">More</span>
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="nav-more-menu hidden" role="menu">
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openRealConvModal();">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                <span>Real Conversations</span>
+                            </button>
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openPrivateCourseModal();">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                <span>Private Classes</span>
+                            </button>
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openSupportUsModal();">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                                <span>Support Us</span>
+                            </button>
+                        </div>
+                    </div>
                 </nav>
 
                 <!-- Header Actions -->
@@ -407,13 +440,6 @@
                         <span class="theme-label" id="themeToggleLabel">Light</span>
                     </button>
 
-                    <button class="control-btn icon-only-btn" title="About TalkVance & Research" onclick="openAboutModal()" aria-label="About TalkVance">
-                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="16" x2="12" y2="12"></line>
-                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                        </svg>
-                    </button>
                 </div>
             </div>
         </header>
@@ -421,26 +447,29 @@
         <!-- Hero -->
         <div class="phonics-hero">
             <div class="phonics-hero-badge">
-                <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Interactive Phonetic Soundboard</span>
+                <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Phonemes &amp; Alphabets Studio</span>
             </div>
-            <h1 class="phonics-title">Master Every Sound with Articulatory AI</h1>
-            <p class="phonics-subtitle">
-                Click any sound card to listen to the isolated phoneme and sample words with AI voice-over. Learn the exact tongue, teeth, and lip placement needed for clear native speech.
-            </p>
+            <h1 class="phonics-title">Master Every Sound &amp; Writing System</h1>
+            <div id="mikePhonicsBanner" style="max-width:780px;margin:18px auto 0;text-align:left;"></div>
+            <!-- Dual Mode Switcher: Phonemes Soundboard | Alphabets & Scripts -->
+            <div id="phModeSwitchBar" class="ph-mode-switcher" role="tablist" aria-label="Phonemes or Alphabets Mode">
+                <button type="button" id="phModePhonemesBtn" class="ph-mode-btn active" role="tab" onclick="if (window.TalkVanceAlphabets) TalkVanceAlphabets.switchView('phonemes')">
+                    <svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span>Phonemes Soundboard</span>
+                </button>
+                <button type="button" id="phModeAlphabetsBtn" class="ph-mode-btn" role="tab" onclick="if (window.TalkVanceAlphabets) TalkVanceAlphabets.switchView('alphabets')">
+                    <svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+                    <span>Alphabets &amp; Scripts</span>
+                </button>
+            </div>
         </div>
-
-        <!-- Filter & Search Toolbar -->
+        <!-- Filter & Search Toolbar (Decluttered: Sound Types Toggle + Search) -->
         <div class="phonics-toolbar">
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="all" onclick="filterCategory('all')">All Sounds</button>
-                <button class="filter-btn" data-filter="vowel" onclick="filterCategory('vowel')">Vowels</button>
-                <button class="filter-btn" data-filter="diphthong" onclick="filterCategory('diphthong')">Diphthongs</button>
-                <button class="filter-btn" data-filter="consonant" onclick="filterCategory('consonant')">Consonants</button>
-                <button class="filter-btn" data-filter="difficult" onclick="filterCategory('difficult')">ESL Tricky Sounds</button>
-                <button class="filter-btn" data-filter="german" onclick="filterCategory('german')"><span class="tv-lang-pill">DE</span> German Special</button>
-                <button class="filter-btn" data-filter="azerbaijani" onclick="filterCategory('azerbaijani')"><span class="tv-lang-pill">AZ</span> Azerbaijani Special</button>
-                <button class="filter-btn" data-filter="indonesian" onclick="filterCategory('indonesian')"><span class="tv-lang-pill">ID</span> Indonesian Special</button>
-                <button class="filter-btn" data-filter="spanish" onclick="filterCategory('spanish')"><span class="tv-lang-pill">ES</span> Spanish Special</button>
+            <div class="sound-types-wrap">
+                <button type="button" id="soundTypesToggleBtn" class="action-btn sound-types-toggle-btn" onclick="toggleSoundTypesDrawer()">
+                    <svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                    <span id="soundTypesBtnLabel">Sound Types: All Sounds</span>
+                </button>
             </div>
             <div class="search-wrapper">
                 <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
@@ -450,26 +479,122 @@
                 <input type="text" id="phonicsSearch" class="search-input" placeholder="Search /θ/, /ʃ/, think, cat..." oninput="handleSearch()">
             </div>
         </div>
+        <div id="soundTypesDrawer" class="sound-types-drawer hidden">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all" data-label="All Sounds" onclick="filterCategory('all', 'All Sounds')">All Sounds</button>
+                <button class="filter-btn" data-filter="vowel" data-label="Vowels" onclick="filterCategory('vowel', 'Vowels')">Vowels</button>
+                <button class="filter-btn" data-filter="diphthong" data-label="Diphthongs" onclick="filterCategory('diphthong', 'Diphthongs')">Diphthongs</button>
+                <button class="filter-btn" data-filter="consonant" data-label="Consonants" onclick="filterCategory('consonant', 'Consonants')">Consonants</button>
+                <button class="filter-btn" data-filter="difficult" data-label="ESL Tricky Sounds" onclick="filterCategory('difficult', 'ESL Tricky Sounds')">ESL Tricky Sounds</button>
+                <button class="filter-btn" data-filter="german" data-label="Deutsch" onclick="filterCategory('german', 'Deutsch')"><span class="tv-flag-slot" data-flag-code="de" data-flag-size="18"></span> Deutsch</button>
+                <button class="filter-btn" data-filter="azerbaijani" data-label="Azərbaycan dili" onclick="filterCategory('azerbaijani', 'Azərbaycan dili')"><span class="tv-flag-slot" data-flag-code="az" data-flag-size="18"></span> Azərbaycan dili</button>
+                <button class="filter-btn" data-filter="indonesian" data-label="Bahasa Indonesia" onclick="filterCategory('indonesian', 'Bahasa Indonesia')"><span class="tv-flag-slot" data-flag-code="id" data-flag-size="18"></span> Bahasa Indonesia</button>
+                <button class="filter-btn" data-filter="spanish" data-label="Español" onclick="filterCategory('spanish', 'Español')"><span class="tv-flag-slot" data-flag-code="es" data-flag-size="18"></span> Español</button>
+                <button class="filter-btn" data-filter="turkish" data-label="Türkçe" onclick="filterCategory('turkish', 'Türkçe')"><span class="tv-flag-slot" data-flag-code="tr" data-flag-size="18"></span> Türkçe</button>
+                <button class="filter-btn" data-filter="italian" data-label="Italiano" onclick="filterCategory('italian', 'Italiano')"><span class="tv-flag-slot" data-flag-code="it" data-flag-size="18"></span> Italiano</button>
+                <button class="filter-btn" data-filter="russian" data-label="Русский (Russian)" onclick="filterCategory('russian', 'Русский (Russian)')"><span class="tv-flag-slot" data-flag-code="ru" data-flag-size="18"></span> Русский (Russian)</button>
+                <button class="filter-btn" data-filter="mandarin" data-label="中文 (Chinese)" onclick="filterCategory('mandarin', '中文 (Chinese)')"><span class="tv-flag-slot" data-flag-code="zh" data-flag-size="18"></span> 中文 (Chinese)</button>
+                <button class="filter-btn" data-filter="french" data-label="Français" onclick="filterCategory('french', 'Français')"><span class="tv-flag-slot" data-flag-code="fr" data-flag-size="18"></span> Français</button>
+                <button class="filter-btn" data-filter="hindi" data-label="हिन्दी (Hindi)" onclick="filterCategory('hindi', 'हिन्दी (Hindi)')"><span class="tv-flag-slot" data-flag-code="hi" data-flag-size="18"></span> हिन्दी (Hindi)</button>
+                <button class="filter-btn" data-filter="urdu" data-label="اردو (Urdu)" onclick="filterCategory('urdu', 'اردو (Urdu)')"><span class="tv-flag-slot" data-flag-code="ur" data-flag-size="18"></span> اردو (Urdu)</button>
+                <button class="filter-btn" data-filter="japanese" data-label="日本語 (Japanese)" onclick="filterCategory('japanese', '日本語 (Japanese)')"><span class="tv-flag-slot" data-flag-code="ja" data-flag-size="18"></span> 日本語 (Japanese)</button>
+                <button class="filter-btn" data-filter="korean" data-label="한국어 (Korean)" onclick="filterCategory('korean', '한국어 (Korean)')"><span class="tv-flag-slot" data-flag-code="ko" data-flag-size="18"></span> 한국어 (Korean)</button>
+                <button class="filter-btn" data-filter="arabic" data-label="العربية (Arabic)" onclick="filterCategory('arabic', 'العربية (Arabic)')"><span class="tv-flag-slot" data-flag-code="ar" data-flag-size="18"></span> العربية (Arabic)</button>
+            </div>
+        </div>
+
+        <!-- Contextual Alphabet Shortcut when a Language is chosen in Phonemes -->
+        <div id="phAlphabetShortcutBar" class="ph-alpha-shortcut hidden"></div>
+
+        <!-- Speech Organs Video Section (Consonants + Vowels) -->
+        <section class="ph-video-section" aria-label="Watch Videos on Speech Organs">
+            <h2 class="ph-video-heading" data-i18n="phonemes_video_title">Watch Videos on Speech Organs</h2>
+            <div class="ph-video-grid">
+                <div class="ph-video-card">
+                    <div class="ph-video-frame">
+                        <iframe
+                            src="https://www.youtube.com/embed/dfoRdKuPF9I?rel=0"
+                            title="Introduction to Articulatory Phonetics (Consonants) - Speech Organs"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                    </div>
+                    <h3 class="ph-video-label" data-i18n="phonemes_video_cons">Consonants</h3>
+                    <p class="ph-video-sub">Place &amp; Manner of Articulation (UBC Visible Speech)</p>
+                </div>
+                <div class="ph-video-card">
+                    <div class="ph-video-frame">
+                        <iframe
+                            src="https://www.youtube.com/embed/u7jQ8FELbIo?rel=0"
+                            title="Introduction to Articulatory Phonetics (Vowels) - Speech Organs"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                    </div>
+                    <h3 class="ph-video-label" data-i18n="phonemes_video_vowels">Vowels</h3>
+                    <p class="ph-video-sub">Tongue Height, Backness &amp; Rounding (UBC Visible Speech)</p>
+                </div>
+            </div>
+        </section>
 
         <!-- Cards Container -->
         <main id="phonicsContainer">
             <!-- Will be dynamically populated by JavaScript -->
         </main>
 
+        <!-- Dedicated 10-Language Alphabets & Scripts View -->
+        <section id="alphabetsStudioView" class="alpha-studio-view hidden" aria-label="Alphabets and Writing Systems"></section>
+
         <!-- Footer -->
-        <footer class="app-footer stacked-footer">
-            <div class="footer-line">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I.</strong></a></div>
-            <div class="footer-line footer-slogan">Advance Your Voice</div>
-            <div class="footer-line"><button type="button" class="footer-link" onclick="openAboutModal()">Mission and Credits</button></div>
-            <div class="footer-line">Free &amp; Open Source (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link">AGPL-3.0</a>)</div>
-            <div class="footer-line">Based on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato</strong></a> (RWTH Aachen)</div>
+        <footer class="tv-home-wave-footer">
+            <svg class="tv-home-cloud-svg" viewBox="0 0 1440 165" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="var(--tv-cloud-back)" d="M0,165 L0,62 C78,24 185,22 260,72 C320,52 385,78 442,118 C545,86 670,84 778,108 C880,82 995,86 1072,112 C1138,56 1235,28 1335,44 C1382,52 1416,66 1440,78 L1440,165 Z"/>
+                <path fill="var(--tv-cloud-front)" d="M0,165 L0,46 C55,14 148,14 206,60 C235,84 258,102 278,112 C322,94 374,106 416,136 C512,112 632,102 742,118 C836,104 926,112 986,132 C1048,104 1118,106 1166,120 C1210,58 1288,16 1378,26 C1408,30 1428,38 1440,48 L1440,165 Z"/>
+            </svg>
+            <div class="tv-home-wave-body">
+                <div class="tv-home-wave-inner">
+                    <div class="tv-home-wave-col left">
+                        <strong>About TalkVance</strong>
+                        <a href="/home#aboutTalkVance">Mission &amp; Approach</a>
+                        <button type="button" class="tv-footer-info-btn" onclick="if (window.openAboutModal) openAboutModal(); else window.location.href='/home#aboutTalkVance';">About &amp; How It Works (Info)</button>
+                        <a href="/license" target="_blank" rel="noopener noreferrer">License &amp; Terms</a>
+                    </div>
+                    <div class="tv-home-wave-col center">
+                        <p style="margin:0;line-height:1.6;">
+                            Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer"><strong>Bayuaji A.I.</strong></a> &bull; Free &amp; Open Source (<a href="/license" target="_blank" rel="noopener noreferrer">TalkVance Proprietary</a>)
+                        </p>
+                    </div>
+                    <div class="tv-home-wave-col right">
+                        <strong>Connect &amp; Legal</strong>
+                        <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer">Linktree</a>
+                        <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="/privacy">Privacy Policy</a>
+                    </div>
+                </div>
+                <div class="tv-home-legal-strip">
+                    <span>
+                        <a href="/privacy">Privacy Policy</a> &bull;
+                        <button type="button" class="tv-legal-inline-btn" onclick="if (window.openPrivacyModal) openPrivacyModal()">Trademarks &amp; References</button> &bull;
+                        Audio/text processed solely for live feedback (never sold or stored).
+                    </span>
+                    <span class="tv-home-trademark-note">
+                        TalkVance is an independent free educational project. IELTS&trade; is a registered trademark of British Council, IDP: IELTS Australia, and Cambridge University Press &amp; Assessment (no official affiliation).
+                    </span>
+                </div>
+            </div>
         </footer>
     </div>
 
     <!-- Mobile Floating Bottom-Left Hamburger Menu (Clear of Netlify Badge) -->
-    <button type="button" id="mobileMenuBtn" class="mobile-hamburger-fab" onclick="toggleMobileNav()" aria-label="Open Navigation Menu" aria-expanded="false">
-        <span aria-hidden="true">☰</span>
-        <span>Menu</span>
+    <button type="button" id="mobileMenuBtn" class="mobile-hamburger-fab" onclick="toggleMobileNav()" aria-label="Open navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span class="mobile-menu-lbl">Menu</span>
     </button>
     <div id="mobileNavBackdrop" class="mobile-drawer-backdrop" onclick="closeMobileNav()"></div>
     <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation Menu">
@@ -477,28 +602,14 @@
             <span class="mobile-drawer-title"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg> TalkVance Menu</span>
             <button type="button" class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close Menu">&times;</button>
         </div>
-        <a href="/" class="mobile-drawer-item">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span><span>Practice Arena</span></span>
-        </a>
-        <a href="/phonics" class="mobile-drawer-item active">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 5v14"/><path d="M14 9v6"/><path d="M18 7v10"/><path d="M22 12h-2"/></svg></span><span>Phonemes</span></span>
-        </a>
-        <a href="/grammar" class="mobile-drawer-item">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg></span><span>Grammar</span></span>
-        </a>
-        <a href="/conversations" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></span><span>Roleplay</span></span></a>
-        <a href="/frameworks" class="mobile-drawer-item">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span>Frameworks</span></span>
-        </a>
-        <a href="/stories" class="mobile-drawer-item">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Stories</span></span>
-        </a>
-        <a href="/ielts" class="mobile-drawer-item">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span>IELTS</span></span>
-        </a>
-        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span>Private Classes</span></span>
-        </button>
+        <a href="/" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Home</span></span></a>
+        <a href="/ielts" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span>IELTS</span></span></a>
+        <a href="/speaking" class="mobile-drawer-item active"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span><span>Speaking</span></span></a>
+        <a href="/grammar" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg></span><span>Grammar</span></span></a>
+        <a href="/vocabulary" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span><span>Vocabulary</span></span></a>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span>Private Classes</span></span></button>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openRealConvModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Real Conversations</span></span></button>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openSupportUsModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span>Support Us</span></span></button>
     </nav>
 
     <!-- About & Scholar Mission Modal -->
@@ -529,7 +640,7 @@
                             Computer Science and IT Scholar &bull; Language Enthusiast &bull; English Educator: IELTS and TOEFL Tutor
                         </div>
                         <div class="reference-note">
-                            Free &amp; impact-oriented open-source project (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>AGPL-3.0</strong></a>), built directly on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato's ai-pronunciation-trainer</strong></a> (RWTH Aachen University).
+                            Free &amp; impact-oriented open-source passion project (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>TalkVance Proprietary</strong></a>) engineered around real language acquisition pedagogy.
                         </div>
                     </div>
                 </div>
@@ -547,46 +658,20 @@
                     I am highly passionate about Natural Language Processing (NLP) and Deep Learning research and projects for education technology, I look forward to any opportunities in this field. Please do contact me at <a href="mailto:talkvance@gmail.com" class="creator-link">talkvance@gmail.com</a>
                 </p>
 
-                <div class="thiago-thanks-box">
-                    <strong>Special thank you to Thiago Lobato:</strong><br>
-                    Thank you immensely for sharing your project in this field as it has become an important asset to this cause. I am keen in refactoring the code and optimising it for better accuracy and efficiency.
-                </div>
-
                 
                 <h4 class="modal-section-title">What Makes TalkVance Unique</h4>
-                <div class="about-unique-grid">
+                                <div class="about-unique-grid">
                     <div class="about-unique-card">
                         <div class="about-unique-head"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg> <strong>Real Implementative Spoken Grammar</strong></div>
-                        <p>Most apps trap learners in passive theory and multiple-choice worksheets. TalkVance teaches grammar through a sequential 6-step speaking path, visual color-coded Lego formulas, listen-then-read muscle-memory drills, bilingual guided word prompts, and unprompted spoken sentence creation with instant AI coaching, so grammar becomes automatic spoken reflex.</p>
+                        <p>Most apps trap learners in passive theory and multiple-choice worksheets. TalkVance teaches grammar by speaking it out loud through color-coded visual formulas, listen-then-read drills, guided prompts, and unprompted spoken sentence creation with instant AI coaching.</p>
                     </div>
                     <div class="about-unique-card">
-                        <div class="about-unique-head"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg> <strong>Guided Real-Life Roleplay Simulations (A1&ndash;B2)</strong></div>
-                        <p>Step into 16 realistic everyday and workplace conversations, from ordering at caf&eacute;s and visiting clinics to job interviews, workflow pitches, and client recovery calls. Every turn verifies relevance to the partner's exact question, highlights clear Point A/B improvements, and gives native audio rewrites you can shadow immediately.</p>
+                        <div class="about-unique-head"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg> <strong>Guided Real-Life Roleplay Simulations</strong></div>
+                        <p>Step into realistic everyday and workplace conversations, from ordering at caf&eacute;s and visiting clinics to job interviews and client discussions. Every turn checks relevance to your partner's question, highlights clear improvements, and gives native audio rewrites you can shadow immediately.</p>
                     </div>
-                </div>
-
-                <h4 class="modal-section-title">How the AI Engine Works</h4>
-                <div class="feature-steps">
-                    <div class="step-card">
-                        <span class="step-num">1</span>
-                        <div class="step-content">
-                            <strong>Automatic Speech Recognition</strong>
-                            <p>Captures user audio and uses OpenAI Whisper to transcribe spoken words with precise millisecond timestamps.</p>
-                        </div>
-                    </div>
-                    <div class="step-card">
-                        <span class="step-num">2</span>
-                        <div class="step-content">
-                            <strong>Grapheme-to-Phoneme (G2P) Mapping</strong>
-                            <p>Translates target text and spoken outputs into standardized International Phonetic Alphabet (IPA) tokens.</p>
-                        </div>
-                    </div>
-                    <div class="step-card">
-                        <span class="step-num">3</span>
-                        <div class="step-content">
-                            <strong>Phonemic Alignment &amp; Scoring</strong>
-                            <p>Applies Dynamic Time Warping (DTW) and Levenshtein distance metrics to isolate mispronounced vowels and consonants.</p>
-                        </div>
+                    <div class="about-unique-card">
+                        <div class="about-unique-head"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> <strong>IELTS, Frameworks, Stories &amp; Spaced Repetition</strong></div>
+                        <p>Build complete fluency with structured speaking frameworks (PREP, STAR, WSNW, PPF), IELTS Speaking guides and mock tests, sound-focused shadowing stories, phoneme guides, and built-in Spaced Repetition flashcards synced across devices or exportable straight to Anki.</p>
                     </div>
                 </div>
             </div>
@@ -684,8 +769,8 @@
                     <a href="mailto:talkvance@gmail.com?subject=TalkVance%20Private%20Course%20Inquiry" class="private-action-link primary-cta">
                         <span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Send Email</span>
                     </a>
-                    <a href="https://sites.google.com/view/talkvance-management-versiona/full-page-embed" target="_blank" rel="noopener noreferrer" class="private-action-link">
-                        <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Check my availability</span>
+                    <a href="https://sites.google.com/view/talkvance-management-versiona/full-page-embed" target="_blank" rel="noopener noreferrer" class="private-action-link schedule-cta">
+                        <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> My schedule</span>
                     </a>
                     <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="private-action-link">
                         <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> More about TalkVance!</span>
@@ -1244,7 +1329,69 @@
                 speechText: "Sol. Ojo. Hola. Toro.",
                 articulatory: "Los labios se redondean con firmeza formando una 'O' limpia y estable. A diferencia del inglés, no se convierte en diptongo al final (no es 'ou').",
                 lang: "es"
-            }
+            },
+            // --- TURKISH SPECIAL PHONEMES ---
+            { ipa: "/ɯ/ (ı)", name: "Dotless I (Close Back Unrounded Vowel)", category: "turkish vowel difficult", examples: ["kız", "ılık", "kapı", "sıcak"], speechText: "Kız. Ilık. Kapı. Sıcak.", articulatory: "Pull the back of your tongue up like saying 'oo', but pull your lips completely flat and unrounded like a wide smile.", lang: "tr" },
+            { ipa: "/ø/ (ö)", name: "Front Rounded O (Turkish Ö)", category: "turkish vowel", examples: ["göz", "dört", "öğrenci", "köy"], speechText: "Göz. Dört. Öğrenci. Köy.", articulatory: "Place your tongue forward for 'eh' while rounding your lips tightly into a small circle.", lang: "tr" },
+            { ipa: "/y/ (ü)", name: "Front Rounded U (Turkish Ü)", category: "turkish vowel", examples: ["gün", "üç", "güzel", "müzik"], speechText: "Gün. Üç. Güzel. Müzik.", articulatory: "Hold your tongue high and forward for 'ee', then tightly round your lips as if whistling.", lang: "tr" },
+            { ipa: "[ː] (ğ)", name: "Yumuşak G (Soft G Lengthener)", category: "turkish consonant difficult", examples: ["dağ", "yağmur", "öğretmen", "ağaç"], speechText: "Dağ. Yağmur. Öğretmen. Ağaç.", articulatory: "Silent between or after back vowels: instead of pronouncing a hard 'g', smoothly lengthen the preceding vowel.", lang: "tr" },
+
+            // --- ITALIAN SPECIAL PHONEMES ---
+            { ipa: "/ʎ/ (gli)", name: "Palatal Lateral (Italian GLI)", category: "italian consonant difficult", examples: ["famiglia", "figlio", "meglio", "foglia"], speechText: "Famiglia. Figlio. Meglio. Foglia.", articulatory: "Press the middle of your tongue flat against the hard palate while letting air escape around the sides, like blending 'l' and 'y' at once.", lang: "it" },
+            { ipa: "/ɲ/ (gn)", name: "Palatal Nasal (Italian GN)", category: "italian consonant", examples: ["gnocchi", "bagno", "sogno", "montagna"], speechText: "Gnocchi. Bagno. Sogno. Montagna.", articulatory: "Press the middle of the tongue firmly against the roof of the mouth while letting voice resonate through the nose, like 'ny' in canyon.", lang: "it" },
+            { ipa: "/r/ (rr)", name: "Rolled Alveolar Trill (Italian R)", category: "italian consonant difficult", examples: ["roma", "terra", "rosso", "arrivederci"], speechText: "Roma. Terra. Rosso. Arrivederci.", articulatory: "Relax the tip of the tongue behind the upper front teeth and let steady airflow vibrate it quickly against the alveolar ridge.", lang: "it" },
+            { ipa: "/tː/ (Double)", name: "Geminate Consonants (Doppie)", category: "italian consonant difficult", examples: ["notte", "caffè", "piazza", "nonna"], speechText: "Notte. Caffè. Piazza. Nonna.", articulatory: "Hold the doubled consonant twice as long before releasing it. Crucial for contrasting 'note' (notes) vs 'notte' (night).", lang: "it" },
+
+            // --- RUSSIAN SPECIAL PHONEMES ---
+            { ipa: "/ɨ/ (ы)", name: "Close Central Unrounded Vowel (Russian Ы)", category: "russian vowel difficult", examples: ["сыр", "мы", "быть", "рыба"], speechText: "Сыр. Мы. Быть. Рыба.", articulatory: "Pull the middle-back of your tongue high toward the roof of the mouth while keeping your lips flat and spread.", lang: "ru" },
+            { ipa: "/ɕː/ (щ)", name: "Long Soft Sh (Russian Щ)", category: "russian consonant difficult", examples: ["борщ", "ещё", "щука", "помощь"], speechText: "Борщ. Ещё. Щука. Помощь.", articulatory: "Raise the front of your tongue high toward the hard palate (as in 'ee') while making a long, whispery 'sh' sound.", lang: "ru" },
+            { ipa: "/ʐ/ (ж)", name: "Hard Voiced Retroflex (Russian Ж)", category: "russian consonant", examples: ["жизнь", "журнал", "жена", "можно"], speechText: "Жизнь. Журнал. Жена. Можно.", articulatory: "Curl the tongue tip slightly back behind the alveolar ridge and voice a deep, buzzing 'zh' sound.", lang: "ru" },
+            { ipa: "/x/ (х)", name: "Voiceless Velar Fricative (Russian Х)", category: "russian consonant", examples: ["хорошо", "хлеб", "холодно", "отдых"], speechText: "Хорошо. Хлеб. Холодно. Отдых.", articulatory: "Lift the back of the tongue near the soft palate and push breath out with gentle friction, stronger than English 'h'.", lang: "ru" },
+
+            // --- MANDARIN SPECIAL PHONEMES ---
+            { ipa: "/y/ (ü)", name: "Rounded Front High Vowel (Pinyin Ü)", category: "mandarin vowel difficult", examples: ["女 (nǚ)", "绿 (lǜ)", "去 (qù)", "鱼 (yú)"], speechText: "女. 绿. 去. 鱼.", articulatory: "Say 'ee' with your tongue high and forward, then round your lips tightly into a tiny 'o' without moving your tongue.", lang: "zh" },
+            { ipa: "/tɕʰ/ (q)", name: "Aspirated Alveolo-Palatal (Pinyin Q)", category: "mandarin consonant difficult", examples: ["请 (qǐng)", "七 (qī)", "钱 (qián)", "去 (qù)"], speechText: "请. 七. 钱. 去.", articulatory: "Place the tongue tip behind your lower teeth, press the blade against the hard palate, and release a crisp puff of air like a flat 'ch'.", lang: "zh" },
+            { ipa: "/ɕ/ (x)", name: "Alveolo-Palatal Fricative (Pinyin X)", category: "mandarin consonant difficult", examples: ["谢谢 (xièxie)", "小 (xiǎo)", "学习 (xuéxí)", "新 (xīn)"], speechText: "谢谢. 小. 学习. 新.", articulatory: "Keep the tongue tip anchored behind the bottom teeth, raise the middle of the tongue near the palate, and blow a sleek, light 'sh'.", lang: "zh" },
+            { ipa: "/ʈʂ/ (zh)", name: "Retroflex Affricate (Pinyin ZH)", category: "mandarin consonant", examples: ["中国 (Zhōngguó)", "知道 (zhīdào)", "茶 (chá)", "这 (zhè)"], speechText: "中国. 知道. 这.", articulatory: "Curl the tip of your tongue slightly upward toward the roof of the mouth behind the ridge, then release without a heavy puff of air.", lang: "zh" },
+
+            // --- FRENCH SPECIAL PHONEMES ---
+            { ipa: "/ʁ/ (r)", name: "Uvular Fricative (French R)", category: "french consonant difficult", examples: ["rouge", "Paris", "merci", "bonjour"], speechText: "Rouge. Paris. Merci. Bonjour.", articulatory: "Rest the tip of your tongue behind your lower teeth and create soft, smooth friction at the back of the throat near the uvula.", lang: "fr" },
+            { ipa: "/y/ (u)", name: "Close Front Rounded Vowel (French U)", category: "french vowel difficult", examples: ["tu", "rue", "musique", "salut"], speechText: "Tu. Rue. Musique. Salut.", articulatory: "Position your tongue for 'ee', then purse your lips forward tightly as if whistling. Distinct from French 'ou' (/u/).", lang: "fr" },
+            { ipa: "/ɔ̃/ (on)", name: "Nasal O (French ON / OM)", category: "french vowel difficult", examples: ["bonjour", "maison", "bon", "monde"], speechText: "Bonjour. Maison. Bon. Monde.", articulatory: "Round your lips for 'o' and lower the soft palate so air flows through both nose and mouth at once, without pronouncing a final 'n'.", lang: "fr" },
+            { ipa: "/ɑ̃/ (an/en)", name: "Nasal A (French AN / EN)", category: "french vowel", examples: ["France", "enfant", "temps", "grand"], speechText: "France. Enfant. Temps. Grand.", articulatory: "Open your mouth wide as for 'ah' and let the sound resonate cleanly through your nasal passage with zero tongue-tip contact.", lang: "fr" },
+
+            // --- HINDI SPECIAL PHONEMES ---
+            { ipa: "/ʈ/ (ट)", name: "Retroflex Stop (Hindi ट)", category: "hindi consonant difficult", examples: ["टमाटर", "ट्रेन", "छोटा", "मिट्टी"], speechText: "टमाटर. ट्रेन. छोटा. मिट्टी.", articulatory: "Curl the tip of your tongue back to touch the roof of your mouth firmly, then release crisply without a puff of air.", lang: "hi" },
+            { ipa: "/ɽ/ (ड़)", name: "Retroflex Flap (Hindi ड़)", category: "hindi consonant difficult", examples: ["बड़ा", "सड़क", "लड़का", "पढ़ना"], speechText: "बड़ा. सड़क. लड़का. पढ़ना.", articulatory: "Curl your tongue tip backward and flick it forward once quickly against the hard palate.", lang: "hi" },
+            { ipa: "/bʱ/ (भ)", name: "Voiced Aspirated Stop (Hindi भ)", category: "hindi consonant difficult", examples: ["भारत", "भाई", "भाषा", "अभी"], speechText: "भारत. भाई. भाषा. अभी.", articulatory: "Press both lips together for 'b' and release with an immediate, warm breathy sigh from the throat.", lang: "hi" },
+            { ipa: "/t̪ʰ/ (थ)", name: "Dental Aspirated T (Hindi थ)", category: "hindi consonant", examples: ["थोड़ा", "साथ", "हाथ", "धन्यवाद"], speechText: "थोड़ा. साथ. हाथ.", articulatory: "Touch the tip of your tongue directly against the back of your upper front teeth and release with a clear burst of air.", lang: "hi" },
+
+            // --- URDU SPECIAL PHONEMES ---
+            { ipa: "/q/ (ق)", name: "Voiceless Uvular Stop (Urdu ق)", category: "urdu consonant difficult", examples: ["قلم", "وقت", "قریب", "حقیقت"], speechText: "قلم. وقت. قریب. حقیقت.", articulatory: "Press the very back of your tongue against the uvula (deeper in the throat than 'k') and release a crisp, resonant stop.", lang: "ur" },
+            { ipa: "/x/ (خ)", name: "Voiceless Velar Fricative (Urdu خ)", category: "urdu consonant", examples: ["خوش", "خیال", "خوبصورت", "خاموش"], speechText: "خوش. خیال. خوبصورت. خاموش.", articulatory: "Raise the back of your tongue close to the soft palate and push air through with gentle, dry friction.", lang: "ur" },
+            { ipa: "/ɣ/ (غ)", name: "Voiced Velar Fricative (Urdu غ)", category: "urdu consonant difficult", examples: ["غزل", "باغ", "غور", "غلطی"], speechText: "غزل. باغ. غور. غلطی.", articulatory: "Same back-of-tongue position as 'خ' (/x/), but vibrate your vocal cords smoothly like a very soft gargle.", lang: "ur" },
+            { ipa: "/ɽ/ (ڑ)", name: "Retroflex Flap (Urdu ڑ)", category: "urdu consonant difficult", examples: ["بڑا", "تھوڑا", "پڑھنا", "کھڑکی"], speechText: "بڑا. تھوڑا. پڑھنا. کھڑکی.", articulatory: "Curl the tongue tip back behind the alveolar ridge and snap it forward once lightly against the roof of the mouth.", lang: "ur" },
+
+            // --- JAPANESE SPECIAL PHONEMES ---
+            { ipa: "/ɾ/ (ら行)", name: "Alveolar Tap (Japanese R: ら り る れ ろ)", category: "japanese consonant difficult", examples: ["ありがとう", "さくら", "りょこう", "こころ"], speechText: "ありがとう. さくら. りょこう. こころ.", articulatory: "Tap the tip of your tongue once lightly against the ridge behind your upper teeth, halfway between a quick 'd', 'l', and Spanish 'r'.", lang: "ja" },
+            { ipa: "/ɸɯ/ (ふ)", name: "Bilabial Fricative (Japanese FU ふ)", category: "japanese consonant difficult", examples: ["ふじさん", "ふゆ", "ふたつ", "とうふ"], speechText: "ふじさん. ふゆ. ふたつ. とうふ.", articulatory: "Never bite your lower lip like English 'f'. Bring both lips close together and blow gently as if cooling hot soup.", lang: "ja" },
+            { ipa: "/tsɯ/ (つ)", name: "Alveolar Affricate (Japanese TSU つ)", category: "japanese consonant", examples: ["つき", "つぎ", "なつ", "くつ"], speechText: "つき. つぎ. なつ. くつ.", articulatory: "Start with 'ts' as at the end of 'cats', then glide immediately into an unrounded 'u' (/ɯ/) with relaxed lips.", lang: "ja" },
+            { ipa: "/ɴ/ (ん)", name: "Moraic Nasal (Japanese N ん)", category: "japanese consonant", examples: ["にほん", "ほん", "げんき", "てんき"], speechText: "にほん. ほん. げんき. てんき.", articulatory: "Give 'ん' its own full rhythmic beat (mora). At the end of a word, let the back of the tongue rest lightly near the soft palate.", lang: "ja" },
+
+            // --- KOREAN SPECIAL PHONEMES ---
+            { ipa: "/ʌ/ (ㅓ)", name: "Open-Mid Back Unrounded Vowel (Korean EO ㅓ)", category: "korean vowel difficult", examples: ["어머니", "커피", "서울", "먼저"], speechText: "어머니. 커피. 서울. 먼저.", articulatory: "Drop your jaw slightly more than 'o' and keep your lips completely relaxed and unrounded while sounding a warm 'uh/aw'.", lang: "ko" },
+            { ipa: "/ɯ/ (ㅡ)", name: "Close Back Unrounded Vowel (Korean EU ㅡ)", category: "korean vowel difficult", examples: ["음악", "이름", "그림", "슬프다"], speechText: "음악. 이름. 그림. 슬프다.", articulatory: "Pull the back of your tongue high while pulling your lips straight back horizontally with zero rounding.", lang: "ko" },
+            { ipa: "/ɾ~l/ (ㄹ)", name: "Liquid Tap / Lateral (Korean Rieul ㄹ)", category: "korean consonant difficult", examples: ["사랑", "물", "나라", "서울"], speechText: "사랑. 물. 나라. 서울.", articulatory: "Between vowels, tap the ridge lightly once (like 'r'). At the end of a syllable, hold the tongue tip smoothly against the ridge (like 'l').", lang: "ko" },
+            { ipa: "/k͈/ (ㄲ)", name: "Tense Fortis Consonant (Korean ㄲ / ㄸ / ㅃ)", category: "korean consonant difficult", examples: ["꿈", "꽃", "딸", "빵"], speechText: "꿈. 딸. 빵.", articulatory: "Build firm tension in your throat and tongue before releasing sharply with ZERO puff of air and a slightly higher pitch on the vowel.", lang: "ko" },
+
+            // --- ARABIC SPECIAL PHONEMES ---
+            { ipa: "/ʕ/ (ع)", name: "Voiced Pharyngeal Fricative (Arabic Ayn ع)", category: "arabic consonant difficult", examples: ["عربية", "عين", "سعيد", "مع"], speechText: "عربية. عين. سعيد. مع.", articulatory: "Gently constrict the muscles deep in the middle of the throat (pharynx) while voicing smoothly, keeping the tongue tip relaxed.", lang: "ar" },
+            { ipa: "/ħ/ (ح)", name: "Voiceless Pharyngeal Fricative (Arabic Ha ح)", category: "arabic consonant difficult", examples: ["مرحبا", "صباح", "حياة", "أحب"], speechText: "مرحبا. صباح. حياة. أحب.", articulatory: "Squeeze the pharynx gently and exhale a crisp, warm stream of air (like fogging up a mirror intensely), without vocal cord vibration.", lang: "ar" },
+            { ipa: "/q/ (ق)", name: "Voiceless Uvular Stop (Arabic Qaf ق)", category: "arabic consonant difficult", examples: ["قهوة", "قطار", "قلب", "قراءة"], speechText: "قهوة. قطار. قلب. قراءة.", articulatory: "Touch the very back of your tongue against the uvula (farther back than English 'k') and release cleanly.", lang: "ar" },
+            { ipa: "/dˤ/ (ض)", name: "Emphatic Pharyngealized D (Arabic Dad ض)", category: "arabic consonant difficult", examples: ["ضوء", "أرض", "رمضان", "رياضة"], speechText: "ضوء. أرض. رمضان. رياضة.", articulatory: "Place the tongue tip at the upper teeth for 'd' while pressing the back of the tongue downward and back for a deep, resonant tone.", lang: "ar" },
+            { ipa: "/x/ (خ)", name: "Voiceless Uvular Fricative (Arabic Kha خ)", category: "arabic consonant", examples: ["خير", "خبز", "أخ", "تاريخ"], speechText: "خير. خبز. أخ. تاريخ.", articulatory: "Raise the back of the tongue near the uvula and release steady breath with clear, crisp throat friction.", lang: "ar" },
+            { ipa: "/ɣ/ (غ)", name: "Voiced Uvular Fricative (Arabic Ghayn غ)", category: "arabic consonant difficult", examples: ["غدا", "لغة", "غرفة", "مغرب"], speechText: "غدا. لغة. غرفة. مغرب.", articulatory: "Use the same back-of-tongue position as 'خ' (/x/), adding smooth vocal cord vibration like a gentle French 'r'.", lang: "ar" }
+
         ];
 
         // Assign stable ID to each phoneme item
@@ -1261,17 +1408,36 @@
             renderPhonicsCards();
         });
 
-        function filterCategory(cat) {
+        function toggleSoundTypesDrawer() {
+            const d = document.getElementById('soundTypesDrawer');
+            if (d) d.classList.toggle('hidden');
+        }
+
+        function filterCategory(cat, labelText) {
             currentFilter = cat;
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.filter === cat);
             });
+            const lbl = document.getElementById('soundTypesBtnLabel');
+            if (lbl) lbl.innerText = 'Sound Types: ' + (labelText || 'All Sounds');
+            const d = document.getElementById('soundTypesDrawer');
+            if (d) d.classList.add('hidden');
             renderPhonicsCards();
+            if (window.TalkVanceAlphabets) window.TalkVanceAlphabets.onPhonemeFilterChange(cat);
         }
 
         function handleSearch() {
             currentSearchQuery = document.getElementById('phonicsSearch').value.toLowerCase().trim();
             renderPhonicsCards();
+        }
+
+        function getPhonemeTone(item) {
+            const cat = String(item.category || '').toLowerCase();
+            if (cat.includes('difficult')) return 'ph-tone-tricky';
+            if (cat.includes('diphthong')) return 'ph-tone-diphthong';
+            if (cat.includes('vowel')) return 'ph-tone-vowel';
+            if (cat.includes('consonant')) return 'ph-tone-consonant';
+            return 'ph-tone-special';
         }
 
         function renderPhonicsCards() {
@@ -1298,37 +1464,56 @@
             }
 
             let html = `
-                <div class="phonics-section-title">
-                    <span>Showing Sounds</span>
-                    <span class="section-counter">${filtered.length} Phonemes</span>
+                <div class="phonics-section-head-row">
+                    <div class="phonics-section-title" style="margin:0;">
+                        <span>Showing Sounds</span>
+                        <span class="section-counter">${filtered.length} Phonemes</span>
+                    </div>
+                    <div class="ph-color-legend" aria-label="Phoneme color guide">
+                        <span class="ph-leg-item"><i class="ph-leg-dot ph-dot-tricky"></i>Tricky</span>
+                        <span class="ph-leg-item"><i class="ph-leg-dot ph-dot-vowel"></i>Vowel</span>
+                        <span class="ph-leg-item"><i class="ph-leg-dot ph-dot-consonant"></i>Consonant</span>
+                        <span class="ph-leg-item"><i class="ph-leg-dot ph-dot-diphthong"></i>Diphthong</span>
+                        <span class="ph-leg-item"><i class="ph-leg-dot ph-dot-special"></i>Special</span>
+                    </div>
                 </div>
-                <div class="phonics-grid">
+                <div class="phonics-grid phonics-grid-4">
             `;
 
             filtered.forEach(item => {
-                const isAz = item.lang === 'az';
-                const isDe = item.lang === 'de';
-                const isId = item.lang === 'id';
-                const isEs = item.lang === 'es';
-                let langBadge = '<span class="language-tag">[EN] English</span>';
-                if (isAz) langBadge = '<span class="language-tag az">[AZ] Azerbaijani</span>';
-                else if (isDe) langBadge = '<span class="language-tag de">[DE] German</span>';
-                else if (isId) langBadge = '<span class="language-tag id">[ID] Indonesian</span>';
-                else if (isEs) langBadge = '<span class="language-tag es">[ES] Spanish</span>';
-                const exampleChips = item.examples.map(ex => `<span class="example-chip">${ex}</span>`).join('');
+                const LANG_BADGES = {
+                    en: ['EN', ''],
+                    az: ['AZ', 'az'],
+                    de: ['DE', 'de'],
+                    id: ['ID', 'id'],
+                    es: ['ES', 'es'],
+                    tr: ['TR', 'tr'],
+                    it: ['IT', 'it'],
+                    ru: ['RU', 'ru'],
+                    zh: ['ZH', 'zh'],
+                    fr: ['FR', 'fr'],
+                    hi: ['HI', 'hi'],
+                    ur: ['UR', 'ur'],
+                    ja: ['JA', 'ja'],
+                    ko: ['KO', 'ko'],
+                    ar: ['AR', 'ar'],
+                };
+                const [lbl, cls] = LANG_BADGES[item.lang] || ['EN', ''];
+                const langBadge = `<span class="language-tag ${cls}">${lbl}</span>`;
+                const exampleChips = item.examples.slice(0, 4).map(ex => `<span class="example-chip">${ex}</span>`).join('');
+                const toneCls = getPhonemeTone(item);
 
                 html += `
-                    <div class="phoneme-card" id="card-${item.id}" onclick="speakPhoneme(${item.id})">
+                    <div class="phoneme-card ${toneCls}" id="card-${item.id}" role="button" tabindex="0" aria-expanded="false" onclick="togglePhonemeCard(${item.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePhonemeCard(${item.id});}">
                         <div class="phoneme-card-top">
-                            <div>
+                            <div class="phoneme-top-left">
                                 <span class="phoneme-ipa-badge">${item.ipa}</span>
-                                <div style="margin-top: 6px;">${langBadge}</div>
+                                ${langBadge}
                             </div>
-                            <button class="phoneme-audio-btn" title="Listen with Native AI Voice" onclick="event.stopPropagation(); speakPhoneme(${item.id})">
-                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+                            <button type="button" class="phoneme-audio-btn" title="Listen to sound" aria-label="Listen to ${item.ipa}" onclick="event.stopPropagation(); speakPhoneme(${item.id})">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
                                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                                     <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
                                 </svg>
                             </button>
                         </div>
@@ -1339,8 +1524,13 @@
                             ${exampleChips}
                         </div>
 
+                        <div class="phoneme-guide-cue">
+                            <span class="ph-cue-text">How to pronounce</span>
+                            <span class="ph-cue-chev" aria-hidden="true">&#9662;</span>
+                        </div>
+
                         <div class="phoneme-articulatory-box">
-                            <div class="articulatory-label">How to Pronounce:</div>
+                            <div class="articulatory-label">How to Pronounce</div>
                             <div class="articulatory-desc">${item.articulatory}</div>
                         </div>
                     </div>
@@ -1352,6 +1542,38 @@
         }
 
         const phonicsAudioCache = {};
+        let activeOpenPhonemeId = null;
+
+        function togglePhonemeCard(id) {
+            const card = document.getElementById(`card-${id}`);
+            if (!card) return;
+            const wasOpen = card.classList.contains('is-open');
+
+            document.querySelectorAll('.phoneme-card.is-open').forEach(c => {
+                c.classList.remove('is-open');
+                c.setAttribute('aria-expanded', 'false');
+            });
+
+            if (wasOpen) {
+                activeOpenPhonemeId = null;
+                return;
+            }
+
+            card.classList.add('is-open');
+            card.setAttribute('aria-expanded', 'true');
+            activeOpenPhonemeId = id;
+            speakPhoneme(id);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (activeOpenPhonemeId !== null && (!e.target || !e.target.closest || !e.target.closest('.phoneme-card'))) {
+                document.querySelectorAll('.phoneme-card.is-open').forEach(c => {
+                    c.classList.remove('is-open');
+                    c.setAttribute('aria-expanded', 'false');
+                });
+                activeOpenPhonemeId = null;
+            }
+        });
 
         function speakPhoneme(id) {
             const item = PHONICS_DATA.find(p => p.id === id);
@@ -1361,53 +1583,15 @@
             const activeCard = document.getElementById(`card-${item.id}`);
             if (activeCard) activeCard.classList.add('playing');
 
-            if (currentPlayingAudio) {
-                try { currentPlayingAudio.pause(); } catch (e) {}
-                currentPlayingAudio = null;
-            }
-
-            let fellBack = false;
-            const fallbackSynth = () => {
-                if (fellBack) return;
-                fellBack = true;
-                delete phonicsAudioCache[id];
-                if (synth) {
-                    try {
-                        if (synth.paused) synth.resume();
-                        if (synth.speaking || synth.pending) synth.cancel();
-                    } catch (e) {}
-                    const utter = new SpeechSynthesisUtterance(item.speechText);
-                    const langTagMap = { az: 'az-AZ', de: 'de-DE', id: 'id-ID', es: 'es-ES', en: 'en-US', tr: 'tr-TR', it: 'it-IT', ru: 'ru-RU', fr: 'fr-FR', hi: 'hi-IN', ur: 'ur-PK', ja: 'ja-JP', ko: 'ko-KR' };
-                    utter.lang = langTagMap[item.lang] || 'en-US';
-                    utter.rate = 0.88;
-                    window._activePhonicsUtter = utter;
-                    utter.onend = () => { if (activeCard) activeCard.classList.remove('playing'); };
-                    utter.onerror = () => { if (activeCard) activeCard.classList.remove('playing'); };
-                    synth.speak(utter);
-                } else if (activeCard) {
-                    activeCard.classList.remove('playing');
-                }
-            };
-
-            if (navigator.onLine === false && !phonicsAudioCache[id]) {
-                fallbackSynth();
+            if (window.TalkVanceAudio) {
+                window.TalkVanceAudio.playText(item.speechText, item.lang || 'en', 0.92, () => {
+                    if (activeCard) activeCard.classList.remove('playing');
+                });
                 return;
             }
-
-            if (!phonicsAudioCache[id]) {
-                const ttsUrl = `/api/tts?text=${encodeURIComponent(item.speechText)}&lang=${encodeURIComponent(item.lang)}`;
-                phonicsAudioCache[id] = new Audio(ttsUrl);
-                phonicsAudioCache[id].preload = 'auto';
-            }
-            currentPlayingAudio = phonicsAudioCache[id];
-            try { currentPlayingAudio.currentTime = 0; } catch (e) {}
-            currentPlayingAudio.onended = () => { if (activeCard) activeCard.classList.remove('playing'); };
-            currentPlayingAudio.onerror = fallbackSynth;
-            const p = currentPlayingAudio.play();
-            if (p !== undefined) p.catch(fallbackSynth);
+            if (activeCard) activeCard.classList.remove('playing');
         }
 
-        // --- Theme Switcher ---
         function toggleTheme() {
             const cur = document.documentElement.getAttribute('data-theme') || 'light';
             const next = cur === 'dark' ? 'light' : 'dark';
@@ -1512,6 +1696,10 @@
             });
         }
     </script>
-    <script src="/static/javascript/talkvance-audio.js?v=1"></script>
+    <script src="/static/javascript/talkvance-audio.js?v=55"></script>
+    <script src="/static/javascript/talkvance-icons.js?v=55"></script>
+    <script src="/static/javascript/talkvance-alphabets.js?v=55"></script>
+    <script src="/static/javascript/talkvance-modals.js?v=55"></script>
+    <script src="/static/javascript/talkvance-i18n.js?v=55"></script>
 </body>
 </html>

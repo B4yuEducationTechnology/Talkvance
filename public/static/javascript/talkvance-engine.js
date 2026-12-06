@@ -1,7 +1,10 @@
 /**
- * TalkVance Browser Engine (Netlify Always-On Edition)
- * Pure client-side port of TalkVance's DTW alignment, phonetic scoring, G2P/IPA,
- * offline Azerbaijani dictionary, sentence sampler, and acoustic pause/framework analyzer.
+ * TalkVance Browser Pronunciation Engine v2 (Clean-Room Proprietary Engine)
+ * Copyright (c) TalkVance. All Rights Reserved.
+ *
+ * Implements TalkVance's Articulatory-Feature Phonetic Distance, Needleman-Wunsch
+ * global alignment, 16-language G2P/IPA engine, offline dictionary, phoneme-balanced
+ * sentence sampler, prosody/fluency metrics, and acoustic framework analyzer.
  */
 (function (global) {
   "use strict";
@@ -35,41 +38,77 @@
     ur: { name: "Urdu", targetLang: "en", targetName: "English" },
     ja: { name: "Japanese", targetLang: "en", targetName: "English" },
     ko: { name: "Korean", targetLang: "en", targetName: "English" },
+    ar: { name: "Arabic", targetLang: "en", targetName: "English" },
+    pt: { name: "Portuguese", targetLang: "en", targetName: "English" },
   };
 
   // =========================================================================
-  // 1. Levenshtein Edit Distance & Exact Symmetric2 DTW Alignment
+  // 1. Clean-Room Articulatory-Feature Distance & Needleman-Wunsch Alignment
   // =========================================================================
-  function editDistance(seq1, seq2) {
-    const len1 = seq1.length;
-    const len2 = seq2.length;
-    if (len1 === 0) return len2;
-    if (len2 === 0) return len1;
+  const IPA_FEATURES = {
+    i: [1,0,0,0,0], "ɪ": [1,0,1,0,0], y: [1,0,0,1,0], e: [1,0,1,0,0], "ɛ": [1,0,2,0,0],
+    "æ": [1,0,3,0,0], "ø": [1,0,1,1,0], "œ": [1,0,2,1,0], "ɨ": [1,1,0,0,0], "ə": [1,1,2,0,0],
+    "ɐ": [1,1,3,0,0], a: [1,1,3,0,0], "ɑ": [1,2,3,0,0], "ʌ": [1,2,2,0,0], u: [1,2,0,1,0],
+    "ʊ": [1,2,1,1,0], "ɯ": [1,2,0,0,0], o: [1,2,1,1,0], "ɔ": [1,2,2,1,0],
+    "ã": [1,1,3,0,1], "õ": [1,2,1,1,1], "ẽ": [1,0,1,0,1], "ĩ": [1,0,0,0,1], "ũ": [1,2,0,1,1],
+    p: [0,0,0,0,0], b: [0,0,0,1,0], m: [0,0,4,1,1], f: [0,1,1,0,0], v: [0,1,1,1,0],
+    "ʋ": [0,1,5,1,0], "θ": [0,2,1,0,0], "ð": [0,2,1,1,0], t: [0,3,0,0,0], d: [0,3,0,1,0],
+    n: [0,3,4,1,1], s: [0,3,1,0,0], z: [0,3,1,1,0], r: [0,3,3,1,0], "ɾ": [0,3,3,1,0],
+    l: [0,3,5,1,0], "ɹ": [0,3,5,1,0], "ʃ": [0,4,1,0,0], "ʒ": [0,4,1,1,0], "ʂ": [0,4,1,0,0],
+    "ʐ": [0,4,1,1,0], "ɕ": [0,4,1,0,0], "ʑ": [0,4,1,1,0], "ɲ": [0,4,4,1,1], "ʎ": [0,4,5,1,0],
+    j: [0,4,5,1,0], k: [0,5,0,0,0], "ɡ": [0,5,0,1,0], g: [0,5,0,1,0], "ŋ": [0,5,4,1,1],
+    x: [0,5,1,0,0], "ɣ": [0,5,1,1,0], w: [0,5,5,1,0], q: [0,5,0,0,0], "ʁ": [0,5,1,1,0],
+    h: [0,6,1,0,0], "ɦ": [0,6,1,1,0], "ʕ": [0,6,1,1,0], "ħ": [0,6,1,0,0],
+  };
 
-    let a = seq1;
-    let b = seq2;
-    let n = len1;
-    let m = len2;
-    if (n < m) {
-      a = seq2;
-      b = seq1;
-      n = len2;
-      m = len1;
-    }
+  const ARTICULATORY_TIPS = {
+    "θ": "Place the tip of your tongue gently between your front teeth and blow soft air for /θ/ (as in 'think').",
+    "ð": "Keep your tongue tip lightly between your teeth and turn on your voice for /ð/ (as in 'this').",
+    "ɹ": "Curl the tip of your tongue slightly back without touching the roof of your mouth for English /ɹ/.",
+    r: "Tap or trill the tip of your tongue lightly against the ridge behind your upper teeth for /r/.",
+    "ʁ": "Release a gentle uvular friction at the back of the throat for French/Portuguese /ʁ/.",
+    "ʃ": "Round your lips slightly and push smooth air across the middle of your tongue for /ʃ/ ('sh').",
+    "ʒ": "Use the same lip shape as 'sh' while vibrating your vocal cords for /ʒ/.",
+    "ɲ": "Press the middle of your tongue against the hard palate for nasal /ɲ/ (as in 'nh' / 'gn' / 'ñ').",
+    "ʎ": "Touch the blade of your tongue to the palate and let air flow around the sides for /ʎ/ ('lh' / 'gli').",
+    "ã": "Relax your soft palate so air resonates smoothly through your nose on nasal /ã/ without adding a hard 'ng'.",
+    "õ": "Keep your lips rounded while letting air resonate through your nose for nasal /õ/.",
+    y: "Say a crisp 'ee' with your tongue while rounding your lips tightly into an 'oo' shape for /y/.",
+    "ø": "Say 'eh' with your tongue while rounding your lips forward for /ø/.",
+    "ɨ": "Pull the center of your tongue slightly back while keeping your lips unrounded for /ɨ/ (ы).",
+    x: "Narrow the passage between the back of your tongue and soft palate for crisp velar /x/.",
+  };
 
-    let prev = new Int32Array(m + 1);
-    let curr = new Int32Array(m + 1);
+  function phonemeSubCost(a, b) {
+    if (a === b) return 0.0;
+    const fa = IPA_FEATURES[a];
+    const fb = IPA_FEATURES[b];
+    if (!fa || !fb) return 0.85;
+    if (fa[0] !== fb[0]) return 1.2;
+    let diff = Math.min(0.45, Math.abs(fa[1] - fb[1]) * 0.16) + Math.min(0.40, Math.abs(fa[2] - fb[2]) * 0.16);
+    if (fa[3] !== fb[3]) diff += 0.18;
+    if (fa[4] !== fb[4]) diff += 0.22;
+    return Math.min(1.0, Math.max(0.25, diff));
+  }
+
+  function articulatoryEditDistance(seq1, seq2) {
+    const s1 = [...String(seq1 || "").replace(/[ˈˌːʲ\s]/g, "")];
+    const s2 = [...String(seq2 || "").replace(/[ˈˌːʲ\s]/g, "")];
+    const n = s1.length;
+    const m = s2.length;
+    if (n === 0) return m;
+    if (m === 0) return n;
+    let prev = new Float64Array(m + 1);
+    let curr = new Float64Array(m + 1);
     for (let j = 0; j <= m; j++) prev[j] = j;
-
     for (let i = 1; i <= n; i++) {
       curr[0] = i;
-      const ai = a[i - 1];
+      const ca = s1[i - 1];
       for (let j = 1; j <= m; j++) {
-        const cost = ai === b[j - 1] ? 0 : 1;
-        const del = prev[j] + 1;
-        const ins = curr[j - 1] + 1;
-        const sub = prev[j - 1] + cost;
-        curr[j] = del <= ins && del <= sub ? del : ins <= sub ? ins : sub;
+        const sub = prev[j - 1] + phonemeSubCost(ca, s2[j - 1]);
+        const ins = curr[j - 1] + 0.9;
+        const del = prev[j] + 0.9;
+        curr[j] = sub <= ins && sub <= del ? sub : ins <= del ? ins : del;
       }
       const tmp = prev;
       prev = curr;
@@ -78,152 +117,103 @@
     return prev[m];
   }
 
-  function fastDtwWarpingPath(costMatrix) {
-    const n = costMatrix.length;
-    if (n === 0) return [];
-    const m = costMatrix[0].length;
-    if (m === 0) return [];
+  function phoneticSimilarity(ipaA, ipaB) {
+    const a = String(ipaA || "").replace(/[ˈˌːʲ\s]/g, "");
+    const b = String(ipaB || "").replace(/[ˈˌːʲ\s]/g, "");
+    if (!a && !b) return 1.0;
+    if (!a || !b) return 0.0;
+    const dist = articulatoryEditDistance(a, b);
+    const denom = Math.max([...a].length, [...b].length);
+    return Math.max(0.0, 1.0 - dist / denom);
+  }
 
-    const D = Array.from({ length: n }, () => new Float64Array(m));
-    D[0][0] = costMatrix[0][0];
-    for (let i = 1; i < n; i++) D[i][0] = D[i - 1][0] + costMatrix[i][0];
-    for (let j = 1; j < m; j++) D[0][j] = D[0][j - 1] + costMatrix[0][j];
+  function alignWordSequences(targetWords, spokenWords, targetIpas, spokenIpas) {
+    const n = targetWords.length;
+    const m = spokenWords.length;
+    if (n === 0) return { mappedWords: [], mappedIndices: [] };
+    if (m === 0) return { mappedWords: targetWords.map(() => "-"), mappedIndices: targetWords.map(() => -1) };
 
-    for (let i = 1; i < n; i++) {
-      const rowC = costMatrix[i];
-      const prevD = D[i - 1];
-      const currD = D[i];
-      for (let j = 1; j < m; j++) {
-        const c = rowC[j];
-        const dDiag = prevD[j - 1] + 2.0 * c;
-        const dUp = prevD[j] + c;
-        const dLeft = currD[j - 1] + c;
-        currD[j] = dDiag <= dUp && dDiag <= dLeft ? dDiag : dUp <= dLeft ? dUp : dLeft;
+    const gapTarget = -0.55;
+    const gapSpoken = -0.35;
+    const sim = Array.from({ length: n }, () => new Float64Array(m));
+    for (let i = 0; i < n; i++) {
+      const tw = targetWords[i].toLowerCase().replace(PUNCT_RE, "");
+      const ti = targetIpas[i] || "";
+      for (let j = 0; j < m; j++) {
+        const sw = spokenWords[j].toLowerCase().replace(PUNCT_RE, "");
+        const si = spokenIpas[j] || "";
+        if (tw && tw === sw) {
+          sim[i][j] = 1.0;
+        } else {
+          const blended = 0.72 * phoneticSimilarity(ti, si) + 0.28 * phoneticSimilarity(tw, sw);
+          sim[i][j] = blended * 1.6 - 0.6;
+        }
       }
     }
 
-    let i = n - 1;
-    let j = m - 1;
-    const pathI = [i];
-    const pathJ = [j];
-    while (i > 0 || j > 0) {
-      if (i > 0 && j > 0) {
-        const vDiag = D[i - 1][j - 1];
-        const vLeft = D[i][j - 1];
-        const vUp = D[i - 1][j];
-        if (vDiag <= vLeft && vDiag <= vUp) {
-          i--;
-          j--;
-        } else if (vLeft <= vUp) {
-          j--;
+    const dp = Array.from({ length: n + 1 }, () => new Float64Array(m + 1));
+    const bt = Array.from({ length: n + 1 }, () => new Uint8Array(m + 1));
+    for (let i = 1; i <= n; i++) { dp[i][0] = i * gapTarget; bt[i][0] = 1; }
+    for (let j = 1; j <= m; j++) { dp[0][j] = j * gapSpoken; bt[0][j] = 2; }
+
+    for (let i = 1; i <= n; i++) {
+      for (let j = 1; j <= m; j++) {
+        const diag = dp[i - 1][j - 1] + sim[i - 1][j - 1];
+        const up = dp[i - 1][j] + gapTarget;
+        const left = dp[i][j - 1] + gapSpoken;
+        if (diag >= up && diag >= left) {
+          dp[i][j] = diag; bt[i][j] = 0;
+        } else if (up >= left) {
+          dp[i][j] = up; bt[i][j] = 1;
         } else {
-          i--;
+          dp[i][j] = left; bt[i][j] = 2;
         }
-      } else if (i > 0) {
+      }
+    }
+
+    const mappedWords = new Array(n).fill("-");
+    const mappedIndices = new Array(n).fill(-1);
+    let i = n, j = m;
+    while (i > 0 || j > 0) {
+      const move = bt[i][j];
+      if (i > 0 && j > 0 && move === 0) {
+        if (sim[i - 1][j - 1] > -0.45) {
+          mappedWords[i - 1] = spokenWords[j - 1];
+          mappedIndices[i - 1] = j - 1;
+        }
+        i--; j--;
+      } else if (i > 0 && (j === 0 || move === 1)) {
         i--;
       } else {
         j--;
-      }
-      pathI.push(i);
-      pathJ.push(j);
-    }
-
-    pathI.reverse();
-    pathJ.reverse();
-
-    const xMin = pathJ[0];
-    const xMax = pathJ[pathJ.length - 1];
-    const warpingIndex = [];
-    let p = 0;
-    for (let x = xMin; x <= xMax; x++) {
-      while (p < pathJ.length - 1 && pathJ[p + 1] < x) p++;
-      if (pathJ[p] === x) {
-        warpingIndex.push(pathI[p]);
-      } else if (p < pathJ.length - 1) {
-        const t = (x - pathJ[p]) / (pathJ[p + 1] - pathJ[p]);
-        warpingIndex.push(Math.floor(pathI[p] + t * (pathI[p + 1] - pathI[p])));
-      } else {
-        warpingIndex.push(pathI[pathI.length - 1]);
-      }
-    }
-    if (warpingIndex.length > 0) warpingIndex[0] = pathI[0];
-    return warpingIndex;
-  }
-
-  function getBestMappedWords(wordsEstimated, wordsReal) {
-    if (!wordsReal.length) return { mappedWords: [], mappedIndices: [] };
-    if (!wordsEstimated.length) {
-      return {
-        mappedWords: wordsReal.map(() => "-"),
-        mappedIndices: wordsReal.map(() => -1),
-      };
-    }
-
-    const nEst = wordsEstimated.length;
-    const nReal = wordsReal.length;
-
-    // Transposed cost matrix: shape (nReal, nEst + 1) matching Python word_distance_matrix.T
-    const costT = Array.from({ length: nReal }, (_, r) => {
-      const row = new Float64Array(nEst + 1);
-      const rw = wordsReal[r];
-      for (let e = 0; e < nEst; e++) {
-        row[e] = editDistance(wordsEstimated[e], rw);
-      }
-      row[nEst] = rw.length; // blank row
-      return row;
-    });
-
-    const mappedIndicesRaw = fastDtwWarpingPath(costT).slice(0, nEst);
-    const buckets = Array.from({ length: nReal }, () => []);
-    for (let estIdx = 0; estIdx < mappedIndicesRaw.length; estIdx++) {
-      const realIdx = mappedIndicesRaw[estIdx];
-      if (realIdx >= 0 && realIdx < nReal && estIdx < nEst) {
-        buckets[realIdx].push(estIdx);
-      }
-    }
-
-    const mappedWords = [];
-    const mappedIndices = [];
-    for (let r = 0; r < nReal; r++) {
-      const cands = buckets[r];
-      if (cands.length === 0) {
-        mappedWords.push("-");
-        mappedIndices.push(-1);
-      } else if (cands.length === 1) {
-        mappedWords.push(wordsEstimated[cands[0]]);
-        mappedIndices.push(cands[0]);
-      } else {
-        let bestErr = Infinity;
-        let bestWord = "-";
-        let bestIdx = -1;
-        for (const cIdx of cands) {
-          const err = editDistance(wordsEstimated[cIdx], wordsReal[r]);
-          if (err < bestErr) {
-            bestErr = err;
-            bestWord = wordsEstimated[cIdx];
-            bestIdx = cIdx;
-          }
-        }
-        mappedWords.push(bestWord);
-        mappedIndices.push(bestIdx);
       }
     }
     return { mappedWords, mappedIndices };
   }
 
-  function getWhichLettersCorrect(realWord, transcribedLetters) {
-    const out = [];
-    for (let i = 0; i < realWord.length; i++) {
-      const ch = realWord[i].toLowerCase();
-      const isPunct = PUNCT_RE.test(ch);
-      PUNCT_RE.lastIndex = 0;
-      if (isPunct || (i < transcribedLetters.length && ch === String(transcribedLetters[i]).toLowerCase())) {
-        out.push("1");
-      } else {
-        out.push("0");
+  function letterFlagsForWord(targetWord, targetIpa, spokenIpa, simScore) {
+    const chars = [...String(targetWord || "")];
+    if (!chars.length) return "";
+    if (simScore >= 0.88) return "1".repeat(chars.length);
+    if (simScore <= 0.15 || !spokenIpa) return "0".repeat(chars.length);
+    const tIpa = [...String(targetIpa || "").replace(/[ˈˌːʲ\s]/g, "")];
+    const sIpa = [...String(spokenIpa || "").replace(/[ˈˌːʲ\s]/g, "")];
+    const nLet = chars.length;
+    const nTi = Math.max(1, tIpa.length);
+    let out = "";
+    for (let idx = 0; idx < nLet; idx++) {
+      const pi = Math.min(nTi - 1, Math.floor((idx * nTi) / nLet));
+      const ch = tIpa[pi] || chars[idx].toLowerCase();
+      const winStart = Math.max(0, Math.floor((pi * sIpa.length) / nTi) - 2);
+      const winEnd = Math.min(sIpa.length, winStart + 5);
+      let best = 1.0;
+      for (let k = winStart; k < winEnd; k++) {
+        const c = phonemeSubCost(ch, sIpa[k]);
+        if (c < best) best = c;
       }
+      out += best <= 0.40 ? "1" : "0";
     }
-    return out.join("");
+    return out;
   }
 
   // =========================================================================
@@ -295,9 +285,17 @@
     return s;
   }
 
+  const EN_IPA_OVERRIDES = {
+    us: "ʌs", "it's": "ɪts", "i'm": "aɪm", "don't": "doʊnt", "doesn't": "ˈdʌzənt",
+    "can't": "kænt", "won't": "woʊnt", "we're": "wɪr", "they're": "ðɛr",
+    "you're": "jʊr", "he's": "hiz", "she's": "ʃiz", "that's": "ðæts",
+    "what's": "wʌts", "let's": "lɛts", "i've": "aɪv", "i'll": "aɪl",
+  };
+
   function enWordToIpaFallback(word) {
-    let s = word.toLowerCase().replace(/[^a-z']/g, "");
+    let s = word.toLowerCase().replace(/[^a-z']/g, "").replace(/^'+|'+$/g, "");
     if (!s) return "";
+    if (EN_IPA_OVERRIDES[s]) return EN_IPA_OVERRIDES[s];
     if (enIpaLexicon && enIpaLexicon[s]) return enIpaLexicon[s];
     // Try stripping common suffixes
     if (s.endsWith("s") && enIpaLexicon?.[s.slice(0, -1)]) return enIpaLexicon[s.slice(0, -1)] + "z";
@@ -524,11 +522,60 @@
     if (lang === "ur") return urWordToIpa(clean);
     if (lang === "ja") return jaWordToIpa(clean);
     if (lang === "ko") return koWordToIpa(clean);
+    if (lang === "ar") return arWordToIpa(clean);
+    if (lang === "pt") return ptWordToIpa(clean);
     if (lang === "zh") {
       if (zhMap && zhMap[clean]) return zhMap[clean];
       return [...clean].map((c) => (zhMap && zhMap[c]) || c).join(" ");
     }
     return clean;
+  }
+
+  const AR_IPA_MAP = {
+    "ا": "aː", "أ": "ʔa", "إ": "ʔi", "آ": "ʔaː", "ب": "b", "ت": "t", "ث": "θ",
+    "ج": "dʒ", "ح": "ħ", "خ": "x", "د": "d", "ذ": "ð", "ر": "r", "ز": "z",
+    "س": "s", "ش": "ʃ", "ص": "sˤ", "ض": "dˤ", "ط": "tˤ", "ظ": "ðˤ", "ع": "ʕ",
+    "غ": "ɣ", "ف": "f", "ق": "q", "ك": "k", "ل": "l", "م": "m", "ن": "n",
+    "ه": "h", "ة": "a", "و": "uː", "ي": "iː", "ى": "aː", "ئ": "ʔ", "ؤ": "ʔ",
+    "ء": "ʔ", "َ": "a", "ِ": "i", "ُ": "u", "ً": "an", "ٍ": "in", "ٌ": "un", "ّ": "ː",
+  };
+  function arWordToIpa(word) {
+    return [...String(word || "")].map((c) => AR_IPA_MAP[c] || "").join("");
+  }
+
+  function ptWordToIpa(word) {
+    let s = String(word || "").toLowerCase();
+    s = s
+      .replace(/ção$/g, "sãw")
+      .replace(/ções$/g, "sõjs")
+      .replace(/ão/g, "ãw")
+      .replace(/ões/g, "õjs")
+      .replace(/õe/g, "õj")
+      .replace(/ãe/g, "ãj")
+      .replace(/lh/g, "ʎ")
+      .replace(/nh/g, "ɲ")
+      .replace(/ch/g, "ʃ")
+      .replace(/qu(?=[eiéêí])/g, "k")
+      .replace(/gu(?=[eiéêí])/g, "ɡ")
+      .replace(/rr|^r/g, "ʁ")
+      .replace(/ss/g, "s")
+      .replace(/([aeiouáéíóúâêôãõ])s([aeiouáéíóúâêôãõ])/g, "$1z$2")
+      .replace(/ç|c(?=[eiéêí])/g, "s")
+      .replace(/c/g, "k")
+      .replace(/g(?=[eiéêí])|j/g, "ʒ")
+      .replace(/x/g, "ʃ")
+      .replace(/h/g, "")
+      .replace(/l$/g, "w")
+      .replace(/[áà]/g, "a")
+      .replace(/â/g, "ɐ")
+      .replace(/é/g, "ɛ")
+      .replace(/ê/g, "e")
+      .replace(/í/g, "i")
+      .replace(/ó/g, "ɔ")
+      .replace(/ô/g, "o")
+      .replace(/ú/g, "u")
+      .replace(/r/g, "ɾ");
+    return s;
   }
 
   function tokenize(text, lang) {
@@ -741,7 +788,7 @@
       let bestGain = -1;
       const scanLimit = Math.min(remaining.length, 30);
       for (let k = 0; k < scanLimit; k++) {
-        const ipa = String(bucket[remaining[k]]?.ipa || "").replace(/[\sˈˌ.!?;:'"()-]/g, "");
+        const ipa = String(bucket[remaining[k]]?.ipa || "").replace(/[\sˈˌ.,!?;:'"()-]/g, "");
         let gain = 0;
         const localSeen = new Set();
         for (const ch of ipa) {
@@ -757,7 +804,7 @@
       }
       const pickedIdx = remaining.splice(bestPos, 1)[0];
       ordered.push(pickedIdx);
-      const ipa = String(bucket[pickedIdx]?.ipa || "").replace(/[\sˈˌ.!?;:'"()-]/g, "");
+      const ipa = String(bucket[pickedIdx]?.ipa || "").replace(/[\sˈˌ.,!?;:'"()-]/g, "");
       for (const ch of ipa) seenPhones.add(ch);
     }
     return ordered.concat(remaining);
@@ -849,13 +896,20 @@
     return `/api/tts?text=${encodeURIComponent(clean)}&lang=${encodeURIComponent(lang)}`;
   }
 
-  async function transcribeAudio(audioBlob, language, mode = "words") {
+  async function transcribeAudio(audioBlob, language, mode = "words", opts = {}) {
     const form = new FormData();
     const mime = audioBlob.type || "audio/webm";
     const ext = mime.includes("mp4") ? "mp4" : mime.includes("wav") ? "wav" : mime.includes("ogg") ? "ogg" : "webm";
     form.append("audio", audioBlob, `recording.${ext}`);
     form.append("language", language || "en");
     form.append("mode", mode || "words");
+    if (opts && opts.dualDetect) {
+      form.append("dual_detect", "true");
+      if (opts.nativeLang) form.append("native_lang", opts.nativeLang);
+    }
+    if (opts && opts.contextPrompt) {
+      form.append("context_prompt", String(opts.contextPrompt).slice(0, 360));
+    }
 
     const res = await fetch("/api/transcribe", { method: "POST", body: form });
     const data = await res.json().catch(() => ({}));
@@ -888,27 +942,25 @@
       estEnds = wordsEstimated.map((_, idx) => (idx + 1) * step + 0.05);
     }
 
-    const { mappedWords, mappedIndices } = getBestMappedWords(wordsEstimated, wordsReal);
+    const realIpaList = wordsReal.map((w) => convertWordToIpa(w, lang, zhMap));
+    const estIpaList = wordsEstimated.map((w) => convertWordToIpa(w, lang, zhMap));
+    const { mappedWords, mappedIndices } = alignWordSequences(wordsReal, wordsEstimated, realIpaList, estIpaList);
 
-    const realIpaList = [];
     const matchedIpaList = [];
     const startTimes = [];
     const endTimes = [];
     const categories = [];
     const letterFlags = [];
-
-    let totalMismatches = 0;
-    let totalChars = 0;
+    const wordScores = [];
+    const weakCounts = {};
 
     for (let i = 0; i < wordsReal.length; i++) {
       const realW = wordsReal[i];
       const estW = mappedWords[i] || "-";
       const estIdx = mappedIndices[i];
-
-      const rIpa = convertWordToIpa(realW, lang, zhMap);
-      const mIpa = estW === "-" ? "-" : convertWordToIpa(estW, lang, zhMap);
-      realIpaList.push(rIpa);
-      matchedIpaList.push(mIpa);
+      const rIpa = realIpaList[i];
+      const mIpa = estIdx >= 0 && estIdx < estIpaList.length ? estIpaList[estIdx] : "-";
+      matchedIpaList.push(mIpa || "-");
 
       if (estIdx >= 0 && estIdx < estStarts.length) {
         startTimes.push(estStarts[estIdx].toFixed(3));
@@ -918,45 +970,55 @@
         endTimes.push("0.0");
       }
 
-      // Word accuracy (matches pronunciationTrainer.py)
-      const isCjk = lang === "zh" || lang === "ja";
-      const rCmp = (isCjk ? rIpa.replace(/\s+/g, "") : realW).replace(PUNCT_RE, "").toLowerCase();
-      const eCmp = (isCjk ? (estW === "-" ? "" : mIpa.replace(/\s+/g, "")) : estW)
-        .replace(PUNCT_RE, "")
-        .toLowerCase();
-      const dist = editDistance(rCmp, eCmp);
-      totalMismatches += dist;
-      totalChars += rCmp.length;
+      const sim = estW === "-" ? 0.0 : phoneticSimilarity(rIpa, mIpa);
+      wordScores.push(sim);
 
-      const wordAcc =
-        rCmp.length > 0
-          ? Math.max(0, ((rCmp.length - dist) / rCmp.length) * 100)
-          : rCmp === eCmp
-          ? 100
-          : 0;
-      categories.push(wordAcc >= 70.0 ? 0 : wordAcc >= 59.5 ? 1 : 2);
-
-      // Letter-level alignment
-      const rClean = realW.toLowerCase().replace(KEEP_WORD_CHARS_RE, "") || realW.toLowerCase();
-      const eClean = estW.toLowerCase().replace(KEEP_WORD_CHARS_RE, "") || "-";
-      if (rClean === eClean) {
-        letterFlags.push("1".repeat(rClean.length));
-      } else if (eClean === "-") {
-        letterFlags.push("0".repeat(rClean.length));
+      if (sim >= 0.80) {
+        categories.push(0);
+      } else if (sim >= 0.50) {
+        categories.push(1);
       } else {
-        const { mappedWords: mappedLetters } = getBestMappedWords([...eClean], [...rClean]);
-        letterFlags.push(getWhichLettersCorrect(rClean, mappedLetters));
+        categories.push(2);
+        for (const ch of [...String(rIpa || "").replace(/[ˈˌːʲ\s]/g, "")]) {
+          if (ARTICULATORY_TIPS[ch]) weakCounts[ch] = (weakCounts[ch] || 0) + 1;
+        }
       }
+
+      const rClean = realW.toLowerCase().replace(KEEP_WORD_CHARS_RE, "") || realW.toLowerCase();
+      letterFlags.push(letterFlagsForWord(rClean, rIpa, mIpa === "-" ? "" : mIpa, sim));
     }
 
-    const overallAcc =
-      totalChars > 0 ? Math.round(Math.max(0, Math.min(100, ((totalChars - totalMismatches) / totalChars) * 100))) : 100;
+    const phoneticScore = Math.round(
+      (wordScores.reduce((a, b) => a + b, 0) / Math.max(1, wordScores.length)) * 100
+    );
+    const totalDur = Math.max(0.6, Number(asrResult.duration || 0) || (estEnds.length ? estEnds[estEnds.length - 1] : wordsEstimated.length * 0.45));
+    const wpm = wordsEstimated.length > 0 ? Math.round((wordsEstimated.length / totalDur) * 60) : 0;
+    const paceScore = wpm >= 75 && wpm <= 185 ? 100 : Math.max(55, 100 - Math.abs(wpm - 125) * 0.45);
+    const fluencyScore = wordsEstimated.length > 0 ? Math.round(paceScore) : 0;
+    const overallAcc = wordsEstimated.length > 0
+      ? Math.max(0, Math.min(100, Math.round(0.86 * phoneticScore + 0.14 * fluencyScore)))
+      : 0;
 
-    const recordingIpa = wordsEstimated.map((w) => convertWordToIpa(w, lang, zhMap)).join(" ");
+    const weakPhonemes = Object.entries(weakCounts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([p]) => p);
+
+    let coachingTip = "";
+    if (overallAcc >= 90) {
+      coachingTip = `Crisp articulation at ${wpm} WPM! Try shadowing at 1.1x speed to lock in natural rhythm.`;
+    } else if (weakPhonemes.length) {
+      coachingTip = ARTICULATORY_TIPS[weakPhonemes[0]];
+    } else if (overallAcc >= 70) {
+      coachingTip = "Good clarity overall! Tap any amber or red word below to hear the target sound and repeat it slowly.";
+    } else {
+      coachingTip = "Speak a little closer to the mic and break longer words into clear syllables before linking them.";
+    }
 
     return {
+      engine: "talkvance-v2-proprietary",
       real_transcript: recordingTranscript,
-      ipa_transcript: recordingIpa,
+      ipa_transcript: estIpaList.join(" "),
       pronunciation_accuracy: String(overallAcc),
       real_transcripts: wordsReal.join(" "),
       matched_transcripts: mappedWords.join(" "),
@@ -966,6 +1028,12 @@
       start_time: startTimes.join(" "),
       end_time: endTimes.join(" "),
       is_letter_correct_all_words: letterFlags.join(" ") + (letterFlags.length ? " " : ""),
+      speaking_wpm: wpm,
+      phonetic_score: phoneticScore,
+      fluency_score: fluencyScore,
+      audio_duration_sec: Number(totalDur.toFixed(2)),
+      coaching_tip: coachingTip,
+      weak_phonemes: weakPhonemes,
     };
   }
 
@@ -997,6 +1065,12 @@
       { name: "Past", markers: ["couple of years ago","i used to","when this first started","looking back","initial approach","in the past","originally","when i started","previously","years ago","last year","began","started"] },
       { name: "Present", markers: ["today, however","today","currently","at a stage where","right now","biggest difference","at present","these days","so far","now","developed","present state"] },
       { name: "Future", markers: ["looking ahead","my goal is","over the next year","i plan to","expect this will lead","in the future","moving forward","aspirations","plan to","will","aim to","hope to"] },
+    ],
+    STAR: [
+      { name: "Situation", markers: ["at my previous","there was a time","when i was","at that time","in my last","during a project","on a project","we were facing","to give context","to give you some context","the situation was","situation","a while ago","last year","recently","while working on","in college","at university","at work","in school","our team"] },
+      { name: "Task", markers: ["my responsibility","i was tasked","my goal was","i needed to","responsible for","objective was","my role was","assigned to","challenge was","had to make sure","target was","expected to","task","i had to","my job was"] },
+      { name: "Action", markers: ["so i","first i","i took the initiative","i stepped in","i organized","i created","i spoke with","i implemented","i worked with","what i did","i led","i analyzed","i designed","i redesigned","i automated","i resolved","i fixed","i built","i developed","i coordinated","i collaborated","i solved","i reached out","i set up","i prepared","specifically i","i proposed","i decided","action"] },
+      { name: "Result", markers: ["as a result","in the end","ultimately","which led to","we achieved","improved by","reduced by","increased by","outcome was","learned that","successfully","ended up","impact was","resulted in","result","we delivered","we finished"] },
     ],
   };
 
@@ -1205,7 +1279,8 @@
       total_fillers: fillersArr.reduce((acc, f) => acc + f.count, 0),
       overly_repeated: overlyRepeated,
       framework_stages: frameworkStages,
-      structure_score: structureScore...pauseMetrics,
+      structure_score: structureScore,
+      ...pauseMetrics,
     };
   }
 

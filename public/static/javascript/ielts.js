@@ -7,11 +7,76 @@
     'use strict';
 
     const IS_NETLIFY = typeof window.TalkVanceEngine !== 'undefined';
-    const DATA_VER = '15';
+    const DATA_VER = '36';
     const DEV_UNLOCK_KEY = 'talkvance_dev_unlock';
     const DEV_SECRET_CODE = '3333';
+    const SVG_DEV_KEY = '<svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>';
+    const SVG_DEV_LOCK = '<svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+
+    function isDevOnlyUnlocked() {
+        try { return localStorage.getItem(DEV_UNLOCK_KEY) === DEV_SECRET_CODE; } catch (e) { return false; }
+    }
+
+    function updateIeltsDevButtonUI() {
+        const btn = document.getElementById('ieDevUnlockBtn');
+        if (!btn) return;
+        const unlocked = isDevUnlocked();
+        const isDev = isDevOnlyUnlocked();
+        btn.classList.toggle('hidden', !unlocked);
+        btn.classList.toggle('unlocked', unlocked);
+        btn.innerHTML = unlocked
+            ? (isDev ? `${SVG_DEV_LOCK} <span>Lock Dev</span>` : `${SVG_DEV_LOCK} <span>Student Access</span>`)
+            : SVG_DEV_KEY;
+        btn.title = unlocked
+            ? (isDev ? 'Developer Mode active. Click to re-lock.' : 'Private Student Access active. Click to lock.')
+            : '';
+    }
+
+    window.handleIeltsDevUnlockClick = function () {
+        if (isDevUnlocked()) {
+            try { localStorage.removeItem(DEV_UNLOCK_KEY); } catch (e) {}
+            if (window.TalkVanceAccess && typeof window.TalkVanceAccess.lockStudent === 'function') {
+                window.TalkVanceAccess.lockStudent();
+            } else {
+                try { localStorage.removeItem('talkvance_private_student'); } catch (e) {}
+            }
+            updateIeltsDevButtonUI();
+            if (activeSection !== 'hub') window.selectIeltsTab(activeSection);
+            return;
+        }
+        const modal = document.getElementById('ieDevCodeModal');
+        const inp = document.getElementById('ieDevCodeInput');
+        const err = document.getElementById('ieDevCodeErr');
+        if (modal) {
+            modal.classList.remove('hidden');
+            if (err) err.classList.add('hidden');
+            if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 50); }
+        }
+    };
+
+    window.closeIeltsDevModal = function () {
+        document.getElementById('ieDevCodeModal')?.classList.add('hidden');
+    };
+
+    window.submitIeltsDevCode = function (ev) {
+        if (ev) ev.preventDefault();
+        const inp = document.getElementById('ieDevCodeInput');
+        const err = document.getElementById('ieDevCodeErr');
+        if (String((inp && inp.value) || '').trim() === DEV_SECRET_CODE) {
+            try { localStorage.setItem(DEV_UNLOCK_KEY, DEV_SECRET_CODE); } catch (e) {}
+            window.closeIeltsDevModal();
+            updateIeltsDevButtonUI();
+            if (activeSection === 'mock' && mockState) renderMockTab();
+            else if (activeSection !== 'hub') window.selectIeltsTab(activeSection);
+        } else if (err) {
+            err.textContent = 'Incorrect code. Please try again.';
+            err.classList.remove('hidden');
+        }
+    };
 
     let ieltsData = null;
+    let ieltsMocksData = null;
+    let mockEditionFilter = 'all';
     let activeSection = 'hub'; // 'hub' | 'overview' | 'part1' | 'part2' | 'part3' | 'mock' | 'idioms' | 'cohesive'
     let selectedL1 = localStorage.getItem('talkvance_grammar_l1') || 'id';
 
@@ -78,7 +143,13 @@
     }
 
     function isDevUnlocked() {
-        try { return localStorage.getItem(DEV_UNLOCK_KEY) === DEV_SECRET_CODE; } catch (e) { return false; }
+        try {
+            if (isDevOnlyUnlocked()) return true;
+            if (window.TalkVanceAccess && typeof window.TalkVanceAccess.isPrivateStudent === 'function') {
+                return window.TalkVanceAccess.isPrivateStudent();
+            }
+            return Boolean(localStorage.getItem('talkvance_private_student'));
+        } catch (e) { return false; }
     }
 
     function showToast(msg) {
@@ -113,12 +184,15 @@
         if (window.TalkVanceSFX) window.TalkVanceSFX.playCue();
     }
 
-    function playBandSfx(band) {
+    function playPracticeSfx(diag) {
         if (!window.TalkVanceSFX) return;
-        const b = Number(band) || 0;
-        if (b >= 7.0) window.TalkVanceSFX.playCorrect();
-        else if (b >= 6.0) window.TalkVanceSFX.playClose();
-        else window.TalkVanceSFX.playRetry();
+        if (diag && diag.timing_status === 'green' && (diag.linkers_detected || []).length >= 1) {
+            window.TalkVanceSFX.playCorrect();
+        } else if (diag && diag.timing_status === 'green') {
+            window.TalkVanceSFX.playClose();
+        } else {
+            window.TalkVanceSFX.playCue();
+        }
     }
 
     function clearTimersAndMedia() {
@@ -153,19 +227,58 @@
         });
     }
 
-    async function transcribeEn(blob, wordTimestamps = false) {
-        if (IS_NETLIFY) {
-            return await window.TalkVanceEngine.transcribeAudio(blob, 'en', wordTimestamps ? 'words' : 'fast');
+    async function encodeAudioForAI(blob) {
+        if (!blob || blob.size < 250 || blob.size > 3500000) return {};
+        try {
+            const dataUrl = await blobToBase64(blob);
+            const rawB64 = String(dataUrl || '').includes(',') ? String(dataUrl).split(',')[1] : String(dataUrl || '');
+            if (!rawB64 || rawB64.length < 200) return {};
+            return {
+                audio_base64: rawB64,
+                audio_mime: (blob.type || 'audio/webm').split(';')[0].trim() || 'audio/webm',
+            };
+        } catch (e) {
+            return {};
         }
-        const b64 = await blobToBase64(blob);
-        const res = await fetch('/api/transcribe_grammar', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ base64Audio: b64 }),
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Transcription failed');
-        return data;
+    }
+
+    const IELTS_CULTURAL_CONTEXT = 'IELTS Speaking response. Common proper nouns and holidays: Eid al-Fitr, Eid al-Adha, Ramadan, Lebaran, Diwali, Nowruz, Lunar New Year, Hanukkah, Christmas, Thanksgiving, Jakarta, Bali, Baku, Istanbul, Tokyo, Seoul.';
+
+    async function transcribeEn(blob, wordTimestamps = false, contextPrompt = '') {
+        const nativeLang = (window.TalkVanceDualTrans && window.TalkVanceDualTrans.getNativeLang()) || 'en';
+        const fullPrompt = contextPrompt
+            ? `${IELTS_CULTURAL_CONTEXT} Question: ${String(contextPrompt).slice(0, 140)}`
+            : IELTS_CULTURAL_CONTEXT;
+        let data;
+        if (IS_NETLIFY) {
+            data = await window.TalkVanceEngine.transcribeAudio(blob, 'en', wordTimestamps ? 'words' : 'fast', {
+                dualDetect: true,
+                nativeLang,
+                contextPrompt: fullPrompt,
+            });
+        } else {
+            const b64 = await blobToBase64(blob);
+            const res = await fetch('/api/transcribe_grammar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    base64Audio: b64,
+                    language: 'en',
+                    native_lang: nativeLang,
+                    dual_detect: true,
+                    context_prompt: fullPrompt,
+                }),
+            });
+            data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Transcription failed');
+        }
+        const text = String(data?.text || '').trim();
+        const detectedLang = String(data?.detected_language || 'en').toLowerCase().trim();
+        let englishTrans = String(data?.english_translation || '').trim();
+        if (text && !englishTrans && detectedLang !== 'en' && window.TalkVanceDualTrans) {
+            englishTrans = await window.TalkVanceDualTrans.fetchEnglish(text, detectedLang);
+        }
+        return { ...data, text, detected_language: detectedLang, english_translation: englishTrans };
     }
 
     async function evalReadAloud(targetText, blob) {
@@ -265,38 +378,159 @@
         `;
     }
 
-    function renderPracticeDiagnosticHtml(data, transcript, durSec) {
-        const b = data.bands || {};
+    function formatBoldMarkers(raw) {
+        return esc(String(raw || '')).replace(/\*\*([^*]+)\*\*/g, '<strong class="ie-cohesive-bold">$1</strong>');
+    }
+
+    function renderTier1DiagnosticBlock(t1, isRel, isMultimodalAudio) {
+        if (!t1 || !Array.isArray(t1.criteria_table)) return '';
+        const qBand = typeof t1.question_overall_band === 'number' ? t1.question_overall_band.toFixed(1) : null;
+        const slotsHtml = (t1.framework_slots || []).map(s =>
+            `<span class="ie-slot-pill ${s.hit ? 'hit' : 'miss'}">${esc(s.slot)} ${s.hit ? '&#10003;' : '&#10007;'}</span>`
+        ).join('<span class="ie-slot-arr">&rarr;</span>');
+        const rwPlain = String(t1.band75_rewrite || '').replace(/\*\*/g, '');
+        return `
+            <div class="ie-tier-panel ie-tier1-panel">
+                <div class="ie-tier-head">
+                    <div>
+                        <span class="ie-tier-badge">Tier 1 &bull; Single-Question Criterion Diagnostic${isMultimodalAudio ? ' &bull; Direct Audio' : ''}</span>
+                        <div class="ie-tier-meta">${esc(t1.pace_verdict || '')}</div>
+                    </div>
+                    ${qBand ? `<div class="ie-band-pill"><span>Est. Band</span><strong>${qBand}</strong></div>` : ''}
+                </div>
+                ${slotsHtml ? `
+                    <div class="ie-fw-slot-bar">
+                        <span class="ie-fw-slot-name">${esc(t1.framework_name || 'Framework')}:</span>
+                        <div class="ie-fw-slots">${slotsHtml}</div>
+                    </div>
+                ` : ''}
+                <div class="ie-table-scroll">
+                    <table class="ie-handbook-table">
+                        <thead>
+                            <tr>
+                                <th>Criterion</th>
+                                <th>Band</th>
+                                <th>Transcript Evidence &amp; Diagnosis</th>
+                                <th>Targeted Band-Up Correction</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${t1.criteria_table.map(row => `
+                                <tr>
+                                    <td><strong>${esc(row.criterion)}</strong> <span class="ie-crit-code">(${esc(row.short)})</span></td>
+                                    <td><span class="ie-band-chip">${Number(row.band || 6).toFixed(1)}</span></td>
+                                    <td>${esc(row.evidence_diagnosis || '')}</td>
+                                    <td class="ie-td-up">${esc(row.targeted_band_up || '')}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                ${t1.band75_rewrite ? `
+                    <div class="ie-rewrite-box" style="margin-top:12px;">
+                        <div class="ie-rewrite-head">
+                            <strong>${isRel ? 'Band 7.5+ Model Rewrite of Your Own Idea (Cohesive Markers Bolded)' : 'Suggested Band 7.5+ On-Topic Model Answer'}</strong>
+                            <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(rwPlain).replace(/"/g, '&quot;')})">${ICO.vol} Shadow / Listen</button>
+                        </div>
+                        <p>${formatBoldMarkers(t1.band75_rewrite)}</p>
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    }
+
+    function renderTier2PartBlock(t2) {
+        if (!t2 || !t2.snapshot) return '';
+        const s = t2.snapshot;
+        return `
+            <div class="ie-tier-panel ie-tier2-panel">
+                <div class="ie-tier-head">
+                    <div>
+                        <span class="ie-tier-badge">${esc(t2.title || `Tier 2 • Part ${t2.part} Diagnostic`)}</span>
+                        <div class="ie-tier-meta">
+                            Duration: <strong>${fmtSec(s.total_duration_sec || 0)}</strong>
+                            ${s.questions_answered ? ` &bull; Answered: <strong>${s.questions_answered}</strong>` : ''}
+                            ${s.avg_turn_sec && t2.part !== 2 ? ` &bull; Avg Turn: <strong>${s.avg_turn_sec}s</strong>` : ''}
+                            &bull; Target: <strong>${esc(s.target_zone || '')}</strong>
+                            ${s.perspective_shift ? ` &bull; Perspective Shift: <strong>${esc(s.perspective_shift)}</strong>` : ''}
+                        </div>
+                    </div>
+                    ${typeof s.estimated_band === 'number' ? `<div class="ie-band-pill"><span>Part ${t2.part} Band</span><strong>${s.estimated_band.toFixed(1)}</strong></div>` : ''}
+                </div>
+                <div class="ie-table-scroll">
+                    <table class="ie-handbook-table">
+                        <thead>
+                            <tr><th>Criterion</th><th>Band</th><th>Part ${t2.part} Performance Audit</th></tr>
+                        </thead>
+                        <tbody>
+                            ${(t2.part_audit || []).map(row => `
+                                <tr>
+                                    <td><strong>${esc(row.criterion)}</strong> <span class="ie-crit-code">(${esc(row.short)})</span></td>
+                                    <td><span class="ie-band-chip">${Number(row.band || 6).toFixed(1)}</span></td>
+                                    <td>${esc(row.audit || '')}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                ${t2.action_drill ? `<div class="ie-action-drill"><strong>Single Highest-Leverage Action Drill:</strong> ${esc(t2.action_drill)}</div>` : ''}
+            </div>
+        `;
+    }
+
+    function renderPracticeDiagnosticHtml(data, transcript, durSec, asrMeta = {}) {
         const p = data.pointers || {};
         const tCls = data.timing_status === 'green' ? 'ok' : 'warn';
+        const isRel = data.relevant !== false;
+        const pScore = typeof data.practice_score === 'number' ? data.practice_score : null;
+        const dualBar = window.TalkVanceDualTrans
+            ? window.TalkVanceDualTrans.renderHtml({
+                text: transcript,
+                targetLang: 'en',
+                detectedLang: asrMeta.detected_language || 'en',
+                englishTranslation: asrMeta.english_translation || '',
+            })
+            : '';
+        const propEsc = JSON.stringify(data.proposed_fix || '').replace(/"/g, '&quot;');
+        const showProposed = Boolean(
+            isRel && data.proposed_fix && data.proposed_fix.toLowerCase() !== String(transcript || '').toLowerCase()
+        );
+        const tier1Html = renderTier1DiagnosticBlock(data.tier1, isRel, Boolean(data.multimodal_audio));
         return `
             <div class="ie-diag-card">
-                <div class="ie-diag-top">
-                    <div class="ie-band-pill-lg"><span>Est. Band</span><strong>${Number(b.overall || 6.5).toFixed(1)}</strong></div>
-                    <div class="ie-band-mini-grid">
-                        <div class="ie-band-mini"><span>Fluency</span><strong>${Number(b.fluency || 6.5).toFixed(1)}</strong></div>
-                        <div class="ie-band-mini"><span>Lexical</span><strong>${Number(b.lexical || 6.5).toFixed(1)}</strong></div>
-                        <div class="ie-band-mini"><span>Grammar</span><strong>${Number(b.grammar || 6.5).toFixed(1)}</strong></div>
-                        <div class="ie-band-mini"><span>Articulation</span><strong>${Number(b.pronunciation || 6.5).toFixed(1)}</strong></div>
-                    </div>
+                <div class="ie-diag-top-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+                    <span class="cv-rel-badge ${isRel ? 'rel-yes' : 'rel-no'}">${isRel ? 'On-Topic' : 'Off-Topic / Wrong Language'}</span>
+                    ${pScore !== null ? `<span class="cv-score-pill">${pScore}% Practice Score</span>` : ''}
                 </div>
-                <div class="ie-heard-box"><strong>Transcript (${durSec}s):</strong> <em>"${esc(transcript)}"</em></div>
+                <div class="ie-heard-box"><strong>Transcript (${durSec}s):</strong> <em>"${esc(transcript)}"</em>${dualBar}</div>
+                ${showProposed ? `
+                    <div class="tv-proposed-card" style="margin:10px 0;">
+                        <div class="tv-proposed-head">
+                            <span class="tv-proposed-badge">Proposed Fix (Partial Credit Awarded)</span>
+                            <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${propEsc})">${ICO.vol} Hear Proposed</button>
+                        </div>
+                        <div class="tv-proposed-text">&ldquo;${esc(data.proposed_fix)}&rdquo;</div>
+                        ${data.proposed_explanation ? `<div class="tv-proposed-exp"><strong>Explanation:</strong> ${esc(data.proposed_explanation)}</div>` : ''}
+                    </div>
+                ` : ''}
                 <div class="ie-timing-pill ${tCls}">${ICO.clock} ${esc(data.timing_note || '')}</div>
                 ${typeof data.i_count === 'number' && data._showICount ? `<div class="ie-timing-pill ${data.i_count <= 1 ? 'ok' : 'warn'}">"I" Count: <strong>${data.i_count}</strong> (Goal: max 1 in Part 3 Zoom-Out!)</div>` : ''}
                 ${(data.linkers_detected && data.linkers_detected.length)
                     ? `<div class="ie-linkers-found">Cohesive Linkers Used: ${data.linkers_detected.map(l => `<span class="ie-orange-hl">${esc(l)}</span>`).join(' ')}</div>`
                     : ''}
-                <div class="ie-4color-grid">
-                    <div class="ie-ptr ie-ptr-green"><strong>Strength &amp; Logic</strong><p>${esc(p.green || '')}</p></div>
-                    <div class="ie-ptr ie-ptr-orange"><strong>Cohesion &amp; Flow</strong><p>${esc(p.orange || '')}</p></div>
-                    <div class="ie-ptr ie-ptr-red"><strong>Fix Needed</strong><p>${esc(p.red || '')}</p></div>
-                    <div class="ie-ptr ie-ptr-blue"><strong>Band-Up Coaching</strong><p>${esc(p.blue || '')}</p></div>
-                </div>
+                ${tier1Html || `
+                    <div class="ie-4color-grid">
+                        <div class="ie-ptr ie-ptr-green"><strong>Strength &amp; Logic</strong><p>${esc(p.green || '')}</p></div>
+                        <div class="ie-ptr ie-ptr-orange"><strong>Cohesion &amp; Flow</strong><p>${esc(p.orange || '')}</p></div>
+                        <div class="ie-ptr ie-ptr-red"><strong>Fix Needed</strong><p>${esc(p.red || '')}</p></div>
+                        <div class="ie-ptr ie-ptr-blue"><strong>Coaching Tip</strong><p>${esc(p.blue || '')}</p></div>
+                    </div>
+                `}
                 ${data.lexical_upgrade && data.lexical_upgrade.to ? `<div class="ie-lex-up"><strong>Lexical Upgrade:</strong> ${esc(data.lexical_upgrade.from)} &rarr; <span class="ie-orange-hl">${esc(data.lexical_upgrade.to)}</span></div>` : ''}
-                ${data.band_up_rewrite ? `
+                ${!tier1Html && data.band_up_rewrite ? `
                     <div class="ie-rewrite-box">
                         <div class="ie-rewrite-head">
-                            <strong>Band 7.5 to 8.0 Model Rewrite (Preserving Your Idea)</strong>
+                            <strong>${isRel ? 'Natural Model Rewrite (Preserving Your Idea)' : 'Suggested On-Topic Model Answer'}</strong>
                             <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(data.band_up_rewrite).replace(/"/g, '&quot;')})">${ICO.vol} Listen</button>
                         </div>
                         <p>${esc(data.band_up_rewrite)}</p>
@@ -319,6 +553,7 @@
             if (st) st.innerHTML = '<div class="gm-empty-state">Could not load IELTS Speaking Studio data. Please refresh.</div>';
             return;
         }
+        updateIeltsDevButtonUI();
         window.openIeltsHub();
     }
 
@@ -362,88 +597,164 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
+    function renderIeltsCircleIcon(svgHtml, bg, size) {
+        const sz = size || 44;
+        return `<span class="ie-circle-ico" style="width:${sz}px;height:${sz}px;background:${bg};" aria-hidden="true">${svgHtml}</span>`;
+    }
+
     function renderIeltsHub() {
         const stage = document.getElementById('ieltsStage');
-        const cards = [
-            {
-                id: 'overview',
-                icon: ICO.info,
-                tag: 'Start Here',
-                title: 'What is IELTS Speaking?',
-                desc: 'Test timing, 4 official grading criteria (25% each), full Band 0 to 9 descriptors, and a Band 5.5 vs. 7.5 voice warm-up.',
-                cta: 'Open Guide',
-            },
-            {
-                id: 'part1',
-                icon: ICO.chat,
-                tag: '6 Guided Steps',
-                title: 'IELTS Part 1 Practice',
-                desc: 'Master short everyday answers (15 to 25 seconds) with Mini-PREP, PPF frameworks, cohesive drills, and live AI Band-Up rewrites.',
-                cta: 'Practice Part 1',
-            },
-            {
-                id: 'part2',
-                icon: ICO.clock,
-                tag: '5 Guided Steps',
-                title: 'IELTS Part 2: 2-Minute Long Turn',
-                desc: 'Train 60-second keyword sprints (max 5 words per box), 45-second narrative bridges, and full 1:00 Prep + 2:00 Cue Card talks.',
-                cta: 'Practice Part 2',
-            },
-            {
-                id: 'part3',
-                icon: ICO.globe,
-                tag: '6 Guided Steps',
-                title: 'IELTS Part 3: Abstract Discussion',
-                desc: 'Zoom out from personal stories to society and trade-offs with our "I"-counter drill and 35 to 50 second analytical frameworks.',
-                cta: 'Practice Part 3',
-            },
-            {
-                id: 'mock',
-                icon: ICO.target,
-                tag: '4 Official-Style Tests',
-                title: 'IELTS 21 (2026) Mock Tests',
-                desc: 'Audio-first exam simulation (Tests 1 to 4): hidden-text examiner audio in Parts 1 & 3, Cue Card prep in Part 2, and full Official Band Report.',
-                cta: 'Start Mock Exam',
-                featured: true,
-            },
-            {
-                id: 'idioms',
-                icon: ICO.spark,
-                tag: '32 Modern Idioms',
-                title: 'Idioms & Natural Phrases',
-                desc: 'Speak-to-use mic loop with Indonesian & Turkish hints, fixed-phrase alerts, and 4-color AI pointers. Randomized or pick via Others.',
-                cta: 'Practice Idioms',
-            },
-            {
-                id: 'cohesive',
-                icon: ICO.link,
-                tag: '32 Connectors',
-                title: 'Cohesive Agents & Linkers',
-                desc: 'Master spoken connectors across 6 logical categories with live AI logic-mismatch detection, pause cues, and Band 7.5+ rewrites.',
-                cta: 'Practice Linkers',
-            },
+        const svgBook = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+        const svgChat = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>';
+        const svgClock = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+        const svgGlobe = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+        const svgTarget = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>';
+        const svgSpark = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>';
+        const svgLink = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+        const svgArrow = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
+        const partsRow = [
+            { id: 'part1', icon: svgChat, bg: '#0D9488', pill: '4-5 min', title: 'IELTS Part 1', desc: 'Short everyday interview answers', theme: 'ie-sym-teal' },
+            { id: 'part2', icon: svgClock, bg: '#0284C7', pill: '3 min', title: 'IELTS Part 2', desc: '1-min prep & 2-min cue-card talk', theme: 'ie-sym-blue' },
+            { id: 'part3', icon: svgGlobe, bg: '#4F46E5', pill: '4-5 min', title: 'IELTS Part 3', desc: 'Abstract two-way discussion', theme: 'ie-sym-indigo' },
         ];
 
+        const toolsRow = [
+            { id: 'mock', icon: svgTarget, bg: '#DC2626', pill: '20 Full Tests', title: 'Mock Tests', desc: 'Timed IELTS 17-21 Academic simulations', theme: 'ie-sym-red' },
+            { id: 'idioms', icon: svgSpark, bg: '#9333EA', pill: '32 Idioms', title: 'Idioms and Phrases', desc: 'Natural figurative expressions', theme: 'ie-sym-purple' },
+            { id: 'cohesive', icon: svgLink, bg: '#16A34A', pill: '32 Linkers', title: 'Cohesive Agents', desc: 'Logical connectors & smooth flow', theme: 'ie-sym-green' },
+        ];
+
+        const renderSymCard = (c) => `
+            <article class="ie-hub-sym-card ${c.theme}" onclick="selectIeltsTab('${c.id}')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')selectIeltsTab('${c.id}')">
+                <div class="ie-sym-card-top">
+                    ${renderIeltsCircleIcon(c.icon, c.bg, 44)}
+                    <span class="ie-sym-pill">${esc(c.pill)}</span>
+                </div>
+                <div class="ie-sym-card-body">
+                    <h3>${esc(c.title)}</h3>
+                    <p>${esc(c.desc)}</p>
+                </div>
+                <div class="ie-sym-card-foot">
+                    <span>Open Studio</span>
+                    ${svgArrow}
+                </div>
+            </article>
+        `;
+
         stage.innerHTML = `
-            <div class="ie-hub-grid">
-                ${cards.map(c => `
-                    <article class="ie-hub-card ${c.featured ? 'featured' : ''}" onclick="selectIeltsTab('${c.id}')">
-                        <div class="ie-hub-card-top">
-                            <span class="ie-hub-ico">${c.icon}</span>
-                            <span class="ie-pill-blue">${esc(c.tag)}</span>
+            <div class="ie-hub-sym-wrap">
+                <article class="ie-hub-anchor-card" onclick="selectIeltsTab('overview')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')selectIeltsTab('overview')">
+                    <div class="ie-anchor-left">
+                        ${renderIeltsCircleIcon(svgBook, 'linear-gradient(135deg, #2563EB, #0284C7)', 48)}
+                        <div class="ie-anchor-text">
+                            <div class="ie-anchor-title-row">
+                                <h3>What is IELTS?</h3>
+                                <span class="ie-sym-pill">Start Here</span>
+                            </div>
+                            <p>Test structure, 11-14 minute timing, and the 4 official speaking assessment criteria.</p>
                         </div>
-                        <h3>${esc(c.title)}</h3>
-                        <p>${esc(c.desc)}</p>
-                        <div class="ie-hub-card-foot">
-                            <span class="gm-mod-cta">${esc(c.cta)} &rarr;</span>
-                        </div>
-                    </article>
-                `).join('')}
+                    </div>
+                    <span class="ie-anchor-cta">Read Guide ${svgArrow}</span>
+                </article>
+
+                <div class="ie-hub-row-3">
+                    ${partsRow.map(renderSymCard).join('')}
+                </div>
+
+                <div class="ie-hub-row-3">
+                    ${toolsRow.map(renderSymCard).join('')}
+                </div>
             </div>
         `;
     }
 
     // =========================================================================
+    const IELTS_PROG_KEY = 'talkvance_ielts_progress_v1';
+
+    function loadIeltsProgress() {
+        try {
+            const p = JSON.parse(localStorage.getItem(IELTS_PROG_KEY) || '{}');
+            return (p && typeof p === 'object') ? p : {};
+        } catch (_) { return {}; }
+    }
+
+    function saveIeltsPartDone(partKey) {
+        const prog = loadIeltsProgress();
+        prog.partsDone = prog.partsDone || {};
+        prog.partsDone[partKey] = true;
+        prog.updatedAt = Date.now();
+        try { localStorage.setItem(IELTS_PROG_KEY, JSON.stringify(prog)); } catch (_) {}
+        if (window.TalkVanceCloud) {
+            window.TalkVanceCloud.recordStudyActivity(1);
+            window.TalkVanceCloud.setLastActivity({ label: `Continue IELTS (${partKey.toUpperCase()})`, href: '/ielts' });
+        }
+    }
+
+    function saveIeltsMockScore(test, officialBand) {
+        if (!test) return;
+        const prog = loadIeltsProgress();
+        const hist = Array.isArray(prog.mockHistory) ? prog.mockHistory : [];
+        const bandNum = Number(officialBand);
+        const safeBand = Number.isFinite(bandNum) ? Number(bandNum.toFixed(1)) : null;
+        hist.unshift({
+            mockId: test.id || test.title,
+            title: test.title || `Test ${test.number || ''}`,
+            overallBand: safeBand,
+            completedAt: Date.now(),
+        });
+        prog.mockHistory = hist.slice(0, 30);
+        if (safeBand !== null) prog.lastBand = safeBand;
+        prog.updatedAt = Date.now();
+        try { localStorage.setItem(IELTS_PROG_KEY, JSON.stringify(prog)); } catch (_) {}
+        if (window.TalkVanceCloud) {
+            window.TalkVanceCloud.recordStudyActivity(3);
+            window.TalkVanceCloud.setLastActivity({
+                label: safeBand !== null ? `IELTS Mock (Band ${safeBand.toFixed(1)})` : 'Continue IELTS Mock',
+                href: '/ielts',
+            });
+        }
+    }
+
+    function getBestMockBand(testId) {
+        const prog = loadIeltsProgress();
+        const hits = (prog.mockHistory || []).filter(m => m && m.mockId === testId && typeof m.overallBand === 'number');
+        if (!hits.length) return null;
+        return Math.max(...hits.map(h => h.overallBand));
+    }
+
+    function renderOfficialIeltsNoticeHtml() {
+        return `
+            <div class="ie-official-notice" role="note" style="margin-top:16px;">
+                <div class="ie-official-copy">
+                    <strong>Practice Estimate Notice:</strong> This AI score is for practice only and is <strong>not an official IELTS test</strong>. Certified human examiners remain the most accurate authority for official IELTS scoring.
+                </div>
+                <div class="ie-official-partners">
+                    <a href="https://takeielts.britishcouncil.org/" target="_blank" rel="noopener noreferrer" class="ie-partner-link" title="British Council IELTS">
+                        <img src="/static/images/british_council_logo.png" alt="British Council IELTS" class="ie-partner-logo">
+                    </a>
+                    <a href="https://ielts.idp.com/prepare" target="_blank" rel="noopener noreferrer" class="ie-partner-link" title="IDP IELTS Prepare">
+                        <img src="/static/images/idp_logo.png" alt="IDP IELTS" class="ie-partner-logo">
+                    </a>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderAyaCard(sectionKey, customTitle, customMsg, customTip, variant = 'compact') {
+        if (!window.TalkVanceMascots) return '';
+        const base = window.TalkVanceMascots.ayaIeltsAdvice(sectionKey, customMsg);
+        return window.TalkVanceMascots.renderCoachCard('aya', {
+            variant,
+            size: variant === 'banner' ? 'md' : 'sm',
+            animated: true,
+            badge: base.badge,
+            title: customTitle || base.title,
+            message: customMsg || base.message,
+            tip: customTip !== undefined ? customTip : base.tip,
+        });
+    }
+
     // SECTION A: WHAT IS IELTS SPEAKING?
     // =========================================================================
     function renderOverviewTab() {
@@ -451,6 +762,7 @@
         const stage = document.getElementById('ieltsStage');
         preloadIeltsAudio(ov.warmup_exercise.high_text);
         stage.innerHTML = `
+            ${renderAyaCard('guide', 'Aya', 'Pay attention closely, a victor is one who is attentive!', '', 'banner')}
             <div class="ie-card">
                 <span class="ie-sec-badge">Module 1 &bull; Complete Beginner's Guide</span>
                 <h2 class="ie-card-title">1. Test Overview &amp; Timing (11 to 14 Minutes Total)</h2>
@@ -602,6 +914,15 @@
     function renderStepper(partKey, labels) {
         const st = partState[partKey];
         const maxU = isDevUnlocked() ? labels.length : st.maxUnlocked;
+        const devBar = isDevUnlocked()
+            ? `
+                <div class="tv-dev-skip-bar" style="margin-top:10px;">
+                    <span class="tv-dev-tag">${SVG_DEV_KEY} Dev Mode</span>
+                    ${st.step < labels.length ? `<button type="button" class="tv-dev-skip-btn" onclick="goIeltsPartStep('${partKey}', ${st.step + 1}, true)">Skip to Step ${st.step + 1} →</button>` : ''}
+                    <button type="button" class="tv-dev-skip-btn primary" onclick="goIeltsPartStep('${partKey}', ${labels.length}, true)">Jump to Summary →</button>
+                </div>
+            `
+            : '';
         return `
             <div class="ie-stepper">
                 ${labels.map((lbl, idx) => {
@@ -616,6 +937,7 @@
                     `;
                 }).join('')}
             </div>
+            ${devBar}
         `;
     }
 
@@ -642,6 +964,7 @@
         const st = partState.part1;
         const stage = document.getElementById('ieltsStage');
         const stepper = renderStepper('part1', ['Rules & Formulas', 'Band Compare', 'Cohesive Warm-Up', 'Guided (5 Qs)', 'Free Challenge', 'Summary']);
+        const ayaTip = renderAyaCard('practice', 'Aya', 'Pay attention closely, a victor is one who is attentive!');
 
         let body = '';
         if (st.step === 1) {
@@ -770,7 +1093,7 @@
         } else {
             body = renderPartSummaryCard('part1', 'Part 1 Complete!', 'Next: Master the 2-Minute Long Turn (Part 2)', 'part2');
         }
-        stage.innerHTML = stepper + body;
+        stage.innerHTML = stepper + ayaTip + body;
     }
 
     window.runP1WarmupMic = function () {
@@ -812,6 +1135,7 @@
         const st = partState.part2;
         const stage = document.getElementById('ieltsStage');
         const stepper = renderStepper('part2', ['Rules & Story-PPF', 'Cue Card Demo', '60s Keyword Sprint', 'Full 1+2m Challenge', 'Summary']);
+        const ayaTip = renderAyaCard('practice', 'Aya', 'Pay attention closely, a victor is one who is attentive!');
 
         let body = '';
         if (st.step === 1) {
@@ -944,7 +1268,7 @@
         } else {
             body = renderPartSummaryCard('part2', 'Part 2 Long Turn Complete!', 'Next: Master Abstract Discussions (Part 3)', 'part3');
         }
-        stage.innerHTML = stepper + body;
+        stage.innerHTML = stepper + ayaTip + body;
     }
 
     window.enforceFiveWords = function (inputEl, idx) {
@@ -1005,6 +1329,7 @@
         const st = partState.part3;
         const stage = document.getElementById('ieltsStage');
         const stepper = renderStepper('part3', ['Rules & Zoom Out', 'Band Compare', 'Zoom-Out Drill', 'Guided (4 Qs)', 'Free Challenge', 'Summary']);
+        const ayaTip = renderAyaCard('practice', 'Aya', 'Pay attention closely, a victor is one who is attentive!');
 
         let body = '';
         if (st.step === 1) {
@@ -1135,7 +1460,7 @@
         } else {
             body = renderPartSummaryCard('part3', 'Part 3 Analytical Practice Complete!', 'Ready for a Full IELTS 21 (2026) Mock Test!', 'mock');
         }
-        stage.innerHTML = stepper + body;
+        stage.innerHTML = stepper + ayaTip + body;
     }
 
     window.advanceP3Guided = function () {
@@ -1156,30 +1481,30 @@
         if (partKey === 'part1' && stepNum === 4) {
             const item = ieltsData.part1.guided_prompts[st.guidedIdx];
             btnId = 'ieP1G4Mic'; statusId = 'ieP1G4Status'; timerId = 'ieP1G4Timer'; fbId = 'ieP1G4Fb';
-            Object.assign(payload, { part: 1, question: item.question, target_min: 15, target_max: 25, framework_hint: 'Mini-PREP', model_answer: item.model });
+            Object.assign(payload, { part: 1, topic: item.topic, question: item.question, target_min: 15, target_max: 25, framework_hint: 'Mini-PREP', model_answer: item.model });
         } else if (partKey === 'part1' && stepNum === 5) {
             const item = ieltsData.part1.free_prompts[st.freeIdx];
             btnId = 'ieP1F5Mic'; statusId = 'ieP1F5Status'; timerId = 'ieP1F5Timer'; fbId = 'ieP1F5Fb';
-            Object.assign(payload, { part: 1, question: item.question, target_min: 15, target_max: 25 });
+            Object.assign(payload, { part: 1, topic: item.topic, question: item.question, target_min: 15, target_max: 25 });
         } else if (partKey === 'part2' && stepNum === 3) {
             btnId = 'ieP2BridgeMic'; statusId = 'ieP2BridgeStatus'; timerId = 'ieP2BridgeTimer'; fbId = 'ieP2BridgeFb';
-            Object.assign(payload, { part: 2, question: ieltsData.part2.demo_card.prompt + ' (Details -> Reflection Bridge)', target_min: 40, target_max: 50, model_answer: ieltsData.part2.demo_card.excerpt_text });
+            Object.assign(payload, { part: 2, topic: ieltsData.part2.demo_card.source, cue_card: ieltsData.part2.demo_card.prompt, bullets: ieltsData.part2.demo_card.bullets, question: ieltsData.part2.demo_card.prompt + ' (Details -> Reflection Bridge)', target_min: 40, target_max: 50, model_answer: ieltsData.part2.demo_card.excerpt_text });
         } else if (partKey === 'part2' && stepNum === 4) {
             const card = ieltsData.part2.challenge_cards[st.selectedCardIdx];
             btnId = 'ieP2SpeakMic'; statusId = 'ieP2SpeakStatus'; timerId = 'ieP2SpeakTimer'; fbId = 'ieP2FullFb';
-            Object.assign(payload, { part: 2, question: card.prompt, bullets: card.bullets, target_min: 105, target_max: 120, framework_hint: card.framework_hint });
+            Object.assign(payload, { part: 2, topic: card.label, cue_card: card.prompt, question: card.prompt, bullets: card.bullets, target_min: 105, target_max: 120, framework_hint: card.framework_hint });
         } else if (partKey === 'part3' && stepNum === 3) {
             const zd = ieltsData.part3.zoom_out_drill;
             btnId = 'ieP3Z3Mic'; statusId = 'ieP3Z3Status'; timerId = 'ieP3Z3Timer'; fbId = 'ieP3Z3Fb';
-            Object.assign(payload, { part: 3, question: zd.prompt, target_min: 30, target_max: 40, zoom_out_mode: true });
+            Object.assign(payload, { part: 3, topic: zd.source, question: zd.prompt, target_min: 30, target_max: 40, zoom_out_mode: true });
         } else if (partKey === 'part3' && stepNum === 4) {
             const item = ieltsData.part3.guided_prompts[st.guidedIdx];
             btnId = 'ieP3G4Mic'; statusId = 'ieP3G4Status'; timerId = 'ieP3G4Timer'; fbId = 'ieP3G4Fb';
-            Object.assign(payload, { part: 3, question: item.question, target_min: 35, target_max: 50, framework_hint: item.framework, model_answer: item.model });
+            Object.assign(payload, { part: 3, topic: item.topic, question: item.question, target_min: 35, target_max: 50, framework_hint: item.framework, model_answer: item.model });
         } else if (partKey === 'part3' && stepNum === 5) {
             const item = ieltsData.part3.free_prompts[st.freeIdx];
             btnId = 'ieP3F5Mic'; statusId = 'ieP3F5Status'; timerId = 'ieP3F5Timer'; fbId = 'ieP3F5Fb';
-            Object.assign(payload, { part: 3, question: item.question, target_min: 35, target_max: 50 });
+            Object.assign(payload, { part: 3, topic: item.topic, question: item.question, target_min: 35, target_max: 50 });
         }
 
         toggleMic(btnId, statusId, timerId, async (blob, durSec) => {
@@ -1188,42 +1513,83 @@
             if (blob.size < 250) { if (statusEl) statusEl.innerText = 'Recording too short. Please speak clearly into the mic.'; return; }
             try {
                 if (statusEl) statusEl.innerText = 'Transcribing and scoring with IELTS AI Coach...';
-                const asr = await transcribeEn(blob, false);
+                const [asr, audioFields] = await Promise.all([
+                    transcribeEn(blob, false),
+                    encodeAudioForAI(blob),
+                ]);
                 const transcript = String(asr.text || '').trim();
                 if (!transcript) { if (statusEl) statusEl.innerText = 'No clear speech detected. Please try again.'; return; }
 
                 const res = await fetch('/api/assess-ielts', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ ...payload, transcript, duration_sec: durSec }),
+                    body: JSON.stringify({
+                        ...payload,
+                        transcript,
+                        detected_language: asr.detected_language || 'en',
+                        duration_sec: durSec,
+                        ...audioFields,
+                    }),
                 });
                 const diag = await res.json();
                 diag._showICount = Boolean(payload.zoom_out_mode);
-                const band = diag.bands?.overall || 6.5;
-                playBandSfx(band);
-                st.results.push({ question: payload.question, overall: band, durSec });
+                playPracticeSfx(diag);
+                st.results.push({
+                    question: payload.question || payload.cue_card || payload.topic || '',
+                    transcript,
+                    duration_sec: durSec,
+                    durSec,
+                    word_count: transcript.split(/\s+/).filter(Boolean).length,
+                    linkers: (diag.linkers_detected || []).length,
+                });
                 if (partKey === 'part1' && stepNum === 4) st.guidedAttempts[st.guidedIdx] = (st.guidedAttempts[st.guidedIdx] || 0) + 1;
 
                 if (fbEl) {
                     fbEl.classList.remove('hidden');
-                    fbEl.innerHTML = renderPracticeDiagnosticHtml(diag, transcript, durSec);
+                    fbEl.innerHTML = renderPracticeDiagnosticHtml(diag, transcript, durSec, asr);
                 }
-                if (statusEl) statusEl.innerText = 'Assessment ready! Review your Band-Up tips or tap Next.';
+                if (statusEl) statusEl.innerText = 'Coaching ready! Review your transcript and suggestions or tap Next.';
             } catch (err) {
                 if (statusEl) statusEl.innerText = err.message || 'Could not assess audio. Please try again.';
             }
         });
     };
 
+    window.loadTier2PartDiagnostic = async function (partKey) {
+        const host = document.getElementById(`ieTier2Host_${partKey}`);
+        if (!host) return;
+        const partNum = partKey === 'part1' ? 1 : partKey === 'part2' ? 2 : 3;
+        const answers = (partState[partKey] && partState[partKey].results) || [];
+        if (!answers.length) {
+            host.innerHTML = '<div class="ie-muted" style="margin-top:8px;">Record at least 1 spoken practice answer in this part to generate your Tier 2 Post-Part Diagnostic Report.</div>';
+            return;
+        }
+        host.innerHTML = '<div class="ie-muted" style="margin-top:8px;">Generating Official Tier 2 Post-Part Diagnostic Report...</div>';
+        try {
+            const res = await fetch('/api/assess-ielts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mode: 'part_report', part: partNum, answers }),
+            });
+            const rep = await res.json();
+            host.innerHTML = renderTier2PartBlock(rep);
+        } catch (_) {
+            host.innerHTML = '<div class="ie-muted" style="margin-top:8px;">Could not load Tier 2 report right now.</div>';
+        }
+    };
+
     function renderPartSummaryCard(partKey, heading, nextCta, nextTab) {
         const res = partState[partKey].results || [];
-        const avg = res.length ? (Math.round((res.reduce((a, r) => a + r.overall, 0) / res.length) * 2) / 2).toFixed(1) : '7.0';
+        const totalSec = res.reduce((a, r) => a + (Number(r.durSec) || 0), 0);
+        if (res.length) saveIeltsPartDone(partKey);
+        setTimeout(() => { if (res.length) window.loadTier2PartDiagnostic(partKey); }, 30);
         return `
             <div class="ie-card ie-summary-card">
-                <span class="ie-sec-badge">Session Summary</span>
+                <span class="ie-sec-badge">Tier 2 &bull; Post-Part Diagnostic Summary</span>
                 <h2 class="ie-card-title">${esc(heading)}</h2>
-                <div class="ie-summary-score"><span>Estimated Band Snapshot</span><strong>${avg}</strong></div>
-                <p class="ie-muted">Completed ${res.length} spoken diagnostic attempt(s) in this module. Keep practicing aloud to lock in smooth timing and cohesive linkers.</p>
+                <div class="ie-summary-score"><span>Spoken Practice Attempts</span><strong>${res.length}</strong></div>
+                <p class="ie-muted">Total active speaking time: <strong>${fmtSec(totalSec)}</strong>. Review your Official Tier 2 Post-Part Diagnostic Report below before advancing.</p>
+                <div id="ieTier2Host_${partKey}" style="margin:14px 0;"></div>
                 <div class="ie-next-cta-row">
                     <button type="button" class="action-btn" onclick="goIeltsPartStep('${partKey}', 1)">Review from Step 1</button>
                     <button type="button" class="action-btn next-btn" onclick="selectIeltsTab('${nextTab}')">${esc(nextCta)} &rarr;</button>
@@ -1233,30 +1599,111 @@
     }
 
     // =========================================================================
-    // SECTION E: IELTS 21 ACADEMIC 2026 MOCK TESTS (Tests 1-4, Audio-First)
+    // SECTION E: IELTS ACADEMIC MOCK TESTS (IELTS 19, 20, 21 • Lazy-Loaded)
     // =========================================================================
+    async function ensureMocksLoaded() {
+        if (ieltsMocksData) return ieltsMocksData;
+        const url = IS_NETLIFY ? `/data/ielts_mocks.json?v=${DATA_VER}` : '/api/ielts/mocks';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Could not load mock tests');
+        ieltsMocksData = await res.json();
+        return ieltsMocksData;
+    }
+
+    window.setMockEditionFilter = function (edId) {
+        mockEditionFilter = edId || 'all';
+        renderMockTab();
+    };
+
     function renderMockTab() {
         const stage = document.getElementById('ieltsStage');
+        if (!ieltsMocksData) {
+            stage.innerHTML = `<div class="ie-card"><div class="gm-empty-state">Loading IELTS Academic Mock Tests (17-21)...</div></div>`;
+            ensureMocksLoaded()
+                .then(() => { if (activeSection === 'mock') renderMockTab(); })
+                .catch(() => { stage.innerHTML = '<div class="ie-card"><div class="gm-empty-state">Could not load mock tests. Please refresh.</div></div>'; });
+            return;
+        }
+        const allTests = ieltsMocksData.mock_tests || [];
+        const editions = ieltsMocksData.editions || [
+            { id: 'all', label: 'All 20 Tests' },
+            { id: 'ielts_21', label: 'IELTS 21 Academic (2026)' },
+            { id: 'ielts_20', label: 'IELTS 20 Academic (2025)' },
+            { id: 'ielts_19', label: 'IELTS 19 Academic (2024)' },
+            { id: 'ielts_18', label: 'IELTS 18 Academic (2023)' },
+            { id: 'ielts_17', label: 'IELTS 17 Academic (2022)' }
+        ];
         if (!mockState) {
+            const visible = mockEditionFilter === 'all'
+                ? allTests
+                : allTests.filter(t => t.edition_id === mockEditionFilter);
+
+            // Group tests by release year/edition (4 tests per release row)
+            const releaseEditions = editions.filter(ed => ed.id !== 'all');
+            const groups = [];
+            releaseEditions.forEach((ed) => {
+                const items = visible.filter(t => t.edition_id === ed.id);
+                if (items.length) {
+                    groups.push({
+                        id: ed.id,
+                        label: ed.label.replace(/\s*\((\d{4})\)/, ' $1'),
+                        tests: items,
+                    });
+                }
+            });
+            // Fallback in case a test doesn't match a listed edition
+            const groupedIds = new Set(groups.flatMap(g => g.tests.map(t => t.id)));
+            const leftover = visible.filter(t => !groupedIds.has(t.id));
+            if (leftover.length) {
+                groups.push({ id: 'other', label: 'Additional IELTS Academic Mocks', tests: leftover });
+            }
+
             stage.innerHTML = `
+                ${renderAyaCard('mock', 'Examiner Aya', 'Listen to the words carefully, sport, you can do it', '', 'banner')}
                 <div class="ie-card">
-                    <span class="ie-sec-badge">Official-Style Exam Simulation &bull; IELTS 21 Academic 2026</span>
-                    <h2 class="ie-card-title">Choose a 2026 Mock Test (Tests 1 to 4)</h2>
-                    <div class="ie-watchout" style="margin-bottom:16px;">
+                    <span class="ie-sec-badge">Official-Style Exam Simulation &bull; IELTS 17-21 Academic</span>
+                    <h2 class="ie-card-title">Choose an Academic Mock Test (${visible.length} Available)</h2>
+                    <div class="ie-filter-row" style="margin:12px 0 14px;">
+                        ${editions.map(ed => `
+                            <button type="button" class="ie-pill-tab ${mockEditionFilter === ed.id ? 'active' : ''}" onclick="setMockEditionFilter('${ed.id}')">${esc(ed.label)}</button>
+                        `).join('')}
+                    </div>
+                    <div class="ie-watchout" style="margin-bottom:22px;">
                         ${ICO.eyeOff}
                         <div>
                             <strong>Real Exam Audio-First Simulation:</strong> In Part 1 and Part 3, questions are <strong>audio-only first</strong> (text hidden). Tap <em>Repeat Audio</em> once if needed (still audio-only). Tapping <em>Repeat &amp; Reveal Text</em> a second time replays and shows the written text. Part 2 shows the written Cue Card with an automatic <strong>1:00 Prep &rarr; 2:00 Speaking</strong> timer.
                         </div>
                     </div>
-                    <div class="ie-mock-grid">
-                        ${ieltsData.mock_tests.map((t, idx) => `
-                            <article class="ie-mock-card" onclick="startMockTest(${idx})">
-                                <div class="ie-mock-top"><span class="ie-pill-blue">IELTS 21 &bull; 2026</span><strong>Test ${t.number}</strong></div>
-                                <h3>${esc(t.title)}</h3>
-                                <p class="ie-muted">${esc(t.theme_summary)}</p>
-                                <div class="ie-mock-meta"><span>Part 1 (4 Qs)</span> &bull; <span>Part 2 (Cue Card)</span> &bull; <span>Part 3 (6 Qs)</span></div>
-                                <span class="gm-mod-cta">Start Mock Test ${t.number} &rarr;</span>
-                            </article>
+                    <div class="ie-release-sections">
+                        ${groups.map(grp => `
+                            <section class="ie-release-group">
+                                <h3 class="ie-release-heading">${esc(grp.label)}</h3>
+                                <div class="ie-mock-grid ie-mock-grid-4">
+                                    ${grp.tests.map((t) => {
+                                        const globalIdx = allTests.findIndex(x => x.id === t.id);
+                                        const bestBand = getBestMockBand(t.id);
+                                        return `
+                                            <article class="ie-mock-card ie-mock-card-v2" onclick="startMockTest(${globalIdx})">
+                                                <div class="ie-mock-card-head">
+                                                    <strong class="ie-mock-test-num">Test ${t.number}</strong>
+                                                    <span class="ie-mock-test-pill${bestBand !== null ? ' done' : ''}">${bestBand !== null ? `Band ${bestBand.toFixed(1)}` : 'Speaking'}</span>
+                                                </div>
+                                                <div class="ie-mock-card-body">
+                                                    <p class="ie-mock-topics">${esc(t.theme_summary)}</p>
+                                                    <ul class="ie-mock-parts-list">
+                                                        <li><span>Part 1</span><strong>4 Qs</strong></li>
+                                                        <li><span>Part 2</span><strong>Cue Card</strong></li>
+                                                        <li><span>Part 3</span><strong>6 Qs</strong></li>
+                                                    </ul>
+                                                </div>
+                                                <div class="ie-mock-card-foot">
+                                                    <span class="gm-mod-cta">Start Test ${t.number} &rarr;</span>
+                                                </div>
+                                            </article>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </section>
                         `).join('')}
                     </div>
                 </div>
@@ -1268,6 +1715,20 @@
             renderMockReport();
             return;
         }
+
+        const devMockBar = isDevUnlocked()
+            ? `
+                <div class="tv-dev-skip-bar" style="margin-bottom:14px;">
+                    <span class="tv-dev-tag">${SVG_DEV_KEY} Dev Mode Mock Skip</span>
+                    ${mockState.phase !== 'part2' ? `<button type="button" class="tv-dev-skip-btn" onclick="devRevealMockQuestion()">Reveal Text</button>` : `<button type="button" class="tv-dev-skip-btn" onclick="devSkipMockPrepTimer()">Skip 1:00 Prep</button>`}
+                    <button type="button" class="tv-dev-skip-btn" onclick="devSkipMockQuestion()">Skip Question →</button>
+                    <button type="button" class="tv-dev-skip-btn" onclick="devJumpMockPhase('part1')">Part 1</button>
+                    <button type="button" class="tv-dev-skip-btn" onclick="devJumpMockPhase('part2')">Part 2</button>
+                    <button type="button" class="tv-dev-skip-btn" onclick="devJumpMockPhase('part3')">Part 3</button>
+                    <button type="button" class="tv-dev-skip-btn primary" onclick="devFinishMockReport()">Finish -> Examiner Report</button>
+                </div>
+            `
+            : '';
 
         const test = mockState.test;
         if (mockState.phase === 'part1' || mockState.phase === 'part3') {
@@ -1291,10 +1752,12 @@
 
             stage.innerHTML = `
                 <div class="ie-card">
+                    ${devMockBar}
                     <div class="ie-mock-header">
                         <span class="ie-sec-badge">${esc(test.title)} &bull; ${isP1 ? 'Part 1: Interview' : 'Part 3: Discussion'} (${mockState.qIdx + 1}/${qList.length})</span>
                         <button type="button" class="action-btn" onclick="exitMockTest()">Exit Test</button>
                     </div>
+                    ${renderAyaCard('mock', 'Examiner Aya', 'Listen to the words carefully, sport, you can do it', '', 'compact')}
                     <h2 class="ie-card-title">Topic: ${esc(qObj.theme)}</h2>
 
                     <div class="ie-audio-gate ${revealed ? 'revealed' : ''}">
@@ -1324,7 +1787,7 @@
                         <button type="button" id="ieMockNextBtn" class="action-btn next-btn" ${mockState.currentTranscript ? '' : 'disabled'} onclick="advanceMockQuestion()">
                             ${mockState.qIdx < qList.length - 1
                                 ? `Next Question (${mockState.qIdx + 2}/${qList.length}) &rarr;`
-                                : (isP1 ? 'Proceed to Part 2 (Cue Card) &rarr;' : 'Finish Exam & Generate Official Band Report &rarr;')}
+                                : (isP1 ? 'Proceed to Part 2 (Cue Card) &rarr;' : 'Finish Exam &amp; Get Examiner Assessment &rarr;')}
                         </button>
                     </div>
                 </div>
@@ -1338,10 +1801,12 @@
             const c = test.part2;
             stage.innerHTML = `
                 <div class="ie-card">
+                    ${devMockBar}
                     <div class="ie-mock-header">
                         <span class="ie-sec-badge">${esc(test.title)} &bull; Part 2: The Long Turn (Cue Card)</span>
                         <button type="button" class="action-btn" onclick="exitMockTest()">Exit Test</button>
                     </div>
+                    ${renderAyaCard('mock', 'Examiner Aya (Part 2)', 'Listen to the words carefully, sport, you can do it', '', 'compact')}
                     <div class="ie-cue-card">
                         <span class="ie-cue-tag">Official Cue Card (Visible During Prep &amp; Speaking)</span>
                         <h3>${esc(c.prompt)}</h3>
@@ -1375,7 +1840,9 @@
 
     window.startMockTest = function (idx) {
         clearTimersAndMedia();
-        const t = ieltsData.mock_tests[idx];
+        const allTests = (ieltsMocksData && ieltsMocksData.mock_tests) || [];
+        const t = allTests[idx];
+        if (!t) return;
         // Preload first 2 Part 1 questions right away for zero-delay audio!
         if (t.part1.questions[0]) preloadIeltsAudio(t.part1.questions[0]);
         if (t.part1.questions[1]) preloadIeltsAudio(t.part1.questions[1]);
@@ -1387,6 +1854,7 @@
             autoPlayedKey: '',
             currentTranscript: '',
             currentDur: 0,
+            currentAudioUrl: '',
             part1Answers: [],
             part2Answer: null,
             part3Answers: [],
@@ -1395,6 +1863,103 @@
         renderMockTab();
     };
     window.exitMockTest = function () { clearTimersAndMedia(); mockState = null; renderMockTab(); };
+    window.devRevealMockQuestion = function () {
+        if (!isDevUnlocked() || !mockState) return;
+        mockState.playCount = Math.max(3, mockState.playCount || 0);
+        renderMockTab();
+    };
+    window.devSkipMockPrepTimer = function () {
+        if (!isDevUnlocked() || !mockState) return;
+        if (activeInterval) { clearInterval(activeInterval); activeInterval = null; }
+        const ph = document.getElementById('ieMockP2Phase');
+        const cd = document.getElementById('ieMockP2Countdown');
+        if (ph) ph.innerText = 'PREP SKIPPED (DEV MODE): Ready to speak or skip!';
+        if (cd) cd.innerText = '0:00';
+    };
+    window.devSkipMockQuestion = async function () {
+        if (!isDevUnlocked() || !mockState) return;
+        if (!mockState.currentTranscript) {
+            const p = mockState.phase;
+            mockState.currentTranscript = p === 'part2'
+                ? 'In this developer mode test skip, I am describing the cue card topic in detail, covering when it happened, who was involved, and why it remained personally meaningful to me over time.'
+                : 'In this developer mode test skip, I enjoy this topic because it helps me stay balanced and learn from everyday experiences in my community.';
+            mockState.currentDur = p === 'part2' ? 95 : 18;
+        }
+        await window.advanceMockQuestion();
+    };
+    window.devJumpMockPhase = function (phase) {
+        if (!isDevUnlocked() || !mockState) return;
+        clearTimersAndMedia();
+        mockState.phase = phase;
+        mockState.qIdx = 0;
+        mockState.playCount = 0;
+        mockState.autoPlayedKey = '';
+        mockState.currentTranscript = '';
+        mockState.currentDur = 0;
+        renderMockTab();
+    };
+    window.devFinishMockReport = async function () {
+        if (!isDevUnlocked() || !mockState) return;
+        clearTimersAndMedia();
+        const t = mockState.test;
+        const p1Qs = t.part1.questions || [];
+        for (let i = mockState.part1Answers.length; i < p1Qs.length; i++) {
+            mockState.part1Answers.push({
+                question: p1Qs[i],
+                transcript: 'Generally speaking, I find this topic quite enjoyable in my daily routine because it helps me unwind and connect with people around me.',
+                duration_sec: 16,
+                repeats_used: 0,
+                words_count: 24,
+                wpm: 90,
+            });
+        }
+        if (!mockState.part2Answer) {
+            mockState.part2Answer = {
+                prompt: t.part2.prompt,
+                bullets: t.part2.bullets,
+                transcript: 'I would like to talk about a memorable experience related to this topic. It happened about two years ago when I was preparing for an important milestone with a close friend. At first I felt slightly nervous, yet once we started planning each step carefully, everything became much clearer and far more rewarding than I had expected. Looking back, the main reason this moment still stands out is that it taught me patience, preparation, and how much easier challenges become when you share them with supportive people.',
+                duration_sec: 102,
+                words_count: 89,
+                wpm: 112,
+            };
+        }
+        const p3Qs = t.part3.themes.flatMap(th => th.questions);
+        for (let i = mockState.part3Answers.length; i < p3Qs.length; i++) {
+            mockState.part3Answers.push({
+                question: p3Qs[i],
+                transcript: 'From a broader societal perspective, there are clear advantages as well as trade-offs. On the one hand, modern habits make daily life far more convenient, whereas on the other hand, communities still need thoughtful policies to keep progress sustainable.',
+                duration_sec: 28,
+                repeats_used: 0,
+                words_count: 38,
+                wpm: 108,
+            });
+        }
+        mockState.phase = 'report';
+        await generateMockReport();
+    };
+    window.updateMockTranscriptManual = function (val) {
+        if (!mockState) return;
+        mockState.currentTranscript = String(val || '').trim();
+        const nextBtn = document.getElementById('ieMockNextBtn');
+        if (nextBtn) nextBtn.disabled = !mockState.currentTranscript;
+    };
+    window.playMockUserAudio = function (idx) {
+        if (!mockState) return;
+        const urls = mockState.audioUrls || [];
+        const u = urls[idx];
+        if (!u) return;
+        try {
+            const a = new Audio(u);
+            a.play().catch(() => {});
+        } catch (e) {}
+    };
+    window.playMockNativeUpgrade = function (idx) {
+        if (!mockState || !mockState.report) return;
+        const rev = (mockState.report.per_question_reviews || [])[idx];
+        if (rev && rev.proposed_upgrade) {
+            playIeltsAudio(rev.proposed_upgrade, 0.96);
+        }
+    };
     window.playMockQuestionAudio = function () {
         if (!mockState) return;
         const test = mockState.test;
@@ -1427,6 +1992,14 @@
             }
         }, 1000);
     };
+    function getCurrentMockPromptText() {
+        if (!mockState || !mockState.test) return '';
+        const t = mockState.test;
+        if (mockState.phase === 'part1') return t.part1.questions[mockState.qIdx] || '';
+        if (mockState.phase === 'part2') return t.part2.prompt || '';
+        const p3Qs = t.part3.themes.flatMap(th => th.questions);
+        return p3Qs[mockState.qIdx] || '';
+    }
     window.recordMockAnswer = function () {
         toggleMic('ieMockMicBtn', 'ieMockStatus', 'ieMockTimer', async (blob, durSec) => {
             const st = document.getElementById('ieMockStatus');
@@ -1435,18 +2008,32 @@
             if (blob.size < 250) { if (st) st.innerText = 'Recording too short. Please speak clearly.'; return; }
             try {
                 if (st) st.innerText = 'Transcribing your response...';
-                const asr = await transcribeEn(blob, false);
+                const qContext = getCurrentMockPromptText();
+                const asr = await transcribeEn(blob, false, qContext);
                 const txt = String(asr.text || '').trim();
                 if (!txt) { if (st) st.innerText = 'No speech detected. Tap mic to try again.'; return; }
                 if (window.TalkVanceSFX) window.TalkVanceSFX.playCorrect();
                 mockState.currentTranscript = txt;
                 mockState.currentDur = durSec;
+                mockState.currentAudioUrl = URL.createObjectURL(blob);
+                const wc = txt.split(/\s+/).filter(Boolean).length;
+                const minWarn = mockState.phase === 'part2' ? 45 : (mockState.phase === 'part3' ? 14 : 9);
+                const shortWarnHtml = wc < minWarn
+                    ? `<div class="ie-mock-short-warn">Only ${wc} ${wc === 1 ? 'word' : 'words'} detected - in IELTS Part ${mockState.phase === 'part1' ? '1' : mockState.phase === 'part2' ? '2' : '3'}, try re-recording with a full reason &amp; example (or continue to review Aya's feedback at the end).</div>`
+                    : '';
                 if (prev) {
                     prev.className = 'ie-heard-box';
-                    prev.innerHTML = `<strong>Recorded Answer (${durSec}s):</strong> <em>"${esc(txt)}"</em>`;
+                    prev.innerHTML = `
+                        <div class="ie-mock-prev-head">
+                            <strong>Recorded Answer (${durSec}s &bull; ${wc} ${wc === 1 ? 'word' : 'words'}):</strong>
+                            <span class="ie-muted" style="font-size:0.78rem;">Misheard a proper noun (e.g., holiday or place name)? You can tweak it below:</span>
+                        </div>
+                        <textarea class="ie-mock-edit-box" rows="2" oninput="updateMockTranscriptManual(this.value)">${esc(txt)}</textarea>
+                        ${shortWarnHtml}
+                    `;
                 }
                 if (nextBtn) nextBtn.disabled = false;
-                if (st) st.innerText = 'Answer captured! You may re-record or proceed to the next question.';
+                if (st) st.innerText = 'Answer captured! You may re-record, fix any misheard proper noun, or proceed.';
             } catch (e) {
                 if (st) st.innerText = 'Transcription failed. Please try recording again.';
             }
@@ -1458,6 +2045,8 @@
         const test = mockState.test;
         const wc = mockState.currentTranscript.split(/\s+/).filter(Boolean).length;
         const wpm = Math.round((wc / Math.max(1, mockState.currentDur)) * 60);
+        if (!mockState.audioUrls) mockState.audioUrls = [];
+        mockState.audioUrls.push(mockState.currentAudioUrl || '');
 
         if (mockState.phase === 'part1') {
             mockState.part1Answers.push({
@@ -1470,6 +2059,7 @@
             });
             mockState.currentTranscript = '';
             mockState.currentDur = 0;
+            mockState.currentAudioUrl = '';
             mockState.playCount = 0;
             mockState.autoPlayedKey = '';
             if (mockState.qIdx < test.part1.questions.length - 1) mockState.qIdx += 1;
@@ -1486,6 +2076,7 @@
             };
             mockState.currentTranscript = '';
             mockState.currentDur = 0;
+            mockState.currentAudioUrl = '';
             mockState.playCount = 0;
             mockState.autoPlayedKey = '';
             mockState.phase = 'part3';
@@ -1505,6 +2096,7 @@
             });
             mockState.currentTranscript = '';
             mockState.currentDur = 0;
+            mockState.currentAudioUrl = '';
             mockState.playCount = 0;
             mockState.autoPlayedKey = '';
             if (mockState.qIdx < p3Qs.length - 1) {
@@ -1519,7 +2111,7 @@
 
     async function generateMockReport() {
         const stage = document.getElementById('ieltsStage');
-        stage.innerHTML = `<div class="ie-card"><div class="gm-empty-state">${ICO.spark} Scoring your complete IELTS 21 (2026) Mock Test against Official IELTS Speaking Band Descriptors...</div></div>`;
+        stage.innerHTML = `<div class="ie-card"><div class="gm-empty-state">${ICO.spark} Examiner Aya is assessing every single response from ${esc(mockState.test.title)} (relevance, length, grammar fixes, and upgraded phrasings)...</div></div>`;
         try {
             const res = await fetch('/api/assess-ielts', {
                 method: 'POST',
@@ -1530,15 +2122,14 @@
                     part1_answers: mockState.part1Answers,
                     part2_answer: mockState.part2Answer,
                     part3_answers: mockState.part3Answers,
-                    phoneme_summary: { avg_clarity: 78, weak_sounds: [] },
                 }),
             });
             mockState.report = await res.json();
-            if (mockState.report && mockState.report.overall_band) {
-                playBandSfx(mockState.report.overall_band);
+            if (window.TalkVanceSFX && mockState.report && !mockState.report.error) {
+                window.TalkVanceSFX.playCorrect();
             }
         } catch (e) {
-            mockState.report = { error: 'Could not generate report.' };
+            mockState.report = { error: 'Could not generate coaching review.' };
         }
         renderMockReport();
     }
@@ -1547,36 +2138,155 @@
         const stage = document.getElementById('ieltsStage');
         const rep = mockState.report;
         if (!rep || rep.error) {
-            stage.innerHTML = `<div class="ie-card"><p>${esc(rep?.error || 'Error generating report')}</p><button type="button" class="action-btn next-btn" onclick="exitMockTest()">Back to Mock Tests</button></div>`;
+            stage.innerHTML = `<div class="ie-card"><p>${esc(rep?.error || 'Error generating coaching review')}</p><button type="button" class="action-btn next-btn" onclick="exitMockTest()">Back to Mock Tests</button></div>`;
             return;
         }
         const c = rep.criteria || {};
         const cards = [
-            { key: 'fluency', title: 'Fluency & Coherence (25%)' },
-            { key: 'lexical', title: 'Lexical Resource (25%)' },
-            { key: 'grammar', title: 'Grammatical Range & Accuracy (25%)' },
-            { key: 'pronunciation', title: 'Pronunciation: Articulation, NOT Accent (25%)' },
+            { key: 'fluency', title: 'Fluency & Coherence' },
+            { key: 'lexical', title: 'Lexical Resource' },
+            { key: 'grammar', title: 'Grammatical Range & Accuracy' },
+            { key: 'pronunciation', title: 'Pronunciation & Delivery (NOT Accent)' },
         ];
+        const p1List = mockState.part1Answers || [];
+        const p2Obj = mockState.part2Answer || null;
+        const p3List = mockState.part3Answers || [];
+        const totalAnswered = p1List.length + (p2Obj ? 1 : 0) + p3List.length;
+        const totalSpeakSec = p1List.reduce((a, x) => a + (x.duration_sec || 0), 0)
+            + (p2Obj ? (p2Obj.duration_sec || 0) : 0)
+            + p3List.reduce((a, x) => a + (x.duration_sec || 0), 0);
+
+        const stats = rep.summary_stats || {
+            total_questions: totalAnswered,
+            strong_count: 0,
+            needs_polish_count: 0,
+            too_short_count: 0,
+            off_topic_count: 0,
+            total_words: 0,
+            avg_wpm: 0,
+            grammar_fixes_count: 0,
+        };
+        const pqReviews = Array.isArray(rep.per_question_reviews) ? rep.per_question_reviews : [];
+        const audioUrls = mockState.audioUrls || [];
+
+        const t3 = rep.tier3_report || null;
+        const t2 = rep.tier2_reports || null;
+        const bc = t3 && t3.band_calculation ? t3.band_calculation : null;
+        const estBand = bc && typeof bc.official_band === 'number' ? Number(bc.official_band) : 6.0;
+        if (!mockState._savedToProgress) {
+            mockState._savedToProgress = true;
+            saveIeltsMockScore(mockState.test, estBand);
+        }
+
+        const ayaHeadline = estBand >= 8.0
+            ? 'Aya · Band ' + estBand.toFixed(1)
+            : estBand >= 7.0
+            ? 'Aya · Band ' + estBand.toFixed(1)
+            : estBand >= 6.0
+            ? 'Aya · Band ' + estBand.toFixed(1)
+            : 'Aya · Band ' + estBand.toFixed(1);
+        const ayaMsg = estBand >= 8.0
+            ? 'Fantastic! You\'re the champion!'
+            : estBand >= 7.0
+            ? 'Great job, sport, I knew you had it in you!'
+            : estBand >= 6.0
+            ? 'You\'re getting there, a true winner always learns from the past!'
+            : 'Remember, a smooth sea never made a skilled sailor. Next time, sport!';
+
+        const tier3Html = t3 ? `
+                    ${renderOfficialIeltsNoticeHtml()}
+                    <div class="ie-tier-panel ie-tier3-panel" style="margin-top:18px;">
+                        <div class="ie-tier-head">
+                            <div>
+                                <span class="ie-tier-badge">Tier 3 &bull; Official Overall IELTS Speaking Evaluation Report</span>
+                                <div class="ie-tier-meta">
+                                    Total Test Duration: <strong>${fmtSec(t3.total_duration_sec || totalSpeakSec)}</strong>
+                                    (P1: ${fmtSec(t3.part_durations?.part1 || 0)} | P2: ${fmtSec(t3.part_durations?.part2 || 0)} | P3: ${fmtSec(t3.part_durations?.part3 || 0)})
+                                </div>
+                            </div>
+                            ${bc ? `<div class="ie-band-pill ie-band-official"><span>Official Rounded Band</span><strong>${Number(bc.official_band || 6).toFixed(1)}</strong></div>` : ''}
+                        </div>
+                        <div class="ie-table-scroll">
+                            <table class="ie-handbook-table">
+                                <thead>
+                                    <tr>
+                                        <th>Assessment Criterion</th>
+                                        <th>P1</th>
+                                        <th>P2</th>
+                                        <th>P3</th>
+                                        <th>Final Band</th>
+                                        <th>Holistic Descriptor Justification (Why This Band &amp; Not +0.5)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${(t3.scorecard || []).map(row => `
+                                        <tr>
+                                            <td><strong>${esc(row.criterion)}</strong> <span class="ie-crit-code">(${esc(row.short)})</span></td>
+                                            <td>${Number(row.p1 || 6).toFixed(1)}</td>
+                                            <td>${Number(row.p2 || 6).toFixed(1)}</td>
+                                            <td>${Number(row.p3 || 6).toFixed(1)}</td>
+                                            <td><span class="ie-band-chip">${Number(row.final_band || 6).toFixed(1)}</span></td>
+                                            <td>${esc(row.justification || '')}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        ${bc ? `<div class="ie-formula-strip"><strong>Official Speaking Band Calculation (Rounded Down to Nearest 0.5):</strong> <code>${esc(bc.formula_text)}</code></div>` : ''}
+                        ${t3.cross_part_trajectory ? `<div class="ie-trajectory-box"><strong>Cross-Part Trajectory Analysis:</strong> ${esc(t3.cross_part_trajectory)}</div>` : ''}
+                        ${t3.roadmap_2_week ? `
+                            <div class="ie-roadmap-box">
+                                <strong>Prioritized 2-Week Mentorship Roadmap</strong>
+                                <ol>
+                                    <li><strong>Primary Bottleneck (Lowest-Scoring Criterion):</strong> ${esc(t3.roadmap_2_week.primary_bottleneck || '')}</li>
+                                    <li><strong>Secondary Upgrade (Closest +1.0 Band Gain):</strong> ${esc(t3.roadmap_2_week.secondary_upgrade || '')}</li>
+                                    <li><strong>Next Mock Exam Benchmark Goal:</strong> ${esc(t3.roadmap_2_week.next_mock_benchmark || '')}</li>
+                                </ol>
+                            </div>
+                        ` : ''}
+                    </div>
+                    ${t2 ? `
+                        <details class="ie-tier2-details" style="margin-top:16px;">
+                            <summary class="ie-tier2-summary">View Tier 2 Post-Part Diagnostic Reports (2A Part 1 &bull; 2B Part 2 &bull; 2C Part 3)</summary>
+                            <div style="display:flex;flex-direction:column;gap:14px;margin-top:12px;">
+                                ${renderTier2PartBlock(t2.part1)}
+                                ${renderTier2PartBlock(t2.part2)}
+                                ${renderTier2PartBlock(t2.part3)}
+                            </div>
+                        </details>
+                    ` : ''}
+                ` : '';
+
         stage.innerHTML = `
+            ${renderAyaCard('mock', ayaHeadline, ayaMsg, 'Tip from Examiner Aya: Read the Proposed Upgraded Answers aloud once - that builds real exam-day muscle memory!', 'banner')}
             <div class="ie-card">
                 <div class="ie-mock-header">
-                    <span class="ie-sec-badge">Official Band Descriptor Assessment &bull; ${esc(mockState.test.title)}</span>
+                    <span class="ie-sec-badge">Official 3-Tier Examiner Debrief &bull; ${esc(mockState.test.title)}</span>
                     <button type="button" class="action-btn" onclick="exitMockTest()">Choose Another Mock Test</button>
                 </div>
                 <div class="ie-overall-hero">
-                    <span>Estimated Overall Speaking Band</span>
-                    <strong>${Number(rep.overall_band || 6.5).toFixed(1)}</strong>
-                    <p>Equal average of all 4 official IELTS Speaking criteria rounded to the nearest 0.5 band.</p>
+                    <span>${bc ? 'Official Estimated IELTS Speaking Band' : 'Mock Test Complete'}</span>
+                    <strong style="font-size:1.85rem;">${bc ? `Band ${Number(bc.official_band).toFixed(1)} &bull; ` : ''}${totalAnswered} Responses &bull; ${fmtSec(totalSpeakSec)} &bull; ${stats.total_words} Words</strong>
+                    <p>Calibrated to Official IELTS Public Speaking Band Descriptors (Bands 4-9) with official floor-to-0.5 rounding across Fluency, Lexical Resource, Grammar, and Pronunciation.</p>
                 </div>
+
+                <div class="ie-mock-score-strip">
+                    <div class="ie-ms-chip ok"><strong>${stats.strong_count}</strong><span>Strong Answers</span></div>
+                    <div class="ie-ms-chip warn"><strong>${stats.needs_polish_count}</strong><span>Needs Polish / Expansion</span></div>
+                    <div class="ie-ms-chip bad"><strong>${stats.too_short_count + (stats.off_topic_count || 0)}</strong><span>Too Short / Off-Topic</span></div>
+                    <div class="ie-ms-chip info"><strong>${stats.avg_wpm || 0} WPM</strong><span>Average Speaking Pace</span></div>
+                </div>
+
+                ${tier3Html}
 
                 <div class="ie-criteria-report-grid">
                     ${cards.map(item => {
                         const obj = c[item.key] || {};
                         return `
                             <div class="ie-crit-card">
-                                <div class="ie-crit-head"><strong>${esc(item.title)}</strong><span class="ie-band-badge">Band ${Number(obj.band || 6.5).toFixed(1)}</span></div>
-                                <p class="ie-crit-str"><strong>Strength:</strong> ${esc(obj.strength || '')}</p>
-                                <p class="ie-crit-up"><strong>How to Band Up:</strong> ${esc(obj.how_to_band_up || '')}</p>
+                                <div class="ie-crit-head"><strong>${esc(item.title)}</strong></div>
+                                <p class="ie-crit-str"><strong>Diagnostic:</strong> ${esc(obj.strength || '')}</p>
+                                <p class="ie-crit-up"><strong>Coaching Tip:</strong> ${esc(obj.how_to_band_up || obj.tip || '')}</p>
                             </div>
                         `;
                     }).join('')}
@@ -1602,6 +2312,51 @@
                     <p><strong>Part 1:</strong> ${esc(rep.part_highlights?.part1 || '')}</p>
                     <p><strong>Part 2:</strong> ${esc(rep.part_highlights?.part2 || '')}</p>
                     <p><strong>Part 3:</strong> ${esc(rep.part_highlights?.part3 || '')}</p>
+                </div>
+
+                <div class="ie-pq-section" style="margin-top:22px;">
+                    <h3 class="ie-pq-heading">Question-by-Question Examiner Assessment (${pqReviews.length} Responses)</h3>
+                    <div class="ie-pq-list">
+                        ${pqReviews.map((rev, idx) => {
+                            const vCls = rev.verdict === 'strong' ? 'ok' : (rev.verdict === 'needs_polish' ? 'warn' : 'bad');
+                            const hasAudio = Boolean(audioUrls[idx]);
+                            return `
+                                <article class="ie-pq-card ie-pq-${vCls}">
+                                    <div class="ie-pq-head">
+                                        <div class="ie-pq-qmeta">
+                                            <span class="ie-pq-part-tag">${esc(rev.label)}</span>
+                                            <span class="ie-pq-verdict ${vCls}">${esc(rev.verdict_label || rev.verdict)}</span>
+                                            <span class="ie-pq-stats">${rev.word_count || 0} words &bull; ${rev.duration_sec || 0}s${rev.wpm ? ` &bull; ${rev.wpm} WPM` : ''}</span>
+                                        </div>
+                                        ${hasAudio ? `<button type="button" class="ie-pq-mini-btn" onclick="playMockUserAudio(${idx})">${ICO.vol} Replay My Voice</button>` : ''}
+                                    </div>
+                                    <div class="ie-pq-question">${esc(rev.question)}</div>
+                                    <div class="ie-pq-said">
+                                        <span class="ie-pq-lbl">What You Said</span>
+                                        <p>${rev.transcript ? `"${esc(rev.transcript)}"` : '<em>(No speech detected)</em>'}</p>
+                                    </div>
+                                    <div class="ie-pq-assess">
+                                        <span class="ie-pq-lbl">Examiner Aya's Assessment</span>
+                                        <p>${esc(rev.assessment || '')}</p>
+                                    </div>
+                                    ${rev.proposed_upgrade ? `
+                                        <div class="ie-pq-upgrade">
+                                            <div class="ie-pq-upgrade-head">
+                                                <span class="ie-pq-lbl">Proposed Upgraded Version</span>
+                                                <button type="button" class="ie-pq-mini-btn" onclick="playMockNativeUpgrade(${idx})">${ICO.vol} Hear Native</button>
+                                            </div>
+                                            <p>"${esc(rev.proposed_upgrade)}"</p>
+                                        </div>
+                                    ` : ''}
+                                    ${rev.fix_explanation ? `
+                                        <div class="ie-pq-fix">
+                                            <strong>How to Improve:</strong> ${esc(rev.fix_explanation)}
+                                        </div>
+                                    ` : ''}
+                                </article>
+                            `;
+                        }).join('')}
+                    </div>
                 </div>
             </div>
         `;
@@ -1660,6 +2415,7 @@
 
         const stage = document.getElementById('ieltsStage');
         stage.innerHTML = `
+            ${renderAyaCard('practice', 'Aya', 'Pay attention closely, a victor is one who is attentive!')}
             <div class="ie-card">
                 <div class="ie-vocab-toolbar">
                     <div>
@@ -1863,6 +2619,21 @@
             }
         });
     };
+
+    window.addEventListener('talkvance:access-changed', () => {
+        try {
+            updateIeltsDevButtonUI();
+            if (activeSection === 'mock' && mockState) renderMockTab();
+            else if (activeSection !== 'hub') window.selectIeltsTab(activeSection);
+        } catch (_) {}
+    });
+
+    window.addEventListener('talkvance:cloud-synced', () => {
+        try {
+            if (typeof renderActiveIeltsTab === 'function') renderActiveIeltsTab();
+            else if (typeof renderMockTab === 'function') renderMockTab();
+        } catch (_) {}
+    });
 
     document.addEventListener('DOMContentLoaded', initIeltsApp);
 })();

@@ -1,8 +1,12 @@
 /**
- * TalkVance Netlify Function: Real-Life Conversation Turn & Summary Assessor
- * Uses Groq Llama (llama-3.1-8b-instant -> llama-3.3-70b-versatile) with a
- * rich deterministic offline fallback so roleplay coaching works everywhere.
+ * TalkVance Netlify Function: Real-Life Conversation Turn & Summary Assessor (v2 Strict & Tailored)
+ * Uses dual-provider AI (Gemini 3.5 Flash Lite raw-audio -> Groq openai/gpt-oss-120b -> qwen/qwen3.8-27b) with a strict semantic-relevance
+ * and wrong-language-aware deterministic fallback so off-topic or wrong-language answers are NEVER
+ * falsely praised or echoed back as "Natural Native Version".
  */
+
+import { analyzeEnglishProposedFix } from "./_english_coach.mjs";
+import { callTalkVanceAI } from "./_ai_client.mjs";
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -14,157 +18,321 @@ function jsonResponse(payload, status = 200) {
   });
 }
 
+const EN_STOPWORDS = new Set([
+  "i", "me", "my", "you", "your", "we", "they", "the", "a", "an", "is", "am", "are", "was", "were",
+  "have", "has", "do", "does", "did", "to", "for", "of", "in", "on", "at", "with", "and", "but", "not",
+  "thank", "thanks", "please", "hello", "hi", "sorry", "time", "want", "would", "like", "can", "could",
+  "keep", "cry", "crying", "today", "good", "very", "this", "that", "here", "there", "what", "how",
+]);
+
+function looksLikeEnglishInsteadOfTarget(transcript, targetLang, detectedLang) {
+  if (targetLang === "en") return false;
+  if (detectedLang && detectedLang !== targetLang && detectedLang === "en") return true;
+  const clean = String(transcript || "").trim();
+  if (!clean) return false;
+  if (targetLang === "ja") {
+    const hasJa = /[\u3040-\u30ff\u4e00-\u9fff]/.test(clean);
+    const hasLatin = /[A-Za-z]{3,}/.test(clean);
+    if (!hasJa && hasLatin) return true;
+  }
+  if (targetLang === "ko") {
+    const hasKo = /[\uac00-\ud7af\u1100-\u11ff]/.test(clean);
+    const hasLatin = /[A-Za-z]{3,}/.test(clean);
+    if (!hasKo && hasLatin) return true;
+  }
+  const tokens = clean.toLowerCase().replace(/[^a-z']/g, " ").trim().split(/\s+/).filter(Boolean);
+  if (tokens.length >= 2) {
+    const enHits = tokens.filter((w) => EN_STOPWORDS.has(w)).length;
+    if (enHits / tokens.length >= 0.5) return true;
+  }
+  return false;
+}
+
+function shortRoleName(personaRole) {
+  const raw = String(personaRole || "").trim();
+  if (!raw) return "your conversation partner";
+  const m = raw.match(/\(([^)]+)\)/);
+  const rolePart = (m ? m[1] : raw).toLowerCase();
+  if (rolePart.includes("barista")) return "the barista";
+  if (rolePart.includes("cashier")) return "the cashier";
+  if (rolePart.includes("waiter") || rolePart.includes("server")) return "the waiter";
+  if (rolePart.includes("frutero") || rolePart.includes("fruit") || rolePart.includes("vendor") || rolePart.includes("market")) return "the market vendor";
+  if (rolePart.includes("pharmacist") || rolePart.includes("farmac")) return "the pharmacist";
+  if (rolePart.includes("doctor") || rolePart.includes("clinic") || rolePart.includes("nurse")) return "the doctor";
+  if (rolePart.includes("driver") || rolePart.includes("taxi")) return "the driver";
+  if (rolePart.includes("clerk") || rolePart.includes("ticket")) return "the ticket clerk";
+  if (rolePart.includes("assistant") || rolePart.includes("shop") || rolePart.includes("store")) return "the store assistant";
+  if (rolePart.includes("reception") || rolePart.includes("hotel")) return "the receptionist";
+  if (rolePart.includes("neighbor") || rolePart.includes("neighbour")) return "your neighbor";
+  if (rolePart.includes("teacher") || rolePart.includes("professor")) return "the teacher";
+  if (rolePart.includes("interview") || rolePart.includes("recruiter") || rolePart.includes("manager")) return "the interviewer";
+  const firstWord = raw.split(/[(•\-]/)[0].trim();
+  return firstWord || "your conversation partner";
+}
+
+function pickModelSuggestion(body) {
+  const cheat = Array.isArray(body.cheat_sheet) ? body.cheat_sheet.filter(Boolean) : [];
+  if (cheat.length) return String(cheat[0]).trim();
+  if (body.sample_rewrite) return String(body.sample_rewrite).trim();
+  return "";
+}
+
 function deterministicTurnFallback(body) {
   const transcript = String(body.transcript || "").trim();
   const question = String(body.question || "").toLowerCase();
+  const goal = String(body.goal || "").trim();
+  const title = String(body.scenario_title || "").toLowerCase();
+  const contextBlob = `${question} ${goal.toLowerCase()} ${title} ${String(body.persona_role || "").toLowerCase()}`;
   const level = String(body.level || "A2").toUpperCase();
+  const lang = String(body.language || "en").toLowerCase();
+  const langName = String(body.language_name || (lang === "en" ? "English" : lang.toUpperCase())).trim();
+  const detectedLang = String(body.detected_language || "").toLowerCase().trim();
   const low = transcript.toLowerCase();
-  const words = low.replace(/[^a-z0-9'\s-]/g, " ").trim().split(/\s+/).filter(Boolean);
+  const isCjk = lang === "ja" || lang === "ko";
+  const charLen = transcript.replace(/[\s.,!?;:'"()「」『』、。？！]/g, "").length;
+  const words = low.replace(/[^\p{L}\p{N}'\s-]/gu, " ").trim().split(/\s+/).filter(Boolean);
+  const partner = shortRoleName(body.persona_role);
+  const fallbackModel = pickModelSuggestion(body);
 
-  if (words.length < 2) {
+  if ((isCjk && charLen < 2) || (!isCjk && words.length < 2)) {
     return {
       relevant: "no",
-      relevance_note: "Your response was too short to answer the question.",
+      relevance_note: `Your reply ("${transcript}") was too short to answer ${partner}.`,
       score: 15,
-      encouragement: "Good start, let's try giving a full spoken answer!",
+      encouragement: `You said "${transcript}": try giving a complete sentence that directly answers ${partner}.`,
       improvements: [
         {
           label: "Point A",
-          tip: "Try answering in at least one clear sentence that directly responds to the question.",
+          tip: goal ? `Respond directly to ${partner}: ${goal}` : `Give a full sentence answering ${partner}'s question.`,
         },
       ],
-      natural_rewrite: body.sample_rewrite || "Could you please repeat that? I'd like to answer clearly.",
+      natural_rewrite: fallbackModel || "",
       ai_used: false,
     };
   }
 
-  const improvements = [];
-  let rewrite = transcript;
-  let score = 84;
-  let relevant = "yes";
-  let relevanceNote = "On-topic! Your answer directly responds to the question.";
-
-  // 1. Check classic ESL grammar & natural phrasing issues
-  const wantVerbMatch = /\b(want|would like|need)\s+(order|eat|drink|buy|go|book|stay|leave|have|get|try|pay|ask|see|take|meet|work|study|return)\b/i.exec(transcript);
-  if (wantVerbMatch) {
-    const v1 = wantVerbMatch[1];
-    const v2 = wantVerbMatch[2];
-    improvements.push({
-      label: `Point ${String.fromCharCode(65 + improvements.length)}`,
-      tip: `"${v1}" is followed by an infinitive ("to + verb"), so say "${v1} to ${v2}" instead of "${v1} ${v2}".`,
-    });
-    rewrite = rewrite.replace(new RegExp(`\\b${v1}\\s+${v2}\\b`, "i"), `${v1} to ${v2}`);
-    score -= 12;
+  // 1. Strict Wrong-Language Catch (e.g., speaking English in Spanish/Italian/Japanese roleplay!)
+  if (looksLikeEnglishInsteadOfTarget(transcript, lang, detectedLang)) {
+    return {
+      relevant: "no",
+      relevance_note: `Wrong language detected: you said "${transcript}" in English instead of ${langName}.`,
+      score: 15,
+      encouragement: `You spoke in English instead of ${langName}! Switch to ${langName} to reply to ${partner}.`,
+      improvements: [
+        {
+          label: "Point A",
+          tip: goal
+            ? `Answer ${partner} in ${langName}: ${goal}`
+            : `Reply to ${partner} using ${langName} (check the Useful Phrases above if you need a starter).`,
+        },
+      ],
+      natural_rewrite: fallbackModel || "",
+      ai_used: false,
+    };
   }
 
-  if (/\ball i want\b/i.test(low)) {
-    improvements.push({
-      label: `Point ${String.fromCharCode(65 + improvements.length)}`,
-      tip: `"all I want" sounds abrupt when finishing an order. Use a warmer closing like "That's all, thank you."`,
-    });
-    rewrite = rewrite.replace(/?\s*(one\s+\w+\s+)?all i want\.?/i, (m, p1) => (p1 ? `, ${p1.trim()}. That's all, thank you.` : ". That's all, thank you."));
-    score -= 10;
-  }
-
-  if (/\bi\s+from\b/i.test(low)) {
-    improvements.push({
-      label: `Point ${String.fromCharCode(65 + improvements.length)}`,
-      tip: `Include the verb "am" before "from", say "I am from..." or "I'm from...".`,
-    });
-    rewrite = rewrite.replace(/\bi\s+from\b/i, "I'm from");
-    score -= 12;
-  }
-
-  if (/\bsince\s+\d+\s+(day|days|week|weeks|hour|hours|month|months)\b/i.test(low) || /\bsince\s+(two|three|four|five)\s+(days|weeks)\b/i.test(low)) {
-    improvements.push({
-      label: `Point ${String.fromCharCode(65 + improvements.length)}`,
-      tip: `Use "... ago" for when something started (e.g. "two days ago"), or "for two days" for duration, not "since two days".`,
-    });
-    rewrite = rewrite.replace(/\bsince\s+(\w+\s+(?:days?|weeks?|hours?|months?))\b/i, "$1 ago");
-    score -= 12;
-  }
-
-  if (/\bwhere\s+(?:the|a)\s+[a-z]+\s+is\b/i.test(low)) {
-    improvements.push({
-      label: `Point ${String.fromCharCode(65 + improvements.length)}`,
-      tip: `In direct questions, put "is" before the noun, e.g. "Where is the pharmacy?" instead of "Where the pharmacy is?"`,
-    });
-    score -= 10;
-  }
-
-  // 2. Basic relevance check for obvious choice questions (hot/iced, cash/card, allergy, one-way/return, etc.)
-  const topicPairs = [
-    { q: /\bhot or iced\b/, expected: /\b(hot|iced|cold|warm|small|medium|large|regular|tall|grande)\b/, hint: "Specify whether you want it hot or iced (and what size)." },
-    { q: /\bcash or card\b/, expected: /\b(cash|card|credit|debit|apple pay|tap|contactless|pay)\b/, hint: "Tell the cashier whether you will pay by cash or card." },
-    { q: /\bfor here or to go\b/, expected: /\b(here|to go|takeaway|take away|stay|sit|eat in|drink here)\b/, hint: "Clarify whether your order is for here or to go." },
-    { q: /\ballerg/, expected: /\b(allerg|no|none|nothing|peanut|nut|dairy|gluten|milk|seafood|shellfish|fine|eat anything|don't have)\b/, hint: "Answer whether you have any food or medicine allergies." },
-    { q: /\bone-way.*return|return ticket\b/, expected: /\b(one[\s-]?way|return|round[\s-]?trip|single|both|back)\b/, hint: "State clearly whether you want a one-way or a return ticket." },
-    { q: /\bwhat's your name\b/, expected: /\b(name|i'm|i am|call me|my)\b/, hint: "Introduce yourself by giving your name." },
-    { q: /\bwhere are you from\b/, expected: /\b(from|live|born|indonesia|turkey|japan|korea|india|pakistan|france|spain|germany|brazil|azerbaijan|russia|china|country|city)\b/, hint: "Tell your neighbor which country or city you are from." },
+  // 2. Strict Domain & Intent Relevance Check (works across EN, IT, ES, DE, AZ, JA, KO!)
+  const intentRules = [
+    {
+      q: /\b(hot or iced|iced or hot|caldo o freddo|frío o caliente|heiß oder kalt)\b/i,
+      expected: /\b(hot|iced|cold|warm|small|medium|large|regular|caldo|freddo|frío|caliente|heiß|kalt|ice)\b/i,
+      tip: `Tell ${partner} whether you want your drink hot or iced (and what size).`,
+    },
+    {
+      q: /\b(cash or card|card or cash|contanti o carta|efectivo o tarjeta|bar oder mit karte|nağd|kart)\b/i,
+      expected: /\b(cash|card|credit|debit|pay|tap|contactless|contanti|carta|efectivo|tarjeta|bar|karte|nağd|kart|カード|現金|카드|현금)\b/i,
+      tip: `Tell ${partner} whether you will pay by cash or card.`,
+    },
+    {
+      q: /\b(for here or to go|eat in or take|al banco|portare via|para llevar|zum mitnehmen)\b/i,
+      expected: /\b(here|to go|takeaway|take away|stay|sit|eat in|drink here|banco|portare via|llevar|aquí|mitnehmen|hier)\b/i,
+      tip: `Tell ${partner} whether your order is for here or to go.`,
+    },
+    {
+      q: /\b(allerg|alerg|allergi)\b/i,
+      expected: /\b(allerg|no|none|nothing|peanut|nut|dairy|gluten|milk|seafood|fine|eat anything|don't have|nessuna|ninguna|keine|yoxdur)\b/i,
+      tip: `Tell ${partner} clearly whether you have any allergies.`,
+    },
+    {
+      q: /\b(one-way|return ticket|solo ida|ida y vuelta|andata e ritorno|hin und rück)\b/i,
+      expected: /\b(one[\s-]?way|return|round[\s-]?trip|single|back|ida|vuelta|andata|ritorno|hin|rück|gediş|dönüş)\b/i,
+      tip: `Tell ${partner} whether you want a one-way or a return ticket.`,
+    },
+    {
+      q: /\b(what can i get|what would you like|ready to order|can i take your order|che cosa prende|cosa desidera|qué va a llevar|qué desea|was möchten sie|was darf es sein|nə sifariş|nə istəyirsiniz|ご注文|いらっしゃいませ|주문)\b/i,
+      expected: /(coffee|latte|cappuccino|espresso|tea|water|juice|milk|mocha|americano|pastry|croissant|muffin|cake|sandwich|bread|salad|soup|pizza|pasta|mango|apple|fruit|berry|berries|avocado|fresa|aguacate|kilo|caffè|cornetto|brioche|panino|acqua|succo|tè|vorrei|prendo|quiero|deme|quisiera|ponme|llevar|möchte|hätte|bitte|istəyirəm|çay|qəhvə|su|order|drink|eat|food|snack|cup|glass|bottle|one|two|please|i'd like|i would like|can i have|could i get|give me|just looking|nothing|メニュー|コーヒー|ください|お願い|커피|주세요|주문|먹|마시)/i,
+      tip: `Tell ${partner} what you want to order (for example, a specific drink, food, or item).`,
+    },
+    {
+      q: /\b(what's your name|who are you|come ti chiami|cómo te llamas|wie heißen sie|adınız nədir)\b/i,
+      expected: /\b(name|i'm|i am|call me|my|mi chiamo|sono|me llamo|soy|ich heiße|ich bin|adım|mənim)\b/i,
+      tip: `Introduce yourself to ${partner} by giving your name.`,
+    },
+    {
+      q: /\b(where are you from|di dove sei|de dónde eres|woher kommen sie|haralısınız)\b/i,
+      expected: /\b(from|live|born|city|country|sono di|vengo da|soy de|vengo de|komme aus|bin aus|danam|dənəm)\b/i,
+      tip: `Tell ${partner} which city or country you are from.`,
+    },
+    {
+      q: /\b(what size|which size|what color|taglia|colore|talla|color|größe|farbe)\b/i,
+      expected: /\b(small|medium|large|xl|size|blue|black|white|red|green|gray|grey|brown|yellow|pink|piccol|medi|grand|blu|nero|bianco|rosso|azul|negro|blanco|rojo|verde|groß|klein|schwarz|weiß)\b/i,
+      tip: `Tell ${partner} the size or color you want.`,
+    },
+    {
+      q: /\b(where to|where are you going|destination|dove andiamo|a dónde va|wohin fahren)\b/i,
+      expected: /\b(to|station|airport|hotel|street|center|centre|downtown|museum|hospital|university|mall|square|stazione|aeroporto|centro|estación|aeropuerto|bahnhof|flughafen|hava limanı|vağzal|駅|空港|역|공항)\b/i,
+      tip: `Tell ${partner} your destination clearly.`,
+    },
+    {
+      q: /\b(how can i help|what seems to be the problem|what's wrong|symptoms|come posso aiutar|qué le pasa|was fehlt ihnen)\b/i,
+      expected: /\b(need|want|looking for|help|have|pain|ache|headache|fever|cough|cold|sore|medicine|buy|book|check|reserve|problem|issue|broken|lost|ticket|room|shirt|vorrei|cerco|mal di|necesito|busco|dolor|fiebre|brauche|suche|schmerzen|lazımdır|ağrı)\b/i,
+      tip: goal ? `Tell ${partner} clearly what you need: ${goal}` : `Explain clearly to ${partner} what you need help with.`,
+    },
+    {
+      q: /\b(how long|how many nights|how many days|until when|quante notti|cuántas noches|wie lange)\b/i,
+      expected: /\b(\d+|one|two|three|four|five|six|seven|week|weeks|day|days|night|nights|hour|hours|month|until|friday|saturday|sunday|monday|tuesday|wednesday|thursday|notti|giorni|noches|días|tage|nächte)\b/i,
+      tip: `Tell ${partner} the specific duration or number of days/nights.`,
+    },
+    {
+      q: /\b(reservation|booking|table for|how many people|how many guests|prenotazione|reserva|reservierung)\b/i,
+      expected: /\b(yes|no|have|name|under|table|for|two|three|four|one|just me|alone|people|guests|party|reservation|booked|prenot|reserva|tisch)\b/i,
+      tip: `Tell ${partner} whether you have a reservation or how many people are in your group.`,
+    },
+    {
+      q: /\b(what do you do|your job|your work|for a living|experience|why do you want this job|strengths|weakness)\b/i,
+      expected: /\b(work|job|company|student|study|engineer|teacher|developer|designer|manager|doctor|experience|years|team|project|skills|role|career|learn|grow|passionate)\b/i,
+      tip: `Tell ${partner} about your job, studies, or relevant experience.`,
+    },
+    {
+      q: /\b(weekend|free time|hobbies|do for fun)\b/i,
+      expected: /\b(weekend|free|hobby|read|reading|music|movie|film|sport|gym|walk|cook|travel|friends|family|relax|play|game|watch|cafe|park|swim|run)\b/i,
+      tip: `Share what you actually do on weekends or in your free time with ${partner}.`,
+    },
+    {
+      q: /\b(anything else|something else|would you like anything|altro|algo más|noch etwas)\b/i,
+      expected: /\b(no|nope|that's all|all good|nothing|yes|also|add|another|one more|cookie|muffin|water|bag|receipt|basta|niente|nada|todo|alles|nein|ja)\b/i,
+      tip: `Tell ${partner} whether you want anything else (for example, "That's all, thank you" or add one more item).`,
+    },
   ];
 
-  for (const pair of topicPairs) {
-    if (pair.q.test(question) && !pair.expected.test(low)) {
-      relevant = "no";
-      relevanceNote = `Your answer doesn't seem to address the question directly. ${pair.hint}`;
-      score = Math.min(score, 35);
-      improvements.unshift({
-        label: "Point A",
-        tip: pair.hint,
-      });
+  let relevant = "yes";
+  let relevanceNote = "On-topic! Your answer directly responds to the question.";
+  let score = 88;
+  const improvements = [];
+  let rewrite = transcript;
+  let proposedFix = "";
+  let proposedExplanation = "";
+
+  let matchedIntentRule = false;
+  for (const rule of intentRules) {
+    if (rule.q.test(question)) {
+      if (rule.expected.test(transcript)) {
+        matchedIntentRule = true;
+      } else {
+        relevant = "no";
+        relevanceNote = `Off-topic: you said "${transcript}", which doesn't answer ${partner}'s question.`;
+        score = 20;
+        improvements.push({ label: "Point A", tip: rule.tip });
+        rewrite = fallbackModel || "";
+      }
       break;
     }
   }
 
-  // 3. Level length expectation check for B1/B2
-  if (relevant === "yes" && (level === "B1" || level === "B2") && words.length < (level === "B2" ? 14 : 9)) {
-    improvements.push({
-      label: `Point ${String.fromCharCode(65 + improvements.length)}`,
-      tip: `For ${level} conversations, expand your answer into ${level === "B2" ? "3–5" : "2–3"} connected sentences by adding a reason or brief example.`,
-    });
-    score -= 8;
+  // 3. General Nonsense / Zero-Overlap Relevance Safety Check (tightened!)
+  if (relevant === "yes") {
+    const cheatText = (Array.isArray(body.cheat_sheet) ? body.cheat_sheet.join(" ") : "").toLowerCase();
+    const refText = `${contextBlob} ${cheatText} ${String(body.sample_rewrite || "").toLowerCase()}`;
+    const refWords = new Set(
+      refText
+        .replace(/[^\p{L}\p{N}'\s-]/gu, " ")
+        .split(/\s+/)
+        .filter((w) => w.length >= 3 && !EN_STOPWORDS.has(w))
+    );
+    const hasRefOverlap = words.some((w) => w.length >= 3 && (refWords.has(w) || [...refWords].some((rw) => rw.startsWith(w.slice(0, 4)) && w.length >= 4)));
+    const hasPoliteDialog = /(thank|thanks|would like|i'd like|can i have|could i get|excuse me|minutes|hours|dollars|euros|grazie|per favore|vorrei|por favor|gracias|quiero|bitte|danke|möchte|sağ ol|お願いします|주세요)/i.test(transcript);
+    const obviousOffTopic = /\b(cry|crying|poop|fart|alien|zombie|blah|testing|test|hello world|random|nonsense)\b/i.test(low) && !refText.includes("cry");
+
+    if (obviousOffTopic || (!matchedIntentRule && !hasRefOverlap && !hasPoliteDialog && words.length < 7)) {
+      relevant = "no";
+      relevanceNote = `Off-topic: "${transcript}" doesn't match the situation with ${partner}.`;
+      score = 22;
+      improvements.push({
+        label: "Point A",
+        tip: goal
+          ? `Stay in character with ${partner}: ${goal}`
+          : `Answer ${partner}'s exact question directly instead of saying "${transcript}".`,
+      });
+      rewrite = fallbackModel || "";
+    }
   }
 
-  // 4. Politeness tip on A1/A2 ordering/service turns
-  if (
-    relevant === "yes" &&
-    improvements.length === 0 &&
-    (level === "A1" || level === "A2") &&
-    /\b(order|get for you|help you|take|ticket)\b/.test(question) &&
-    !/\b(please|thank|thanks|would like|i'd like|could i|can i|excuse me)\b/.test(low)
-  ) {
-    improvements.push({
-      label: "Point A",
-      tip: `Add a polite phrase like "I'd like..." or "please" at the end to sound warmer and more natural.`,
-    });
-    rewrite = `${transcript.replace(/[.!?]+$/, "")}, please.`;
-    score -= 6;
+  // 4. Comprehensive English Proposed Fix + Explanation + Partial Credit (only when on-topic!)
+  if (relevant === "yes" && lang === "en") {
+    const coach = analyzeEnglishProposedFix(transcript);
+    if (coach.has_fixes) {
+      proposedFix = coach.proposed_fix;
+      proposedExplanation = coach.proposed_explanation;
+      rewrite = proposedFix;
+      for (const iss of coach.issues.slice(0, 2)) {
+        improvements.push({ label: `Point ${String.fromCharCode(65 + improvements.length)}`, tip: iss.tip });
+      }
+      score = Math.max(62, Math.min(82, 88 - coach.penalty_total));
+    }
+
+    if ((level === "B1" || level === "B2" || level === "C1") && words.length < (level === "B1" ? 9 : 14)) {
+      improvements.push({
+        label: `Point ${String.fromCharCode(65 + improvements.length)}`,
+        tip: `At ${level}, expand "${transcript}" by adding a clear reason or concrete detail.`,
+      });
+      score = Math.max(58, score - 8);
+    }
+
+    if (
+      (level === "A1" || level === "A2") &&
+      /\b(order|get for you|help you|take|ticket)\b/.test(question) &&
+      !/\b(please|thank|thanks|would like|i'd like|could i|can i|excuse me)\b/.test(low)
+    ) {
+      const politeTip = `Add a polite phrase like "I'd like..." or "please" when speaking to ${partner}.`;
+      if (improvements.length < 2) {
+        improvements.push({ label: `Point ${String.fromCharCode(65 + improvements.length)}`, tip: politeTip });
+      }
+      const base = (proposedFix || transcript).replace(/[.!?]+$/, "");
+      if (!proposedFix) {
+        proposedFix = `${base}, please.`;
+        proposedExplanation = politeTip;
+      }
+      rewrite = `${base.replace(/^i want\b/i, "I'd like")}, please.`;
+      score = Math.max(64, score - 6);
+    }
   }
 
-  // Re-label points cleanly as Point A, Point B (max 2)
   const trimmedImprovements = improvements.slice(0, 2).map((item, idx) => ({
     label: `Point ${String.fromCharCode(65 + idx)}`,
     tip: item.tip,
   }));
 
   if (trimmedImprovements.length === 0 && relevant === "yes") {
-    score = 92;
+    score = lang === "en" ? 92 : (isCjk ? (charLen >= 8 ? 88 : 80) : (words.length >= 4 ? 88 : 80));
   }
 
+  const finalScore = Math.max(10, Math.min(100, Math.round(score)));
   const encouragement =
     relevant === "no"
-      ? "I heard you clearly, but your response seems off-topic for what they just asked."
+      ? `Your answer ("${transcript}") doesn't match what ${partner} asked. Try again directly on-topic!`
       : trimmedImprovements.length === 0
-      ? "Excellent response! Natural, polite, and directly on-topic."
-      : "You did a good attempt! We can understand what you wanted to say, and you can make it even more natural with a quick tweak:";
+      ? `Good job! Your reply fits ${partner}'s question cleanly.`
+      : `On-topic! You earned ${finalScore}% partial credit. See the proposed fix and explanation below to polish your phrasing:`;
 
   return {
     relevant,
     relevance_note: relevanceNote,
-    score: Math.max(10, Math.min(100, Math.round(score))),
+    score: finalScore,
     encouragement,
+    proposed_fix: relevant === "yes" ? proposedFix : "",
+    proposed_explanation: relevant === "yes" ? proposedExplanation : "",
     improvements: trimmedImprovements,
-    natural_rewrite: rewrite.trim() || transcript,
+    natural_rewrite: (relevant === "no" ? fallbackModel : (rewrite.trim() || fallbackModel || transcript)),
     ai_used: false,
   };
 }
@@ -183,9 +351,9 @@ function deterministicSummaryFallback(body) {
   }
   const strengths = [
     relevantCount >= turns.length && turns.length > 0
-      ? "You stayed directly on-topic on every single question in this roleplay."
-      : "You kept the conversation moving and communicated your main ideas clearly.",
-    "You practiced speaking full real-life responses aloud with active self-correction.",
+      ? "You stayed directly on-topic on every turn in this roleplay."
+      : `You stayed on-topic on ${relevantCount} of ${turns.length} turns: focus on answering each question directly.`,
+    "You practiced speaking full responses aloud with active self-correction.",
   ];
   const topImprovements =
     allTips.length > 0
@@ -194,50 +362,18 @@ function deterministicSummaryFallback(body) {
 
   return {
     overall_feedback:
-      "Great job completing this real-life conversation! Review the native rewrites below and tap the speaker icons to shadow natural rhythm.",
+      relevantCount < turns.length
+        ? "Good effort! Some answers drifted off-topic: review the suggested native replies below and try shadowing them."
+        : "Great job completing this real-life conversation! Review the native rewrites below and shadow their rhythm.",
     strengths,
     top_improvements: topImprovements,
     ai_used: false,
   };
 }
 
-async function callGroqJson(groqApiKey, messages, maxTokens = 380) {
-  const models = ["llama-3.1-8b-instant", "llama-3.3-70b-versatile"];
-  let lastErr = null;
-
-  for (const model of models) {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 10000);
-    try {
-      const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        signal: ctrl.signal,
-        headers: {
-          Authorization: `Bearer ${groqApiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model,
-          temperature: 0.15,
-          max_tokens: maxTokens,
-          response_format: { type: "json_object" },
-          messages,
-        }),
-      });
-      if (!res.ok) {
-        lastErr = new Error(`Groq HTTP ${res.status}`);
-        continue;
-      }
-      const data = await res.json();
-      const content = data?.choices?.[0]?.message?.content || "";
-      return JSON.parse(content);
-    } catch (err) {
-      lastErr = err;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-  throw lastErr || new Error("Groq conversation assessment failed");
+async function callGroqJson(_unusedKey, messages, maxTokens = 400) {
+  const { data } = await callTalkVanceAI(messages, { maxTokens, temperature: 0.12 });
+  return data;
 }
 
 export default async (req) => {
@@ -253,9 +389,18 @@ export default async (req) => {
       process.env.GROQ_API_KEY ||
       ""
     ).trim();
+    const geminiApiKey = (
+      (typeof Netlify !== "undefined" && Netlify.env?.get("GEMINI_API_KEY")) ||
+      process.env.GEMINI_API_KEY ||
+      ""
+    ).trim();
+    const hasAiKey = Boolean(groqApiKey || geminiApiKey);
+
+    const langName = String(body.language_name || "English").trim();
+    const langCode = String(body.language || "en").toLowerCase().trim();
 
     if (mode === "summary") {
-      if (!groqApiKey) {
+      if (!hasAiKey) {
         return jsonResponse(deterministicSummaryFallback(body));
       }
       try {
@@ -265,13 +410,15 @@ export default async (req) => {
             {
               role: "system",
               content:
-                "You are a warm, practical English speaking coach summarizing a completed real-life roleplay conversation. " +
-                "Analyze all turns to spot strengths and recurring patterns to improve (grammar, natural phrasing, politeness, or relevance). " +
-                "Return ONLY valid JSON: {\"overall_feedback\": string (1-2 upbeat sentences), \"strengths\": [string, string], \"top_improvements\": [string... (2 to 3 concrete, plain-English action points)]}.",
+                `You are an honest, practical ${langName} speaking coach summarizing a completed real-life ${langName} roleplay conversation. ` +
+                "Analyze the learner's ACTUAL turns honestly: note off-topic replies, wrong-language slips, or grammar/register issues without sugarcoating. " +
+                "Write your coaching feedback in clear plain English. " +
+                "Return ONLY valid JSON: {\"overall_feedback\": string, \"strengths\": [string, string], \"top_improvements\": [string, ...]}.",
             },
             {
               role: "user",
               content: JSON.stringify({
+                language: langName,
                 scenario_title: body.scenario_title || "",
                 level: body.level || "A2",
                 ai_focus: body.ai_focus || "",
@@ -306,61 +453,76 @@ export default async (req) => {
         score: 0,
         encouragement: "Please tap the mic and speak your reply clearly.",
         improvements: [{ label: "Point A", tip: "Speak clearly close to your microphone." }],
-        natural_rewrite: "",
+        natural_rewrite: pickModelSuggestion(body),
         ai_used: false,
       });
     }
 
-    if (!groqApiKey) {
+    // Hard guard: catch obvious wrong language immediately even before LLM!
+    if (looksLikeEnglishInsteadOfTarget(transcript, langCode, body.detected_language)) {
       return jsonResponse(deterministicTurnFallback(body));
     }
 
+    if (!hasAiKey) {
+      return jsonResponse(deterministicTurnFallback(body));
+    }
+
+    const audioB64 = String(body.audio_base64 || "").trim();
+    const audioMime = String(body.audio_mime || "audio/webm").trim();
+    const hasAudio = audioB64.length > 200;
+
     const systemPrompt =
-      "You are TalkVance's friendly, practical English conversation coach assessing ONE spoken turn in a real-life roleplay. " +
-      "Remember the input comes from voice transcription, so ignore missing punctuation/capitalization or minor STT spelling quirks. " +
-      "Step 1: RELEVANCE CHECK: First verify whether the learner's reply actually answers the partner's exact question: " +
-      "- 'yes': clearly answers the question. " +
-      "- 'partial': answers only part of a multi-part question or is slightly vague. " +
-      "- 'no': completely off-topic, unrelated, or nonsense. " +
-      "Step 2: ENCOURAGING FEEDBACK & SPECIFIC POINTS: " +
-      "Write a warm 1-sentence `encouragement` (e.g., 'You did a good attempt! We can understand what you wanted to say, but you can improve by:'). " +
-      "Provide 0 to 2 crisp `improvements` items (`Point A`, `Point B`) in plain English explaining grammar/phrasing fixes (for example: '\"want\" is followed by an infinitive when paired with a verb, so use \"to order\" instead of \"order\"'). " +
-      "If the answer is already natural and accurate for the CEFR level, return an empty `improvements` array `[]` and score 90–100. " +
-      "Always include a `natural_rewrite`: how a friendly native speaker would say the learner's exact intended meaning naturally for this CEFR level. " +
-      "Return ONLY valid JSON: {\"relevant\": \"yes\"|\"partial\"|\"no\", \"relevance_note\": string, \"score\": number (0-100), \"encouragement\": string, \"improvements\": [{\"label\": \"Point A\", \"tip\": string}], \"natural_rewrite\": string}.";
+      `You are TalkVance's STRICT, HONEST, and TAILORED ${langName} conversation coach assessing ONE spoken turn in a real-life ${langName} roleplay. ` +
+      "DO NOT be overly forgiving! DO NOT blindly praise off-topic, nonsensical, or wrong-language answers. " +
+      `Step 1: LANGUAGE & RELEVANCE CHECK: ` +
+      `First verify the learner actually spoke in ${langName} (not another language) AND directly answered the partner's exact question for this scenario. ` +
+      `- If they spoke the wrong language, gave nonsense, or answered something unrelated (e.g. saying "I'm crying" when a barista asks what they want to drink), you MUST set relevant: "no" and score between 10 and 30! ` +
+      `- In that case, tell them specifically what to say to this exact partner (e.g. "Tell the barista what drink or food you want to order.") and put a REAL on-topic ${langName} example in natural_rewrite: NEVER echo their off-topic words as natural_rewrite! ` +
+      `- If they answered only part of the question or were vague, set relevant: "partial" and score 45-70. ` +
+      `- Only set relevant: "yes" when they genuinely answered the partner's question in ${langName}. ` +
+      "Step 2: PARTIAL CREDIT + PROPOSED FIX + TAILORED COACHING: Always reference what the learner ACTUALLY said. If they are on-topic and understandable with small grammar slips (e.g. 'I want apple' -> 'I want an apple.'), STILL award partial credit (68-82), put the corrected version of THEIR sentence in `proposed_fix`, and explain WHY clearly in `proposed_explanation`. " +
+      (hasAudio ? "Step 3: DIRECT AUDIO PROSODY CHECK: Listen directly to the attached voice recording for pronunciation clarity, natural tone, stress, and polite intonation, and write one brief actionable sentence in `pronunciation_note`. " : "") +
+      `Return ONLY valid JSON: {"relevant": "yes"|"partial"|"no", "relevance_note": string, "score": number (0-100), "encouragement": string, "proposed_fix": string, "proposed_explanation": string, "pronunciation_note": string, "improvements": [{"label": "Point A", "tip": string}], "natural_rewrite": string}.`;
 
     try {
-      const parsed = await callGroqJson(
-        groqApiKey,
+      const { data: parsed, multimodal_audio } = await callTalkVanceAI(
         [
           { role: "system", content: systemPrompt },
           {
             role: "user",
             content: JSON.stringify({
+              language: langName,
+              language_code: langCode,
+              detected_language: body.detected_language || undefined,
               level: body.level || "A2",
               scenario: body.scenario_title || "",
+              scenario_goal: body.goal || "",
               partner_role: body.persona_role || "",
               turn_number: body.turn_index || 1,
               partner_question: body.question || "",
+              useful_phrases: Array.isArray(body.cheat_sheet) ? body.cheat_sheet.slice(0, 4) : undefined,
               grading_focus: body.ai_focus || "",
               learner_spoken_answer: transcript,
             }),
           },
         ],
-        380
+        {
+          maxTokens: 460,
+          temperature: 0.15,
+          audioBase64: audioB64,
+          audioMime,
+          preferAudioMultimodal: hasAudio,
+        }
       );
 
       let rel = String(parsed.relevant || "yes").toLowerCase().trim();
       if (!["yes", "partial", "no"].includes(rel)) rel = "yes";
 
       const rawScore = Number(parsed.score);
-      const score = Number.isFinite(rawScore)
+      let score = Number.isFinite(rawScore)
         ? Math.max(0, Math.min(100, Math.round(rawScore)))
-        : rel === "no"
-        ? 30
-        : rel === "partial"
-        ? 68
-        : 88;
+        : rel === "no" ? 20 : rel === "partial" ? 60 : 86;
+      if (rel === "no") score = Math.min(score, 35);
 
       const rawImps = Array.isArray(parsed.improvements) ? parsed.improvements : [];
       const improvements = rawImps
@@ -376,6 +538,11 @@ export default async (req) => {
         })
         .filter((x) => x.tip);
 
+      let naturalRewrite = String(parsed.natural_rewrite || "").trim();
+      if (rel === "no" && (!naturalRewrite || naturalRewrite.toLowerCase() === transcript.toLowerCase())) {
+        naturalRewrite = pickModelSuggestion(body);
+      }
+
       return jsonResponse({
         relevant: rel,
         relevance_note: String(
@@ -383,19 +550,23 @@ export default async (req) => {
             (rel === "yes"
               ? "On-topic! Your answer directly responds to the question."
               : rel === "partial"
-              ? "Partially relevant, try answering every part of the question."
-              : "Off-topic, try answering what your partner just asked.")
+              ? "Partially relevant: address every part of the question."
+              : `Off-topic: answer what ${shortRoleName(body.persona_role)} just asked.`)
         ).trim(),
         score,
         encouragement: String(
           parsed.encouragement ||
             (rel === "no"
-              ? "I heard you clearly, but your response didn't answer the question."
-              : "You did a good attempt! We can understand what you wanted to say.")
+              ? `Your response ("${transcript}") didn't answer ${shortRoleName(body.persona_role)}'s question.`
+              : "Good spoken attempt!")
         ).trim(),
+        proposed_fix: rel === "no" ? "" : String(parsed.proposed_fix || "").trim(),
+        proposed_explanation: rel === "no" ? "" : String(parsed.proposed_explanation || "").trim(),
+        pronunciation_note: String(parsed.pronunciation_note || "").trim(),
         improvements,
-        natural_rewrite: String(parsed.natural_rewrite || transcript).trim(),
+        natural_rewrite: naturalRewrite || pickModelSuggestion(body) || transcript,
         ai_used: true,
+        multimodal_audio: Boolean(multimodal_audio),
       });
     } catch {
       return jsonResponse(deterministicTurnFallback(body));

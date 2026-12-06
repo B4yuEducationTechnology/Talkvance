@@ -24,6 +24,7 @@ const LANG_CODE_MAP = {
   vi: "vi",
   th: "th",
   ms: "ms",
+  pt: "pt",
   az: "tr", // Fallback only for custom unseen AZ words; dataset/story AZ words use static az-AZ-BanuNeural MP3s
 };
 
@@ -83,39 +84,42 @@ function splitChunks(text, maxLen = 175) {
   return chunks;
 }
 
-async function fetchTtsChunk(tl, part) {
-  let lastErr = null;
-  for (const buildUrl of TTS_ENDPOINTS) {
-    const ttsUrl = buildUrl(tl, part);
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 5000);
-    try {
-      const upstream = await fetch(ttsUrl, {
-        signal: ctrl.signal,
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-          Referer: "https://translate.google.com/",
-          Accept: "audio/mpeg, audio/*;q=0.9, */*;q=0.5",
-        },
-      });
-      if (!upstream.ok) {
-        lastErr = new Error(`Upstream HTTP ${upstream.status}`);
-        continue;
-      }
-      const ct = (upstream.headers.get("content-type") || "").toLowerCase();
-      const buf = Buffer.from(await upstream.arrayBuffer());
-      if (buf.length < 128 || (ct && ct.includes("text/html"))) {
-        lastErr = new Error("Invalid non-audio TTS response");
-        continue;
-      }
-      return buf;
-    } catch (err) {
-      lastErr = err;
-    } finally {
-      clearTimeout(timer);
+async function fetchFromEndpoint(ttsUrl, timeoutMs = 1600) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const upstream = await fetch(ttsUrl, {
+      signal: ctrl.signal,
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        Referer: "https://translate.google.com/",
+        Accept: "audio/mpeg, audio/*;q=0.9, */*;q=0.5",
+      },
+    });
+    if (!upstream.ok) {
+      throw new Error(`Upstream HTTP ${upstream.status}`);
     }
+    const ct = (upstream.headers.get("content-type") || "").toLowerCase();
+    const buf = Buffer.from(await upstream.arrayBuffer());
+    if (buf.length < 128 || (ct && ct.includes("text/html"))) {
+      throw new Error("Invalid non-audio TTS response");
+    }
+    return buf;
+  } finally {
+    clearTimeout(timer);
   }
-  throw lastErr || new Error("All TTS upstream endpoints failed");
+}
+
+async function fetchTtsChunk(tl, part) {
+  // Race the two fastest endpoints in parallel (cuts worst-case cold wait from 15s to <1.6s)
+  try {
+    return await Promise.any([
+      fetchFromEndpoint(TTS_ENDPOINTS[0](tl, part), 1600),
+      fetchFromEndpoint(TTS_ENDPOINTS[1](tl, part), 1600),
+    ]);
+  } catch (raceErr) {
+    return await fetchFromEndpoint(TTS_ENDPOINTS[2](tl, part), 1600);
+  }
 }
 
 function audioResponse(audio) {

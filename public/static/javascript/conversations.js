@@ -9,9 +9,100 @@
     'use strict';
 
     const IS_NETLIFY = typeof window.TalkVanceEngine !== 'undefined';
+    const DATA_VER = '50';
     const PROGRESS_KEY = 'talkvance_conv_progress_v1';
+    const DEV_UNLOCK_KEY = 'talkvance_dev_unlock';
+    const DEV_SECRET_CODE = '3333';
+    const SVG_DEV_KEY = '<svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>';
+    const SVG_DEV_LOCK = '<svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
+    function isDevOnlyUnlocked() {
+        try { return localStorage.getItem(DEV_UNLOCK_KEY) === DEV_SECRET_CODE; } catch (e) { return false; }
+    }
+
+    function isDevUnlocked() {
+        try {
+            if (isDevOnlyUnlocked()) return true;
+            if (window.TalkVanceAccess && typeof window.TalkVanceAccess.isPrivateStudent === 'function') {
+                return window.TalkVanceAccess.isPrivateStudent();
+            }
+            return Boolean(localStorage.getItem('talkvance_private_student'));
+        } catch (e) { return false; }
+    }
+
+    function updateConvDevButtonUI() {
+        const btn = document.getElementById('cvDevUnlockBtn');
+        if (!btn) return;
+        const unlocked = isDevUnlocked();
+        const isDev = isDevOnlyUnlocked();
+        btn.classList.toggle('hidden', !unlocked);
+        btn.classList.toggle('unlocked', unlocked);
+        btn.innerHTML = unlocked
+            ? (isDev ? `${SVG_DEV_LOCK} <span>Lock Dev</span>` : `${SVG_DEV_LOCK} <span>Student Access</span>`)
+            : SVG_DEV_KEY;
+        btn.title = unlocked
+            ? (isDev ? 'Developer Mode active. Click to re-lock.' : 'Private Student Access active. Click to lock.')
+            : '';
+    }
+
+    window.handleConvDevUnlockClick = function () {
+        if (isDevUnlocked()) {
+            try { localStorage.removeItem(DEV_UNLOCK_KEY); } catch (e) {}
+            if (window.TalkVanceAccess && typeof window.TalkVanceAccess.lockStudent === 'function') {
+                window.TalkVanceAccess.lockStudent();
+            } else {
+                try { localStorage.removeItem('talkvance_private_student'); } catch (e) {}
+            }
+            updateConvDevButtonUI();
+            if (activeScenario) renderTurn();
+            return;
+        }
+        const modal = document.getElementById('cvDevCodeModal');
+        const inp = document.getElementById('cvDevCodeInput');
+        const err = document.getElementById('cvDevCodeErr');
+        if (modal) {
+            modal.classList.remove('hidden');
+            if (err) err.classList.add('hidden');
+            if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 50); }
+        }
+    };
+
+    window.closeConvDevModal = function () {
+        document.getElementById('cvDevCodeModal')?.classList.add('hidden');
+    };
+
+    window.submitConvDevCode = function (ev) {
+        if (ev) ev.preventDefault();
+        const inp = document.getElementById('cvDevCodeInput');
+        const err = document.getElementById('cvDevCodeErr');
+        if (String((inp && inp.value) || '').trim() === DEV_SECRET_CODE) {
+            try { localStorage.setItem(DEV_UNLOCK_KEY, DEV_SECRET_CODE); } catch (e) {}
+            window.closeConvDevModal();
+            updateConvDevButtonUI();
+            if (activeScenario) renderTurn();
+        } else if (err) {
+            err.textContent = 'Incorrect code. Please try again.';
+            err.classList.remove('hidden');
+        }
+    };
+    const ROLEPLAY_LANGUAGES = [
+        { code: 'en', pill: 'EN', name: 'English', meta: 'A1 to C1' },
+        { code: 'fr', pill: 'FR', name: 'Français', meta: 'A1 to C1' },
+        { code: 'id', pill: 'ID', name: 'Bahasa Indonesia', meta: 'A1 to C1' },
+        { code: 'ru', pill: 'RU', name: 'Русский (Russian)', meta: 'A1 to A2' },
+        { code: 'pt', pill: 'PT', name: 'Português', meta: 'A1 to A2' },
+        { code: 'tr', pill: 'TR', name: 'Türkçe', meta: 'A1 to A2' },
+        { code: 'it', pill: 'IT', name: 'Italiano', meta: 'A1 to C1' },
+        { code: 'az', pill: 'AZ', name: 'Azərbaycan dili', meta: 'A1 to C1' },
+        { code: 'es', pill: 'ES', name: 'Español', meta: 'A1 to C1' },
+        { code: 'de', pill: 'DE', name: 'Deutsch', meta: 'A1 to C1' },
+        { code: 'ja', pill: 'JA', name: '日本語 (Japanese)', meta: 'N5 to N1' },
+        { code: 'ko', pill: 'KO', name: '한국어 (Korean)', meta: 'TOPIK 1 to 6' }
+    ];
+
+    const datasetsByLang = {};
     let dataset = null;
+    let activeLang = 'en';
     let activeFilter = 'ALL';
     let activeScenario = null;
     let currentTurnIndex = 0;
@@ -85,16 +176,36 @@
         try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}'); } catch (e) { return {}; }
     }
 
+    function progressKeyFor(id) {
+        return `${activeLang}_${id}`;
+    }
+
+    function getScenarioProgress(prog, id) {
+        return prog[progressKeyFor(id)] || (activeLang === 'en' ? prog[id] : null) || null;
+    }
+
     function saveScenarioProgress(id, score) {
         const prog = loadProgress();
-        const prev = prog[id] || { best: 0, runs: 0 };
-        prog[id] = {
+        const key = progressKeyFor(id);
+        const prev = prog[key] || (activeLang === 'en' ? prog[id] : null) || { best: 0, runs: 0 };
+        prog[key] = {
             best: Math.max(prev.best || 0, score),
             last: score,
             runs: (prev.runs || 0) + 1,
             completed: true,
         };
         try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(prog)); } catch (e) {}
+        if (window.TalkVanceCloud) {
+            try {
+                window.TalkVanceCloud.recordStudyActivity(1);
+                window.TalkVanceCloud.setLastActivity({
+                    title: `Roleplay: ${(activeScenario && activeScenario.title) || id}`,
+                    subtitle: `${score}% fluency score`,
+                    url: '/conversations',
+                });
+                window.TalkVanceCloud.schedulePush();
+            } catch (_) {}
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -102,15 +213,15 @@
     // -------------------------------------------------------------------------
     function getTtsUrl(text) {
         if (IS_NETLIFY) {
-            return `/api/tts?text=${encodeURIComponent(text)}&lang=en`;
+            return `/api/tts?text=${encodeURIComponent(text)}&lang=${encodeURIComponent(activeLang)}`;
         }
-        return `/tts_stream?text=${encodeURIComponent(text)}&lang=en&rate=+0%`;
+        return `/tts_stream?text=${encodeURIComponent(text)}&lang=${encodeURIComponent(activeLang)}&rate=+0%`;
     }
 
     function preloadAudio(text) {
         if (!text) return;
         if (window.TalkVanceAudio) {
-            window.TalkVanceAudio.preloadText(text, 'en');
+            window.TalkVanceAudio.preloadText(text, activeLang);
             return;
         }
         if (navigator.onLine === false) return;
@@ -124,7 +235,7 @@
     function playTts(text, rate = 1.0, onEnd = null) {
         if (!text) return;
         if (window.TalkVanceAudio) {
-            window.TalkVanceAudio.playText(text, 'en', rate, onEnd);
+            window.TalkVanceAudio.playText(text, activeLang, rate, onEnd);
             return;
         }
         if (onEnd) onEnd();
@@ -135,13 +246,183 @@
     };
 
     // -------------------------------------------------------------------------
-    // Hub View (All 16 Scenarios Across A1 to B2)
+    // Hub View (2-Button Language & Level Pickers + Lazy 7-Language Packs)
     // -------------------------------------------------------------------------
-    async function initConversationsApp() {
-        const dataUrl = IS_NETLIFY ? '/data/conversations_data.json?v=15' : '/api/conversations';
+    function getActiveLevels() {
+        const scs = (dataset && dataset.scenarios) ? dataset.scenarios : [];
+        const rawLevels = (dataset && dataset.levels) ? dataset.levels : [];
+        const list = [{ code: 'ALL', pill: 'ALL', name: 'All Levels', meta: `${scs.length} Scenarios` }];
+        rawLevels.forEach(lv => {
+            const count = scs.filter(s => s.level === lv.code).length;
+            const shortPill = lv.code.replace(/^TOPIK\s+/i, 'T');
+            list.push({
+                code: lv.code,
+                pill: shortPill,
+                name: lv.name || lv.code,
+                meta: `${count} Scenarios`
+            });
+        });
+        return list;
+    }
+
+    const ROLEPLAY_SCRIPT_GLYPHS = {
+        en: 'Aa', fr: 'ÉÈ', id: 'Aa', ru: 'АБВ', pt: 'ÃÇ', tr: 'ÇŞĞ',
+        it: 'ÀÈ', az: 'Əə', es: 'Ññ', de: 'ÄÖÜ', ja: 'あ/ア', ko: '한글'
+    };
+
+    function renderConvLangBento() {
+        const el = document.getElementById('cvLangBento');
+        if (!el) return;
+        const icons = window.TalkVanceIcons;
+        el.innerHTML = ROLEPLAY_LANGUAGES.map(l => {
+            const flagHtml = (icons && typeof icons.renderFlag === 'function')
+                ? icons.renderFlag(l.code, 46)
+                : `<span class="tv-lang-pill">${esc(l.pill)}</span>`;
+            const glyph = ROLEPLAY_SCRIPT_GLYPHS[l.code] || l.pill;
+            const isSel = l.code === activeLang;
+            return `
+            <button type="button" class="alpha-lang-card ${isSel ? 'selected' : ''}" onclick="selectConvLanguage('${l.code}')">
+                <div class="alpha-lang-card-top">
+                    <span class="alpha-lang-flag">${flagHtml}</span>
+                    <span class="alpha-lang-glyph-badge">${esc(glyph)}</span>
+                </div>
+                <div class="alpha-tile-name">${esc(l.name)}</div>
+                <div class="alpha-tile-sub">${esc(l.meta)}</div>
+                <span class="alpha-tile-cta">${isSel ? 'Selected ✓' : 'Open Roleplay &rarr;'}</span>
+            </button>
+            `;
+        }).join('');
+    }
+
+    function updateConvLangButtonFlag(code) {
+        const flagWrap = document.getElementById('cvLangFlag');
+        if (!flagWrap) return;
+        const icons = window.TalkVanceIcons;
+        if (icons && typeof icons.renderFlag === 'function') {
+            flagWrap.innerHTML = icons.renderFlag(code || 'en', 20);
+        }
+    }
+
+    function renderConvLevelBento() {
+        const el = document.getElementById('cvLevelBento');
+        if (!el) return;
+        const levels = getActiveLevels();
+        el.innerHTML = levels.map(lvl => `
+            <button type="button" class="tv-bento-card live ${lvl.code === activeFilter ? 'selected' : ''}" onclick="selectConvLevel('${esc(lvl.code)}')">
+                <div class="tv-bento-top">
+                    <span class="tv-lang-pill">${esc(lvl.pill)}</span>
+                </div>
+                <strong class="tv-bento-title">${esc(lvl.name)}</strong>
+                <span class="tv-bento-meta">${esc(lvl.meta)}</span>
+            </button>
+        `).join('');
+    }
+
+    async function loadLanguageDataset(code) {
+        if (datasetsByLang[code]) {
+            dataset = datasetsByLang[code];
+            return dataset;
+        }
+        const grid = document.getElementById('convScenarioGrid');
+        if (grid) {
+            const langObj = ROLEPLAY_LANGUAGES.find(l => l.code === code) || ROLEPLAY_LANGUAGES[0];
+            grid.innerHTML = `<div class="gm-empty-state" style="grid-column:1/-1;padding:32px;">Loading ${esc(langObj.name)} scenarios...</div>`;
+        }
+        const url = IS_NETLIFY
+            ? `/data/conversations_${encodeURIComponent(code)}.json?v=${DATA_VER}`
+            : `/api/conversations/${encodeURIComponent(code)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const parsed = await res.json();
+        datasetsByLang[code] = parsed;
+        dataset = parsed;
+        return parsed;
+    }
+
+    window.toggleConvLangPicker = function () {
+        const langDrawer = document.getElementById('cvLangDrawer');
+        const lvlDrawer = document.getElementById('cvLevelDrawer');
+        const langBtn = document.getElementById('cvLangToggleBtn');
+        const lvlBtn = document.getElementById('cvLevelToggleBtn');
+        if (!langDrawer) return;
+        const willOpen = langDrawer.classList.contains('hidden');
+        langDrawer.classList.toggle('hidden', !willOpen);
+        if (lvlDrawer) lvlDrawer.classList.add('hidden');
+        if (langBtn) langBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (lvlBtn) lvlBtn.setAttribute('aria-expanded', 'false');
+        if (willOpen) renderConvLangBento();
+    };
+
+    window.toggleConvLevelPicker = function () {
+        const langDrawer = document.getElementById('cvLangDrawer');
+        const lvlDrawer = document.getElementById('cvLevelDrawer');
+        const langBtn = document.getElementById('cvLangToggleBtn');
+        const lvlBtn = document.getElementById('cvLevelToggleBtn');
+        if (!lvlDrawer) return;
+        const willOpen = lvlDrawer.classList.contains('hidden');
+        lvlDrawer.classList.toggle('hidden', !willOpen);
+        if (langDrawer) langDrawer.classList.add('hidden');
+        if (lvlBtn) lvlBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (langBtn) langBtn.setAttribute('aria-expanded', 'false');
+        if (willOpen) renderConvLevelBento();
+    };
+
+    window.selectConvLanguage = async function (code) {
+        const langObj = ROLEPLAY_LANGUAGES.find(l => l.code === code);
+        if (!langObj) return;
+        activeLang = code;
+        activeFilter = 'ALL';
+        const lbl = document.getElementById('cvLangLabel');
+        if (lbl) lbl.textContent = langObj.name;
+        updateConvLangButtonFlag(code);
+        const lvlLbl = document.getElementById('cvLevelLabel');
+        if (lvlLbl) lvlLbl.textContent = 'All Levels';
+        const langDrawer = document.getElementById('cvLangDrawer');
+        const langBtn = document.getElementById('cvLangToggleBtn');
+        if (langDrawer) langDrawer.classList.add('hidden');
+        if (langBtn) langBtn.setAttribute('aria-expanded', 'false');
+        renderConvLangBento();
         try {
-            const res = await fetch(dataUrl);
-            dataset = await res.json();
+            const langLoader = (window.TalkVanceAudio && typeof window.TalkVanceAudio.startLangLoader === 'function')
+                ? window.TalkVanceAudio.startLangLoader(code, { mascot: 'romeo', label: langObj.name })
+                : null;
+            await loadLanguageDataset(code);
+            renderConvLevelBento();
+            filterConvLevel('ALL');
+            const firstPrompt = dataset && dataset.scenarios && dataset.scenarios[0] && dataset.scenarios[0].turns && dataset.scenarios[0].turns[0]
+                ? dataset.scenarios[0].turns[0].partner
+                : '';
+            if (langLoader && window.TalkVanceAudio) {
+                const warmP = firstPrompt
+                    ? window.TalkVanceAudio.preloadText(firstPrompt, code, 2800)
+                    : Promise.resolve(null);
+                langLoader.waitFor(warmP);
+            }
+        } catch (err) {
+            console.error('Failed to load language pack:', code, err);
+            const grid = document.getElementById('convScenarioGrid');
+            if (grid) grid.innerHTML = `<div class="gm-empty-state" style="grid-column:1/-1;">Could not load ${esc(langObj.name)} scenarios. Please try again.</div>`;
+        }
+    };
+
+    window.selectConvLevel = function (level) {
+        const levels = getActiveLevels();
+        const lvlObj = levels.find(l => l.code === level) || levels[0];
+        const lbl = document.getElementById('cvLevelLabel');
+        if (lbl) lbl.textContent = lvlObj.name;
+        const lvlDrawer = document.getElementById('cvLevelDrawer');
+        const lvlBtn = document.getElementById('cvLevelToggleBtn');
+        if (lvlDrawer) lvlDrawer.classList.add('hidden');
+        if (lvlBtn) lvlBtn.setAttribute('aria-expanded', 'false');
+        filterConvLevel(level);
+    };
+
+    async function initConversationsApp() {
+        updateConvLangButtonFlag(activeLang);
+        renderConvLangBento();
+        try {
+            await loadLanguageDataset(activeLang);
+            renderConvLevelBento();
         } catch (err) {
             console.error('Failed to load conversations dataset:', err);
             const grid = document.getElementById('convScenarioGrid');
@@ -152,63 +433,36 @@
     }
 
     window.filterConvLevel = function (level) {
-        activeFilter = level;
-        document.querySelectorAll('.cv-level-tab').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.level === level);
-        });
-
-        const banner = document.getElementById('convLevelBanner');
+        activeFilter = level || 'ALL';
         const grid = document.getElementById('convScenarioGrid');
-        if (!dataset || !grid) return;
+        if (!grid || !dataset) return;
 
         const progress = loadProgress();
         const allScenarios = dataset.scenarios || [];
-        const filtered = level === 'ALL' ? allScenarios : allScenarios.filter(s => s.level === level);
-
-        if (banner) {
-            if (level === 'ALL') {
-                const completedCount = allScenarios.filter(s => progress[s.id]?.completed).length;
-                banner.innerHTML = `
-                    <div class="gm-banner-left">
-                        <strong>All 16 Real-Life English Scenarios (A1–B2)</strong>
-                        <span>Practice realistic voice roleplays with pre-scripted native partner questions, relevance checks, and instant natural rewrites.</span>
-                    </div>
-                    <div class="gm-banner-stat">${completedCount} / ${allScenarios.length} Completed</div>
-                `;
-            } else {
-                const lvlMeta = (dataset.levels || []).find(l => l.code === level);
-                const doneInLvl = filtered.filter(s => progress[s.id]?.completed).length;
-                banner.innerHTML = `
-                    <div class="gm-banner-left">
-                        <strong>${esc(lvlMeta?.title || level)}</strong>
-                        <span>Target: ${esc(lvlMeta?.target_response || '')} &bull; Focus: ${esc(lvlMeta?.ai_focus || '')}</span>
-                    </div>
-                    <div class="gm-banner-stat">${doneInLvl} / ${filtered.length} Completed</div>
-                `;
-            }
-        }
+        const filtered = activeFilter === 'ALL' ? allScenarios : allScenarios.filter(s => s.level === activeFilter);
 
         grid.innerHTML = filtered.map(sc => {
-            const p = progress[sc.id];
+            const p = getScenarioProgress(progress, sc.id);
+            const lvlSlug = String(sc.level || '').toLowerCase().replace(/\s+/g, '-');
             const statusPill = p && p.completed
                 ? `<span class="gm-mod-score done">✓ Best ${p.best}%</span>`
                 : `<span class="gm-mod-score">${sc.questions.length} Qs</span>`;
+            const targetBrief = esc(sc.target_response.split('(')[0].trim());
             return `
                 <article class="cv-scenario-card" onclick="openConversationScenario('${esc(sc.id)}')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')openConversationScenario('${esc(sc.id)}')">
                     <div class="cv-card-top">
-                        ${renderAvatarSvg(sc, 48)}
+                        ${renderAvatarSvg(sc, 40)}
                         <div class="cv-card-badges">
-                            <span class="cv-lvl-badge cv-lvl-${sc.level.toLowerCase()}">${esc(sc.level)}</span>
+                            <span class="cv-lvl-badge cv-lvl-${esc(lvlSlug)}">${esc(sc.level)}</span>
                             <span class="cv-cat-badge">${esc(sc.category)}</span>
                         </div>
                         ${statusPill}
                     </div>
                     <h3 class="cv-card-title">${esc(sc.title)}</h3>
                     <div class="cv-card-persona"><strong>${esc(sc.persona_name)}</strong> &bull; ${esc(sc.persona_role)}</div>
-                    <p class="cv-card-goal">${esc(sc.goal)}</p>
                     <div class="cv-card-footer">
-                        <span class="cv-card-meta"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg> ${sc.questions.length} turns &bull; ${esc(sc.target_response.split('(')[0].trim())}</span>
-                        <span class="gm-start-cta">${p && p.completed ? 'Practice Again →' : 'Start Roleplay →'}</span>
+                        <span class="cv-card-meta">${targetBrief}</span>
+                        <span class="gm-start-cta">${p && p.completed ? 'Practice Again →' : 'Start →'}</span>
                     </div>
                 </article>
             `;
@@ -230,6 +484,7 @@
         turnResults = new Array(sc.questions.length).fill(null);
 
         document.getElementById('convHubView')?.classList.add('hidden');
+        document.getElementById('romeoRoleplayBanner')?.classList.add('hidden');
         document.getElementById('convSummaryView')?.classList.add('hidden');
         document.getElementById('convStudioView')?.classList.remove('hidden');
 
@@ -243,14 +498,22 @@
         if (goalEl) goalEl.innerText = sc.goal;
         if (targetEl) targetEl.innerText = sc.target_response;
 
-        // Populate cheat sheet chips
+        // Populate cheat sheet chips (speaker plays full phrase, tapping any word translates & speaks that word!)
         const chipsWrap = document.getElementById('cvCheatChips');
         if (chipsWrap) {
-            chipsWrap.innerHTML = (sc.cheat_sheet || []).map(phrase => `
-                <button type="button" class="cv-cheat-chip" onclick="playConvPhrase(${JSON.stringify(phrase).replace(/"/g, '&quot;')})" title="Tap to hear pronunciation">
-                    <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span><span>${esc(phrase)}</span>
-                </button>
-            `).join('');
+            chipsWrap.innerHTML = (sc.cheat_sheet || []).map(phrase => {
+                const phraseHtml = window.TalkVanceWordTap
+                    ? window.TalkVanceWordTap.renderHtml(phrase, activeLang)
+                    : esc(phrase);
+                return `
+                    <div class="cv-cheat-chip" title="Tap speaker for full phrase, or tap any word to translate">
+                        <button type="button" class="cv-chip-play-btn" onclick="playConvPhrase(${JSON.stringify(phrase).replace(/"/g, '&quot;')})" aria-label="Listen to full phrase">
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                        </button>
+                        <span class="cv-chip-words">${phraseHtml}</span>
+                    </div>
+                `;
+            }).join('');
         }
 
         // Default cheat sheet visibility: open for A1/A2, collapsed for B1/B2
@@ -265,7 +528,7 @@
     function setCheatSheetVisible(show) {
         const box = document.getElementById('cvCheatDrawer');
         const btn = document.getElementById('cvCheatToggleBtn');
-        if (box) box.classList.toggle('hidden'!show);
+        if (box) box.classList.toggle('hidden', !show);
         if (btn) btn.innerHTML = show ? '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Hide Phrases' : '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Phrase Cheat Sheet';
     }
 
@@ -284,6 +547,7 @@
         document.getElementById('convStudioView')?.classList.add('hidden');
         document.getElementById('convSummaryView')?.classList.add('hidden');
         document.getElementById('convHubView')?.classList.remove('hidden');
+        document.getElementById('romeoRoleplayBanner')?.classList.remove('hidden');
         filterConvLevel(activeFilter);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -308,12 +572,103 @@
     function renderTurnStepper() {
         const wrap = document.getElementById('cvTurnStepper');
         if (!wrap || !activeScenario) return;
+        const dev = isDevUnlocked();
         wrap.innerHTML = activeScenario.questions.map((_, idx) => {
             const done = Boolean(turnResults[idx]);
             const active = idx === currentTurnIndex;
-            const cls = `cv-step-dot ${active ? 'active' : ''} ${done ? 'done' : ''}`;
-            return `<span class="${cls}" title="Question ${idx + 1}">Q${idx + 1}</span>`;
+            const cls = `cv-step-dot ${active ? 'active' : ''} ${done ? 'done' : ''} ${dev ? 'dev-clickable' : ''}`;
+            return dev
+                ? `<button type="button" class="${cls}" title="Dev: Jump to Q${idx + 1}" onclick="devJumpConvTurn(${idx})">Q${idx + 1}</button>`
+                : `<span class="${cls}" title="Question ${idx + 1}">Q${idx + 1}</span>`;
         }).join('');
+        renderConvDevSkipBar();
+    }
+
+    function renderConvDevSkipBar() {
+        const bar = document.getElementById('cvDevSkipBar');
+        if (!bar) return;
+        if (!isDevUnlocked() || !activeScenario) {
+            bar.classList.add('hidden');
+            bar.innerHTML = '';
+            return;
+        }
+        const total = activeScenario.questions.length;
+        bar.classList.remove('hidden');
+        bar.innerHTML = `
+            <span class="tv-dev-tag">${SVG_DEV_KEY} Dev Mode Roleplay Skip</span>
+            <button type="button" class="tv-dev-skip-btn" onclick="devSkipConvTurn()">${currentTurnIndex < total - 1 ? `Skip Q${currentTurnIndex + 1} → Q${currentTurnIndex + 2}` : 'Skip Final Turn → Summary'}</button>
+            <button type="button" class="tv-dev-skip-btn primary" onclick="devJumpConvSummary()">Jump to Summary →</button>
+        `;
+    }
+
+    window.devJumpConvTurn = function (idx) {
+        if (!isDevUnlocked() || !activeScenario) return;
+        if (idx < 0 || idx >= activeScenario.questions.length) return;
+        currentTurnIndex = idx;
+        renderTurn();
+    };
+
+    window.devSkipConvTurn = function () {
+        if (!isDevUnlocked() || !activeScenario) return;
+        const sc = activeScenario;
+        if (!turnResults[currentTurnIndex]) {
+            const fallback = (sc.cheat_sheet && sc.cheat_sheet[currentTurnIndex]) || (sc.cheat_sheet && sc.cheat_sheet[0]) || 'Dev skipped response.';
+            turnResults[currentTurnIndex] = {
+                question: sc.questions[currentTurnIndex],
+                transcript: fallback,
+                wpm: 120,
+                durationSec: 4,
+                relevant: 'yes',
+                relevance_note: 'Skipped in Developer Mode.',
+                score: 95,
+                encouragement: 'Skipped in Developer Mode.',
+                improvements: [],
+                natural_rewrite: fallback,
+                attempts: 1,
+                audioUrl: null,
+            };
+        }
+        window.advanceConvTurn();
+    };
+
+    window.devJumpConvSummary = function () {
+        if (!isDevUnlocked() || !activeScenario) return;
+        const sc = activeScenario;
+        sc.questions.forEach((q, idx) => {
+            if (!turnResults[idx]) {
+                const fallback = (sc.cheat_sheet && sc.cheat_sheet[idx % sc.cheat_sheet.length]) || 'Dev sample response.';
+                turnResults[idx] = {
+                    question: q,
+                    transcript: fallback,
+                    wpm: 120,
+                    durationSec: 4,
+                    relevant: 'yes',
+                    relevance_note: 'Skipped in Developer Mode.',
+                    score: 95,
+                    encouragement: 'Skipped in Developer Mode.',
+                    improvements: [],
+                    natural_rewrite: fallback,
+                    attempts: 1,
+                    audioUrl: null,
+                };
+            }
+        });
+        showConversationSummary();
+    };
+
+    function updateRomeoLiveCoach(opts) {
+        const box = document.getElementById('romeoLiveCoachBox');
+        if (!box || !window.TalkVanceMascots || typeof window.TalkVanceMascots.romeoRoleplayAdvice !== 'function') return;
+        const r = window.TalkVanceMascots.romeoRoleplayAdvice(opts);
+        box.innerHTML = window.TalkVanceMascots.renderCoachCard('romeo', {
+            variant: 'banner',
+            size: 'md',
+            animated: true,
+            badge: r.badge,
+            title: r.title,
+            message: r.message,
+            tip: r.tip,
+        });
     }
 
     function renderTurn() {
@@ -335,10 +690,17 @@
         const listenBtn = document.getElementById('cvListenBtn');
 
         if (counterEl) counterEl.innerText = `Question ${currentTurnIndex + 1} of ${total}`;
-        if (avatarSlot) avatarSlot.innerHTML = renderAvatarSvg(sc, 52);
+        if (avatarSlot) {
+            avatarSlot.className = 'cv-partner-avatar';
+            avatarSlot.innerHTML = renderAvatarSvg(sc, 52);
+        }
         if (nameEl) nameEl.innerText = sc.persona_name;
         if (roleEl) roleEl.innerText = sc.persona_role;
-        if (qTextEl) qTextEl.innerText = q;
+        if (qTextEl) {
+            qTextEl.innerHTML = window.TalkVanceWordTap
+                ? window.TalkVanceWordTap.renderHtml(q, activeLang)
+                : esc(q);
+        }
         if (listenBtn) listenBtn.innerHTML = '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Listen';
 
         // Preload current and next question audio cleanly (no burst)
@@ -357,7 +719,7 @@
         if (waveWrap) waveWrap.classList.add('hidden');
         if (typeInput) typeInput.value = '';
 
-        // If already answered on this turn, render its assessment; else hide assessment
+        // If already answered on this turn, render its assessment; else hide assessment and show Romeo's live pre-turn cue
         const prev = turnResults[currentTurnIndex];
         const assessCard = document.getElementById('cvAssessmentCard');
         const nextBtn = document.getElementById('cvNextTurnBtn');
@@ -366,11 +728,22 @@
         } else {
             if (assessCard) assessCard.classList.add('hidden');
             if (nextBtn) {
-                nextBtn.disabled = true;
+                nextBtn.disabled = !isDevUnlocked();
                 nextBtn.innerText = currentTurnIndex === total - 1
                     ? 'Finish & View Summary →'
                     : `Next Question (Q${currentTurnIndex + 2}) →`;
             }
+            updateRomeoLiveCoach({
+                phase: 'prompt',
+                turnIndex: currentTurnIndex,
+                totalTurns: total,
+                partnerName: sc.persona_name,
+                partnerRole: sc.persona_role,
+                scenarioTitle: sc.title,
+                level: sc.level,
+                goal: sc.goal,
+                question: q,
+            });
         }
     }
 
@@ -523,18 +896,34 @@
     }
 
     async function transcribeAudioBlob(blob) {
+        const nativeLang = (window.TalkVanceDualTrans && window.TalkVanceDualTrans.getNativeLang()) || 'en';
+        let raw;
         if (IS_NETLIFY && window.TalkVanceEngine && typeof window.TalkVanceEngine.transcribeAudio === 'function') {
-            const res = await window.TalkVanceEngine.transcribeAudio(blob, 'en', 'fast');
-            return String(res?.text || '').trim();
+            raw = await window.TalkVanceEngine.transcribeAudio(blob, activeLang, 'fast', {
+                dualDetect: true,
+                nativeLang,
+            });
+        } else {
+            const b64 = await blobToBase64(blob);
+            const res = await fetch('/api/transcribe_grammar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    base64Audio: b64,
+                    language: activeLang,
+                    native_lang: nativeLang,
+                    dual_detect: true,
+                }),
+            });
+            raw = await res.json();
         }
-        const b64 = await blobToBase64(blob);
-        const res = await fetch('/api/transcribe_grammar', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ base64Audio: b64 }),
-        });
-        const data = await res.json();
-        return String(data?.text || '').trim();
+        const text = String(raw?.text || '').trim();
+        const detectedLang = String(raw?.detected_language || activeLang).toLowerCase().trim();
+        let englishTrans = String(raw?.english_translation || '').trim();
+        if (text && !englishTrans && detectedLang !== 'en' && window.TalkVanceDualTrans) {
+            englishTrans = await window.TalkVanceDualTrans.fetchEnglish(text, detectedLang);
+        }
+        return { text, detected_language: detectedLang, english_translation: englishTrans };
     }
 
     async function handleConvRecordingStop() {
@@ -555,14 +944,34 @@
         lastRecordingUrl = URL.createObjectURL(blob);
 
         try {
-            const transcript = await transcribeAudioBlob(blob);
+            let audioFields = {};
+            const encodeP = (blob.size >= 250 && blob.size <= 3500000)
+                ? blobToBase64(blob).then((dataUrl) => {
+                    const rawB64 = String(dataUrl || '').includes(',') ? String(dataUrl).split(',')[1] : String(dataUrl || '');
+                    if (rawB64.length > 200) {
+                        audioFields = {
+                            audio_base64: rawB64,
+                            audio_mime: (blob.type || 'audio/webm').split(';')[0].trim() || 'audio/webm',
+                        };
+                    }
+                }).catch(() => {})
+                : Promise.resolve();
+            const [asr] = await Promise.all([transcribeAudioBlob(blob), encodeP]);
+            const transcript = asr.text;
             if (!transcript) {
                 if (statusEl) statusEl.innerText = 'No clear speech heard. Please tap the mic and try again.';
                 return;
             }
             const wordCount = transcript.split(/\s+/).filter(Boolean).length;
             const wpm = durationSec >= 1.2 ? Math.round((wordCount / durationSec) * 60) : 0;
-            await assessLearnerAnswer(transcript, { wpm, durationSec, audioUrl: lastRecordingUrl });
+            await assessLearnerAnswer(transcript, {
+                wpm,
+                durationSec,
+                audioUrl: lastRecordingUrl,
+                detected_language: asr.detected_language,
+                english_translation: asr.english_translation,
+                ...audioFields,
+            });
         } catch (err) {
             console.error('Transcription error:', err);
             if (statusEl) statusEl.innerText = 'Could not transcribe audio. Try again or use Type Reply.';
@@ -580,7 +989,17 @@
         if (!text) return;
         const statusEl = document.getElementById('cvMicStatus');
         if (statusEl) statusEl.innerText = 'Assessing your response...';
-        await assessLearnerAnswer(text, { wpm: 0, durationSec: 0, audioUrl: null });
+        let englishTrans = '';
+        if (activeLang !== 'en' && window.TalkVanceDualTrans) {
+            englishTrans = await window.TalkVanceDualTrans.fetchEnglish(text, 'auto');
+        }
+        await assessLearnerAnswer(text, {
+            wpm: 0,
+            durationSec: 0,
+            audioUrl: null,
+            detected_language: '',
+            english_translation: englishTrans,
+        });
     };
 
     // -------------------------------------------------------------------------
@@ -594,6 +1013,8 @@
 
         currentAttempts += 1;
 
+        const langObj = ROLEPLAY_LANGUAGES.find(l => l.code === activeLang) || ROLEPLAY_LANGUAGES[0];
+
         let result;
         try {
             const res = await fetch('/api/assess-conversation', {
@@ -601,25 +1022,31 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     mode: 'turn',
+                    language: activeLang,
+                    language_name: langObj.name,
+                    detected_language: meta.detected_language || '',
                     level: sc.level,
                     scenario_title: sc.title,
+                    goal: sc.goal || '',
                     persona_role: `${sc.persona_name} (${sc.persona_role})`,
                     turn_index: currentTurnIndex + 1,
                     question: q,
+                    cheat_sheet: Array.isArray(sc.cheat_sheet) ? sc.cheat_sheet : [],
                     ai_focus: sc.ai_focus,
                     sample_rewrite: sc.sample_rewrite,
                     transcript,
+                    ...(meta.audio_base64 ? { audio_base64: meta.audio_base64, audio_mime: meta.audio_mime || 'audio/webm' } : {}),
                 }),
             });
             result = await res.json();
         } catch (err) {
             result = {
-                relevant: 'yes',
-                relevance_note: 'On-topic response recorded offline.',
-                score: 82,
-                encouragement: 'Nice spoken response! Keep practicing natural phrasing.',
-                improvements: [],
-                natural_rewrite: transcript,
+                relevant: 'partial',
+                relevance_note: 'Could not reach grading service. Review the suggested phrasing below.',
+                score: 50,
+                encouragement: 'Your reply was captured, check that it directly answers the question.',
+                improvements: [{ label: 'Point A', tip: sc.goal || 'Make sure your reply directly answers the question.' }],
+                natural_rewrite: (Array.isArray(sc.cheat_sheet) && sc.cheat_sheet[0]) || sc.sample_rewrite || '',
                 ai_used: false,
             };
         }
@@ -627,15 +1054,21 @@
         const turnData = {
             question: q,
             transcript,
+            detected_language: meta.detected_language || activeLang,
+            english_translation: meta.english_translation || '',
             wpm: meta.wpm || 0,
             durationSec: meta.durationSec || 0,
             audioUrl: meta.audioUrl || null,
             relevant: result.relevant || 'yes',
             relevance_note: result.relevance_note || '',
-            score: typeof result.score === 'number' ? result.score : 80,
+            score: typeof result.score === 'number' ? result.score : 60,
             encouragement: result.encouragement || 'Good attempt!',
+            proposed_fix: result.proposed_fix || '',
+            proposed_explanation: result.proposed_explanation || '',
+            pronunciation_note: result.pronunciation_note || '',
+            multimodal_audio: Boolean(result.multimodal_audio),
             improvements: Array.isArray(result.improvements) ? result.improvements : [],
-            natural_rewrite: result.natural_rewrite || transcript,
+            natural_rewrite: result.natural_rewrite || '',
             attempts: currentAttempts,
         };
 
@@ -676,13 +1109,41 @@
                     </div>
                 `).join('')}
                </div>`
-            : `<div class="cv-perfect-note"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Natural, polite, and right on target for ${esc(activeScenario.level)}!</div>`;
+            : (data.relevant === 'yes'
+                ? `<div class="cv-perfect-note"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Natural, polite, and right on target for ${esc(activeScenario.level)}!</div>`
+                : '');
 
         const offTopicHint = (data.relevant === 'no' && data.attempts < 2)
             ? `<div class="cv-offtopic-warn"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Your reply didn't match the question yet. Tap <strong>Try Again</strong> to answer what ${esc(activeScenario.persona_name)} asked!</div>`
             : '';
 
+        const dualTransHtml = window.TalkVanceDualTrans
+            ? window.TalkVanceDualTrans.renderHtml({
+                text: data.transcript,
+                targetLang: activeLang,
+                detectedLang: data.detected_language || activeLang,
+                englishTranslation: data.english_translation || '',
+            })
+            : '';
+
         const rewriteEsc = JSON.stringify(data.natural_rewrite || '').replace(/"/g, '&quot;');
+        const propEsc = JSON.stringify(data.proposed_fix || '').replace(/"/g, '&quot;');
+        const rewriteHeading = data.relevant === 'no' ? 'Suggested On-Topic Reply' : 'Natural Native Version';
+        const showProposedCard = Boolean(
+            data.relevant !== 'no' &&
+            data.proposed_fix &&
+            data.proposed_fix.toLowerCase() !== String(data.transcript || '').toLowerCase()
+        );
+        const proposedHtml = showProposedCard ? `
+            <div class="tv-proposed-card">
+                <div class="tv-proposed-head">
+                    <span class="tv-proposed-badge">Proposed Fix (Partial Credit Awarded)</span>
+                    <button type="button" class="cv-mini-btn hear-btn" onclick="playConvPhrase(${propEsc})"><svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Hear Proposed</button>
+                </div>
+                <div class="tv-proposed-text">&ldquo;${window.TalkVanceWordTap ? window.TalkVanceWordTap.renderHtml(data.proposed_fix, activeLang) : esc(data.proposed_fix)}&rdquo;</div>
+                ${data.proposed_explanation ? `<div class="tv-proposed-exp"><strong>Explanation:</strong> ${esc(data.proposed_explanation)}</div>` : ''}
+            </div>
+        ` : '';
 
         card.innerHTML = `
             <div class="cv-assess-top">
@@ -699,22 +1160,26 @@
                     ${replayBtn}
                 </div>
                 <div class="cv-said-text">“${esc(data.transcript)}”</div>
+                ${dualTransHtml}
                 ${data.relevance_note ? `<div class="cv-rel-note">${esc(data.relevance_note)}</div>` : ''}
             </div>
 
+            ${proposedHtml}
+
             <div class="cv-coach-body">
                 <p class="cv-encouragement">${esc(data.encouragement)}</p>
+                ${data.pronunciation_note ? `<div class="cv-imp-item" style="margin-bottom:8px;"><span class="cv-imp-label">Vocal Delivery${data.multimodal_audio ? ' &bull; Direct Audio' : ''}</span><span class="cv-imp-tip">${esc(data.pronunciation_note)}</span></div>` : ''}
                 ${impHtml}
                 ${offTopicHint}
             </div>
 
-            ${data.natural_rewrite ? `
+            ${data.natural_rewrite && (!showProposedCard || data.natural_rewrite.toLowerCase() !== data.proposed_fix.toLowerCase()) ? `
                 <div class="cv-rewrite-box">
                     <div class="cv-rewrite-head">
-                        <span class="gm-box-label"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> Natural Native Version</span>
+                        <span class="gm-box-label"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> ${rewriteHeading}</span>
                         <button type="button" class="cv-mini-btn hear-btn" onclick="playConvPhrase(${rewriteEsc})"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Hear Native</button>
                     </div>
-                    <div class="cv-rewrite-text">“${esc(data.natural_rewrite)}”</div>
+                    <div class="cv-rewrite-text">“${window.TalkVanceWordTap ? window.TalkVanceWordTap.renderHtml(data.natural_rewrite, activeLang) : esc(data.natural_rewrite)}”</div>
                 </div>
             ` : ''}
         `;
@@ -739,6 +1204,21 @@
                 }
             }
         }
+
+        // Romeo reacts live from the bottom of the stage!
+        updateRomeoLiveCoach({
+            phase: 'feedback',
+            turnIndex: currentTurnIndex,
+            totalTurns: activeScenario.questions.length,
+            partnerName: activeScenario.persona_name,
+            score: data.score,
+            relevant: data.relevant,
+            transcript: data.transcript,
+            proposed_fix: data.proposed_fix,
+            natural_rewrite: data.natural_rewrite,
+            improvements: data.improvements,
+            isLast,
+        });
     }
 
     window.replayUserTurnAudio = function () {
@@ -758,6 +1238,15 @@
         if (statusEl) statusEl.innerText = 'Tap the mic and try your answer again!';
         const nextBtn = document.getElementById('cvNextTurnBtn');
         if (nextBtn) nextBtn.disabled = true;
+        if (activeScenario) {
+            updateRomeoLiveCoach({
+                phase: 'retry',
+                turnIndex: currentTurnIndex,
+                totalTurns: activeScenario.questions.length,
+                partnerName: activeScenario.persona_name,
+                goal: activeScenario.goal,
+            });
+        }
     };
 
     window.advanceConvTurn = function () {
@@ -824,6 +1313,26 @@
         if (strengthsEl) strengthsEl.innerHTML = '<li>Analyzing your responses...</li>';
         if (impsEl) impsEl.innerHTML = '<li>Gathering top improvement points...</li>';
 
+        const sumRomeoBox = document.getElementById('romeoSummaryCoachBox');
+        if (sumRomeoBox && window.TalkVanceMascots && typeof window.TalkVanceMascots.romeoRoleplayAdvice === 'function') {
+            const rs = window.TalkVanceMascots.romeoRoleplayAdvice({
+                phase: 'summary',
+                score: avgScore,
+                totalTurns: sc.questions.length,
+                partnerName: sc.persona_name,
+                scenarioTitle: sc.title,
+            });
+            sumRomeoBox.innerHTML = window.TalkVanceMascots.renderCoachCard('romeo', {
+                variant: 'banner',
+                size: 'md',
+                animated: true,
+                badge: rs.badge,
+                title: rs.title,
+                message: rs.message,
+                tip: rs.tip,
+            });
+        }
+
         // Render full Q1..Qn transcript comparison list
         const transcriptEl = document.getElementById('cvSumTranscriptList');
         if (transcriptEl) {
@@ -863,12 +1372,15 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
         // Fetch AI summary across all turns
+        const langObjSum = ROLEPLAY_LANGUAGES.find(l => l.code === activeLang) || ROLEPLAY_LANGUAGES[0];
         try {
             const res = await fetch('/api/assess-conversation', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     mode: 'summary',
+                    language: activeLang,
+                    language_name: langObjSum.name,
                     scenario_title: sc.title,
                     level: sc.level,
                     ai_focus: sc.ai_focus,
@@ -903,5 +1415,21 @@
         if (activeScenario) openConversationScenario(activeScenario.id);
     };
 
-    document.addEventListener('DOMContentLoaded', initConversationsApp);
+    window.addEventListener('talkvance:access-changed', () => {
+        try {
+            updateConvDevButtonUI();
+            if (activeScenario) renderTurn();
+        } catch (_) {}
+    });
+
+    window.addEventListener('talkvance:cloud-synced', () => {
+        try {
+            if (typeof renderScenarioGrid === 'function' && dataset) renderScenarioGrid();
+        } catch (_) {}
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateConvDevButtonUI();
+        initConversationsApp();
+    });
 })();

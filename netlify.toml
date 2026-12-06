@@ -7,10 +7,40 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# Clean multi-page routes matching the local TalkVance URLs
+# Clean multi-page routes matching the local TalkVance URLs (Home is default at /)
+[[redirects]]
+  from = "/home"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/arena"
+  to = "/arena.html"
+  status = 200
+
+[[redirects]]
+  from = "/speaking"
+  to = "/speaking.html"
+  status = 200
+
 [[redirects]]
   from = "/phonics"
   to = "/phonics.html"
+  status = 200
+
+[[redirects]]
+  from = "/alphabets"
+  to = "/phonics.html"
+  status = 200
+
+[[redirects]]
+  from = "/vocabulary"
+  to = "/vocabulary.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
   status = 200
 
 [[redirects]]
@@ -60,6 +90,22 @@
     Cache-Control = "public, max-age=2592000"
 
 [[headers]]
+  for = "/static/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/static/javascript/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
   for = "/data/*"
   [headers.values]
     Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
@@ -76,6 +122,36 @@
 
 [[headers]]
   for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/home"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/arena"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/speaking"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/vocabulary"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/privacy"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/alphabets"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 

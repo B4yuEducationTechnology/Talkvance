@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy, Trademarks &amp; Legal Notice | TalkVance</title>
+    <meta name="description" content="TalkVance lightweight Privacy Policy explaining how voice audio and text are processed in Local Offline and Cloud editions, plus Trademarks and Open-Source References.">
+    <link rel="icon" type="image/png" href="/static/images/talkvance_logo_v2.png?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#3cb1f5">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=55">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
+    <link rel="canonical" href="https://talkvance.netlify.app/privacy">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Privacy Policy & Trademarks | TalkVance">
+    <meta property="og:description" content="TalkVance privacy policy, audio processing transparency, local-first storage, and third-party trademark disclosures.">
+    <meta property="og:url" content="https://talkvance.netlify.app/privacy">
+    <meta property="og:image" content="https://talkvance.netlify.app/static/images/talkvance_hero_stack_light.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy Policy & Trademarks | TalkVance">
+    <meta name="twitter:description" content="TalkVance privacy policy, audio processing transparency, local-first storage, and third-party trademark disclosures.">
+    <meta name="twitter:image" content="https://talkvance.netlify.app/static/images/talkvance_hero_stack_light.webp">
+    <script src="/static/javascript/talkvance-mascots.js?v=55"></script>
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-layout">
+        <header class="app-header">
+            <div class="navbar-wrapper">
+                <div class="brand-section">
+                    <a href="/home" class="logo-badge" title="TalkVance Home">
+                        <img src="/static/images/talkvance_logo_v2.png?v=3" alt="TalkVance Logo" class="app-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance Logo" class="app-logo-img logo-dark">
+                    </a>
+                    <div class="brand-info">
+                        <a href="/home" class="brand-name-link" title="TalkVance Home">
+                            <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
+                        </a>
+                        <span class="brand-slogan">Advance Your Voice</span>
+                        <span class="brand-author">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I.</a></span>
+                    </div>
+                </div>
+
+                <nav class="main-navbar" aria-label="Primary Navigation">
+                    <a href="/" class="nav-tab" title="Home">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                        <span>Home</span>
+                    </a>
+                    <a href="/ielts" class="nav-tab" title="IELTS Speaking Coach">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+                        <span>IELTS</span>
+                    </a>
+                    <div class="nav-more-wrap nav-speaking-wrap">
+                        <button type="button" class="nav-tab nav-more-btn nav-speaking-btn" onclick="toggleNavMoreMenu(this)" aria-expanded="false" aria-haspopup="true" title="Speaking Studios">
+                            <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span>
+                            <span class="nav-speaking-lbl">Speaking</span>
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="nav-more-menu nav-speaking-menu hidden" role="menu">
+                            <a href="/arena" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()"><span>Speaking Accuracy</span></a>
+                            <a href="/phonics" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()"><span>Phonemes</span></a>
+                            <a href="/conversations" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()"><span>Roleplay</span></a>
+                            <a href="/frameworks" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()"><span>Frameworks</span></a>
+                            <a href="/stories" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()"><span>Stories</span></a>
+                        </div>
+                    </div>
+                    <a href="/grammar" class="nav-tab" title="Speaking-First Grammar Curriculum">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7"/><path d="M14 17.5h7"/></svg></span>
+                        <span>Grammar</span>
+                    </a>
+                    <a href="/vocabulary" class="nav-tab" title="Vocabulary Acquisition Science &amp; Anki Guide">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span>
+                        <span>Vocabulary</span>
+                    </a>
+                    <div class="nav-more-wrap">
+                        <button type="button" class="nav-tab nav-more-btn nav-more-only-btn" onclick="toggleNavMoreMenu(this)" aria-expanded="false" aria-haspopup="true" title="More">
+                            <span class="nav-more-lbl">More</span>
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="nav-more-menu hidden" role="menu">
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openRealConvModal();"><span>Real Conversations</span></button>
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openPrivateCourseModal();"><span>Private Classes</span></button>
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openSupportUsModal();"><span>Support Us</span></button>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="theme-switch-btn" onclick="toggleTheme()" title="Switch Light / Dark Theme" aria-label="Toggle theme">
+                        <div class="switch-track">
+                            <span class="switch-icon icon-sun"><svg class="tv-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+                            <span class="switch-icon icon-moon"><svg class="tv-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+                            <span class="switch-thumb"></span>
+                        </div>
+                        <span class="theme-label" id="themeToggleLabel">Light</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content legal-page-main">
+            <section class="legal-doc-wrap">
+                <span class="vocab-eyebrow">Privacy &amp; Legal Basics &bull; Updated 2026</span>
+                <h1>Privacy Policy, Trademarks &amp; References</h1>
+                <p class="legal-intro">
+                    TalkVance is a free, open-source educational speaking platform created by <strong>Bayuaji A.I.</strong> (Bayuaji Alghanny Istanto).
+                    We keep data handling transparent, minimal, and privacy-first.
+                </p>
+
+                <article class="legal-section">
+                    <h2>1. How Your Audio &amp; Text Are Processed</h2>
+                    <ul class="vocab-key-list">
+                        <li><strong>Microphone Access Is Always Explicit:</strong> TalkVance only accesses your microphone when you press a Record button, and stops capturing audio as soon as you stop speaking.</li>
+                        <li><strong>Local Offline Edition (Self-Hosted Flask):</strong> Speech recognition (Whisper), pronunciation alignment, and grammar checks run directly on your own computer. Your voice recordings stay on your machine.</li>
+                        <li><strong>Public Web Edition (Cloud / Serverless):</strong> When you record speech or submit a spoken grammar/roleplay response on the public website, your audio or transcript is sent securely over HTTPS to TalkVance's serverless API (and its speech-to-text / AI evaluation providers, or your browser's built-in Web Speech / SpeechSynthesis API) solely to return immediate feedback. TalkVance does <strong>not</strong> build user voice profiles, sell audio, or permanently store your recordings on our servers.</li>
+                        <li><strong>Tap-to-Translate Lookups:</strong> When you tap a word or sentence to translate it, only that short text snippet is forwarded to a translation service to show its meaning.</li>
+                    </ul>
+                </article>
+
+                <article class="legal-section">
+                    <h2>2. No Accounts, No Ads, Local Browser Storage Only</h2>
+                    <ul class="vocab-key-list">
+                        <li><strong>No Sign-Up Required:</strong> TalkVance does not require accounts, passwords, or payment details, and does not run third-party advertising trackers.</li>
+                        <li><strong>Local Progress Storage:</strong> Your theme preference (Light/Dark), UI language, completed Grammar modules, and practice preferences are saved only in your browser's <code>localStorage</code>. You can clear them at any time via your browser settings.</li>
+                        <li><strong>Embedded Educational Videos:</strong> Learning videos in the Phonemes and Vocabulary sections are embedded via YouTube (<code>youtube-nocookie.com</code> privacy-enhanced mode where supported). Playing a video connects directly to YouTube under Google's Privacy Policy.</li>
+                    </ul>
+                </article>
+
+                <article class="legal-section" id="trademarks">
+                    <h2>3. Trademarks &amp; Third-Party References</h2>
+                    <ul class="vocab-key-list">
+                        <li><strong>IELTS&trade; Notice:</strong> IELTS&trade; is a registered trademark of the <strong>British Council</strong>, <strong>IDP: IELTS Australia</strong>, and <strong>Cambridge University Press &amp; Assessment</strong>. TalkVance is an independent, free educational practice tool and is <strong>not</strong> affiliated with, endorsed by, or officially connected to IELTS, British Council, IDP, or Cambridge. TalkVance provides practice transcripts, timing analytics, and coaching tips only, and does <strong>not</strong> issue official IELTS Band scores.</li>
+                        <li><strong>JLPT, CEFR &amp; Anki References:</strong> JLPT (Japanese-Language Proficiency Test, administered by the Japan Foundation and JEES), CEFR (Council of Europe), and Anki (AnkiWeb / Damien Elmes) are referenced strictly for educational alignment and study methodology. All trademarks belong to their respective owners.</li>
+                        <li><strong>Open-Source Attribution:</strong> TalkVance is released as free and open-source software by Bayuaji under the <a href="/license" target="_blank" rel="noopener noreferrer">TalkVance Proprietary License</a>.</li>
+                    </ul>
+                </article>
+
+                <article class="legal-section">
+                    <h2>4. Contact &amp; Inquiries</h2>
+                    <p>
+                        Questions about privacy, open-source licensing, trademark notices, or content takedown requests can be sent directly to
+                        <a href="mailto:talkvance@gmail.com"><strong>talkvance@gmail.com</strong></a>.
+                    </p>
+                </article>
+            </section>
+        </main>
+
+        <footer class="tv-home-wave-footer">
+            <svg class="tv-home-cloud-svg" viewBox="0 0 1440 165" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="var(--tv-cloud-back)" d="M0,165 L0,62 C78,24 185,22 260,72 C320,52 385,78 442,118 C545,86 670,84 778,108 C880,82 995,86 1072,112 C1138,56 1235,28 1335,44 C1382,52 1416,66 1440,78 L1440,165 Z"/>
+                <path fill="var(--tv-cloud-front)" d="M0,165 L0,46 C55,14 148,14 206,60 C235,84 258,102 278,112 C322,94 374,106 416,136 C512,112 632,102 742,118 C836,104 926,112 986,132 C1048,104 1118,106 1166,120 C1210,58 1288,16 1378,26 C1408,30 1428,38 1440,48 L1440,165 Z"/>
+            </svg>
+            <div class="tv-home-wave-body">
+                <div class="tv-home-wave-inner">
+                    <div class="tv-home-wave-col left">
+                        <strong>About TalkVance</strong>
+                        <a href="/home#aboutTalkVance">Mission &amp; Approach</a>
+                        <button type="button" class="tv-footer-info-btn" onclick="if (window.openAboutModal) openAboutModal(); else window.location.href='/home#aboutTalkVance';">About &amp; How It Works (Info)</button>
+                        <a href="/license" target="_blank" rel="noopener noreferrer">License &amp; Terms</a>
+                    </div>
+                    <div class="tv-home-wave-col center">
+                        <p style="margin:0;line-height:1.6;">
+                            Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer"><strong>Bayuaji A.I.</strong></a> &bull; Free &amp; Open Source (<a href="/license" target="_blank" rel="noopener noreferrer">TalkVance Proprietary</a>)
+                        </p>
+                    </div>
+                    <div class="tv-home-wave-col right">
+                        <strong>Connect &amp; Legal</strong>
+                        <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer">Linktree</a>
+                        <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="/privacy">Privacy Policy</a>
+                    </div>
+                </div>
+                <div class="tv-home-legal-strip">
+                    <span>
+                        <a href="/privacy">Privacy Policy</a> &bull;
+                        <button type="button" class="tv-legal-inline-btn" onclick="if (window.openPrivacyModal) openPrivacyModal()">Trademarks &amp; References</button> &bull;
+                        Audio/text processed solely for live feedback (never sold or stored).
+                    </span>
+                    <span class="tv-home-trademark-note">
+                        TalkVance is an independent free educational project. IELTS&trade; is a registered trademark of British Council, IDP: IELTS Australia, and Cambridge University Press &amp; Assessment (no official affiliation).
+                    </span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('talkvance_theme', next);
+            updateThemeUI(next);
+        }
+        function updateThemeUI(theme) {
+            const btn = document.getElementById('themeToggleBtn');
+            const lbl = document.getElementById('themeToggleLabel');
+            if (btn) btn.classList.toggle('dark-active', theme === 'dark');
+            if (lbl) lbl.innerText = theme === 'dark' ? 'Dark' : 'Light';
+        }
+        updateThemeUI(localStorage.getItem('talkvance_theme') || 'light');
+    </script>
+    <script src="/static/javascript/talkvance-modals.js?v=55"></script>
+    <script src="/static/javascript/talkvance-i18n.js?v=55"></script>
+</body>
+</html>

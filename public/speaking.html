@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalkVance • Speaking Studios</title>
+    <link rel="icon" type="image/png" href="/static/images/talkvance_logo_v2.png?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#3cb1f5">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=55">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
+    <meta name="description" content="Choose your AI speaking studio: Pronunciation Accuracy, Phonemes & Alphabets, Real-Life Roleplays, Structured Frameworks, and Folklore Stories.">
+    <link rel="canonical" href="https://talkvance.netlify.app/speaking">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Speaking Studios | TalkVance">
+    <meta property="og:description" content="Choose your AI speaking studio: Pronunciation Accuracy, Phonemes & Alphabets, Real-Life Roleplays, Structured Frameworks, and Folklore Stories.">
+    <meta property="og:url" content="https://talkvance.netlify.app/speaking">
+    <meta property="og:image" content="https://talkvance.netlify.app/static/images/talkvance_hero_stack_light.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Speaking Studios | TalkVance">
+    <meta name="twitter:description" content="Choose your AI speaking studio: Pronunciation Accuracy, Phonemes & Alphabets, Real-Life Roleplays, Structured Frameworks, and Folklore Stories.">
+    <meta name="twitter:image" content="https://talkvance.netlify.app/static/images/talkvance_hero_stack_light.webp">
+    <script src="/static/javascript/talkvance-mascots.js?v=55"></script>
+</head>
+<body class="tv-speaking-body">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-layout">
+        <!-- Master Navigation Bar -->
+        <header class="app-header">
+            <div class="navbar-wrapper">
+                <div class="brand-section">
+                    <a href="/" class="logo-badge" title="TalkVance Home">
+                        <img src="/static/images/talkvance_logo_v2.png?v=3" alt="TalkVance Logo" class="app-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance Logo" class="app-logo-img logo-dark">
+                    </a>
+                    <div class="brand-info">
+                        <a href="/" class="brand-name-link" title="TalkVance Home">
+                            <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
+                        </a>
+                        <span class="brand-slogan">Advance Your Voice</span>
+                        <span class="brand-author">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I.</a></span>
+                    </div>
+                </div>
+
+                <nav class="main-navbar" aria-label="Primary Navigation">
+                    <a href="/" class="nav-tab" title="Home">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                        <span>Home</span>
+                    </a>
+                    <a href="/ielts" class="nav-tab" title="IELTS Speaking Coach">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+                        <span>IELTS</span>
+                    </a>
+                    <div class="nav-more-wrap nav-speaking-wrap">
+                        <button type="button" class="nav-tab nav-more-btn nav-speaking-btn active" onclick="toggleNavMoreMenu(this)" aria-expanded="false" aria-haspopup="true" title="Speaking Studios">
+                            <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span>
+                            <span class="nav-speaking-lbl">Speaking</span>
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="nav-more-menu nav-speaking-menu hidden" role="menu">
+                            <a href="/arena" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+                                <span>Speaking Accuracy</span>
+                            </a>
+                            <a href="/phonics" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 4v16"/><path d="M14 7v10"/><path d="M18 10v4"/><path d="M22 12h-2"/></svg>
+                                <span>Phonemes</span>
+                            </a>
+                            <a href="/conversations" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+                                <span>Roleplay</span>
+                            </a>
+                            <a href="/frameworks" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                                <span>Frameworks</span>
+                            </a>
+                            <a href="/stories" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Stories</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="/grammar" class="nav-tab" title="Speaking-First Grammar Curriculum">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7"/><path d="M14 17.5h7"/></svg></span>
+                        <span>Grammar</span>
+                    </a>
+                    <a href="/vocabulary" class="nav-tab" title="Vocabulary Acquisition Science &amp; Anki Guide">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span>
+                        <span>Vocabulary</span>
+                    </a>
+                    <div class="nav-more-wrap">
+                        <button type="button" class="nav-tab nav-more-btn nav-more-only-btn" onclick="toggleNavMoreMenu(this)" aria-expanded="false" aria-haspopup="true" title="More">
+                            <span class="nav-more-lbl">More</span>
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="nav-more-menu hidden" role="menu">
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openRealConvModal();">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                <span>Real Conversations</span>
+                            </button>
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openPrivateCourseModal();">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                <span>Private Classes</span>
+                            </button>
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openSupportUsModal();">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                                <span>Support Us</span>
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="theme-switch-btn" onclick="toggleTheme()" title="Switch Light / Dark Theme" aria-label="Toggle theme">
+                        <div class="switch-track">
+                            <span class="switch-icon icon-sun"><svg class="tv-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+                            <span class="switch-icon icon-moon"><svg class="tv-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+                            <span class="switch-thumb"></span>
+                        </div>
+                        <span class="theme-label" id="themeToggleLabel">Light</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content tv-speaking-main">
+            <section class="tv-speaking-hero">
+                <div class="tv-speaking-badge">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+                    <span>SPEAKING HUB</span>
+                </div>
+                <h1 class="tv-speaking-title" data-i18n="speaking_hub_title">Choose Your Speaking Studio</h1>
+                <p class="tv-speaking-sub" data-i18n="speaking_hub_sub">Train pronunciation accuracy, speech organs, real-life roleplays, structured frameworks, and stories.</p>
+            </section>
+
+            <section class="tv-speaking-grid" aria-label="Speaking Studios">
+                <!-- 1. Speaking Accuracy -->
+                <a href="/arena" class="tv-sp-card tv-sp-blue">
+                    <div class="tv-sp-icon-wrap tv-sp-mascot-wrap">
+                        <img src="/static/mascots/mike.png?v=55" alt="Mike" class="tv-sp-mascot-img" loading="eager">
+                    </div>
+                    <div class="tv-sp-card-body">
+                        <div class="tv-sp-card-head">
+                            <h2 data-i18n="nav_speaking_acc">Speaking Accuracy</h2>
+                            <span class="tv-sp-tag">Speak like Mike!</span>
+                        </div>
+                        <p>Read sentences in your target language and get closer to the correct pronunciation! (Mike will be listening!)</p>
+                    </div>
+                    <span class="tv-sp-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
+                </a>
+
+                <!-- 2. Phonemes -->
+                <a href="/phonics" class="tv-sp-card tv-sp-cyan">
+                    <div class="tv-sp-icon-wrap tv-sp-mascot-wrap">
+                        <img src="/static/mascots/mike.png?v=55" alt="Mike" class="tv-sp-mascot-img" loading="eager">
+                    </div>
+                    <div class="tv-sp-card-body">
+                        <div class="tv-sp-card-head">
+                            <h2 data-i18n="nav_phonemes">Phonemes</h2>
+                            <span class="tv-sp-tag">ABC with Mike</span>
+                        </div>
+                        <p>Explore the sounds and scripts (writing systems, often called alphabets) of various languages with Mike.</p>
+                    </div>
+                    <span class="tv-sp-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
+                </a>
+
+                <!-- 3. Roleplay -->
+                <a href="/conversations" class="tv-sp-card tv-sp-emerald">
+                    <div class="tv-sp-icon-wrap tv-sp-mascot-wrap">
+                        <img src="/static/mascots/romeo.png?v=55" alt="Romeo" class="tv-sp-mascot-img" loading="eager">
+                    </div>
+                    <div class="tv-sp-card-body">
+                        <div class="tv-sp-card-head">
+                            <h2 data-i18n="nav_roleplay">Roleplay</h2>
+                            <span class="tv-sp-tag">On Stage with Romeo</span>
+                        </div>
+                        <p>Practice speaking in your target language by acting with Romeo on the stage!</p>
+                    </div>
+                    <span class="tv-sp-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
+                </a>
+
+                <!-- 4. Frameworks -->
+                <a href="/frameworks" class="tv-sp-card tv-sp-amber">
+                    <div class="tv-sp-icon-wrap tv-sp-mascot-wrap">
+                        <img src="/static/mascots/fray.png?v=55" alt="Mr. Fray" class="tv-sp-mascot-img" loading="eager">
+                    </div>
+                    <div class="tv-sp-card-body">
+                        <div class="tv-sp-card-head">
+                            <h2 data-i18n="nav_frameworks">Frameworks</h2>
+                            <span class="tv-sp-tag">Mr. Fray's Orchestra</span>
+                        </div>
+                        <p>Structure the way you speak using frameworks with Mr. Fray, the composed composer.</p>
+                    </div>
+                    <span class="tv-sp-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
+                </a>
+
+                <!-- 5. Stories -->
+                <a href="/stories" class="tv-sp-card tv-sp-purple">
+                    <div class="tv-sp-icon-wrap tv-sp-mascot-wrap">
+                        <img src="/static/mascots/paige.png?v=55" alt="Paige" class="tv-sp-mascot-img" loading="eager">
+                    </div>
+                    <div class="tv-sp-card-body">
+                        <div class="tv-sp-card-head">
+                            <h2 data-i18n="nav_stories">Stories</h2>
+                            <span class="tv-sp-tag">Paige's Library</span>
+                        </div>
+                        <p>The only library where you shan't be quiet! Practice your shadowing in your target language by reading stories with Paige.</p>
+                    </div>
+                    <span class="tv-sp-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
+                </a>
+            </section>
+        </main>
+
+        <footer class="tv-home-wave-footer">
+            <svg class="tv-home-cloud-svg" viewBox="0 0 1440 165" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="var(--tv-cloud-back)" d="M0,165 L0,62 C78,24 185,22 260,72 C320,52 385,78 442,118 C545,86 670,84 778,108 C880,82 995,86 1072,112 C1138,56 1235,28 1335,44 C1382,52 1416,66 1440,78 L1440,165 Z"/>
+                <path fill="var(--tv-cloud-front)" d="M0,165 L0,46 C55,14 148,14 206,60 C235,84 258,102 278,112 C322,94 374,106 416,136 C512,112 632,102 742,118 C836,104 926,112 986,132 C1048,104 1118,106 1166,120 C1210,58 1288,16 1378,26 C1408,30 1428,38 1440,48 L1440,165 Z"/>
+            </svg>
+            <div class="tv-home-wave-body">
+                <div class="tv-home-wave-inner">
+                    <div class="tv-home-wave-col left">
+                        <strong>About TalkVance</strong>
+                        <a href="/home#aboutTalkVance">Mission &amp; Approach</a>
+                        <button type="button" class="tv-footer-info-btn" onclick="if (window.openAboutModal) openAboutModal(); else window.location.href='/home#aboutTalkVance';">About &amp; How It Works (Info)</button>
+                        <a href="/license" target="_blank" rel="noopener noreferrer">License &amp; Terms</a>
+                    </div>
+                    <div class="tv-home-wave-col center">
+                        <p style="margin:0;line-height:1.6;">
+                            Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer"><strong>Bayuaji A.I.</strong></a> &bull; Free &amp; Open Source (<a href="/license" target="_blank" rel="noopener noreferrer">TalkVance Proprietary</a>)
+                        </p>
+                    </div>
+                    <div class="tv-home-wave-col right">
+                        <strong>Connect &amp; Legal</strong>
+                        <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer">Linktree</a>
+                        <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="/privacy">Privacy Policy</a>
+                    </div>
+                </div>
+                <div class="tv-home-legal-strip">
+                    <span>
+                        <a href="/privacy">Privacy Policy</a> &bull;
+                        <button type="button" class="tv-legal-inline-btn" onclick="if (window.openPrivacyModal) openPrivacyModal()">Trademarks &amp; References</button> &bull;
+                        Audio/text processed solely for live feedback (never sold or stored).
+                    </span>
+                    <span class="tv-home-trademark-note">
+                        TalkVance is an independent free educational project. IELTS&trade; is a registered trademark of British Council, IDP: IELTS Australia, and Cambridge University Press &amp; Assessment (no official affiliation).
+                    </span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <button type="button" id="mobileMenuBtn" class="mobile-hamburger-fab" onclick="toggleMobileNav()" aria-label="Open navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span class="mobile-menu-lbl">Menu</span>
+    </button>
+    <div id="mobileNavBackdrop" class="mobile-drawer-backdrop" onclick="closeMobileNav()"></div>
+    <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation Menu">
+        <div class="mobile-drawer-header">
+            <span class="mobile-drawer-title"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg> TalkVance Menu</span>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close Menu">&times;</button>
+        </div>
+        <a href="/" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Home</span></span></a>
+        <a href="/ielts" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span>IELTS</span></span></a>
+        <a href="/speaking" class="mobile-drawer-item active"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span><span>Speaking</span></span></a>
+        <a href="/grammar" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg></span><span>Grammar</span></span></a>
+        <a href="/vocabulary" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span><span>Vocabulary</span></span></a>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span>Private Classes</span></span></button>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openRealConvModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Real Conversations</span></span></button>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openSupportUsModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span>Support Us</span></span></button>
+    </nav>
+
+    <!-- Private Classes Modal -->
+    <div id="privateCourseModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'privateCourseModal')">
+        <div class="modal-dialog compact-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-icon-badge"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                    <div>
+                        <h3 class="modal-title">Private 1-on-1 Coaching</h3>
+                        <span class="modal-subheading">Personalized Training by Bayuaji A.I</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closePrivateCourseModal()" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modest-desc">
+                    Upgrade your spoken English for general English, public speaking, IELTS, executive presentations, overseas interviews, or native-level conversations with customized 1-on-1 coaching from me! I'm always open to any enquiries.
+                </p>
+                <div class="private-topics-strip" aria-label="Private Class Focus Areas">
+                    <span class="private-topic-obround">IELTS</span>
+                    <span class="private-topic-obround">Public Speaking</span>
+                    <span class="private-topic-obround">General English</span>
+                    <span class="private-topic-obround">Interview Preparation</span>
+                    <span class="private-topic-obround">Business English</span>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-label">Official Inquiries:</div>
+                    <div class="contact-email-row">
+                        <code id="privateEmailText" class="contact-email-val">talkvance@gmail.com</code>
+                        <button class="action-btn copy-email-btn" onclick="copyPrivateEmail()" title="Copy email address">
+                            <span id="copyEmailBtnText">Copy</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="private-modal-actions">
+                    <a href="https://wa.me/6287776943109" target="_blank" rel="noopener noreferrer" class="private-action-link wa-cta">
+                        <img src="/static/images/whatsapp_circle.png" alt="WhatsApp" class="wa-btn-icon">
+                        <span>Message me!</span>
+                    </a>
+                    <a href="mailto:talkvance@gmail.com?subject=TalkVance%20Private%20Course%20Inquiry" class="private-action-link primary-cta">
+                        <span>Send Email</span>
+                    </a>
+                    <a href="https://sites.google.com/view/talkvance-management-versiona/full-page-embed" target="_blank" rel="noopener noreferrer" class="private-action-link schedule-cta">
+                        <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> My schedule</span>
+                    </a>
+                    <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="private-action-link">
+                        <span>More about TalkVance!</span>
+                    </a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="control-btn" onclick="closePrivateCourseModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/javascript/talkvance-icons.js?v=55"></script>
+    <script src="/static/javascript/talkvance-modals.js?v=55"></script>
+    <script src="/static/javascript/talkvance-i18n.js?v=55"></script>
+    <script>
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('talkvance_theme', next);
+            updateThemeUI(next);
+            if (window.TalkVanceI18n) window.TalkVanceI18n.applyTranslations();
+        }
+        function updateThemeUI(theme) {
+            const lbl = document.getElementById('themeToggleLabel');
+            if (lbl) lbl.textContent = theme === 'dark' ? 'Dark' : 'Light';
+        }
+        function toggleMobileNav() {
+            const d = document.getElementById('mobileNavDrawer');
+            const b = document.getElementById('mobileNavBackdrop');
+            const btn = document.getElementById('mobileMenuBtn');
+            const open = d && d.classList.toggle('open');
+            if (b) b.classList.toggle('open', open);
+            if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        function closeMobileNav() {
+            const d = document.getElementById('mobileNavDrawer');
+            const b = document.getElementById('mobileNavBackdrop');
+            const btn = document.getElementById('mobileMenuBtn');
+            if (d) d.classList.remove('open');
+            if (b) b.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+        function closeModalOnBackdrop(e, id) {
+            if (e.target && e.target.id === id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            }
+        }
+        function openPrivateCourseModal() {
+            const m = document.getElementById('privateCourseModal');
+            if (m) m.classList.remove('hidden');
+        }
+        function closePrivateCourseModal() {
+            const m = document.getElementById('privateCourseModal');
+            if (m) m.classList.add('hidden');
+        }
+        function copyPrivateEmail() {
+            navigator.clipboard.writeText('talkvance@gmail.com').then(() => {
+                const el = document.getElementById('copyEmailBtnText');
+                if (el) { el.textContent = 'Copied!'; setTimeout(() => { el.textContent = 'Copy'; }, 1800); }
+            }).catch(() => {});
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            updateThemeUI(document.documentElement.getAttribute('data-theme') || 'light');
+        });
+    </script>
+</body>
+</html>

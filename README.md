@@ -1,6 +1,5 @@
 # TalkVance — Always-On Netlify Edition
 
-Free, impact-oriented open-source AI Pronunciation, Phonetics, Speaking Frameworks & Story Shadowing Coach (**AGPL-3.0**), built by **Bayuaji A.I** on top of [Thiago Lobato's ai-pronunciation-trainer](https://github.com/Thiagohgl/ai-pronunciation-trainer).
 
 ## Architecture (100% Always-On, \$0/month)
 - **Static Global CDN (`public/`)**: All 4 pages, CSS/JS, 6 language sample packs with pre-baked IPA, English IPA lexicon, offline Azerbaijani dictionary, 6 *Molla Nəsrəddin* narrated MP3 stories, 50 pre-generated Azerbaijani phrase MP3s, and PWA (`manifest.json` + `sw.js`).
@@ -11,7 +10,6 @@ Free, impact-oriented open-source AI Pronunciation, Phonetics, Speaking Framewor
   - `GET /health` → Health check confirming whether `GROQ_API_KEY` is configured.
 
 ## 3-Step Free Deployment on Netlify
-1. **Push `netlify_app/` to a public GitHub repository** (keeps TalkVance compliant with AGPL-3.0).
 2. **Get a free Groq API Key** at https://console.groq.com/keys.
 3. **Connect the GitHub repo on Netlify** (https://app.netlify.com):
    - Netlify automatically reads `netlify.toml` (`publish = "public"`, `functions = "netlify/functions"`).
@@ -23,3 +21,6 @@ Free, impact-oriented open-source AI Pronunciation, Phonetics, Speaking Framewor
 
 ## Google Play App (Optional \$25 Developer Account)
 `public/manifest.json` and `public/sw.js` are already included so you can wrap your live HTTPS Netlify URL into an Android `.aab` using Google's **Bubblewrap / PWABuilder** (Trusted Web Activity) once deployed.
+
+## License & Engine
+Powered by the proprietary **TalkVance Pronunciation Engine v2** (Articulatory-Feature Phonetic Distance + Needleman-Wunsch Alignment + 16-Language G2P/IPA + Prosody/Fluency Scoring). Copyright (c) 2026 TalkVance. All Rights Reserved.

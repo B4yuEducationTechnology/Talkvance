@@ -5,7 +5,8 @@
 
 // Application State
 let currentLanguage = 'en'; // Default to English
-let currentDifficulty = 1;  // Default: Easy (1-8 words)
+let currentDifficulty = 1;  // Default: Easy (3-5 simpler words)
+let sampleRequestSeq = 0;
 let currentText = "The quick brown fox jumps over the lazy dog.";
 let currentIpa = "";
 let currentSampleAudioUrl = null;
@@ -185,6 +186,7 @@ function speakWithSynthFallback(text, lang, onEndCallback = null) {
         'it': 'it-IT',
         'ru': 'ru-RU',
         'fr': 'fr-FR',
+        'pt': 'pt-BR',
         'hi': 'hi-IN',
         'ur': 'ur-PK',
         'ja': 'ja-JP',
@@ -241,7 +243,7 @@ function speakWithSynthFallback(text, lang, onEndCallback = null) {
         synth.speak(utter);
     };
 
-    launchUtter(matchVoice, matchVoice ? matchVoice.lang : targetTag!matchVoice);
+    launchUtter(matchVoice, matchVoice ? matchVoice.lang : targetTag, !matchVoice);
 }
 
 // --- Load Sound Effects (Handled instantly via zero-latency TalkVanceSFX Web Audio engine) ---
@@ -301,6 +303,9 @@ function toggleLangDropdown(forceState) {
         menu.classList.add('show');
         if (backdrop) backdrop.classList.add('show');
         document.body.classList.add('sheet-open');
+        if (window.TalkVanceAudio && typeof window.TalkVanceAudio.primeVoices === 'function') {
+            window.TalkVanceAudio.primeVoices();
+        }
     } else {
         menu.classList.remove('show');
         if (backdrop) backdrop.classList.remove('show');
@@ -316,8 +321,8 @@ function selectLanguage(lang, fetchNew = true) {
     const langLabels = {
         en: ['EN', 'English'],
         de: ['DE', 'German'],
-        az: ['AZ', 'Azerbaijani'],
-        id: ['ID', 'Indonesian'],
+        az: ['AZ', 'Azərbaycan dili'],
+        id: ['ID', 'Bahasa Indonesia'],
         es: ['ES', 'Spanish'],
         zh: ['ZH', 'Mandarin'],
         tr: ['TR', 'Turkish'],
@@ -328,15 +333,21 @@ function selectLanguage(lang, fetchNew = true) {
         ur: ['UR', 'Urdu'],
         ja: ['JA', 'Japanese'],
         ko: ['KO', 'Korean'],
+        ar: ['AR', 'Arabic'],
+        pt: ['PT', 'Português'],
     };
     const [flagEmoji, labelText] = langLabels[lang] || [lang.toUpperCase(), lang.toUpperCase()];
-    if (flag) flag.innerHTML = `<span class="tv-lang-pill">${flagEmoji}</span>`;
+    if (flag) {
+        flag.innerHTML = (window.TalkVanceIcons && typeof window.TalkVanceIcons.renderFlag === 'function')
+            ? window.TalkVanceIcons.renderFlag(lang, 20)
+            : `<span class="tv-lang-pill">${flagEmoji}</span>`;
+    }
     if (text) text.innerText = labelText;
 
-    // Set RTL direction for Urdu
+    // Set RTL direction for Urdu and Arabic
     const scriptEl = document.getElementById('original_script');
     if (scriptEl) {
-        scriptEl.setAttribute('dir', lang === 'ur' ? 'rtl' : 'ltr');
+        scriptEl.setAttribute('dir', (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr');
     }
 
     // Update Offline pill label immediately (English -> Indonesian, all others -> English)
@@ -349,7 +360,7 @@ function selectLanguage(lang, fetchNew = true) {
         const items = menu.querySelectorAll('.dropdown-item');
         items.forEach(btn => {
             const isMatch = btn.getAttribute('onclick')?.includes(`'${lang}'`);
-            btn.classList.toggle('active'!!isMatch);
+            btn.classList.toggle('active', !!isMatch);
         });
     }
 
@@ -368,13 +379,18 @@ function selectLanguage(lang, fetchNew = true) {
     initSpeechSynthesis();
 
     if (fetchNew) {
-        getNextSample();
+        const langLoader = (window.TalkVanceAudio && typeof window.TalkVanceAudio.startLangLoader === 'function')
+            ? window.TalkVanceAudio.startLangLoader(lang, { mascot: 'mike', label: labelText })
+            : null;
+        getNextSample(langLoader);
+    } else if (window.TalkVanceAudio && typeof window.TalkVanceAudio.warmLanguage === 'function') {
+        window.TalkVanceAudio.warmLanguage(lang, { mascot: 'mike', label: labelText });
     }
 }
 
 function updateOfflineTargetLabels(lang, targetName = null) {
     const isEn = (lang || currentLanguage) === 'en';
-    const labelName = targetName || (isEn ? 'Indonesian' : 'English');
+    const labelName = targetName || (isEn ? 'Bahasa Indonesia' : 'English');
     const pillLabel = document.getElementById('offlineModePillLabel');
     if (pillLabel) pillLabel.innerHTML = `<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> ${labelName} (Offline)`;
     const inspectLabel = document.getElementById('inspectMeaningLabel');
@@ -401,12 +417,16 @@ window.addEventListener('click', (e) => {
 });
 
 // --- Fetch Next Practice Sample ---
-async function getNextSample() {
+async function getNextSample(langLoader = null) {
+    const mySeq = ++sampleRequestSeq;
+    const reqLang = currentLanguage;
+    const reqDiff = currentDifficulty;
     setLoadingState(true);
     resetUserFeedback();
 
     try {
-        const data = await window.TalkVanceEngine.getNextSample(currentLanguage, currentDifficulty);
+        const data = await window.TalkVanceEngine.getNextSample(reqLang, reqDiff);
+        if (mySeq !== sampleRequestSeq) return;
         const sentence = Array.isArray(data.real_transcript) ? data.real_transcript[0] : data.real_transcript;
 
         currentText = sentence;
@@ -414,22 +434,34 @@ async function getNextSample() {
         currentSampleAudioUrl = data.audio_url || null;
         hasEvaluatedCurrentPhrase = false;
 
-        // Warm up native reference audio & top words in background so clicks play in ~0ms
-        preloadReferenceAudio(currentText, currentLanguage, currentSampleAudioUrl);
-        preloadSentenceWords(currentText, currentLanguage);
+        // Warm up native reference audio & tie language-switch mascot loader directly to preload completion!
+        const preloadPromise = preloadReferenceAudio(currentText, reqLang, currentSampleAudioUrl);
+        if (langLoader && typeof langLoader.waitFor === 'function') {
+            langLoader.waitFor(preloadPromise);
+        }
+        preloadSentenceWords(currentText, reqLang);
 
         renderInteractivePhrase(currentText, currentIpa);
         document.getElementById('ipa_script').innerText = currentIpa ? `/ ${currentIpa} /` : "";
 
-        // Category Badge
-        const wordCount = tokenizeDisplaySentence(currentText, currentLanguage).length;
-        let catName = 'Short Phrase';
-        if (wordCount > 8 && wordCount <= 20) catName = 'Intermediate Sentence';
-        if (wordCount > 20) catName = 'Advanced Passage';
-        document.getElementById('categoryBadge').innerText = catName;
+        // Category Badge aligned with Easy (3-5w), Medium (6-10w), Hard (10+w)
+        const catBadge = document.getElementById('categoryBadge');
+        if (catBadge) {
+            let catName = 'Short Phrase';
+            if (reqLang === 'zh' || reqLang === 'ja') {
+                const cjkLen = String(currentText || '').replace(/[\s\p{P}]/gu, '').length;
+                if (reqDiff === 3 || cjkLen >= 29) catName = 'Advanced Passage';
+                else if (reqDiff === 2 || cjkLen >= 15) catName = 'Intermediate Sentence';
+            } else {
+                const wc = tokenizeDisplaySentence(currentText, reqLang).length;
+                if (reqDiff === 3 || wc >= 11) catName = 'Advanced Passage';
+                else if (reqDiff === 2 || wc >= 6) catName = 'Intermediate Sentence';
+            }
+            catBadge.innerText = catName;
+        }
 
-        // Dual Translation: auto-select Offline translation whenever pack exists (all 14 languages!)
-        updateOfflineTargetLabels(currentLanguage, data.offline_translation && data.offline_translation.target_lang_name);
+        // Dual Translation: auto-select Offline translation whenever pack exists (all 16 languages!)
+        updateOfflineTargetLabels(reqLang, data.offline_translation && data.offline_translation.target_lang_name);
         if (data.offline_translation && data.offline_translation.available) {
             currentOfflineData = data.offline_translation;
             setTranslationMode('offline', true);
@@ -443,10 +475,14 @@ async function getNextSample() {
             translateCurrentPhrase();
         }
     } catch (err) {
-        console.error('Error fetching sample:', err);
-        document.getElementById('original_script').innerText = "Click to type your own practice sentence here.";
+        if (mySeq === sampleRequestSeq) {
+            console.error('Error fetching sample:', err);
+            document.getElementById('original_script').innerText = "Click Next Phrase to retry or type your own sentence.";
+        }
     } finally {
-        setLoadingState(false);
+        if (mySeq === sampleRequestSeq) {
+            setLoadingState(false);
+        }
     }
 }
 
@@ -469,12 +505,16 @@ function resetUserFeedback() {
 
 function setLoadingState(loading) {
     const btn = document.getElementById('btnNextSample');
+    if (!btn) return;
+    const span = btn.querySelector('span');
     if (loading) {
+        btn.disabled = true;
         btn.classList.add('disabled');
-        btn.querySelector('span').innerText = 'Loading...';
+        if (span) span.innerText = 'Loading...';
     } else {
+        btn.disabled = false;
         btn.classList.remove('disabled');
-        btn.querySelector('span').innerText = 'Next Phrase';
+        if (span) span.innerText = 'Next Phrase';
     }
 }
 
@@ -512,7 +552,7 @@ function renderInteractivePhrase(sentence, ipaText = '') {
     const ipaTokens = (ipaText || '').trim() ? (ipaText || '').trim().split(/\s+/) : [];
     wordsIpaReal = (ipaTokens.length === wordsReal.length) ? ipaTokens : [];
 
-    scriptElem.setAttribute('dir', currentLanguage === 'ur' ? 'rtl' : 'ltr');
+    scriptElem.setAttribute('dir', (currentLanguage === 'ur' || currentLanguage === 'ar') ? 'rtl' : 'ltr');
     const joiner = (currentLanguage === 'zh' || currentLanguage === 'ja') ? '' : ' ';
     scriptElem.innerHTML = wordsReal.map((word, idx) =>
         `<span class="word-badge pre-record" data-word-idx="${idx}" onclick="inspectPreRecordWord(${idx})" title="Tap to hear &amp; inspect word">${escapeHtmlStr(word)}</span>`
@@ -684,20 +724,37 @@ function rememberPreloadedBlob(url, blob) {
     return objUrl;
 }
 
+let refPreloadSeq = 0;
+
 function preloadReferenceAudio(text, lang, staticUrl = null) {
-    if (navigator.onLine === false) return;
     const url = staticUrl || (text ? `/api/tts?text=${encodeURIComponent(text.trim())}&lang=${encodeURIComponent(lang || 'en')}` : null);
-    if (!url) return;
-    if (window.TalkVanceAudio) {
-        window.TalkVanceAudio.preloadUrl(url);
-        return;
+    if (!url) return Promise.resolve(null);
+    const seq = ++refPreloadSeq;
+    const playBtn = document.getElementById('btnPlayReference');
+    const span = playBtn ? playBtn.querySelector('span') : null;
+    const restoreBtn = () => {
+        if (seq !== refPreloadSeq || !playBtn) return;
+        playBtn.classList.remove('loading-audio');
+        if (span && span.innerText === 'Loading audio...') {
+            span.innerText = (window.TalkVanceI18n && window.TalkVanceI18n.t('arena_reference')) || 'Reference';
+        }
+    };
+    if (playBtn && !playBtn.classList.contains('playing-pulse')) {
+        playBtn.classList.add('loading-audio');
+        if (span) span.innerText = 'Loading audio...';
     }
-    const abs = toAbsAudioUrl(url);
-    if (preloadedBlobUrls.has(abs) || inflightPreloads.has(abs)) return;
-    inflightPreloads.add(abs);
-    fetch(url).then(res => (res && res.ok ? res.blob() : null)).then(blob => {
-        if (blob && blob.size > 128) rememberPreloadedBlob(url, blob);
-    }).catch(() => {}).finally(() => { inflightPreloads.delete(abs); });
+    const p = window.TalkVanceAudio
+        ? window.TalkVanceAudio.preloadUrl(url)
+        : (navigator.onLine === false ? Promise.resolve(null) : (function () {
+            const abs = toAbsAudioUrl(url);
+            if (preloadedBlobUrls.has(abs) || inflightPreloads.has(abs)) return Promise.resolve(preloadedBlobUrls.get(abs) || null);
+            inflightPreloads.add(abs);
+            return fetch(url).then(res => (res && res.ok ? res.blob() : null)).then(blob => {
+                if (blob && blob.size > 128) return rememberPreloadedBlob(url, blob);
+                return null;
+            }).catch(() => null).finally(() => { inflightPreloads.delete(abs); });
+        })());
+    return Promise.resolve(p).finally(restoreBtn);
 }
 
 // Avoid bursting /api/tts with 6 simultaneous word calls (prevents upstream throttling & fetch failures)
@@ -995,9 +1052,17 @@ function displayAccuracyResults(data, originalSentence) {
     document.getElementById('displayCount').innerText = practicedCount;
     document.getElementById('displayScore').innerText = currentScore;
 
-    // Show IPA Transcripts
-    document.getElementById('ipa_script').innerText = data.real_transcripts_ipa ? `/ ${data.real_transcripts_ipa} /` : "";
-    document.getElementById('recorded_ipa_script').innerText = data.ipa_transcript ? `/ ${data.ipa_transcript} /` : "";
+    // Show IPA Transcripts (never wipe existing target IPA if backend returns empty)
+    const ipaScriptEl = document.getElementById('ipa_script');
+    if (data.real_transcripts_ipa && data.real_transcripts_ipa.trim()) {
+        ipaScriptEl.innerText = `/ ${data.real_transcripts_ipa.trim()} /`;
+    }
+    const recIpaEl = document.getElementById('recorded_ipa_script');
+    if (data.ipa_transcript && data.ipa_transcript.trim()) {
+        recIpaEl.innerText = `/ ${data.ipa_transcript.trim()} /`;
+    } else {
+        recIpaEl.innerText = '(no speech detected)';
+    }
     document.getElementById('userIpaRow').classList.remove('hidden');
 
     // Parse Word Breakdown
@@ -1032,7 +1097,9 @@ function displayAccuracyResults(data, originalSentence) {
     });
 
     document.getElementById('original_script').innerHTML = parts.join(joiner);
-    document.getElementById('recordStatusLabel').innerText = `Completed! Score: ${accuracy}% - Tap any word to inspect`;
+    const wpmTag = data.speaking_wpm ? ` · ${data.speaking_wpm} WPM` : '';
+    const tipTag = data.coaching_tip ? ` · ${data.coaching_tip}` : ' - Tap any word to inspect';
+    document.getElementById('recordStatusLabel').innerText = `Score: ${accuracy}%${wpmTag}${tipTag}`;
 
     // Render sentence phoneme diagnostic & update per-session weakness tracker
     if (window.TalkVanceDiagnostics && typeof window.TalkVanceDiagnostics.analyzeAndRender === 'function') {
@@ -1043,6 +1110,22 @@ function displayAccuracyResults(data, originalSentence) {
             wordsIpaSpoken,
             wordsCategories,
             accuracy,
+        });
+    }
+
+    // Render Mike's energetic bottom feedback card
+    const mikeBox = document.getElementById('mikeArenaCoachBox');
+    if (mikeBox && window.TalkVanceMascots) {
+        const weakWords = wordsReal.filter((w, i) => (parseInt(wordsCategories[i], 10) || 0) >= 1);
+        const fb = window.TalkVanceMascots.mikeArenaFeedback(accuracy, weakWords);
+        mikeBox.innerHTML = window.TalkVanceMascots.renderCoachCard('mike', {
+            variant: 'banner',
+            size: 'md',
+            animated: true,
+            badge: `Mike · ${accuracy}% Accuracy`,
+            title: fb.title,
+            message: fb.message,
+            tip: fb.tip,
         });
     }
 }
@@ -1207,7 +1290,7 @@ function showOfflineWordCard(word, matchObj, refIpa = '') {
     const noteText = (matchObj && matchObj.note) ? matchObj.note : (matchObj && matchObj.meaning && refIpa ? `/${refIpa}/` : '');
     if (noteEl) {
         noteEl.innerText = noteText;
-        noteEl.classList.toggle('hidden'!noteText);
+        noteEl.classList.toggle('hidden', !noteText);
     }
     if (speakBtn) {
         speakBtn.onclick = () => playSingleWord(word);

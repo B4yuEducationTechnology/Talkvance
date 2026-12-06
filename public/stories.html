@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TalkVance | Story-Based Shadowing Studio (English & Azerbaijani)</title>
+    <title>TalkVance | Story-Based Shadowing Studio (English &amp; Azərbaycan dili)</title>
     <meta name="description" content="Practice rhythm, cadence, and pronunciation with narrated English phoneme stories and interactive Azerbaijani Molla Nasreddin short stories with tap-to-translate word glossaries.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://talkvance.netlify.app/stories">
@@ -24,7 +24,7 @@
         <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3cb1f5">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="stylesheet" href="/static/css/style-new.css?v=15">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=55">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
@@ -406,12 +406,55 @@
             transition: all 0.2s ease;
         }
 
-        .highlights-off .focus-r.highlights-off .focus-t {
+        .focus-sound {
+            font-weight: 700;
+            color: #0284c7;
+            background: rgba(56, 189, 248, 0.16);
+            padding: 0 3px;
+            border-radius: 4px;
+            border-bottom: 2px solid rgba(56, 189, 248, 0.55);
+            transition: all 0.2s ease;
+        }
+
+        [data-theme="dark"] .focus-sound {
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.14);
+        }
+
+        .highlights-off .focus-r,
+        .highlights-off .focus-t,
+        .highlights-off .focus-sound {
             font-weight: normal;
             color: inherit;
             background: transparent;
             padding: 0;
             border-bottom: none;
+        }
+
+        .story-phoneme-notes {
+            background: rgba(56, 189, 248, 0.06);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: var(--radius-md);
+            padding: 18px 22px;
+        }
+
+        .story-phoneme-notes h3 {
+            margin: 0 0 10px 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            letter-spacing: 0.01em;
+        }
+
+        .story-phoneme-notes ul {
+            margin: 0;
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.55;
         }
 
         /* Paragraph Shadow Modal */
@@ -440,6 +483,12 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
         }
     </style>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Folklore Stories & Phonemic Shadowing | TalkVance">
+    <meta name="twitter:description" content="Read and shadow classic world folklore stories in a 3D flip-book with phoneme highlights, word translations, and native audio.">
+    <meta name="twitter:image" content="https://talkvance.netlify.app/static/images/talkvance_hero_stack_light.webp">
+    <script src="/static/javascript/talkvance-mascots.js?v=55"></script>
 </head>
 <body>
     <div class="bg-glow bg-glow-1"></div>
@@ -464,45 +513,72 @@
                 </div>
 
                 <!-- Desktop Master Navbar (Symbols & Middle Practice Arena) -->
-                <nav class="main-navbar" aria-label="Main Navigation">
-                    <a href="/phonics" class="nav-tab" title="Phonemes & IPA Soundboard">
-                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 5v14"/><path d="M14 9v6"/><path d="M18 7v10"/><path d="M22 12h-2"/></svg></span>
-                        <span>Phonemes</span>
+                <nav class="main-navbar" aria-label="Primary Navigation">
+                    <a href="/" class="nav-tab" title="Home">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                        <span>Home</span>
                     </a>
-                    <a href="/grammar" class="nav-tab" title="Implementative Grammar Studio (A1–C2)">
-                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg></span>
-                        <span>Grammar</span>
-                    </a>
-                    <a href="/conversations" class="nav-tab" title="Real-Life Conversations & Roleplay (A1–B2)">
-                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></span>
-                        <span>Roleplay</span>
-                    </a>
-                    <a href="/frameworks" class="nav-tab" title="Communication Framework Coach">
-                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
-                        <span>Frameworks</span>
-                    </a>
-                    <a href="/stories" class="nav-tab active" title="Story-based Shadowing Studio">
-                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-                        <span>Stories</span>
-                    </a>
-
-                    <!-- MIDDLE: Practice Arena with Mic Logo -->
-                    <a href="/" class="nav-tab nav-tab-arena" title="Practice Arena">
-                        <div class="arena-mic-badge">
-                            <span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span>
-                        </div>
-                        <span>Practice Arena</span>
-                    </a>
-
-                    <a href="/ielts" class="nav-tab" title="IELTS Speaking Coach & 2026 Mock Tests">
+                    <a href="/ielts" class="nav-tab" title="IELTS Speaking Coach">
                         <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
                         <span>IELTS</span>
                     </a>
-
-                    <button type="button" class="nav-tab" onclick="openPrivateCourseModal()" title="Private 1-on-1 Classes (talkvance@gmail.com)">
-                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-                        <span>Private Classes</span>
-                    </button>
+                    <div class="nav-more-wrap nav-speaking-wrap">
+                        <button type="button" class="nav-tab nav-more-btn nav-speaking-btn active" onclick="toggleNavMoreMenu(this)" aria-expanded="false" aria-haspopup="true" title="Speaking Studios">
+                            <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span>
+                            <span class="nav-speaking-lbl">Speaking</span>
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="nav-more-menu nav-speaking-menu hidden" role="menu">
+                            <a href="/arena" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+                                <span>Speaking Accuracy</span>
+                            </a>
+                            <a href="/phonics" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 4v16"/><path d="M14 7v10"/><path d="M18 10v4"/><path d="M22 12h-2"/></svg>
+                                <span>Phonemes</span>
+                            </a>
+                            <a href="/conversations" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+                                <span>Roleplay</span>
+                            </a>
+                            <a href="/frameworks" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                                <span>Frameworks</span>
+                            </a>
+                            <a href="/stories" class="nav-more-item active-sub" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Stories</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="/grammar" class="nav-tab" title="Speaking-First Grammar Curriculum">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7"/><path d="M14 17.5h7"/></svg></span>
+                        <span>Grammar</span>
+                    </a>
+                    <a href="/vocabulary" class="nav-tab" title="Vocabulary Acquisition Science &amp; Anki Guide">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span>
+                        <span>Vocabulary</span>
+                    </a>
+                    <div class="nav-more-wrap">
+                        <button type="button" class="nav-tab nav-more-btn nav-more-only-btn" onclick="toggleNavMoreMenu(this)" aria-expanded="false" aria-haspopup="true" title="More">
+                            <span class="nav-more-lbl">More</span>
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="nav-more-menu hidden" role="menu">
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openRealConvModal();">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                <span>Real Conversations</span>
+                            </button>
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openPrivateCourseModal();">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                <span>Private Classes</span>
+                            </button>
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openSupportUsModal();">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                                <span>Support Us</span>
+                            </button>
+                        </div>
+                    </div>
                 </nav>
 
                 <!-- Header Actions -->
@@ -516,59 +592,55 @@
                         <span class="theme-label" id="themeToggleLabel">Light</span>
                     </button>
 
-                    <button class="control-btn icon-only-btn" title="About TalkVance & Research" onclick="openAboutModal()" aria-label="About TalkVance">
-                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="16" x2="12" y2="12"></line>
-                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                        </svg>
-                    </button>
                 </div>
             </div>
         </header>
 
-        <!-- Hero -->
+        <!-- Hero (Decluttered) -->
         <div class="story-hero">
             <div class="story-hero-badge">
-                <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> Authentic Literature & Prosody Studio</span>
+                <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> Stories focused on specific sounds</span>
             </div>
             <h1 class="story-title">Story-Based Phonemic Shadowing</h1>
-            <p class="story-subtitle">
-                Master rhythm, natural liaisons, and troublesome consonants with authentic full-length narrations. Shadow sentence-by-sentence to build unconscious native cadence.
-            </p>
-            <div class="author-voice-pill" id="storyVoiceCreditPill">
-                <span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg> Real Master Voice Narration by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a></span>
-            </div>
+            <div id="paigeStoriesBanner" style="max-width:780px;margin:18px auto 0;text-align:left;"></div>
         </div>
 
-        <!-- Story Language Switcher (English & Azerbaijani) -->
-        <div class="story-lang-tabs" role="tablist" aria-label="Story Language">
-            <button type="button" class="story-lang-tab active" id="tabStoryLangEn" onclick="setStoryLanguage('en')">
-                <span><span class="tv-lang-pill">EN</span> English Stories</span>
-            </button>
-            <button type="button" class="story-lang-tab" id="tabStoryLangAz" onclick="setStoryLanguage('az')">
-                <span><span class="tv-lang-pill">AZ</span> Azerbaijani (Molla Nəsrəddin)</span>
-            </button>
-        </div>
+        <!-- Stage 1: Choose Language (7-Language Bento) -->
+        <section id="storyLangStage">
+            <div class="gm-stage-head">
+                <h2 class="gm-stage-title">Choose Language</h2>
+            </div>
+            <div id="storyLangBento" class="tv-bento-grid"></div>
+        </section>
 
-        <!-- Filter & Story Selector Toolbar -->
-        <div class="story-toolbar">
-            <div class="story-filter-group" id="storyFilterGroup">
-                <!-- Populated dynamically for English / Azerbaijani -->
+        <!-- Stage 2: Choose Story Bento Cards -->
+        <section id="storyPickerStage" class="hidden">
+            <div class="gm-stage-head">
+                <button type="button" class="action-btn" onclick="backToStoryLanguages()">&larr; Languages</button>
+                <div id="storyPickerLangPill" class="tv-stage-lang-pill hidden"></div>
             </div>
-            <div class="highlight-toggle-bar" id="enHighlightToggleWrap">
-                <label class="toggle-switch-label">
-                    <input type="checkbox" id="toggleHighlights" checked onchange="togglePhonemeHighlights()">
-                    <span>Highlight Target Phonemes</span>
-                </label>
+            <div id="storyCardsBento" class="tv-story-cards-grid"></div>
+        </section>
+
+        <!-- Stage 3: Story Reader & Shadowing Studio -->
+        <section id="storyReaderStage" class="hidden">
+            <div class="gm-stage-head" style="margin-bottom:14px;">
+                <button type="button" class="action-btn" onclick="backToStoryCards()">&larr; Stories</button>
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <div class="highlight-toggle-bar" id="enHighlightToggleWrap">
+                        <label class="toggle-switch-label">
+                            <input type="checkbox" id="toggleHighlights" checked onchange="togglePhonemeHighlights()">
+                            <span>Highlight Target Phonemes</span>
+                        </label>
+                    </div>
+                    <div class="highlight-toggle-bar hidden" id="azTranslationToggleWrap">
+                        <label class="toggle-switch-label">
+                            <input type="checkbox" id="toggleAzTranslations" onchange="toggleAzParagraphTranslations()">
+                            <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> Show English Translations</span>
+                        </label>
+                    </div>
+                </div>
             </div>
-            <div class="highlight-toggle-bar hidden" id="azTranslationToggleWrap">
-                <label class="toggle-switch-label">
-                    <input type="checkbox" id="toggleAzTranslations" onchange="toggleAzParagraphTranslations()">
-                    <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> Show English Translations</span>
-                </label>
-            </div>
-        </div>
 
         <!-- Main Story Reader Card -->
         <main class="story-reader-card" id="storyReader">
@@ -586,6 +658,9 @@
                     <span id="storyAudioLength">~3:04 Narration</span>
                 </div>
             </div>
+
+            <!-- Paige Reading Companion -->
+            <div id="paigeReaderCompanion"></div>
 
             <!-- Master Audio Player Station -->
             <div class="story-audio-station">
@@ -618,21 +693,50 @@
                 </div>
             </div>
 
-            <!-- Offline Word Translation Inspector Bar (Azerbaijani Stories) -->
-            <div id="azWordMeaningBar" class="story-word-meaning-bar hidden">
+            <!-- Universal Tap-a-Word Translation & Audio Inspector Bar (All 7 Languages) -->
+            <div id="azWordMeaningBar" class="story-word-meaning-bar">
                 <div id="azWordMeaningPrompt" class="swm-prompt">
-                    <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 100% Offline Glossary &bull; Tap any Azerbaijani word below to see its English meaning and hear it pronounced</span>
+                    <span id="swmPromptText"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Tap any word below to see its translation and hear it pronounced</span>
+                    <div id="swmEnTargetWrap" class="swm-target-wrap hidden">
+                        <label for="storyWordTargetLang">To:</label>
+                        <select id="storyWordTargetLang" class="gm-l1-select" onchange="changeStoryWordTargetLang(this.value)">
+                            <option value="id">Bahasa Indonesia</option>
+                            <option value="tr">Turkish</option>
+                            <option value="es">Spanish</option>
+                            <option value="it">Italian</option>
+                            <option value="de">German</option>
+                            <option value="az">Azərbaycan dili</option>
+                            <option value="ja">Japanese</option>
+                            <option value="ko">Korean</option>
+                            <option value="ar">Arabic</option>
+                            <option value="fr">French</option>
+                        </select>
+                    </div>
                 </div>
                 <div id="azWordMeaningActive" class="swm-active hidden">
                     <div class="swm-left">
                         <span id="swmWord" class="owc-word"></span>
                         <span class="owc-arrow">→</span>
                         <strong id="swmMeaning" class="owc-meaning"></strong>
-                        <span id="swmNote" class="owc-note"></span>
+                        <span id="swmNote" class="owc-note hidden"></span>
                     </div>
-                    <button type="button" id="swmSpeakBtn" class="inspect-audio-btn" title="Listen to this word in Azerbaijani">
-                        <svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Hear Word
-                    </button>
+                    <div class="swm-right-actions">
+                        <select id="storyWordTargetLangActive" class="gm-l1-select hidden" onchange="changeStoryWordTargetLang(this.value)" aria-label="Translation language">
+                            <option value="id">ID</option>
+                            <option value="tr">TR</option>
+                            <option value="es">ES</option>
+                            <option value="it">IT</option>
+                            <option value="de">DE</option>
+                            <option value="az">AZ</option>
+                            <option value="ja">JA</option>
+                            <option value="ko">KO</option>
+                            <option value="ar">AR</option>
+                            <option value="fr">FR</option>
+                        </select>
+                        <button type="button" id="swmSpeakBtn" class="inspect-audio-btn" title="Listen to this word">
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Hear Word
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -640,7 +744,14 @@
             <div class="story-prose" id="storyProseContainer">
                 <!-- Dynamically populated by JS -->
             </div>
+
+            <!-- Phoneme Notes & Pronunciation Guide -->
+            <div id="storyPhonemeNotesBox" class="story-phoneme-notes hidden">
+                <h3>Target Sound Notes &amp; Practice Tips</h3>
+                <ul id="storyPhonemeNotesList"></ul>
+            </div>
         </main>
+        </section>
 
         <!-- Paragraph Shadowing Workshop Modal -->
         <div id="paraShadowModal" class="para-modal-backdrop hidden" onclick="closeParaShadowModal(event)">
@@ -681,19 +792,53 @@
         </div>
 
         <!-- Footer -->
-        <footer class="app-footer stacked-footer">
-            <div class="footer-line">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I.</strong></a></div>
-            <div class="footer-line footer-slogan">Advance Your Voice</div>
-            <div class="footer-line"><button type="button" class="footer-link" onclick="openAboutModal()">Mission and Credits</button></div>
-            <div class="footer-line">Free &amp; Open Source (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link">AGPL-3.0</a>)</div>
-            <div class="footer-line">Based on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato</strong></a> (RWTH Aachen)</div>
+        <footer class="tv-home-wave-footer">
+            <svg class="tv-home-cloud-svg" viewBox="0 0 1440 165" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="var(--tv-cloud-back)" d="M0,165 L0,62 C78,24 185,22 260,72 C320,52 385,78 442,118 C545,86 670,84 778,108 C880,82 995,86 1072,112 C1138,56 1235,28 1335,44 C1382,52 1416,66 1440,78 L1440,165 Z"/>
+                <path fill="var(--tv-cloud-front)" d="M0,165 L0,46 C55,14 148,14 206,60 C235,84 258,102 278,112 C322,94 374,106 416,136 C512,112 632,102 742,118 C836,104 926,112 986,132 C1048,104 1118,106 1166,120 C1210,58 1288,16 1378,26 C1408,30 1428,38 1440,48 L1440,165 Z"/>
+            </svg>
+            <div class="tv-home-wave-body">
+                <div class="tv-home-wave-inner">
+                    <div class="tv-home-wave-col left">
+                        <strong>About TalkVance</strong>
+                        <a href="/home#aboutTalkVance">Mission &amp; Approach</a>
+                        <button type="button" class="tv-footer-info-btn" onclick="if (window.openAboutModal) openAboutModal(); else window.location.href='/home#aboutTalkVance';">About &amp; How It Works (Info)</button>
+                        <a href="/license" target="_blank" rel="noopener noreferrer">License &amp; Terms</a>
+                    </div>
+                    <div class="tv-home-wave-col center">
+                        <p style="margin:0;line-height:1.6;">
+                            Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer"><strong>Bayuaji A.I.</strong></a> &bull; Free &amp; Open Source (<a href="/license" target="_blank" rel="noopener noreferrer">TalkVance Proprietary</a>)
+                        </p>
+                    </div>
+                    <div class="tv-home-wave-col right">
+                        <strong>Connect &amp; Legal</strong>
+                        <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer">Linktree</a>
+                        <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="/privacy">Privacy Policy</a>
+                    </div>
+                </div>
+                <div class="tv-home-legal-strip">
+                    <span>
+                        <a href="/privacy">Privacy Policy</a> &bull;
+                        <button type="button" class="tv-legal-inline-btn" onclick="if (window.openPrivacyModal) openPrivacyModal()">Trademarks &amp; References</button> &bull;
+                        Audio/text processed solely for live feedback (never sold or stored).
+                    </span>
+                    <span class="tv-home-trademark-note">
+                        TalkVance is an independent free educational project. IELTS&trade; is a registered trademark of British Council, IDP: IELTS Australia, and Cambridge University Press &amp; Assessment (no official affiliation).
+                    </span>
+                </div>
+            </div>
         </footer>
     </div>
 
     <!-- Mobile Floating Bottom-Left Hamburger Menu (Clear of Netlify Badge) -->
-    <button type="button" id="mobileMenuBtn" class="mobile-hamburger-fab" onclick="toggleMobileNav()" aria-label="Open Navigation Menu" aria-expanded="false">
-        <span aria-hidden="true">☰</span>
-        <span>Menu</span>
+    <button type="button" id="mobileMenuBtn" class="mobile-hamburger-fab" onclick="toggleMobileNav()" aria-label="Open navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span class="mobile-menu-lbl">Menu</span>
     </button>
     <div id="mobileNavBackdrop" class="mobile-drawer-backdrop" onclick="closeMobileNav()"></div>
     <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation Menu">
@@ -701,28 +846,14 @@
             <span class="mobile-drawer-title"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg> TalkVance Menu</span>
             <button type="button" class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close Menu">&times;</button>
         </div>
-        <a href="/" class="mobile-drawer-item">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span><span>Practice Arena</span></span>
-        </a>
-        <a href="/phonics" class="mobile-drawer-item">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 5v14"/><path d="M14 9v6"/><path d="M18 7v10"/><path d="M22 12h-2"/></svg></span><span>Phonemes</span></span>
-        </a>
-        <a href="/grammar" class="mobile-drawer-item">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg></span><span>Grammar</span></span>
-        </a>
-        <a href="/conversations" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></span><span>Roleplay</span></span></a>
-        <a href="/frameworks" class="mobile-drawer-item">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span>Frameworks</span></span>
-        </a>
-        <a href="/stories" class="mobile-drawer-item active">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Stories</span></span>
-        </a>
-        <a href="/ielts" class="mobile-drawer-item">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span>IELTS</span></span>
-        </a>
-        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();">
-            <span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span>Private Classes</span></span>
-        </button>
+        <a href="/" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Home</span></span></a>
+        <a href="/ielts" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span>IELTS</span></span></a>
+        <a href="/speaking" class="mobile-drawer-item active"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span><span>Speaking</span></span></a>
+        <a href="/grammar" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg></span><span>Grammar</span></span></a>
+        <a href="/vocabulary" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span><span>Vocabulary</span></span></a>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span>Private Classes</span></span></button>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openRealConvModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Real Conversations</span></span></button>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openSupportUsModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span>Support Us</span></span></button>
     </nav>
 
     <!-- About & Scholar Mission Modal -->
@@ -753,7 +884,7 @@
                             Computer Science and IT Scholar &bull; Language Enthusiast &bull; English Educator: IELTS and TOEFL Tutor
                         </div>
                         <div class="reference-note">
-                            Free &amp; impact-oriented open-source project (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>AGPL-3.0</strong></a>), built directly on <a href="https://github.com/Thiagohgl/ai-pronunciation-trainer" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>Thiago Lobato's ai-pronunciation-trainer</strong></a> (RWTH Aachen University).
+                            Free &amp; impact-oriented open-source passion project (<a href="/license" target="_blank" rel="noopener noreferrer" class="credit-link"><strong>TalkVance Proprietary</strong></a>) engineered around real language acquisition pedagogy.
                         </div>
                     </div>
                 </div>
@@ -771,46 +902,20 @@
                     I am highly passionate about Natural Language Processing (NLP) and Deep Learning research and projects for education technology, I look forward to any opportunities in this field. Please do contact me at <a href="mailto:talkvance@gmail.com" class="creator-link">talkvance@gmail.com</a>
                 </p>
 
-                <div class="thiago-thanks-box">
-                    <strong>Special thank you to Thiago Lobato:</strong><br>
-                    Thank you immensely for sharing your project in this field as it has become an important asset to this cause. I am keen in refactoring the code and optimising it for better accuracy and efficiency.
-                </div>
-
                 
                 <h4 class="modal-section-title">What Makes TalkVance Unique</h4>
-                <div class="about-unique-grid">
+                                <div class="about-unique-grid">
                     <div class="about-unique-card">
                         <div class="about-unique-head"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg> <strong>Real Implementative Spoken Grammar</strong></div>
-                        <p>Most apps trap learners in passive theory and multiple-choice worksheets. TalkVance teaches grammar through a sequential 6-step speaking path, visual color-coded Lego formulas, listen-then-read muscle-memory drills, bilingual guided word prompts, and unprompted spoken sentence creation with instant AI coaching, so grammar becomes automatic spoken reflex.</p>
+                        <p>Most apps trap learners in passive theory and multiple-choice worksheets. TalkVance teaches grammar by speaking it out loud through color-coded visual formulas, listen-then-read drills, guided prompts, and unprompted spoken sentence creation with instant AI coaching.</p>
                     </div>
                     <div class="about-unique-card">
-                        <div class="about-unique-head"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg> <strong>Guided Real-Life Roleplay Simulations (A1&ndash;B2)</strong></div>
-                        <p>Step into 16 realistic everyday and workplace conversations, from ordering at caf&eacute;s and visiting clinics to job interviews, workflow pitches, and client recovery calls. Every turn verifies relevance to the partner's exact question, highlights clear Point A/B improvements, and gives native audio rewrites you can shadow immediately.</p>
+                        <div class="about-unique-head"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg> <strong>Guided Real-Life Roleplay Simulations</strong></div>
+                        <p>Step into realistic everyday and workplace conversations, from ordering at caf&eacute;s and visiting clinics to job interviews and client discussions. Every turn checks relevance to your partner's question, highlights clear improvements, and gives native audio rewrites you can shadow immediately.</p>
                     </div>
-                </div>
-
-                <h4 class="modal-section-title">How the AI Engine Works</h4>
-                <div class="feature-steps">
-                    <div class="step-card">
-                        <span class="step-num">1</span>
-                        <div class="step-content">
-                            <strong>Automatic Speech Recognition</strong>
-                            <p>Captures user audio and uses OpenAI Whisper to transcribe spoken words with precise millisecond timestamps.</p>
-                        </div>
-                    </div>
-                    <div class="step-card">
-                        <span class="step-num">2</span>
-                        <div class="step-content">
-                            <strong>Grapheme-to-Phoneme (G2P) Mapping</strong>
-                            <p>Translates target text and spoken outputs into standardized International Phonetic Alphabet (IPA) tokens.</p>
-                        </div>
-                    </div>
-                    <div class="step-card">
-                        <span class="step-num">3</span>
-                        <div class="step-content">
-                            <strong>Phonemic Alignment &amp; Scoring</strong>
-                            <p>Applies Dynamic Time Warping (DTW) and Levenshtein distance metrics to isolate mispronounced vowels and consonants.</p>
-                        </div>
+                    <div class="about-unique-card">
+                        <div class="about-unique-head"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> <strong>IELTS, Frameworks, Stories &amp; Spaced Repetition</strong></div>
+                        <p>Build complete fluency with structured speaking frameworks (PREP, STAR, WSNW, PPF), IELTS Speaking guides and mock tests, sound-focused shadowing stories, phoneme guides, and built-in Spaced Repetition flashcards synced across devices or exportable straight to Anki.</p>
                     </div>
                 </div>
             </div>
@@ -908,8 +1013,8 @@
                     <a href="mailto:talkvance@gmail.com?subject=TalkVance%20Private%20Course%20Inquiry" class="private-action-link primary-cta">
                         <span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Send Email</span>
                     </a>
-                    <a href="https://sites.google.com/view/talkvance-management-versiona/full-page-embed" target="_blank" rel="noopener noreferrer" class="private-action-link">
-                        <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Check my availability</span>
+                    <a href="https://sites.google.com/view/talkvance-management-versiona/full-page-embed" target="_blank" rel="noopener noreferrer" class="private-action-link schedule-cta">
+                        <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> My schedule</span>
                     </a>
                     <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="private-action-link">
                         <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> More about TalkVance!</span>
@@ -922,69 +1027,65 @@
         </div>
     </div>
 
-    <!-- Stories Database & Controller -->
+    <!-- Stories Audio & Icon Engines -->
+    <script src="/static/javascript/talkvance-audio.js?v=55"></script>
+    <script src="/static/javascript/talkvance-icons.js?v=55"></script>
+    <!-- Stories Database & Controller (Lazy Per-Language Packs) -->
     <script>
-        const STORIES_DATA = {
-            'r': {
-                id: 'r',
-                title: "The River's Secret",
-                phoneme: "Target Phoneme: /r/ (Rhotic Approximant & Vowel-R)",
-                audioSrc: "/static/audio/stories/the_rivers_secret.aac",
-                wordCount: "267 Words",
-                duration: "3:04",
-                paragraphs: [
-                    `The <span class="focus-r">river</span> <span class="focus-r">ran</span> through the <span class="focus-r">rugged</span> <span class="focus-r">terrain</span>, <span class="focus-r">roaring</span> and <span class="focus-r">rushing</span> over <span class="focus-r">rocks</span> that had <span class="focus-r">rested</span> the<span class="focus-r">re</span> fo<span class="focus-r">r</span> centuries. <span class="focus-r">Rachel</span> had hea<span class="focus-r">rd</span> the <span class="focus-r">rumors</span>, the <span class="focus-r">ridiculous</span> sto<span class="focus-r">ries</span> of a <span class="focus-r">treasure</span> hidden somewhe<span class="focus-r">re</span> along its banks, but she had neve<span class="focus-r">r</span> <span class="focus-r">really</span> believed them. Then one <span class="focus-r">rainy</span> mo<span class="focus-r">rning</span>, she <span class="focus-r">rose</span> ea<span class="focus-r">rly</span> and decided to <span class="focus-r">ramble</span> along the <span class="focus-r">river's</span> edge, just to clea<span class="focus-r">r</span> he<span class="focus-r">r</span> <span class="focus-r">racing</span> thoughts. The ai<span class="focus-r">r</span> was <span class="focus-r">raw</span> and <span class="focus-r">refreshing</span>, and the <span class="focus-r">river's</span> <span class="focus-r">rhythm</span> seemed to call to something deep within he<span class="focus-r">r</span>.`,
+        const IS_NETLIFY_STORIES = (window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost') || true;
+        const STORY_DATA_VER = '29';
+        const STORY_LANGUAGES_META = [
+            { code: 'en', pill: 'EN', name: 'English', count: 6, meta: '6 Stories', img: '/static/images/story_cards/en.webp' },
+            { code: 'id', pill: 'ID', name: 'Bahasa Indonesia', count: 6, meta: '6 Stories', img: '/static/images/story_cards/id.webp' },
+            { code: 'ru', pill: 'RU', name: 'Русский (Russian)', count: 6, meta: '6 Stories', img: '/static/images/story_cards/ru.webp' },
+            { code: 'pt', pill: 'PT', name: 'Português', count: 6, meta: '6 Stories', img: '/static/images/story_cards/pt.webp' },
+            { code: 'tr', pill: 'TR', name: 'Türkçe', count: 6, meta: '6 Stories', img: '/static/images/story_cards/tr.webp' },
+            { code: 'fr', pill: 'FR', name: 'Français', count: 4, meta: '4 Stories', img: '/static/images/story_cards/fr.webp' },
+            { code: 'it', pill: 'IT', name: 'Italiano', count: 4, meta: '4 Stories', img: '/static/images/story_cards/it.webp' },
+            { code: 'az', pill: 'AZ', name: 'Azərbaycan dili', count: 10, meta: '10 Stories', img: '/static/images/story_cards/az.webp' },
+            { code: 'es', pill: 'ES', name: 'Español', count: 4, meta: '4 Stories', img: '/static/images/story_cards/es.webp' },
+            { code: 'de', pill: 'DE', name: 'Deutsch', count: 2, meta: '2 Stories', img: '/static/images/story_cards/de.webp' },
+            { code: 'ja', pill: 'JA', name: '日本語 (Japanese)', count: 4, meta: '4 Stories', img: '/static/images/story_cards/ja.webp' },
+            { code: 'ko', pill: 'KO', name: '한국어 (Korean)', count: 4, meta: '4 Stories', img: '/static/images/story_cards/ko.webp' }
+        ];
 
-                    `As she <span class="focus-r">rounded</span> a <span class="focus-r">rocky</span> co<span class="focus-r">rner</span>, <span class="focus-r">Rachel</span> noticed something st<span class="focus-r">range</span>. A <span class="focus-r">rusted</span> i<span class="focus-r">ron</span> <span class="focus-r">ring</span> was fastened to a g<span class="focus-r">reat</span> stone, and f<span class="focus-r">rom</span> it hung a <span class="focus-r">rotten</span> <span class="focus-r">rope</span> that disappea<span class="focus-r">red</span> into the <span class="focus-r">rushing</span> wate<span class="focus-r">r</span>. He<span class="focus-r">r</span> hea<span class="focus-r">rt</span> <span class="focus-r">raced</span> with a mixtu<span class="focus-r">re</span> of fea<span class="focus-r">r</span> and cu<span class="focus-r">riosity</span>. She <span class="focus-r">reached</span> fo<span class="focus-r">r</span> the <span class="focus-r">rope</span> and pulled with all he<span class="focus-r">r</span> st<span class="focus-r">rength</span>. Slowly, a <span class="focus-r">rusted</span> chest <span class="focus-r">rose</span> f<span class="focus-r">rom</span> the <span class="focus-r">river's</span> depths, wate<span class="focus-r">r</span> pou<span class="focus-r">ring</span> f<span class="focus-r">rom</span> its c<span class="focus-r">racks</span> and c<span class="focus-r">revices</span>. <span class="focus-r">Rachel's</span> b<span class="focus-r">reath</span> caught in he<span class="focus-r">r</span> th<span class="focus-r">roat</span> as she <span class="focus-r">realized</span> the <span class="focus-r">rumors</span> we<span class="focus-r">re</span> <span class="focus-r">real</span>.`,
-
-                    `Inside the chest we<span class="focus-r">re</span> t<span class="focus-r">reasures</span> beyond anything <span class="focus-r">Rachel</span> had eve<span class="focus-r">r</span> imagined. <span class="focus-r">Rare</span> jewels, ancient coins, and a <span class="focus-r">rolled</span> pa<span class="focus-r">rchment</span> that told the <span class="focus-r">remarkable</span> sto<span class="focus-r">ry</span> of a pi<span class="focus-r">rate</span> named <span class="focus-r">Redbeard</span>. But the g<span class="focus-r">reatest</span> t<span class="focus-r">reasure</span> was the <span class="focus-r">realization</span> that adventu<span class="focus-r">re</span> had been waiting <span class="focus-r">right</span> the<span class="focus-r">re</span> in he<span class="focus-r">r</span> own backya<span class="focus-r">rd</span>. <span class="focus-r">Rachel</span> <span class="focus-r">returned</span> the chest to the <span class="focus-r">river</span>, keeping only the pa<span class="focus-r">rchment</span>, fo<span class="focus-r">r</span> she unde<span class="focus-r">rstood</span> that some sec<span class="focus-r">rets</span> we<span class="focus-r">re</span> bette<span class="focus-r">r</span> left <span class="focus-r">resting</span>. F<span class="focus-r">rom</span> that <span class="focus-r">rainy</span> mo<span class="focus-r">rning</span> fo<span class="focus-r">rward</span>, she walked with a new app<span class="focus-r">reciation</span> fo<span class="focus-r">r</span> the <span class="focus-r">remarkable</span> wo<span class="focus-r">rld</span> a<span class="focus-r">round</span> he<span class="focus-r">r</span>, <span class="focus-r">ready</span> fo<span class="focus-r">r</span> whateve<span class="focus-r">r</span> su<span class="focus-r">rprises</span> might <span class="focus-r">rise</span> f<span class="focus-r">rom</span> the <span class="focus-r">river</span> next.`
-                ]
-            },
-            't': {
-                id: 't',
-                title: "The Timekeeper's Tale",
-                phoneme: "Target Phoneme: /t/ (Voiceless Alveolar Plosive)",
-                audioSrc: "/static/audio/stories/the_timekeepers_tale.aac",
-                wordCount: "283 Words",
-                duration: "3:10",
-                paragraphs: [
-                    `<span class="focus-t">Tom</span> <span class="focus-t">took</span> <span class="focus-t">the</span> old <span class="focus-t">tome</span> from <span class="focus-t">the</span> <span class="focus-t">table</span>, i<span class="focus-t">ts</span> lea<span class="focus-t">ther</span> cover cracked and <span class="focus-t">torn</span> from cen<span class="focus-t">turies</span> of <span class="focus-t">touching</span>. <span class="focus-t">The</span> <span class="focus-t">title</span>, barely visible, read "<span class="focus-t">Treatises</span> on <span class="focus-t">Time</span> and I<span class="focus-t">ts</span> <span class="focus-t">Terrors</span>." <span class="focus-t">Tom</span> had <span class="focus-t">taken</span> i<span class="focus-t">t</span> from his grandfather's a<span class="focus-t">ttic</span>, <span class="focus-t">tucked</span> be<span class="focus-t">tween</span> <span class="focus-t">tax</span> records and <span class="focus-t">tattered</span> pho<span class="focus-t">tographs</span>. <span class="focus-t">The</span> <span class="focus-t">thing</span> weighed a <span class="focus-t">ton</span>, or a<span class="focus-t">t</span> leas<span class="focus-t">t</span> i<span class="focus-t">t</span> fel<span class="focus-t">t</span> <span class="focus-t">that</span> way as <span class="focus-t">Tom</span> <span class="focus-t">tottered</span> <span class="focus-t">to</span> his chair. He had always <span class="focus-t">thought</span> <span class="focus-t">time</span> was simple, a <span class="focus-t">tick</span> and a <span class="focus-t">tock</span>, a measured <span class="focus-t">turn</span> of <span class="focus-t">the</span> clock. Bu<span class="focus-t">t</span> <span class="focus-t">this</span> <span class="focus-t">tome</span> <span class="focus-t">told</span> a differen<span class="focus-t">t</span> <span class="focus-t">tale</span> al<span class="focus-t">together</span>.`,
-
-                    `<span class="focus-t">The</span> <span class="focus-t">text</span> <span class="focus-t">told</span> of a <span class="focus-t">timekeeper</span>, a man named <span class="focus-t">Titus</span>, who had discovered <span class="focus-t">that</span> <span class="focus-t">time</span> was no<span class="focus-t">t</span> a s<span class="focus-t">traight</span> line bu<span class="focus-t">t</span> a <span class="focus-t">tangled</span> <span class="focus-t">tapestry</span>. <span class="focus-t">Titus</span> had <span class="focus-t">traveled</span> <span class="focus-t">to</span> <span class="focus-t">the</span> far<span class="focus-t">thest</span> <span class="focus-t">territories</span>, <span class="focus-t">talking</span> <span class="focus-t">to</span> <span class="focus-t">tribes</span> and <span class="focus-t">teachers</span>, <span class="focus-t">trying</span> <span class="focus-t">to</span> unders<span class="focus-t">tand</span> <span class="focus-t">the</span> <span class="focus-t">true</span> na<span class="focus-t">ture</span> of <span class="focus-t">time</span>. He had learned <span class="focus-t">that</span> <span class="focus-t">time</span> could <span class="focus-t">twist</span>, <span class="focus-t">that</span> i<span class="focus-t">t</span> could <span class="focus-t">turn</span> back on i<span class="focus-t">tself</span>, <span class="focus-t">that</span> i<span class="focus-t">t</span> could <span class="focus-t">trap</span> a man in a single momen<span class="focus-t">t</span> forever. <span class="focus-t">The</span> <span class="focus-t">tome</span> <span class="focus-t">told</span> of <span class="focus-t">Titus's</span> <span class="focus-t">trial</span>, his <span class="focus-t">temptation</span> <span class="focus-t">to</span> use <span class="focus-t">this</span> <span class="focus-t">terrible</span> knowledge, and his ul<span class="focus-t">timate</span> <span class="focus-t">triumph</span> over <span class="focus-t">the</span> desire <span class="focus-t">to</span> con<span class="focus-t">trol</span> wha<span class="focus-t">t</span> could no<span class="focus-t">t</span> be con<span class="focus-t">trolled</span>.`,
-
-                    `<span class="focus-t">Tom</span> <span class="focus-t">turned</span> <span class="focus-t">the</span> final page, his <span class="focus-t">thoughts</span> <span class="focus-t">tumbling</span> <span class="focus-t">through</span> every<span class="focus-t">thing</span> he had <span class="focus-t">taken</span> in. <span class="focus-t">The</span> <span class="focus-t">tome</span> had <span class="focus-t">taught</span> him some<span class="focus-t">thing</span> <span class="focus-t">true</span>: <span class="focus-t">time</span> was no<span class="focus-t">t</span> our <span class="focus-t">tool</span> bu<span class="focus-t">t</span> our <span class="focus-t">teacher</span>. We could no<span class="focus-t">t</span> <span class="focus-t">tame</span> i<span class="focus-t">t</span> or <span class="focus-t">take</span> i<span class="focus-t">t</span> or <span class="focus-t">trap</span> i<span class="focus-t">t</span>. We could only <span class="focus-t">touch</span> i<span class="focus-t">t</span>, <span class="focus-t">taste</span> i<span class="focus-t">t</span>, <span class="focus-t">treasure</span> i<span class="focus-t">t</span>, and <span class="focus-t">then</span> le<span class="focus-t">t</span> i<span class="focus-t">t</span> go. <span class="focus-t">Tom</span> <span class="focus-t">touched</span> <span class="focus-t">the</span> cover one las<span class="focus-t">t</span> <span class="focus-t">time</span>, <span class="focus-t">then</span> <span class="focus-t">took</span> <span class="focus-t">the</span> <span class="focus-t">tome</span> and placed i<span class="focus-t">t</span> back in <span class="focus-t">the</span> <span class="focus-t">trunk</span>. Some <span class="focus-t">things</span>, he <span class="focus-t">thought</span>, were <span class="focus-t">too</span> <span class="focus-t">tremendous</span> <span class="focus-t">to</span> keep. Some <span class="focus-t">truths</span> were mean<span class="focus-t">t</span> <span class="focus-t">to</span> be re<span class="focus-t">turned</span> <span class="focus-t">to</span> <span class="focus-t">time</span> i<span class="focus-t">tself</span>.`
-                ]
-            }
-        };
-
-        let AZ_STORIES_BUNDLE = { stories: [], lexicon: {} };
-        let AZ_STORIES_LIST = [];
+        const STORY_PACK_CACHE = {};
         let AZ_LEXICON = {};
         let AZ_WORD_AUDIO_MAP = {};
-        fetch('/data/az_word_audio.json')
-            .then(r => r.ok ? r.json() : {})
-            .then(m => { AZ_WORD_AUDIO_MAP = m || {}; })
-            .catch(() => {});
-        const _azStoriesLoadedPromise = fetch('/data/stories_az.json')
-            .then(r => r.ok ? r.json() : { stories: [], lexicon: {} })
-            .then(d => {
-                AZ_STORIES_BUNDLE = d || { stories: [], lexicon: {} };
-                AZ_STORIES_LIST = AZ_STORIES_BUNDLE.stories || [];
-                AZ_LEXICON = AZ_STORIES_BUNDLE.lexicon || {};
-                if (currentStoryLang === 'az') {
-                    renderStoryToolbar();
-                    if (AZ_STORIES_LIST.length > 0) selectStory(AZ_STORIES_LIST[0].id);
+        let azWordAudioRequested = false;
+
+        async function loadStoryPack(lang) {
+            if (STORY_PACK_CACHE[lang]) return STORY_PACK_CACHE[lang];
+            const safeLang = encodeURIComponent(lang);
+            let res = await fetch(`/data/stories_${safeLang}.json?v=${STORY_DATA_VER}`);
+            if (!res.ok) {
+                res = await fetch(`/api/stories/${safeLang}`);
+            }
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            STORY_PACK_CACHE[lang] = data;
+            if (lang === 'az') {
+                if (data.lexicon) AZ_LEXICON = data.lexicon;
+                if (!azWordAudioRequested) {
+                    azWordAudioRequested = true;
+                    fetch('/data/az_word_audio.json')
+                        .then(r => (r.ok ? r.json() : {}))
+                        .then(m => { AZ_WORD_AUDIO_MAP = m || {}; })
+                        .catch(() => {});
                 }
-            })
-            .catch(() => {});
+            }
+            return data;
+        }
 
         // State
-        let currentStoryLang = 'en'; // 'en' | 'az'
-        let currentStoryKey = 'r';
+        let currentStoryLang = 'en';
+        let currentStoryStage = 'lang';
+        let currentStoryKey = '';
         let showAzTranslations = false;
         let mainAudio = new Audio();
         let mainAudioSpeed = 1.0;
         let isScrubbing = false;
+        let isTtsStoryPlaying = false;
         let activeAzWordAudio = null;
 
         // Modal Shadow State
@@ -993,25 +1094,430 @@
         let modalLearnerBlob = null;
         let modalLearnerAudio = null;
         let modalAuthorAudio = null;
+        let modalParaPlainText = '';
         let isModalRecording = false;
 
         document.addEventListener('DOMContentLoaded', () => {
             setupAudioEvents();
-            setStoryLanguage('en');
+            renderStoryLangBento();
+            setStoryStage('lang');
         });
+
+        function setStoryStage(stage) {
+            currentStoryStage = stage;
+            const langEl = document.getElementById('storyLangStage');
+            const pickEl = document.getElementById('storyPickerStage');
+            const readEl = document.getElementById('storyReaderStage');
+            const paigeHub = document.getElementById('paigeStoriesBanner');
+            if (langEl) langEl.classList.toggle('hidden', stage !== 'lang');
+            if (pickEl) pickEl.classList.toggle('hidden', stage !== 'picker');
+            if (readEl) readEl.classList.toggle('hidden', stage !== 'reader');
+            if (paigeHub) paigeHub.classList.toggle('hidden', stage === 'reader');
+            if (stage !== 'reader') {
+                stopAllStoryAudio();
+            }
+        }
+
+        function stopAllStoryAudio() {
+            try { mainAudio.pause(); } catch (e) {}
+            if (window.TalkVanceAudio) window.TalkVanceAudio.stopAll();
+            isTtsStoryPlaying = false;
+            updatePlayIcon(false);
+        }
+
+        function renderStoryLangBento() {
+            const container = document.getElementById('storyLangBento');
+            if (!container) return;
+            container.classList.remove('tv-bento-grid');
+            container.classList.add('gm-lang-carousel-host');
+            const icons = window.TalkVanceIcons;
+            const cardsHtml = STORY_LANGUAGES_META.map(l => {
+                const flagHtml = icons ? icons.renderFlag(l.code, 74) : '';
+                const photoUrl = `${l.img || ('/static/images/story_cards/' + l.code + '.webp')}?v=55`;
+                const countLabel = l.meta || `${l.count || 0} Stories`;
+                return `
+                    <button type="button" class="gm-lang-slide-card live" data-lang="${l.code}" onclick="if(!window.__storyCarouselDragged)selectStoryLanguage('${l.code}')">
+                        <div class="gm-lang-photo-wrap">
+                            <img src="${photoUrl}" alt="${escapeStoryHtml(l.name)}" class="gm-lang-photo" loading="eager" decoding="async" draggable="false">
+                        </div>
+                        <div class="gm-lang-flag-center">${flagHtml}</div>
+                        <div class="gm-lang-card-body">
+                            <strong class="gm-lang-card-name">${escapeStoryHtml(l.name)}</strong>
+                            <span class="gm-lang-card-level">${escapeStoryHtml(countLabel)}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="gm-lang-carousel-shell">
+                    <button type="button" id="storyLangPrevBtn" class="gm-lang-nav-btn prev" aria-label="Previous languages" onclick="slideStoryLangCarousel(-1)">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <div id="storyLangTrack" class="gm-lang-carousel-track" tabindex="0" aria-label="Story languages carousel">
+                        ${cardsHtml}
+                    </div>
+                    <button type="button" id="storyLangNextBtn" class="gm-lang-nav-btn next" aria-label="Next languages" onclick="slideStoryLangCarousel(1)">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+                <div id="storyLangDots" class="gm-lang-dots" aria-hidden="true"></div>
+            `;
+
+            const track = document.getElementById('storyLangTrack');
+            if (!track) return;
+
+            const updateCarouselUI = () => {
+                const prevBtn = document.getElementById('storyLangPrevBtn');
+                const nextBtn = document.getElementById('storyLangNextBtn');
+                const dotsEl = document.getElementById('storyLangDots');
+                const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+                if (prevBtn) prevBtn.disabled = track.scrollLeft <= 6;
+                if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 6;
+                if (dotsEl) {
+                    const firstCard = track.querySelector('.gm-lang-slide-card');
+                    const step = firstCard ? (firstCard.offsetWidth + 22) : 320;
+                    const visible = Math.max(1, Math.round(track.clientWidth / step));
+                    const totalStops = Math.max(1, STORY_LANGUAGES_META.length - visible + 1);
+                    const activeIdx = Math.min(totalStops - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+                    dotsEl.innerHTML = Array.from({ length: totalStops }, (_, i) =>
+                        `<button type="button" class="gm-lang-dot ${i === activeIdx ? 'active' : ''}" onclick="scrollStoryLangTo(${i})" aria-label="Slide ${i + 1}"></button>`
+                    ).join('');
+                }
+            };
+
+            window.slideStoryLangCarousel = function (dir) {
+                const firstCard = track.querySelector('.gm-lang-slide-card');
+                const step = firstCard ? (firstCard.offsetWidth + 22) : 320;
+                track.scrollBy({ left: dir * step, behavior: 'smooth' });
+            };
+            window.scrollStoryLangTo = function (idx) {
+                const firstCard = track.querySelector('.gm-lang-slide-card');
+                const step = firstCard ? (firstCard.offsetWidth + 22) : 320;
+                track.scrollTo({ left: idx * step, behavior: 'smooth' });
+            };
+
+            let isDown = false, startX = 0, startScroll = 0;
+            window.__storyCarouselDragged = false;
+            track.addEventListener('pointerdown', (e) => {
+                if (e.pointerType !== 'mouse') return;
+                isDown = true;
+                window.__storyCarouselDragged = false;
+                startX = e.clientX;
+                startScroll = track.scrollLeft;
+                track.classList.add('is-dragging');
+            });
+            window.addEventListener('pointermove', (e) => {
+                if (!isDown) return;
+                const dx = e.clientX - startX;
+                if (Math.abs(dx) > 6) window.__storyCarouselDragged = true;
+                track.scrollLeft = startScroll - dx;
+            });
+            window.addEventListener('pointerup', () => {
+                if (!isDown) return;
+                isDown = false;
+                track.classList.remove('is-dragging');
+                setTimeout(() => { window.__storyCarouselDragged = false; }, 60);
+            });
+            track.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') { e.preventDefault(); window.slideStoryLangCarousel(1); }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); window.slideStoryLangCarousel(-1); }
+            });
+            track.addEventListener('scroll', updateCarouselUI, { passive: true });
+            window.addEventListener('resize', updateCarouselUI);
+            requestAnimationFrame(updateCarouselUI);
+        }
+
+        async function selectStoryLanguage(lang) {
+            currentStoryLang = lang || 'en';
+            const meta = STORY_LANGUAGES_META.find(l => l.code === currentStoryLang);
+            const pillEl = document.getElementById('storyPickerLangPill');
+            if (pillEl && meta) {
+                const flagHtml = window.TalkVanceIcons ? window.TalkVanceIcons.renderFlag(meta.code, 26) : '';
+                pillEl.innerHTML = `${flagHtml}<span>${escapeStoryHtml(meta.name)}</span>`;
+                pillEl.classList.remove('hidden');
+            }
+            setStoryStage('picker');
+            const container = document.getElementById('storyCardsBento');
+            if (!STORY_PACK_CACHE[currentStoryLang] && container) {
+                container.innerHTML = `<div class="gm-empty-state" style="grid-column:1/-1;">Loading ${escapeStoryHtml(meta ? meta.name : '')} stories...</div>`;
+            }
+            try {
+                await loadStoryPack(currentStoryLang);
+                renderStoryCardsBento(currentStoryLang, true);
+            } catch (err) {
+                console.error('Failed to load story pack:', err);
+                if (container) container.innerHTML = `<div class="gm-empty-state" style="grid-column:1/-1;">Could not load stories. Please try again.</div>`;
+            }
+        }
+
+        function backToStoryLanguages() {
+            setStoryStage('lang');
+        }
+
+        function backToStoryCards() {
+            renderStoryCardsBento(currentStoryLang);
+            setStoryStage('picker');
+        }
+
+        let storyBookSpread = 0;
+        let storyBookFlipping = false;
+
+        function getStoriesPerSpread() {
+            return window.innerWidth <= 760 ? 1 : 2;
+        }
+
+        function buildStoryBookPageHtml(story, idx, lang, side) {
+            if (!story) {
+                const meta = STORY_LANGUAGES_META.find(l => l.code === lang);
+                return `
+                    <div class="tv-book-page tv-book-page-${side} tv-book-page-empty">
+                        <div class="tv-book-page-inner">
+                            <span class="tv-book-chapter">End of Volume</span>
+                            <h3 class="tv-book-story-title">More ${escapeStoryHtml(meta ? meta.name : '')} tales coming soon!</h3>
+                            <p class="tv-book-excerpt">Flip back to revisit any chapter or switch to another language's folklore shelf.</p>
+                        </div>
+                        <div class="tv-book-page-num">${idx + 1}</div>
+                    </div>
+                `;
+            }
+            const icons = window.TalkVanceIcons;
+            const storyIcon = icons ? icons.renderStoryBadge(story.id, story.title, 44) : '';
+            const firstPara = (story.paragraphs && story.paragraphs[0] && story.paragraphs[0].text) ? story.paragraphs[0].text : '';
+            const excerpt = firstPara.length > 145 ? firstPara.slice(0, 142).trim() + '...' : firstPara;
+            const lengthLabel = story.audioSrc ? (story.duration || 'Audio') : (story.wordCount || '3 Paragraphs');
+            const curlHtml = side === 'right'
+                ? `<button type="button" class="tv-book-corner tv-book-corner-right" onclick="event.stopPropagation(); turnStoryBookPage(1)" title="Flip to next page" aria-label="Next page"></button>`
+                : `<button type="button" class="tv-book-corner tv-book-corner-left" onclick="event.stopPropagation(); turnStoryBookPage(-1)" title="Flip to previous page" aria-label="Previous page"></button>`;
+            return `
+                <article class="tv-book-page tv-book-page-${side}" onclick="openStoryReader('${escapeStoryHtml(story.id)}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStoryReader('${escapeStoryHtml(story.id)}');}">
+                    <div class="tv-book-page-inner">
+                        <div class="tv-book-page-head">
+                            <span class="tv-book-chapter">Chapter ${idx + 1}</span>
+                            <span class="tv-book-length">${escapeStoryHtml(lengthLabel)}</span>
+                        </div>
+                        <div class="tv-book-emblem-row">
+                            ${storyIcon}
+                            <div class="tv-book-title-col">
+                                <h3 class="tv-book-story-title">${escapeStoryHtml(story.title)}</h3>
+                                ${story.title_en && story.title_en !== story.title ? `<span class="tv-book-title-en">${escapeStoryHtml(story.title_en)}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="tv-book-focus-pill">${escapeStoryHtml(story.phoneme || story.badge || 'Phonemic Shadowing')}</div>
+                        <p class="tv-book-excerpt">&ldquo;${escapeStoryHtml(excerpt)}&rdquo;</p>
+                        <div class="tv-book-cta-row">
+                            <span class="tv-book-read-btn">Read Story &rarr;</span>
+                        </div>
+                    </div>
+                    <div class="tv-book-page-num">${idx + 1}</div>
+                    ${curlHtml}
+                </article>
+            `;
+        }
+
+        function renderStoryCardsBento(lang, resetSpread) {
+            const container = document.getElementById('storyCardsBento');
+            if (!container) return;
+            container.classList.remove('tv-story-cards-grid', 'tv-bento-grid');
+            container.classList.add('tv-storybook-stage');
+            const pack = STORY_PACK_CACHE[lang];
+            const list = (pack && pack.stories) ? pack.stories : [];
+            if (!list.length) {
+                container.innerHTML = '<div class="gm-empty-state">Loading stories...</div>';
+                return;
+            }
+            const perSpread = getStoriesPerSpread();
+            const totalSpreads = Math.max(1, Math.ceil(list.length / perSpread));
+            if (resetSpread === true || storyBookSpread >= totalSpreads || storyBookSpread < 0) {
+                storyBookSpread = 0;
+            }
+            const startIdx = storyBookSpread * perSpread;
+            const leftStory = list[startIdx] || null;
+            const rightStory = perSpread === 2 ? (list[startIdx + 1] || null) : null;
+            const canPrev = storyBookSpread > 0;
+            const canNext = storyBookSpread < totalSpreads - 1;
+            const meta = STORY_LANGUAGES_META.find(l => l.code === lang);
+
+            container.innerHTML = `
+                <div class="tv-book-shell">
+                    <button type="button" class="tv-book-nav-btn prev" onclick="turnStoryBookPage(-1)" ${canPrev ? '' : 'disabled'} aria-label="Previous pages">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <div class="tv-book-viewport" id="tvStoryBookViewport">
+                        <div class="tv-book-cover-frame ${perSpread === 1 ? 'single-page' : 'double-page'}">
+                            <div class="tv-book-pages-stack">
+                                ${buildStoryBookPageHtml(leftStory, startIdx, lang, 'left')}
+                                ${perSpread === 2 ? '<div class="tv-book-spine" aria-hidden="true"></div>' + buildStoryBookPageHtml(rightStory, startIdx + 1, lang, 'right') : ''}
+                            </div>
+                            <div id="tvBookFlipOverlay" class="tv-book-flip-overlay" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                    <button type="button" class="tv-book-nav-btn next" onclick="turnStoryBookPage(1)" ${canNext ? '' : 'disabled'} aria-label="Next pages">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+                <div class="tv-book-footer-bar">
+                    <span class="tv-book-spread-label">${escapeStoryHtml(meta ? meta.name : '')} Storybook &bull; Pages ${startIdx + 1}${perSpread === 2 && rightStory ? '-' + (startIdx + 2) : ''} of ${list.length}</span>
+                    <div class="tv-book-bookmarks" role="tablist" aria-label="Storybook spreads">
+                        ${Array.from({ length: totalSpreads }, (_, si) => {
+                            const sA = list[si * perSpread];
+                            const lbl = perSpread === 2 && list[si * perSpread + 1]
+                                ? `${si * perSpread + 1}-${si * perSpread + 2}`
+                                : `${si * perSpread + 1}`;
+                            return `<button type="button" class="tv-book-dot-pill ${si === storyBookSpread ? 'active' : ''}" onclick="jumpStoryBookSpread(${si})" title="${escapeStoryHtml(sA ? sA.title : '')}">${lbl}</button>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+
+            // Attach subtle touch swipe for mobile page flipping
+            const vp = document.getElementById('tvStoryBookViewport');
+            if (vp) {
+                let tx = 0;
+                vp.ontouchstart = (e) => { tx = e.touches && e.touches[0] ? e.touches[0].clientX : 0; };
+                vp.ontouchend = (e) => {
+                    const ex = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : 0;
+                    const dx = ex - tx;
+                    if (Math.abs(dx) > 48) {
+                        turnStoryBookPage(dx < 0 ? 1 : -1);
+                    }
+                };
+            }
+        }
+
+        function animateStoryBookFlip(dir, targetSpread) {
+            if (storyBookFlipping) return;
+            const pack = STORY_PACK_CACHE[currentStoryLang];
+            const list = (pack && pack.stories) ? pack.stories : [];
+            const perSpread = getStoriesPerSpread();
+            const totalSpreads = Math.max(1, Math.ceil(list.length / perSpread));
+            if (targetSpread < 0 || targetSpread >= totalSpreads || targetSpread === storyBookSpread) return;
+
+            storyBookFlipping = true;
+            if (window.TalkVanceSFX && typeof window.TalkVanceSFX.playPageFlip === 'function') {
+                window.TalkVanceSFX.playPageFlip();
+            }
+            const overlay = document.getElementById('tvBookFlipOverlay');
+            if (!overlay) {
+                storyBookSpread = targetSpread;
+                storyBookFlipping = false;
+                renderStoryCardsBento(currentStoryLang, false);
+                return;
+            }
+            overlay.innerHTML = `<div class="tv-book-flip-sheet ${dir > 0 ? 'flip-next' : 'flip-prev'}"><div class="tv-book-sheet-face front"></div><div class="tv-book-sheet-face back"></div></div>`;
+            setTimeout(() => {
+                storyBookSpread = targetSpread;
+                renderStoryCardsBento(currentStoryLang, false);
+                storyBookFlipping = false;
+            }, 460);
+        }
+
+        function turnStoryBookPage(dir) {
+            animateStoryBookFlip(dir, storyBookSpread + dir);
+        }
+
+        function jumpStoryBookSpread(idx) {
+            if (idx === storyBookSpread) return;
+            animateStoryBookFlip(idx > storyBookSpread ? 1 : -1, idx);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (currentStoryStage !== 'picker') return;
+            if (e.key === 'ArrowRight') { e.preventDefault(); turnStoryBookPage(1); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); turnStoryBookPage(-1); }
+        });
+        window.addEventListener('resize', () => {
+            if (currentStoryStage === 'picker' && STORY_PACK_CACHE[currentStoryLang]) {
+                renderStoryCardsBento(currentStoryLang, false);
+            }
+        });
+
+        const STORY_WORD_TRANS_CACHE = {};
+        let storyWordTargetLang = localStorage.getItem('talkvance_story_target_lang') || 'id';
+        let storyWordReqSeq = 0;
+        let lastInspectedStoryWord = { elemId: '', rawWord: '' };
+
+        function syncStoryWordBarControls() {
+            const isEn = currentStoryLang === 'en';
+            const enWrap = document.getElementById('swmEnTargetWrap');
+            const actSel = document.getElementById('storyWordTargetLangActive');
+            const prSel = document.getElementById('storyWordTargetLang');
+            const promptText = document.getElementById('swmPromptText');
+            if (prSel) prSel.value = storyWordTargetLang;
+            if (actSel) {
+                actSel.value = storyWordTargetLang;
+                actSel.classList.toggle('hidden', !isEn);
+            }
+            if (enWrap) enWrap.classList.toggle('hidden', !isEn);
+            if (promptText) {
+                const meta = STORY_LANGUAGES_META.find(l => l.code === currentStoryLang);
+                const lname = meta ? meta.name : '';
+                const ico = '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+                promptText.innerHTML = isEn
+                    ? `${ico} Tap any English word below to hear its pronunciation and see its translation`
+                    : `${ico} Tap any ${escapeStoryHtml(lname)} word below to see its English translation and hear it pronounced`;
+            }
+        }
+
+        function changeStoryWordTargetLang(val) {
+            storyWordTargetLang = val || 'id';
+            try { localStorage.setItem('talkvance_story_target_lang', storyWordTargetLang); } catch (e) {}
+            const prSel = document.getElementById('storyWordTargetLang');
+            const actSel = document.getElementById('storyWordTargetLangActive');
+            if (prSel) prSel.value = storyWordTargetLang;
+            if (actSel) actSel.value = storyWordTargetLang;
+            if (lastInspectedStoryWord.rawWord && currentStoryLang === 'en') {
+                inspectStoryWord(lastInspectedStoryWord.elemId, lastInspectedStoryWord.rawWord, true);
+            }
+        }
+
+        function openStoryReader(key) {
+            const enToggle = document.getElementById('enHighlightToggleWrap');
+            const azToggle = document.getElementById('azTranslationToggleWrap');
+            const wordBar = document.getElementById('azWordMeaningBar');
+            const data = getCurrentStoryObj(key);
+            const hasEnTranslations = Boolean(data && (data.paragraphs || []).some(p => p && p.en && p.en.trim()));
+            if (enToggle) enToggle.classList.remove('hidden');
+            if (azToggle) azToggle.classList.toggle('hidden', !hasEnTranslations);
+            if (wordBar) wordBar.classList.remove('hidden');
+            syncStoryWordBarControls();
+            setStoryStage('reader');
+            selectStory(key);
+            const paigeBox = document.getElementById('paigeReaderCompanion');
+            if (paigeBox && window.TalkVanceMascots) {
+                const pr = window.TalkVanceMascots.paigeStoryLine('reading');
+                paigeBox.innerHTML = window.TalkVanceMascots.renderCoachCard('paige', {
+                    variant: 'compact',
+                    size: 'sm',
+                    animated: true,
+                    badge: '',
+                    title: pr.title,
+                    message: pr.message,
+                });
+            }
+            if (window.TalkVanceCloud && data) {
+                try {
+                    window.TalkVanceCloud.setLastActivity({
+                        title: `Story: ${data.title || key}`,
+                        subtitle: `${(currentStoryLang || 'en').toUpperCase()} Shadowing`,
+                        url: '/stories',
+                    });
+                } catch (_) {}
+            }
+        }
 
         function escapeStoryHtml(str) {
             return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
-        function cleanAzToken(tok) {
+        function cleanStoryToken(tok) {
             return (tok || '').replace(/\u0130/g, 'i').toLowerCase().replace(/\u0307/g, '').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
         }
 
         function lookupAzWord(rawWord) {
-            const key = cleanAzToken(rawWord);
+            const key = cleanStoryToken(rawWord);
             if (!key) return null;
-            if (AZ_LEXICON[key]) return { key...AZ_LEXICON[key] };
+            if (AZ_LEXICON[key]) return { key, ...AZ_LEXICON[key] };
             if (key.includes('-')) {
                 const parts = key.split('-').filter(Boolean);
                 const partMeanings = parts.map(p => AZ_LEXICON[p] ? AZ_LEXICON[p].meaning : '').filter(Boolean);
@@ -1022,83 +1528,109 @@
             return { key, meaning: '', note: '' };
         }
 
-        function setStoryLanguage(lang) {
-            currentStoryLang = (lang === 'az') ? 'az' : 'en';
-            document.getElementById('tabStoryLangEn').classList.toggle('active', currentStoryLang === 'en');
-            document.getElementById('tabStoryLangAz').classList.toggle('active', currentStoryLang === 'az');
+        function getCurrentStoryObj(key) {
+            const pack = STORY_PACK_CACHE[currentStoryLang];
+            const list = (pack && pack.stories) ? pack.stories : [];
+            return list.find(s => s.id === key) || null;
+        }
 
-            const enToggle = document.getElementById('enHighlightToggleWrap');
-            const azToggle = document.getElementById('azTranslationToggleWrap');
-            const azBar = document.getElementById('azWordMeaningBar');
-            const voicePill = document.getElementById('storyVoiceCreditPill');
+        function playMultiParagraphAudio(idx) {
+            const data = getCurrentStoryObj(currentStoryKey);
+            if (!data || !data.paragraphs[idx]) return;
+            const p = data.paragraphs[idx];
+            const txt = typeof p === 'string' ? p.replace(/<[^>]+>/g, '') : (p.text || '');
+            if (window.TalkVanceAudio && txt) {
+                window.TalkVanceAudio.playText(txt, currentStoryLang, mainAudioSpeed);
+            }
+        }
 
-            if (currentStoryLang === 'en') {
-                enToggle.classList.remove('hidden');
-                azToggle.classList.add('hidden');
-                azBar.classList.add('hidden');
-                voicePill.innerHTML = '<span>Real Master Voice Narration by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link"><strong>Bayuaji A.I</strong></a></span>';
-                renderStoryToolbar();
-                selectStory('r');
-            } else {
-                enToggle.classList.add('hidden');
-                azToggle.classList.remove('hidden');
-                azBar.classList.remove('hidden');
-                voicePill.innerHTML = '<span>[AZ] Azerbaijani Narration &bull; <strong>Molla Nəsrəddin Lətifələri</strong> (100% Offline Glossary)</span>';
-                renderStoryToolbar();
-                if (AZ_STORIES_LIST.length > 0) {
-                    selectStory(AZ_STORIES_LIST[0].id);
+        function renderJapaneseInteractiveParagraph(rawHtml, paraIdx) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = rawHtml;
+            const chars = [];
+            function walk(node, hlClass) {
+                if (node.nodeType === 3) {
+                    const txt = node.nodeValue || '';
+                    for (let i = 0; i < txt.length; i++) {
+                        chars.push({ ch: txt[i], cls: hlClass });
+                    }
+                } else if (node.nodeType === 1) {
+                    const nextCls = node.className || hlClass;
+                    for (let i = 0; i < node.childNodes.length; i++) {
+                        walk(node.childNodes[i], nextCls);
+                    }
                 }
             }
-        }
+            walk(tmp, '');
+            const plain = chars.map(c => c.ch).join('');
+            const rebuildSlice = (start, end) => {
+                let out = '';
+                let curCls = '';
+                let buf = '';
+                const flush = () => {
+                    if (!buf) return;
+                    out += curCls ? `<span class="${escapeStoryHtml(curCls)}">${escapeStoryHtml(buf)}</span>` : escapeStoryHtml(buf);
+                    buf = '';
+                };
+                for (let i = start; i < end; i++) {
+                    if (chars[i].cls !== curCls) {
+                        flush();
+                        curCls = chars[i].cls;
+                    }
+                    buf += chars[i].ch;
+                }
+                flush();
+                return out;
+            };
 
-        function renderStoryToolbar() {
-            const group = document.getElementById('storyFilterGroup');
-            if (!group) return;
-            if (currentStoryLang === 'en') {
-                group.innerHTML = `
-                    <button class="story-filter-btn" id="btnFilter-r" onclick="selectStory('r')">
-                        <span>Focus: "r" Sound &bull; The River's Secret</span>
-                    </button>
-                    <button class="story-filter-btn" id="btnFilter-t" onclick="selectStory('t')">
-                        <span>Focus: "T" Sound &bull; The Timekeeper's Tale</span>
-                    </button>
-                    <button class="story-filter-btn coming-soon" title="Audio recording coming soon in next session!">
-                        <span>Focus: "th" Sound (Coming Soon)</span>
-                    </button>
-                `;
+            let segments = [];
+            if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+                const seg = new Intl.Segmenter('ja', { granularity: 'word' });
+                for (const s of seg.segment(plain)) {
+                    segments.push({ text: s.segment, start: s.index, end: s.index + s.segment.length, isWord: Boolean(s.isWordLike) });
+                }
             } else {
-                group.innerHTML = AZ_STORIES_LIST.map((s, idx) => `
-                    <button class="story-filter-btn" id="btnFilter-${s.id}" onclick="selectStory('${s.id}')" title="${escapeStoryHtml(s.title_en)} (${escapeStoryHtml(s.source_page || '')})">
-                        <span>${idx + 1}. ${escapeStoryHtml(s.title)}</span>
-                    </button>
-                `).join('');
+                const re = /[^\s、。「」！？,.\n]+|[\s、。「」！？,.\n]+/g;
+                let m;
+                while ((m = re.exec(plain)) !== null) {
+                    segments.push({ text: m[0], start: m.index, end: m.index + m[0].length, isWord: !/^[\s、。「」！？,.\n]+$/.test(m[0]) });
+                }
             }
-        }
 
-        function getCurrentStoryObj(key) {
-            if (currentStoryLang === 'en') return STORIES_DATA[key] || null;
-            return AZ_STORIES_LIST.find(s => s.id === key) || null;
-        }
-
-        function renderAzInteractiveParagraph(text, paraIdx) {
-            const tokens = text.split(/(\s+)/);
             let wordIdx = 0;
-            return tokens.map(tok => {
-                if (/^\s+$/.test(tok)) return tok;
-                const clean = cleanAzToken(tok);
-                if (!clean) return escapeStoryHtml(tok);
-                const id = `azw-${paraIdx}-${wordIdx++}`;
-                const safeArg = encodeURIComponent(tok);
-                return `<span class="story-word-chip" id="${id}" onclick="inspectAzStoryWord('${id}', decodeURIComponent('${safeArg}'))" title="Tap to translate &amp; hear word">${escapeStoryHtml(tok)}</span>`;
+            return segments.map(s => {
+                const segHtml = rebuildSlice(s.start, s.end);
+                if (!s.isWord || !cleanStoryToken(s.text)) return segHtml;
+                const id = `stw-${paraIdx}-${wordIdx++}`;
+                const safeArg = encodeURIComponent(s.text);
+                return `<span class="story-word-chip" id="${id}" onclick="inspectStoryWord('${id}', decodeURIComponent('${safeArg}'))" title="Tap to translate &amp; hear word">${segHtml}</span>`;
             }).join('');
         }
 
-        function inspectAzStoryWord(elemId, rawWord) {
+        function renderInteractiveParagraph(paraObj, paraIdx, lang) {
+            const rawHtml = (typeof paraObj === 'object' && paraObj.html) ? paraObj.html : escapeStoryHtml((paraObj && paraObj.text) || String(paraObj || ''));
+            if (lang === 'ja') {
+                return renderJapaneseInteractiveParagraph(rawHtml, paraIdx);
+            }
+            const parts = rawHtml.split(/(\s+)(?![^<]*>)/);
+            let wordIdx = 0;
+            return parts.map(tok => {
+                if (!tok || /^\s+$/.test(tok)) return tok;
+                const plain = tok.replace(/<[^>]+>/g, '');
+                const clean = cleanStoryToken(plain);
+                if (!clean) return tok;
+                const id = `stw-${paraIdx}-${wordIdx++}`;
+                const safeArg = encodeURIComponent(plain);
+                return `<span class="story-word-chip" id="${id}" onclick="inspectStoryWord('${id}', decodeURIComponent('${safeArg}'))" title="Tap to translate &amp; hear word">${tok}</span>`;
+            }).join('');
+        }
+
+        async function inspectStoryWord(elemId, rawWord, skipAudio) {
             document.querySelectorAll('.story-word-chip.selected').forEach(el => el.classList.remove('selected'));
             const el = document.getElementById(elemId);
             if (el) el.classList.add('selected');
 
-            const info = lookupAzWord(rawWord);
+            lastInspectedStoryWord = { elemId, rawWord };
             const promptEl = document.getElementById('azWordMeaningPrompt');
             const activeEl = document.getElementById('azWordMeaningActive');
             const wordEl = document.getElementById('swmWord');
@@ -1109,53 +1641,112 @@
             if (promptEl) promptEl.classList.add('hidden');
             if (activeEl) activeEl.classList.remove('hidden');
 
+            const paigeBox = document.getElementById('paigeReaderCompanion');
+            if (paigeBox && window.TalkVanceMascots) {
+                const pw = window.TalkVanceMascots.paigeStoryLine('word');
+                paigeBox.innerHTML = window.TalkVanceMascots.renderCoachCard('paige', {
+                    variant: 'compact',
+                    size: 'sm',
+                    animated: true,
+                    badge: '',
+                    title: pw.title,
+                    message: pw.message,
+                });
+            }
+
             const displayWord = rawWord.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') || rawWord;
             if (wordEl) wordEl.innerText = displayWord;
-            if (meaningEl) meaningEl.innerText = (info && info.meaning) ? info.meaning : 'Meaning not in offline lexicon yet';
-            if (noteEl) {
-                const noteTxt = (info && info.note) ? info.note : '';
-                noteEl.innerText = noteTxt;
-                noteEl.classList.toggle('hidden'!noteTxt);
-            }
             if (speakBtn) {
-                speakBtn.onclick = () => playAzStoryWord(displayWord);
+                speakBtn.onclick = () => playStoryWord(displayWord, currentStoryLang);
             }
-            playAzStoryWord(displayWord);
+            if (!skipAudio) {
+                playStoryWord(displayWord, currentStoryLang);
+            }
+
+            // 1. Instant offline glossary lookup for Azerbaijani
+            if (currentStoryLang === 'az') {
+                const info = lookupAzWord(rawWord);
+                if (info && info.meaning) {
+                    if (meaningEl) meaningEl.innerText = info.meaning;
+                    if (noteEl) {
+                        noteEl.innerText = info.note || '';
+                        noteEl.classList.toggle('hidden', !(info.note));
+                    }
+                    return;
+                }
+            }
+
+            if (noteEl) {
+                noteEl.innerText = '';
+                noteEl.classList.add('hidden');
+            }
+
+            // 2. Cached or live per-word translation across ALL 7 languages
+            const tgtLang = currentStoryLang === 'en' ? storyWordTargetLang : 'en';
+            const cacheKey = `${currentStoryLang}|${tgtLang}|${cleanStoryToken(displayWord) || displayWord}`;
+            if (STORY_WORD_TRANS_CACHE[cacheKey]) {
+                if (meaningEl) meaningEl.innerText = STORY_WORD_TRANS_CACHE[cacheKey];
+                return;
+            }
+
+            const mySeq = ++storyWordReqSeq;
+            if (meaningEl) meaningEl.innerText = 'Translating...';
+            try {
+                const res = await fetch('/translate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: displayWord,
+                        source_lang: currentStoryLang,
+                        target_lang: tgtLang,
+                    }),
+                });
+                const data = await res.json();
+                if (mySeq !== storyWordReqSeq) return;
+                const translated = String((data && data.translated_text) || '').trim();
+                if (translated) {
+                    STORY_WORD_TRANS_CACHE[cacheKey] = translated;
+                    if (meaningEl) meaningEl.innerText = translated;
+                } else {
+                    if (meaningEl) meaningEl.innerText = 'Tap Hear Word to listen (offline)';
+                }
+            } catch (err) {
+                if (mySeq !== storyWordReqSeq) return;
+                if (meaningEl) meaningEl.innerText = 'Tap Hear Word to listen (offline)';
+            }
         }
 
-        function playAzStoryWord(word) {
+        function playStoryWord(word, lang) {
             const clean = (word || '').trim();
             if (!clean) return;
+            const l = lang || currentStoryLang || 'en';
             if (activeAzWordAudio) {
                 try { activeAzWordAudio.pause(); } catch (e) {}
+                activeAzWordAudio = null;
             }
-            const key = cleanAzToken(clean);
-            const audioUrl = (AZ_WORD_AUDIO_MAP && AZ_WORD_AUDIO_MAP[key])
-                ? AZ_WORD_AUDIO_MAP[key]
-                : `/api/tts?text=${encodeURIComponent(clean)}&lang=az`;
-            activeAzWordAudio = new Audio(audioUrl);
-            activeAzWordAudio.preservesPitch = true;
-            activeAzWordAudio.playbackRate = mainAudioSpeed;
-            activeAzWordAudio.play().then(() => {
-                if (activeAzWordAudio) {
+            if (l === 'az') {
+                const key = cleanStoryToken(clean);
+                if (AZ_WORD_AUDIO_MAP && AZ_WORD_AUDIO_MAP[key]) {
+                    if (window.TalkVanceAudio) window.TalkVanceAudio.stopAll();
+                    activeAzWordAudio = new Audio(AZ_WORD_AUDIO_MAP[key]);
                     activeAzWordAudio.preservesPitch = true;
                     activeAzWordAudio.playbackRate = mainAudioSpeed;
+                    activeAzWordAudio.play().catch(() => {
+                        if (window.TalkVanceAudio) window.TalkVanceAudio.playText(clean, l, mainAudioSpeed);
+                    });
+                    return;
                 }
-            }).catch(() => {
-                if (!window.speechSynthesis) return;
-                window.speechSynthesis.cancel();
-                const u = new SpeechSynthesisUtterance(clean);
-                u.lang = 'az-AZ';
-                u.rate = mainAudioSpeed;
-                window.speechSynthesis.speak(u);
-            });
+            }
+            if (window.TalkVanceAudio) {
+                window.TalkVanceAudio.playText(clean, l, mainAudioSpeed);
+            }
         }
 
         function toggleAzParagraphTranslations() {
             const chk = document.getElementById('toggleAzTranslations');
             showAzTranslations = chk ? chk.checked : false;
             document.querySelectorAll('.az-para-translation').forEach(el => {
-                el.classList.toggle('hidden'!showAzTranslations);
+                el.classList.toggle('hidden', !showAzTranslations);
             });
         }
 
@@ -1176,59 +1767,75 @@
             if (activeEl) activeEl.classList.add('hidden');
 
             // Update header info
-            document.getElementById('storyHeading').innerText = (currentStoryLang === 'az' && data.title_en)
+            document.getElementById('storyHeading').innerText = (currentStoryLang !== 'en' && data.title_en)
                 ? `${data.title}, ${data.title_en}`
                 : data.title;
-            document.getElementById('storyPhonemeBadge').innerHTML = `<span>${currentStoryLang === 'az' ? (data.badge || '[AZ] Azerbaijani Folktale') : data.phoneme}</span>`;
-            document.getElementById('storyWordCount').innerText = data.wordCount;
-            document.getElementById('storyAudioLength').innerText = `~${data.duration} Narration`;
+            document.getElementById('storyPhonemeBadge').innerHTML = `<span>${escapeStoryHtml(data.phoneme || data.badge || data.title_en || 'Phoneme Story')}</span>`;
+            document.getElementById('storyWordCount').innerText = data.wordCount || `${(data.paragraphs || []).length} Paragraphs`;
+            document.getElementById('storyAudioLength').innerText = data.audioSrc ? `~${data.duration} Narration` : 'Native Voice Narration';
             document.getElementById('currentTimeLabel').innerText = '0:00';
-            document.getElementById('totalDurationLabel').innerText = data.duration || '0:00';
+            document.getElementById('totalDurationLabel').innerText = data.audioSrc ? (data.duration || '0:00') : 'TTS';
             document.getElementById('audioScrubber').value = 0;
 
             // Reset and load audio
-            mainAudio.pause();
-            mainAudio.src = data.audioSrc;
-            mainAudio.preservesPitch = true;
-            mainAudio.playbackRate = mainAudioSpeed;
+            stopAllStoryAudio();
+            if (data.audioSrc) {
+                mainAudio.src = data.audioSrc;
+                mainAudio.preservesPitch = true;
+                mainAudio.playbackRate = mainAudioSpeed;
+            } else {
+                mainAudio.removeAttribute('src');
+            }
             updatePlayIcon(false);
 
-            // Render prose
+            // Sync highlight switch state
+            const chkHl = document.getElementById('toggleHighlights');
+            if (chkHl) {
+                document.getElementById('storyReader').classList.toggle('highlights-off', !chkHl.checked);
+            }
+
+            // Render prose with tappable words + target-sound highlights across ALL 7 languages
             const container = document.getElementById('storyProseContainer');
             let html = '';
-            if (currentStoryLang === 'en') {
-                data.paragraphs.forEach((para, idx) => {
-                    html += `
-                        <div class="story-paragraph" id="storyPara-${idx}">
-                            <div class="para-content">${para}</div>
-                            <div class="paragraph-actions">
-                                <button class="btn-shadow-paragraph" onclick="openParaShadowModal(${idx})">
-                                    <span>Shadow Paragraph ${idx + 1}</span>
-                                </button>
-                            </div>
+            (data.paragraphs || []).forEach((paraObj, idx) => {
+                const isObj = paraObj && typeof paraObj === 'object';
+                const paraHtml = renderInteractiveParagraph(isObj ? paraObj : { text: String(paraObj || '') }, idx, currentStoryLang);
+                const enText = isObj ? (paraObj.en || '') : '';
+                const enHidden = (enText && showAzTranslations) ? '' : 'hidden';
+                const transBlock = enText
+                    ? `<div class="az-para-translation ${enHidden}"><span class="az-trans-label">EN:</span> ${escapeStoryHtml(enText)}</div>`
+                    : '';
+                const listenBtn = !data.audioSrc
+                    ? `<button class="btn-shadow-paragraph" onclick="playMultiParagraphAudio(${idx})"><span>Listen Paragraph ${idx + 1}</span></button>`
+                    : '';
+                html += `
+                    <div class="story-paragraph ${currentStoryLang !== 'en' ? 'az-story-paragraph' : ''}" id="storyPara-${idx}">
+                        <div class="para-content ${currentStoryLang !== 'en' ? 'az-para-content' : ''}">${paraHtml}</div>
+                        ${transBlock}
+                        <div class="paragraph-actions" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+                            ${listenBtn}
+                            <button class="btn-shadow-paragraph" onclick="openParaShadowModal(${idx})">
+                                <span>Shadow Paragraph ${idx + 1}</span>
+                            </button>
                         </div>
-                    `;
-                });
-            } else {
-                data.paragraphs.forEach((paraObj, idx) => {
-                    const interactiveHtml = renderAzInteractiveParagraph(paraObj.text, idx);
-                    const enHidden = showAzTranslations ? '' : 'hidden';
-                    html += `
-                        <div class="story-paragraph az-story-paragraph" id="storyPara-${idx}">
-                            <div class="para-content az-para-content">${interactiveHtml}</div>
-                            <div class="az-para-translation ${enHidden}">
-                                <span class="az-trans-label">EN:</span> ${escapeStoryHtml(paraObj.en || '')}
-                            </div>
-                            <div class="paragraph-actions">
-                                <button class="btn-shadow-paragraph" onclick="openParaShadowModal(${idx})">
-                                    <span>Shadow Paragraph ${idx + 1}</span>
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                });
-            }
+                    </div>
+                `;
+            });
             container.innerHTML = html;
+
+            // Render Phoneme Notes box if present
+            const notesBox = document.getElementById('storyPhonemeNotesBox');
+            const notesList = document.getElementById('storyPhonemeNotesList');
+            const notes = Array.isArray(data.phoneme_notes) ? data.phoneme_notes.filter(Boolean) : [];
+            if (notesBox && notesList) {
+                if (notes.length) {
+                    notesList.innerHTML = notes.map(n => `<li>${escapeStoryHtml(n)}</li>`).join('');
+                    notesBox.classList.remove('hidden');
+                } else {
+                    notesList.innerHTML = '';
+                    notesBox.classList.add('hidden');
+                }
+            }
         }
 
         function setupAudioEvents() {
@@ -1252,6 +1859,25 @@
         }
 
         function toggleMainStoryAudio() {
+            const data = getCurrentStoryObj(currentStoryKey);
+            if (data && !data.audioSrc) {
+                if (isTtsStoryPlaying) {
+                    if (window.TalkVanceAudio) window.TalkVanceAudio.stopAll();
+                    isTtsStoryPlaying = false;
+                    updatePlayIcon(false);
+                } else {
+                    const fullText = (data.paragraphs || []).map(p => (typeof p === 'string' ? p.replace(/<[^>]+>/g, '') : p.text)).join(' ');
+                    if (window.TalkVanceAudio && fullText) {
+                        isTtsStoryPlaying = true;
+                        updatePlayIcon(true);
+                        window.TalkVanceAudio.playText(fullText, currentStoryLang, mainAudioSpeed, () => {
+                            isTtsStoryPlaying = false;
+                            updatePlayIcon(false);
+                        });
+                    }
+                }
+                return;
+            }
             if (mainAudio.paused) {
                 mainAudio.preservesPitch = true;
                 mainAudio.playbackRate = mainAudioSpeed;
@@ -1271,7 +1897,7 @@
 
         function updatePlayIcon(isPlaying) {
             document.getElementById('playIcon').classList.toggle('hidden', isPlaying);
-            document.getElementById('pauseIcon').classList.toggle('hidden'!isPlaying);
+            document.getElementById('pauseIcon').classList.toggle('hidden', !isPlaying);
         }
 
         function skipAudio(sec) {
@@ -1300,7 +1926,7 @@
 
         function togglePhonemeHighlights() {
             const isChecked = document.getElementById('toggleHighlights').checked;
-            document.getElementById('storyReader').classList.toggle('highlights-off'!isChecked);
+            document.getElementById('storyReader').classList.toggle('highlights-off', !isChecked);
         }
 
         function formatTime(sec) {
@@ -1315,20 +1941,25 @@
             const story = getCurrentStoryObj(currentStoryKey);
             if (!story) return;
             const paraItem = story.paragraphs[idx];
-            const paraHtml = (currentStoryLang === 'az') ? escapeStoryHtml(paraItem.text) : paraItem;
+            const isObj = paraItem && typeof paraItem === 'object';
+            const paraHtml = isObj ? (paraItem.html || escapeStoryHtml(paraItem.text || '')) : String(paraItem || '');
+            modalParaPlainText = isObj ? (paraItem.text || '') : String(paraItem || '').replace(/<[^>]+>/g, '');
             document.getElementById('paraModalTitle').innerText = `Shadowing ${story.title} • Paragraph ${idx + 1}`;
             document.getElementById('modalParaText').innerHTML = paraHtml;
             document.getElementById('modalFeedbackBox').classList.add('hidden');
             document.getElementById('btnModalDualPlay').classList.add('disabled');
 
             // Pause main audio if playing
-            mainAudio.pause();
-            updatePlayIcon(false);
+            stopAllStoryAudio();
 
             // Init author audio for this story (plays at currently chosen speed)
-            modalAuthorAudio = new Audio(story.audioSrc);
-            modalAuthorAudio.preservesPitch = true;
-            modalAuthorAudio.playbackRate = mainAudioSpeed;
+            if (story.audioSrc) {
+                modalAuthorAudio = new Audio(story.audioSrc);
+                modalAuthorAudio.preservesPitch = true;
+                modalAuthorAudio.playbackRate = mainAudioSpeed;
+            } else {
+                modalAuthorAudio = null;
+            }
             modalLearnerAudio = null;
             modalLearnerBlob = null;
 
@@ -1338,6 +1969,7 @@
         function closeParaShadowModal(e) {
             if (!e || e.target.id === 'paraShadowModal' || e.target.classList.contains('modal-close-btn')) {
                 if (modalAuthorAudio) modalAuthorAudio.pause();
+                if (window.TalkVanceAudio) window.TalkVanceAudio.stopAll();
                 if (modalLearnerAudio) modalLearnerAudio.pause();
                 if (modalMediaRecorder && modalMediaRecorder.state !== 'inactive') modalMediaRecorder.stop();
                 document.getElementById('paraShadowModal').classList.add('hidden');
@@ -1345,11 +1977,14 @@
         }
 
         function playModalAuthorAudio() {
-            if (!modalAuthorAudio) return;
-            modalAuthorAudio.currentTime = 0;
-            modalAuthorAudio.preservesPitch = true;
-            modalAuthorAudio.playbackRate = mainAudioSpeed;
-            modalAuthorAudio.play();
+            if (modalAuthorAudio) {
+                modalAuthorAudio.currentTime = 0;
+                modalAuthorAudio.preservesPitch = true;
+                modalAuthorAudio.playbackRate = mainAudioSpeed;
+                modalAuthorAudio.play();
+            } else if (window.TalkVanceAudio && modalParaPlainText) {
+                window.TalkVanceAudio.playText(modalParaPlainText, currentStoryLang, mainAudioSpeed);
+            }
         }
 
         async function toggleModalRecording() {
@@ -1386,23 +2021,89 @@
             document.getElementById('btnModalRecord').style.background = '';
         }
 
-        function handleModalRecordingStop() {
-            modalLearnerBlob = new Blob(modalAudioChunks, { type: 'audio/wav' });
+        async function handleModalRecordingStop() {
+            const mime = (modalMediaRecorder && modalMediaRecorder.mimeType) || 'audio/webm';
+            modalLearnerBlob = new Blob(modalAudioChunks, { type: mime });
             modalLearnerAudio = new Audio(URL.createObjectURL(modalLearnerBlob));
             document.getElementById('btnModalDualPlay').classList.remove('disabled');
 
-            // Show feedback
             const feedbackBox = document.getElementById('modalFeedbackBox');
             feedbackBox.classList.remove('hidden');
-            document.getElementById('modalDiagHeading').innerText = 'Shadow Recorded Successfully!';
-            document.getElementById('modalDiagText').innerText = 'Click "Dual Sync Play" to hear how closely your intonation, liaison, and speed match the author!';
+            document.getElementById('modalDiagHeading').innerText = 'Shadow Recorded! Analyzing speech...';
+            const diagText = document.getElementById('modalDiagText');
+            diagText.innerHTML = 'Transcribing your shadowing in both the learning language and English...';
+
+            try {
+                const targetLang = (typeof currentStoryLang === 'string' && currentStoryLang) ? currentStoryLang : 'en';
+                const nativeLang = (window.TalkVanceDualTrans && window.TalkVanceDualTrans.getNativeLang()) || 'en';
+                let asrData = {};
+                const isNetlify = Boolean(window.TALKVANCE_NETLIFY);
+                if (isNetlify) {
+                    const form = new FormData();
+                    const ext = mime.includes('mp4') ? 'mp4' : mime.includes('wav') ? 'wav' : mime.includes('ogg') ? 'ogg' : 'webm';
+                    form.append('audio', modalLearnerBlob, `shadow.${ext}`);
+                    form.append('language', targetLang);
+                    form.append('mode', 'fast');
+                    form.append('dual_detect', 'true');
+                    form.append('native_lang', nativeLang);
+                    const res = await fetch('/api/transcribe', { method: 'POST', body: form });
+                    asrData = await res.json();
+                } else {
+                    const b64 = await new Promise((resolve, reject) => {
+                        const r = new FileReader();
+                        r.onloadend = () => resolve(r.result);
+                        r.onerror = reject;
+                        r.readAsDataURL(modalLearnerBlob);
+                    });
+                    const res = await fetch('/api/transcribe_grammar', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            base64Audio: b64,
+                            language: targetLang,
+                            native_lang: nativeLang,
+                            dual_detect: true,
+                        }),
+                    });
+                    asrData = await res.json();
+                }
+                const heard = String(asrData.text || '').trim();
+                const detectedLang = String(asrData.detected_language || targetLang).toLowerCase().trim();
+                let englishTrans = String(asrData.english_translation || '').trim();
+                if (heard && !englishTrans && detectedLang !== 'en' && window.TalkVanceDualTrans) {
+                    englishTrans = await window.TalkVanceDualTrans.fetchEnglish(heard, detectedLang);
+                }
+
+                document.getElementById('modalDiagHeading').innerText = 'Shadow Recorded Successfully!';
+                if (heard) {
+                    const escText = heard.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    const dualHtml = window.TalkVanceDualTrans
+                        ? window.TalkVanceDualTrans.renderHtml({
+                            text: heard,
+                            targetLang,
+                            detectedLang,
+                            englishTranslation: englishTrans,
+                        })
+                        : '';
+                    diagText.innerHTML = `<div style="margin-bottom:6px;"><strong>Caught speech:</strong> &ldquo;${escText}&rdquo;</div>${dualHtml}<div style="margin-top:6px;font-size:0.84rem;opacity:0.85;">Click "Dual Sync Play" to compare your rhythm and intonation with the author.</div>`;
+                } else {
+                    diagText.innerText = 'Click "Dual Sync Play" to hear how closely your intonation, liaison, and speed match the author!';
+                }
+            } catch (err) {
+                document.getElementById('modalDiagHeading').innerText = 'Shadow Recorded Successfully!';
+                diagText.innerText = 'Click "Dual Sync Play" to hear how closely your intonation, liaison, and speed match the author!';
+            }
         }
 
         function playModalDualSync() {
-            if (!modalAuthorAudio || !modalLearnerAudio) return;
-            modalAuthorAudio.currentTime = 0;
+            if (!modalLearnerAudio) return;
             modalLearnerAudio.currentTime = 0;
-            modalAuthorAudio.play();
+            if (modalAuthorAudio) {
+                modalAuthorAudio.currentTime = 0;
+                modalAuthorAudio.play();
+            } else if (window.TalkVanceAudio && modalParaPlainText) {
+                window.TalkVanceAudio.playText(modalParaPlainText, currentStoryLang, mainAudioSpeed);
+            }
             modalLearnerAudio.play();
         }
 
@@ -1510,6 +2211,7 @@
             });
         }
     </script>
-    <script src="/static/javascript/talkvance-audio.js?v=1"></script>
+    <script src="/static/javascript/talkvance-modals.js?v=55"></script>
+    <script src="/static/javascript/talkvance-i18n.js?v=55"></script>
 </body>
 </html>

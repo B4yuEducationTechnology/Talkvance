@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Acquisition Science &amp; Anki Guide | TalkVance</title>
+    <meta name="description" content="Learn how to acquire thousands of words scientifically with Zipf's Law, the Ebbinghaus Forgetting Curve, Spaced Repetition, Active Recall, and Anki Shared Decks on TalkVance.">
+    <link rel="icon" type="image/png" href="/static/images/talkvance_logo_v2.png?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#3cb1f5">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=55">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
+    <link rel="canonical" href="https://talkvance.netlify.app/vocabulary">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Vocabulary Acquisition Science & SRS Flashcards | TalkVance">
+    <meta property="og:description" content="Learn how to acquire vocabulary that sticks with Zipf's Law, Spaced Repetition (SM-2 SRS flashcards), Active Recall, and Anki shared decks.">
+    <meta property="og:url" content="https://talkvance.netlify.app/vocabulary">
+    <meta property="og:image" content="https://talkvance.netlify.app/static/images/talkvance_hero_stack_light.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Vocabulary Acquisition Science & SRS Flashcards | TalkVance">
+    <meta name="twitter:description" content="Learn how to acquire vocabulary that sticks with Zipf's Law, Spaced Repetition (SM-2 SRS flashcards), Active Recall, and Anki shared decks.">
+    <meta name="twitter:image" content="https://talkvance.netlify.app/static/images/talkvance_hero_stack_light.webp">
+    <script src="/static/javascript/talkvance-mascots.js?v=55"></script>
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-layout">
+        <!-- Master Navigation Bar -->
+        <header class="app-header">
+            <div class="navbar-wrapper">
+                <div class="brand-section">
+                    <a href="/home" class="logo-badge" title="TalkVance Home">
+                        <img src="/static/images/talkvance_logo_v2.png?v=3" alt="TalkVance Logo" class="app-logo-img logo-light">
+                        <img src="/static/images/talkvance_logo_v2_dark.png?v=3" alt="TalkVance Logo" class="app-logo-img logo-dark">
+                    </a>
+                    <div class="brand-info">
+                        <a href="/home" class="brand-name-link" title="TalkVance Home">
+                            <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
+                        </a>
+                        <span class="brand-slogan">Advance Your Voice</span>
+                        <span class="brand-author">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I.</a></span>
+                    </div>
+                </div>
+
+                <nav class="main-navbar" aria-label="Primary Navigation">
+                    <a href="/" class="nav-tab" title="Home">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                        <span>Home</span>
+                    </a>
+                    <a href="/ielts" class="nav-tab" title="IELTS Speaking Coach">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+                        <span>IELTS</span>
+                    </a>
+                    <div class="nav-more-wrap nav-speaking-wrap">
+                        <button type="button" class="nav-tab nav-more-btn nav-speaking-btn" onclick="toggleNavMoreMenu(this)" aria-expanded="false" aria-haspopup="true" title="Speaking Studios">
+                            <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span>
+                            <span class="nav-speaking-lbl">Speaking</span>
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="nav-more-menu nav-speaking-menu hidden" role="menu">
+                            <a href="/arena" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+                                <span>Speaking Accuracy</span>
+                            </a>
+                            <a href="/phonics" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 4v16"/><path d="M14 7v10"/><path d="M18 10v4"/><path d="M22 12h-2"/></svg>
+                                <span>Phonemes</span>
+                            </a>
+                            <a href="/conversations" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+                                <span>Roleplay</span>
+                            </a>
+                            <a href="/frameworks" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                                <span>Frameworks</span>
+                            </a>
+                            <a href="/stories" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Stories</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="/grammar" class="nav-tab" title="Speaking-First Grammar Curriculum">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7"/><path d="M14 17.5h7"/></svg></span>
+                        <span>Grammar</span>
+                    </a>
+                    <a href="/vocabulary" class="nav-tab active" title="Vocabulary Acquisition Science &amp; Anki Guide">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span>
+                        <span>Vocabulary</span>
+                    </a>
+                    <div class="nav-more-wrap">
+                        <button type="button" class="nav-tab nav-more-btn nav-more-only-btn" onclick="toggleNavMoreMenu(this)" aria-expanded="false" aria-haspopup="true" title="More">
+                            <span class="nav-more-lbl">More</span>
+                            <svg class="tv-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="nav-more-menu hidden" role="menu">
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openRealConvModal();">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                <span>Real Conversations</span>
+                            </button>
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openPrivateCourseModal();">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                <span>Private Classes</span>
+                            </button>
+                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openSupportUsModal();">
+                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                                <span>Support Us</span>
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="theme-switch-btn" onclick="toggleTheme()" title="Switch Light / Dark Theme" aria-label="Toggle theme">
+                        <div class="switch-track">
+                            <span class="switch-icon icon-sun"><svg class="tv-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+                            <span class="switch-icon icon-moon"><svg class="tv-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+                            <span class="switch-thumb"></span>
+                        </div>
+                        <span class="theme-label" id="themeToggleLabel">Light</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content vocab-page-main">
+            <!-- Hero -->
+            <section class="vocab-hero">
+                <span class="vocab-eyebrow" data-i18n="vocab_eyebrow">Vocabulary Acquisition Science</span>
+                <h1 class="vocab-title" data-i18n="vocab_title">How to Acquire Vocabulary That Actually Sticks</h1>
+                <p class="vocab-lead" data-i18n="vocab_lead">If you have trouble remembering and understanding words in your target language, try doing these!</p>
+                <div class="vocab-jump-bar" aria-label="Jump to section">
+                    <a href="#srsStudio" class="vocab-jump-pill srs-pill-highlight">My Flashcards (SRS)</a>
+                    <a href="#sec-zipf" class="vocab-jump-pill" data-i18n="vocab_pill_a">A. Zipf's Law</a>
+                    <a href="#sec-ebbinghaus" class="vocab-jump-pill" data-i18n="vocab_pill_b">B. Forgetting Curve &amp; Spaced Repetition</a>
+                    <a href="#sec-recall" class="vocab-jump-pill" data-i18n="vocab_pill_c">C. Active Recall</a>
+                    <a href="#sec-anki" class="vocab-jump-pill" data-i18n="vocab_pill_d">D. Anki &amp; Shared Decks</a>
+                </div>
+            </section>
+
+            <!-- INTERACTIVE SPACED REPETITION (SRS) FLASHCARD STUDIO -->
+            <section id="srsStudio" class="srs-section-wrap" data-i18n-exempt="true">
+                <div id="srsStudioMount"></div>
+            </section>
+
+            <!-- SECTION A: ZIPF'S LAW -->
+            <section id="sec-zipf" class="vocab-section">
+                <div class="vocab-sec-head">
+                    <span class="vocab-sec-badge">Part A</span>
+                    <div>
+                        <h2 data-i18n="vocab_a_h2">Zipf's Law: Why the Top 2,000 Words Matter Most</h2>
+                        <p data-i18n="vocab_a_sub">Not all words carry equal value. Prioritize frequency first before chasing rare words.</p>
+                    </div>
+                </div>
+
+                <div class="vocab-split-grid">
+                    <div class="vocab-copy-col">
+                        <p data-i18n="vocab_a_p1">
+                            Discovered by linguist <strong>George Kingsley Zipf</strong>, Zipf's Law shows that in almost every human language, word frequency follows a steep power law: the 2nd most common word appears roughly <strong>half as often</strong> as the 1st, the 3rd appears a <strong>third as often</strong>, and so on (<code>f &prop; 1 / rank</code>).
+                        </p>
+                        <ul class="vocab-key-list">
+                            <li data-i18n="vocab_a_b1"><strong>Top ~100 words</strong> account for roughly <strong>45-50%</strong> of everyday written and spoken text.</li>
+                            <li data-i18n="vocab_a_b2"><strong>Top ~1,000 to 2,000 word families</strong> cover about <strong>80-85%</strong> of daily spoken conversation.</li>
+                            <li data-i18n="vocab_a_b3"><strong>The Long Tail:</strong> Tens of thousands of rare words appear less than once per 100,000 words. Learning them early burns time with tiny speaking return.</li>
+                        </ul>
+                        <div class="vocab-takeaway" data-i18n="vocab_a_rule">
+                            <strong>Practical Rule:</strong> Start every new language with a <strong>frequency-ranked deck (Top 1,000-2,000 words)</strong> before studying specialized or rare vocabulary.
+                        </div>
+                    </div>
+
+                    <!-- Custom SVG Illustration: Zipf's Law Power Curve -->
+                    <div class="vocab-visual-box" aria-label="Zipf's Law Power Law Chart">
+                        <div class="vocab-chart-title" data-i18n="vocab_a_chart">Zipf's Law: Word Frequency vs. Rank</div>
+                        <svg class="vocab-svg-chart" viewBox="0 0 540 310" role="img" aria-labelledby="zipfSvgTitle zipfSvgDesc">
+                            <title id="zipfSvgTitle">Zipf's Law Power Curve Illustration</title>
+                            <desc id="zipfSvgDesc">A steep power-law curve showing that the top 1,000 to 2,000 words account for roughly 80 to 85 percent of everyday speech, while the long tail drops rapidly.</desc>
+                            <defs>
+                                <linearGradient id="zipfFillHigh" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#3cb1f5" stop-opacity="0.42"/>
+                                    <stop offset="100%" stop-color="#3cb1f5" stop-opacity="0.04"/>
+                                </linearGradient>
+                                <linearGradient id="zipfFillTail" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.22"/>
+                                    <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.03"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Grid lines -->
+                            <g stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4">
+                                <line x1="62" y1="45" x2="510" y2="45"/>
+                                <line x1="62" y1="100" x2="510" y2="100"/>
+                                <line x1="62" y1="155" x2="510" y2="155"/>
+                                <line x1="62" y1="210" x2="510" y2="210"/>
+                            </g>
+                            <!-- High-leverage shaded zone (Top 2,000) -->
+                            <path d="M 68 38 C 82 125, 118 186, 195 218 L 195 256 L 68 256 Z" fill="url(#zipfFillHigh)"/>
+                            <!-- Long tail shaded zone -->
+                            <path d="M 195 218 C 275 240, 380 249, 505 253 L 505 256 L 195 256 Z" fill="url(#zipfFillTail)"/>
+                            <!-- Divider at Top 2,000 -->
+                            <line x1="195" y1="36" x2="195" y2="256" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5 4"/>
+                            <!-- Axes -->
+                            <line x1="62" y1="30" x2="62" y2="256" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+                            <line x1="62" y1="256" x2="515" y2="256" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6"/>
+                            <!-- Zipf Curve -->
+                            <path d="M 68 38 C 82 125, 118 186, 195 218 C 275 240, 380 249, 505 253" fill="none" stroke="#3cb1f5" stroke-width="3.4" stroke-linecap="round"/>
+                            <!-- Data dots -->
+                            <circle cx="68" cy="38" r="5.5" fill="#0284c7"/>
+                            <circle cx="98" cy="142" r="4.5" fill="#0284c7"/>
+                            <circle cx="195" cy="218" r="5.5" fill="#10b981"/>
+                            <circle cx="430" cy="251" r="4" fill="#94a3b8"/>
+                            <!-- Callout badges -->
+                            <rect x="82" y="42" width="102" height="44" rx="8" fill="#0284c7" fill-opacity="0.14" stroke="#3cb1f5" stroke-opacity="0.55"/>
+                            <text x="133" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7">Top 1,000-2,000</text>
+                            <text x="133" y="76" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity="0.82">~80-85% of speech</text>
+
+                            <rect x="242" y="168" width="220" height="44" rx="8" fill="#64748b" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.22"/>
+                            <text x="352" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">The Long Tail (Rank 3,000 - 50,000+)</text>
+                            <text x="352" y="202" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity="0.72">Rare words: learn through context &amp; reading</text>
+                            <!-- Axis labels -->
+                            <text x="68" y="275" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity="0.75">#1</text>
+                            <text x="108" y="275" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity="0.75">#100</text>
+                            <text x="195" y="275" text-anchor="middle" font-size="10.5" font-weight="700" fill="#10b981">#2,000</text>
+                            <text x="340" y="275" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity="0.75">#10,000</text>
+                            <text x="485" y="275" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity="0.75">#50,000</text>
+                            <text x="288" y="298" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Word Frequency Rank (Most Common &rarr; Rarest)</text>
+                            <text x="22" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" transform="rotate(-90 22 145)">Frequency in Real Speech</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Video A -->
+                <div class="vocab-video-row single">
+                    <div class="vocab-video-card">
+                        <div class="ph-video-frame">
+                            <iframe
+                                src="https://www.youtube-nocookie.com/embed/jRa3okU4X1o?rel=0"
+                                title="Zipf's Law Explained"
+                                loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </div>
+                        <div class="vocab-video-meta">
+                            <strong>Watch: Zipf's Law in Language</strong>
+                            <a href="https://youtu.be/jRa3okU4X1o?si=EKckfieUYhwDw_mu" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION B: EBBINGHAUS FORGETTING CURVE & SPACED REPETITION -->
+            <section id="sec-ebbinghaus" class="vocab-section">
+                <div class="vocab-sec-head">
+                    <span class="vocab-sec-badge">Part B</span>
+                    <div>
+                        <h2 data-i18n="vocab_b_h2">Ebbinghaus Forgetting Curve &amp; Spaced Repetition</h2>
+                        <p data-i18n="vocab_b_sub">Memory decays exponentially unless you interrupt forgetting at the exact right moment.</p>
+                    </div>
+                </div>
+
+                <div class="vocab-split-grid">
+                    <div class="vocab-copy-col">
+                        <p data-i18n="vocab_b_p1">
+                            In 1885, psychologist <strong>Hermann Ebbinghaus</strong> proved that without review, we forget the majority of newly learned words within days. Cramming 100 words in one night creates an illusion of learning that vanishes by the weekend.
+                        </p>
+                        <p data-i18n="vocab_b_p2">
+                            <strong>Spaced Repetition (SRS)</strong> defeats the forgetting curve by scheduling a quick review right before your brain is about to forget a word. Each successful recall flattens the decay curve and pushes the next review further into the future:
+                        </p>
+                        <ul class="vocab-key-list">
+                            <li data-i18n="vocab_b_b1"><strong>Review 1 (Day 1):</strong> Resets memory back near 100% and slows decay.</li>
+                            <li data-i18n="vocab_b_b2"><strong>Review 2 (Day 3-4) &amp; Review 3 (Day 7-10):</strong> Moves the word from short-term into medium-term recall.</li>
+                            <li data-i18n="vocab_b_b3"><strong>Review 4+ (Day 21 &rarr; Day 60 &rarr; Months):</strong> Locks the word into durable long-term memory with only seconds of maintenance.</li>
+                        </ul>
+                        <div class="vocab-takeaway" data-i18n="vocab_b_rule">
+                            <strong>Practical Rule:</strong> 15 minutes every day beats a 3-hour cram session on Sunday by an enormous margin.
+                        </div>
+                    </div>
+
+                    <!-- Custom SVG Illustration: Forgetting Curve vs Spaced Repetition -->
+                    <div class="vocab-visual-box" aria-label="Ebbinghaus Forgetting Curve vs Spaced Repetition Chart">
+                        <div class="vocab-chart-title" data-i18n="vocab_b_chart">Memory Retention: No Review vs. Spaced Repetition</div>
+                        <svg class="vocab-svg-chart" viewBox="0 0 560 326" role="img" aria-labelledby="ebbSvgTitle ebbSvgDesc">
+                            <title id="ebbSvgTitle">Ebbinghaus Forgetting Curve and Spaced Repetition Illustration</title>
+                            <desc id="ebbSvgDesc">Red curve falls rapidly without review, while green spaced repetition curves reset near 100 percent at Days 1, 3, 7, and 21, flattening toward permanent retention.</desc>
+                            <!-- Grid -->
+                            <g stroke="currentColor" stroke-opacity="0.11" stroke-dasharray="4 4">
+                                <line x1="64" y1="52" x2="532" y2="52"/>
+                                <line x1="64" y1="103" x2="532" y2="103"/>
+                                <line x1="64" y1="154" x2="532" y2="154"/>
+                                <line x1="64" y1="205" x2="532" y2="205"/>
+                            </g>
+                            <!-- Axes -->
+                            <line x1="64" y1="36" x2="64" y2="256" stroke="currentColor" stroke-opacity="0.52" stroke-width="1.6"/>
+                            <line x1="64" y1="256" x2="534" y2="256" stroke="currentColor" stroke-opacity="0.52" stroke-width="1.6"/>
+                            <!-- Y-axis % labels -->
+                            <text x="54" y="56" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.72">100%</text>
+                            <text x="54" y="107" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.72">75%</text>
+                            <text x="54" y="158" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.72">50%</text>
+                            <text x="54" y="209" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.72">25%</text>
+                            <text x="54" y="259" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.72">0%</text>
+
+                            <!-- Red Curve: No Review (Ebbinghaus Decay) -->
+                            <path d="M 72 54 C 105 144, 158 202, 240 230 C 325 246, 425 251, 522 253" fill="none" stroke="#ef4444" stroke-width="2.8" stroke-dasharray="6 4" stroke-linecap="round"/>
+
+                            <!-- Green Spaced Repetition Sawtooth Resets -->
+                            <!-- Initial drop to Day 1 -->
+                            <path d="M 72 54 Q 98 102, 134 126" fill="none" stroke="#10b981" stroke-width="2.8"/>
+                            <!-- Review 1 reset -> Day 3 -->
+                            <line x1="134" y1="126" x2="134" y2="54" stroke="#10b981" stroke-width="1.8" stroke-dasharray="3 2"/>
+                            <path d="M 134 54 Q 174 90, 222 108" fill="none" stroke="#10b981" stroke-width="2.8"/>
+                            <!-- Review 2 reset -> Day 7 -->
+                            <line x1="222" y1="108" x2="222" y2="54" stroke="#10b981" stroke-width="1.8" stroke-dasharray="3 2"/>
+                            <path d="M 222 54 Q 274 78, 332 92" fill="none" stroke="#10b981" stroke-width="2.8"/>
+                            <!-- Review 3 reset -> Day 21+ -->
+                            <line x1="332" y1="92" x2="332" y2="54" stroke="#10b981" stroke-width="1.8" stroke-dasharray="3 2"/>
+                            <path d="M 332 54 Q 426 66, 522 74" fill="none" stroke="#10b981" stroke-width="3.2" stroke-linecap="round"/>
+
+                            <!-- Review dots & clean pill labels -->
+                            <circle cx="134" cy="54" r="4.8" fill="#10b981"/>
+                            <circle cx="222" cy="54" r="4.8" fill="#10b981"/>
+                            <circle cx="332" cy="54" r="4.8" fill="#10b981"/>
+                            <rect x="114" y="24" width="40" height="19" rx="9" fill="#10b981" fill-opacity="0.16"/>
+                            <text x="134" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Rev 1</text>
+                            <rect x="202" y="24" width="40" height="19" rx="9" fill="#10b981" fill-opacity="0.16"/>
+                            <text x="222" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Rev 2</text>
+                            <rect x="312" y="24" width="40" height="19" rx="9" fill="#10b981" fill-opacity="0.16"/>
+                            <text x="332" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Rev 3</text>
+
+                            <!-- Inline Legend -->
+                            <rect x="282" y="138" width="234" height="60" rx="10" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.16"/>
+                            <line x1="296" y1="158" x2="322" y2="158" stroke="#10b981" stroke-width="3"/>
+                            <text x="330" y="162" font-size="10.8" font-weight="700" fill="currentColor">With Spaced Repetition (~85-95%)</text>
+                            <line x1="296" y1="181" x2="322" y2="181" stroke="#ef4444" stroke-width="2.8" stroke-dasharray="5 3"/>
+                            <text x="330" y="185" font-size="10.8" font-weight="700" fill="#ef4444">No Review (Forgetting Curve)</text>
+
+                            <!-- X-axis labels (evenly spaced, zero crowding) -->
+                            <text x="72" y="278" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.78">Day 0</text>
+                            <text x="134" y="278" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.78">Day 1</text>
+                            <text x="222" y="278" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.78">Day 3</text>
+                            <text x="332" y="278" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.78">Day 7</text>
+                            <text x="434" y="278" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.78">Day 21</text>
+                            <text x="516" y="278" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.78">Day 60</text>
+                            <text x="298" y="308" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Time Elapsed Since First Learning a Word</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Two Videos Side by Side: Forgetting Curve + Spaced Repetition -->
+                <div class="vocab-video-row dual">
+                    <div class="vocab-video-card">
+                        <div class="ph-video-frame">
+                            <iframe
+                                src="https://www.youtube-nocookie.com/embed/UpAq9EZpL5A?rel=0"
+                                title="The Ebbinghaus Forgetting Curve"
+                                loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </div>
+                        <div class="vocab-video-meta">
+                            <strong>1. The Ebbinghaus Forgetting Curve</strong>
+                            <a href="https://youtu.be/UpAq9EZpL5A?si=YHKumwObIQbYWIQd" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="vocab-video-card">
+                        <div class="ph-video-frame">
+                            <iframe
+                                src="https://www.youtube-nocookie.com/embed/Z-zNHHpXoMM?rel=0"
+                                title="How Spaced Repetition Works (Ali Abdaal)"
+                                loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </div>
+                        <div class="vocab-video-meta">
+                            <strong>2. How Spaced Repetition Works</strong>
+                            <a href="https://www.youtube.com/watch?v=Z-zNHHpXoMM" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION C: ACTIVE RECALL -->
+            <section id="sec-recall" class="vocab-section">
+                <div class="vocab-sec-head">
+                    <span class="vocab-sec-badge">Part C</span>
+                    <div>
+                        <h2 data-i18n="vocab_c_h2">Active Recall: Pulling Words Out Instead of Staring at Them</h2>
+                        <p data-i18n="vocab_c_sub">Re-reading word lists feels comfortable, but forcing retrieval is what wires speech pathways.</p>
+                    </div>
+                </div>
+
+                <div class="vocab-split-grid">
+                    <div class="vocab-copy-col">
+                        <p data-i18n="vocab_c_p1">
+                            <strong>Active Recall</strong> (also known as the <em>Testing Effect</em>) means closing your notes and forcing your brain to retrieve a word or meaning from scratch before checking the answer.
+                        </p>
+                        <p data-i18n="vocab_c_p2">
+                            Speaking a language in real time is pure active recall under time pressure. Every time you struggle briefly to pull a word out and say it aloud, you physically strengthen the neural route to that word.
+                        </p>
+                        <div class="vocab-compare-grid">
+                            <div class="vocab-cmp-card bad">
+                                <span class="vocab-cmp-tag" data-i18n="vocab_c_low">Low Retention</span>
+                                <h4 data-i18n="vocab_c_low_h">Passive Re-Reading</h4>
+                                <p data-i18n="vocab_c_low_p">Highlighting lists, scrolling flashcards with answers visible, or nodding "oh yeah, I recognize that word."</p>
+                            </div>
+                            <div class="vocab-cmp-card good">
+                                <span class="vocab-cmp-tag" data-i18n="vocab_c_high">High Retention</span>
+                                <h4 data-i18n="vocab_c_high_h">Active Recall + Voice</h4>
+                                <p data-i18n="vocab_c_high_p">Seeing only a cue, pausing to retrieve the target word from memory, <strong>speaking it aloud in a sentence</strong>, then verifying.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vocab-video-card">
+                        <div class="ph-video-frame">
+                            <iframe
+                                src="https://www.youtube-nocookie.com/embed/FatnXnlwAc4?rel=0"
+                                title="Active Recall Study Technique"
+                                loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </div>
+                        <div class="vocab-video-meta">
+                            <strong>Watch: Active Recall Explained</strong>
+                            <a href="https://youtu.be/FatnXnlwAc4?si=6zzOnfmFBLG0uCSY" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION D: USING ANKI FLASHCARDS & SHARED DECKS -->
+            <section id="sec-anki" class="vocab-section">
+                <div class="vocab-sec-head">
+                    <span class="vocab-sec-badge">Part D</span>
+                    <div>
+                        <h2 data-i18n="vocab_d_h2">Using Anki Flashcards &amp; Downloading Shared Decks</h2>
+                        <p data-i18n="vocab_d_sub">Combine Zipf's Law, Spaced Repetition, and Active Recall in one free open-source tool.</p>
+                    </div>
+                </div>
+
+                <div class="vocab-split-grid">
+                    <div class="vocab-copy-col">
+                        <p data-i18n="vocab_d_p1">
+                            <strong>Anki</strong> is the gold-standard free spaced-repetition flashcard app (free on Windows, macOS, Linux, Android via AnkiDroid, and Web). It automates Ebbinghaus review scheduling for you so you never have to guess what to review today.
+                        </p>
+                        <div class="vocab-anki-links">
+                            <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer" class="action-btn next-btn" data-i18n="vocab_d_dl">Download Anki (Official) &rarr;</a>
+                            <a href="https://ankiweb.net/shared/decks" target="_blank" rel="noopener noreferrer" class="action-btn" data-i18n="vocab_d_decks">Browse AnkiWeb Shared Decks &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="vocab-video-card">
+                        <div class="ph-video-frame">
+                            <iframe
+                                src="https://www.youtube-nocookie.com/embed/_MWtbI4IwfU?rel=0"
+                                title="How to Use Anki Flashcards Effectively"
+                                loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </div>
+                        <div class="vocab-video-meta">
+                            <strong>Watch: Getting Started with Anki Flashcards</strong>
+                            <a href="https://youtu.be/_MWtbI4IwfU?si=RQ8Ox5AgzAjW8lo6" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step-by-Step Shared Decks Tutorial -->
+                <div class="vocab-tutorial-box">
+                    <h3 class="vocab-tutorial-heading" data-i18n="vocab_d_tut">Step-by-Step Tutorial: How to Download &amp; Use Anki Shared Decks</h3>
+                    <ol class="vocab-steps-grid">
+                        <li class="vocab-step-item">
+                            <span class="vocab-step-num">1</span>
+                            <div>
+                                <h4 data-i18n="vocab_s1_h">Install Anki &amp; Create a Free Sync Account</h4>
+                                <p data-i18n="vocab_s1_p">Download Anki from <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer">apps.ankiweb.net</a> for your computer (and <strong>AnkiDroid</strong> on Android). Create a free account on <a href="https://ankiweb.net/" target="_blank" rel="noopener noreferrer">ankiweb.net</a> so your daily progress syncs across phone and laptop.</p>
+                            </div>
+                        </li>
+                        <li class="vocab-step-item">
+                            <span class="vocab-step-num">2</span>
+                            <div>
+                                <h4 data-i18n="vocab_s2_h">Find a High-Frequency Shared Deck</h4>
+                                <p data-i18n="vocab_s2_p">Go to <a href="https://ankiweb.net/shared/decks" target="_blank" rel="noopener noreferrer">ankiweb.net/shared/decks</a> and search for your target language plus <code>frequency</code> or <code>Core 2000</code> (for example: <em>"Japanese Core 2k/6k"</em>, <em>"Spanish Top 5000"</em>, <em>"German Goethe A1-B1"</em>, or <em>"IELTS Vocabulary"</em>). Prefer decks with <strong>native audio</strong> and <strong>example sentences</strong>.</p>
+                            </div>
+                        </li>
+                        <li class="vocab-step-item">
+                            <span class="vocab-step-num">3</span>
+                            <div>
+                                <h4 data-i18n="vocab_s3_h">Download &amp; Import the <code>.apkg</code> File</h4>
+                                <p data-i18n="vocab_s3_p">Scroll to the bottom of the shared deck page and click <strong>Download</strong> to save the <code>.apkg</code> file. Open Anki, click <strong>File &rarr; Import</strong> (or simply double-click the <code>.apkg</code> file) and it appears immediately on your Anki home screen.</p>
+                            </div>
+                        </li>
+                        <li class="vocab-step-item">
+                            <span class="vocab-step-num">4</span>
+                            <div>
+                                <h4 data-i18n="vocab_s4_h">Configure Sustainable Daily Settings</h4>
+                                <p data-i18n="vocab_s4_p">Click the gear icon beside your deck &rarr; <strong>Options</strong>: set <strong>New cards/day</strong> to <code>10-20</code> (never 100, or reviews will pile up!), set <strong>Maximum reviews/day</strong> to <code>9999</code>, and enable <strong>FSRS</strong> (Anki's modern scheduling algorithm) for fewer reviews with higher retention.</p>
+                            </div>
+                        </li>
+                        <li class="vocab-step-item">
+                            <span class="vocab-step-num">5</span>
+                            <div>
+                                <h4 data-i18n="vocab_s5_h">Speak Every Card Aloud &amp; Activate It in TalkVance</h4>
+                                <p data-i18n="vocab_s5_p">Do not just read silently: say the target word and example sentence <strong>out loud</strong> before pressing Show Answer. Grade honestly (<strong>Again</strong> if you forgot, <strong>Good</strong> if you recalled cleanly). Then jump into TalkVance's <a href="/grammar">Grammar</a>, <a href="/conversations">Roleplay</a>, or <a href="/ielts">IELTS</a> studios to use those words in real speech.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="tv-home-wave-footer">
+            <svg class="tv-home-cloud-svg" viewBox="0 0 1440 165" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="var(--tv-cloud-back)" d="M0,165 L0,62 C78,24 185,22 260,72 C320,52 385,78 442,118 C545,86 670,84 778,108 C880,82 995,86 1072,112 C1138,56 1235,28 1335,44 C1382,52 1416,66 1440,78 L1440,165 Z"/>
+                <path fill="var(--tv-cloud-front)" d="M0,165 L0,46 C55,14 148,14 206,60 C235,84 258,102 278,112 C322,94 374,106 416,136 C512,112 632,102 742,118 C836,104 926,112 986,132 C1048,104 1118,106 1166,120 C1210,58 1288,16 1378,26 C1408,30 1428,38 1440,48 L1440,165 Z"/>
+            </svg>
+            <div class="tv-home-wave-body">
+                <div class="tv-home-wave-inner">
+                    <div class="tv-home-wave-col left">
+                        <strong>About TalkVance</strong>
+                        <a href="/home#aboutTalkVance">Mission &amp; Approach</a>
+                        <button type="button" class="tv-footer-info-btn" onclick="if (window.openAboutModal) openAboutModal(); else window.location.href='/home#aboutTalkVance';">About &amp; How It Works (Info)</button>
+                        <a href="/license" target="_blank" rel="noopener noreferrer">License &amp; Terms</a>
+                    </div>
+                    <div class="tv-home-wave-col center">
+                        <p style="margin:0;line-height:1.6;">
+                            Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer"><strong>Bayuaji A.I.</strong></a> &bull; Free &amp; Open Source (<a href="/license" target="_blank" rel="noopener noreferrer">TalkVance Proprietary</a>)
+                        </p>
+                    </div>
+                    <div class="tv-home-wave-col right">
+                        <strong>Connect &amp; Legal</strong>
+                        <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer">Linktree</a>
+                        <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="/privacy">Privacy Policy</a>
+                    </div>
+                </div>
+                <div class="tv-home-legal-strip">
+                    <span>
+                        <a href="/privacy">Privacy Policy</a> &bull;
+                        <button type="button" class="tv-legal-inline-btn" onclick="if (window.openPrivacyModal) openPrivacyModal()">Trademarks &amp; References</button> &bull;
+                        Audio/text processed solely for live feedback (never sold or stored).
+                    </span>
+                    <span class="tv-home-trademark-note">
+                        TalkVance is an independent free educational project. IELTS&trade; is a registered trademark of British Council, IDP: IELTS Australia, and Cambridge University Press &amp; Assessment (no official affiliation).
+                    </span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <button type="button" id="mobileMenuBtn" class="mobile-hamburger-fab" onclick="toggleMobileNav()" aria-label="Open navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span class="mobile-menu-lbl">Menu</span>
+    </button>
+    <div id="mobileNavBackdrop" class="mobile-drawer-backdrop" onclick="closeMobileNav()"></div>
+    <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation Menu">
+        <div class="mobile-drawer-header">
+            <span class="mobile-drawer-title"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg> TalkVance Menu</span>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close Menu">&times;</button>
+        </div>
+        <a href="/" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Home</span></span></a>
+        <a href="/ielts" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span>IELTS</span></span></a>
+        <a href="/speaking" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span><span>Speaking</span></span></a>
+        <a href="/grammar" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg></span><span>Grammar</span></span></a>
+        <a href="/vocabulary" class="mobile-drawer-item active"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span><span>Vocabulary</span></span></a>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span>Private Classes</span></span></button>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openRealConvModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Real Conversations</span></span></button>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openSupportUsModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span>Support Us</span></span></button>
+    </nav>
+
+    <script>
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('talkvance_theme', next);
+            updateThemeUI(next);
+        }
+        function updateThemeUI(theme) {
+            const btn = document.getElementById('themeToggleBtn');
+            const lbl = document.getElementById('themeToggleLabel');
+            if (btn) btn.classList.toggle('dark-active', theme === 'dark');
+            if (lbl) lbl.innerText = theme === 'dark' ? 'Dark' : 'Light';
+        }
+        updateThemeUI(localStorage.getItem('talkvance_theme') || 'light');
+
+        function toggleMobileNav() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            const backdrop = document.getElementById('mobileNavBackdrop');
+            const btn = document.getElementById('mobileMenuBtn');
+            if (!drawer) return;
+            const willOpen = !drawer.classList.contains('open');
+            drawer.classList.toggle('open', willOpen);
+            if (backdrop) backdrop.classList.toggle('open', willOpen);
+            if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        }
+        function closeMobileNav() {
+            document.getElementById('mobileNavDrawer')?.classList.remove('open');
+            document.getElementById('mobileNavBackdrop')?.classList.remove('open');
+            document.getElementById('mobileMenuBtn')?.setAttribute('aria-expanded', 'false');
+        }
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+    </script>
+    <script src="/static/javascript/talkvance-audio.js?v=55"></script>
+    <script src="/static/javascript/talkvance-modals.js?v=55"></script>
+    <script src="/static/javascript/talkvance-i18n.js?v=55"></script>
+    <script src="/static/javascript/talkvance-srs-ui.js?v=55"></script>
+</body>
+</html>

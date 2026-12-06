@@ -4,7 +4,14 @@
  * Uses temperature=0 greedy decoding and optional mode="fast" (omits word timestamps for Frameworks).
  */
 
+import { repairCulturalProperNouns } from "./_english_coach.mjs";
+
 const ALLOWED_LANGS = new Set(["en", "de", "az", "id", "es", "zh", "tr", "it", "ru", "fr", "hi", "ur", "ja", "ko"]);
+const FULL_TO_ISO = {
+  english: "en", german: "de", azerbaijani: "az", indonesian: "id", spanish: "es",
+  chinese: "zh", turkish: "tr", italian: "it", russian: "ru", french: "fr",
+  hindi: "hi", urdu: "ur", japanese: "ja", korean: "ko",
+};
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -43,13 +50,19 @@ export default async (req) => {
     let audioBlob = null;
     let fileName = "recording.webm";
     let language = "en";
+    let nativeLang = "en";
+    let dualDetect = false;
     let mode = "words"; // "words" (Practice Arena) | "fast" (Frameworks, no word timestamp overhead)
+    let contextPrompt = "";
 
     if (contentType.includes("multipart/form-data")) {
       const form = await req.formData();
       const file = form.get("audio");
       language = String(form.get("language") || "en").toLowerCase().trim();
+      nativeLang = String(form.get("native_lang") || "en").toLowerCase().trim();
+      dualDetect = String(form.get("dual_detect") || "") === "true";
       mode = String(form.get("mode") || "words").toLowerCase().trim();
+      contextPrompt = String(form.get("context_prompt") || "").trim().slice(0, 360);
       if (!file || typeof file.arrayBuffer !== "function") {
         return jsonResponse({ error: "No audio file uploaded." }, 400);
       }
@@ -58,7 +71,10 @@ export default async (req) => {
     } else {
       const body = await req.json();
       language = String(body.language || "en").toLowerCase().trim();
+      nativeLang = String(body.native_lang || "en").toLowerCase().trim();
+      dualDetect = Boolean(body.dual_detect);
       mode = String(body.mode || "words").toLowerCase().trim();
+      contextPrompt = String(body.context_prompt || "").trim().slice(0, 360);
       let b64 = String(body.base64Audio || "");
       let mime = "audio/webm";
       if (b64.includes(",")) {
@@ -85,18 +101,24 @@ export default async (req) => {
     upstreamForm.append("model", "whisper-large-v3-turbo");
     upstreamForm.append("temperature", "0");
 
-    if (mode === "fast") {
+    if (mode === "fast" && !dualDetect) {
       upstreamForm.append("response_format", "json");
     } else {
       upstreamForm.append("response_format", "verbose_json");
-      upstreamForm.append("timestamp_granularities[]", "word");
+      if (mode !== "fast") {
+        upstreamForm.append("timestamp_granularities[]", "word");
+      }
     }
 
-    if (ALLOWED_LANGS.has(language)) {
+    // When dualDetect is active for non-English (or non-English native), let Whisper auto-detect faithfully
+    const shouldForceLang = !(dualDetect && (language !== "en" || nativeLang !== "en"));
+    if (shouldForceLang && ALLOWED_LANGS.has(language)) {
       upstreamForm.append("language", language);
     }
     if (language === "zh") {
       upstreamForm.append("prompt", "以下是普通话的句子。");
+    } else if (contextPrompt) {
+      upstreamForm.append("prompt", contextPrompt);
     }
 
     const groqCtrl = new AbortController();
@@ -143,8 +165,16 @@ export default async (req) => {
         }))
       : [];
 
+    const rawDet = String(data.language || language || "en").toLowerCase().trim();
+    const detectedLanguage = FULL_TO_ISO[rawDet] || (rawDet.length >= 2 ? rawDet.slice(0, 2) : language);
+    let outText = String(data.text || "").trim();
+    if (language === "en" && outText) {
+      outText = repairCulturalProperNouns(outText);
+    }
+
     return jsonResponse({
-      text: String(data.text || "").trim(),
+      text: outText,
+      detected_language: detectedLanguage,
       words,
       duration: Number(data.duration || 0),
     });
