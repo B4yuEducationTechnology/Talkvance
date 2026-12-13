@@ -24,7 +24,7 @@
         <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3cb1f5">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="stylesheet" href="/static/css/style-new.css?v=60">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=63">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
@@ -693,7 +693,7 @@
                 </div>
             </div>
 
-            <!-- Universal Tap-a-Word Translation & Audio Inspector Bar (All 7 Languages) -->
+            <!-- Universal Tap-a-Word Translation & Audio Inspector Bar (All 12 Languages) -->
             <div id="azWordMeaningBar" class="story-word-meaning-bar">
                 <div id="azWordMeaningPrompt" class="swm-prompt">
                     <span id="swmPromptText"><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Tap any word below to see its translation and hear it pronounced</span>
@@ -915,7 +915,7 @@
                     </div>
                     <div class="about-unique-card">
                         <div class="about-unique-head"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> <strong>IELTS, Frameworks, Stories &amp; Spaced Repetition</strong></div>
-                        <p>Build complete fluency with structured speaking frameworks (PREP, STAR, WSNW, PPF), IELTS Speaking guides and mock tests, sound-focused shadowing stories, phoneme guides, and built-in Spaced Repetition flashcards synced across devices or exportable straight to Anki.</p>
+                        <p>Build complete fluency with structured speaking frameworks (PREP, STAR, PPF, What? So What? Now What?, and AAA, What? So What? Now What?, and AAA), IELTS Speaking guides and mock tests, sound-focused shadowing stories, phoneme guides, and built-in Spaced Repetition flashcards synced across devices or exportable straight to Anki.</p>
                     </div>
                 </div>
             </div>
@@ -1681,7 +1681,7 @@
                 noteEl.classList.add('hidden');
             }
 
-            // 2. Cached or live per-word translation across ALL 7 languages
+            // 2. Cached or live per-word translation across ALL 12 languages
             const tgtLang = currentStoryLang === 'en' ? storyWordTargetLang : 'en';
             const cacheKey = `${currentStoryLang}|${tgtLang}|${cleanStoryToken(displayWord) || displayWord}`;
             if (STORY_WORD_TRANS_CACHE[cacheKey]) {
@@ -1794,7 +1794,7 @@
                 document.getElementById('storyReader').classList.toggle('highlights-off', !chkHl.checked);
             }
 
-            // Render prose with tappable words + target-sound highlights across ALL 7 languages
+            // Render prose with tappable words + target-sound highlights across ALL 12 languages
             const container = document.getElementById('storyProseContainer');
             let html = '';
             (data.paragraphs || []).forEach((paraObj, idx) => {

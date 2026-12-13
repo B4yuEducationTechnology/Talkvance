@@ -1,4 +1,4 @@
-const CACHE_NAME = "talkvance-v60";
+const CACHE_NAME = "talkvance-v61";
 const TTS_CACHE_NAME = "talkvance-tts-v1";
 const SHELL_ASSETS = [
   "/",
@@ -15,7 +15,7 @@ const SHELL_ASSETS = [
   "/ielts",
   "/privacy",
   "/manifest.json",
-  "/static/css/style-new.css?v=62",
+  "/static/css/style-new.css?v=63",
   "/static/javascript/talkvance-guard.js?v=58",
   "/static/javascript/talkvance-mascots.js?v=58",
   "/static/javascript/talkvance-audio.js?v=58",

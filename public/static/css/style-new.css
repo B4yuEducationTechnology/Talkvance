@@ -21739,27 +21739,542 @@ body.tv-modal-open {
     transition: background-color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-/* Smooth Gliding Framework Node Highlight (Brand Sky Blue, Zero Orange) */
+/* Smooth Gliding Framework Node Highlight (Brand Sky/Dark Blue, Zero Orange) */
+.tv-accent-amber {
+    color: #0284c7 !important;
+}
+[data-theme="dark"] .tv-accent-amber {
+    color: #3cb1f5 !important;
+}
+
 .tv-prep-node {
-    transition: border-color 0.32s ease, background-color 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    background: rgba(60, 177, 245, 0.08) !important;
+    border: 1.5px solid rgba(60, 177, 245, 0.28) !important;
+    animation: none !important;
+    transition: border-color 0.32s ease, background-color 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease !important;
+}
+
+.tv-prep-letter {
+    background: linear-gradient(135deg, #3cb1f5, #0284c7) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(60, 177, 245, 0.28) !important;
 }
 
 .tv-prep-node.is-active {
     border-color: #3cb1f5 !important;
-    background: rgba(60, 177, 245, 0.14) !important;
+    background: rgba(60, 177, 245, 0.16) !important;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.18) !important;
     transform: translateY(-3px);
 }
 
 .tv-prep-node.is-active .tv-prep-letter {
-    color: #0284c7 !important;
+    background: linear-gradient(135deg, #0284c7, #3cb1f5) !important;
+    color: #ffffff !important;
 }
 
-[data-theme="dark"] .tv-prep-node.is-active .tv-prep-letter {
-    color: #7dd3fc !important;
+/* =========================================================================
+   V63: 5 MASCOT INTERACTIVE HOME PREVIEWS (MIKE, PAIGE 3D BOOK, AYA/ROMEO)
+   Strict Light/Dark Theme Adaptive TalkVance Palette (Light Blue, Dark Blue, Black, White)
+   ========================================================================= */
+.tv-alt-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+}
+
+.tv-alt-link-sec {
+    opacity: 0.88;
+}
+
+/* Mike: Practice Arena Preview Card */
+.tv-mike-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tv-mike-next-btn {
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.tv-mike-next-btn:hover {
+    background: #3cb1f5;
+    transform: translateY(-1px);
+}
+
+.tv-mike-stage {
+    background: rgba(248, 250, 252, 0.9);
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+[data-theme="dark"] .tv-mike-stage {
+    background: #0f172a;
+    border-color: rgba(125, 211, 252, 0.22);
+}
+
+.tv-mike-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #64748b;
+}
+
+[data-theme="dark"] .tv-mike-kicker {
+    color: #94a3b8;
+}
+
+.tv-mike-sentence {
+    font-size: 1.24rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.3;
+}
+
+[data-theme="dark"] .tv-mike-sentence {
+    color: #ffffff;
+}
+
+.tv-mike-ipa-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    color: #0f172a;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+[data-theme="dark"] .tv-mike-ipa-pill {
+    background: #1e293b;
+    border-color: rgba(125, 211, 252, 0.28);
+    color: #f8fafc;
+}
+
+.tv-mike-ipa-lbl {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.04em;
+}
+
+[data-theme="dark"] .tv-mike-ipa-lbl {
+    color: #94a3b8;
+}
+
+.tv-mike-mic-footer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.tv-mike-mic-btn {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #3cb1f5, #0284c7);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(60, 177, 245, 0.34);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tv-mike-mic-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 22px rgba(60, 177, 245, 0.48);
+}
+
+.tv-mike-wave-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tv-mike-mic-caption {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #0284c7;
+}
+
+[data-theme="dark"] .tv-mike-mic-caption {
+    color: #7dd3fc;
+}
+
+/* Paige: Interactive 3D Page-Flipping Story Book */
+.tv-book-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tv-book-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tv-book-nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tv-book-nav-btn:hover {
+    border-color: #3cb1f5;
+    background: #effafc;
+    transform: scale(1.05);
+}
+
+[data-theme="dark"] .tv-book-nav-btn {
+    background: #0f172a;
+    border-color: rgba(125, 211, 252, 0.3);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .tv-book-nav-btn:hover {
+    border-color: #3cb1f5;
+    background: #1e293b;
+}
+
+.tv-book-lang-pill {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(60, 177, 245, 0.12);
+    border: 1px solid rgba(60, 177, 245, 0.35);
+    color: #0284c7;
+}
+
+[data-theme="dark"] .tv-book-lang-pill {
+    background: rgba(60, 177, 245, 0.16);
+    color: #7dd3fc;
+}
+
+.tv-book-stage {
+    perspective: 1200px;
+}
+
+.tv-book-spread {
+    display: grid;
+    grid-template-columns: 1fr 4px 1fr;
+    background: #ffffff;
+    border: 2px solid #0284c7;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+    transform-style: preserve-3d;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+[data-theme="dark"] .tv-book-spread {
+    background: #0f172a;
+    border-color: #3cb1f5;
+    box-shadow: 0 14px 32px rgba(9, 13, 26, 0.55);
+}
+
+.tv-book-spread.is-flipping-next {
+    transform: rotateY(-14deg) scale(0.985);
+    opacity: 0.35;
+}
+
+.tv-book-spread.is-flipping-prev {
+    transform: rotateY(14deg) scale(0.985);
+    opacity: 0.35;
+}
+
+.tv-book-spine {
+    background: linear-gradient(180deg, rgba(60, 177, 245, 0.25), rgba(2, 132, 199, 0.45), rgba(60, 177, 245, 0.25));
+}
+
+.tv-book-page {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.tv-book-page-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.tv-book-ch {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #0284c7;
+}
+
+[data-theme="dark"] .tv-book-ch {
+    color: #3cb1f5;
+}
+
+.tv-book-dur {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(60, 177, 245, 0.14);
+    color: #0284c7;
+}
+
+[data-theme="dark"] .tv-book-dur {
+    background: rgba(60, 177, 245, 0.2);
+    color: #7dd3fc;
+}
+
+.tv-book-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+[data-theme="dark"] .tv-book-title {
+    color: #ffffff;
+}
+
+.tv-book-phoneme {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #effafc;
+    border: 1px solid rgba(60, 177, 245, 0.35);
+    color: #0284c7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+[data-theme="dark"] .tv-book-phoneme {
+    background: #1e293b;
+    border-color: rgba(125, 211, 252, 0.28);
+    color: #7dd3fc;
+}
+
+.tv-book-excerpt {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #1e293b;
+    flex: 1;
+}
+
+[data-theme="dark"] .tv-book-excerpt {
+    color: #e2e8f0;
+}
+
+.tv-book-page-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+}
+
+.tv-book-read-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color 0.18s ease;
+}
+
+.tv-book-read-pill:hover {
+    background: #3cb1f5;
+}
+
+.tv-book-read-soft {
+    background: rgba(60, 177, 245, 0.16);
+    color: #0284c7;
+}
+
+[data-theme="dark"] .tv-book-read-soft {
+    background: rgba(60, 177, 245, 0.2);
+    color: #7dd3fc;
+}
+
+.tv-book-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+}
+
+[data-theme="dark"] .tv-book-num {
+    color: #94a3b8;
+}
+
+/* Aya & Romeo: Interactive IELTS / Roleplay Preview Card */
+.tv-ar-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tv-ar-body {
+    background: rgba(248, 250, 252, 0.9);
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+[data-theme="dark"] .tv-ar-body {
+    background: #0f172a;
+    border-color: rgba(125, 211, 252, 0.22);
+}
+
+.tv-ar-badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.tv-ar-timer {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748b;
+}
+
+[data-theme="dark"] .tv-ar-timer {
+    color: #94a3b8;
+}
+
+.tv-ar-dialogue {
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.48;
+    color: #0f172a;
+}
+
+[data-theme="dark"] .tv-ar-dialogue {
+    color: #ffffff;
+}
+
+.tv-ar-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tv-ar-chips span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(60, 177, 245, 0.12);
+    border: 1px solid rgba(60, 177, 245, 0.3);
+    color: #0284c7;
+}
+
+[data-theme="dark"] .tv-ar-chips span {
+    background: rgba(60, 177, 245, 0.16);
+    color: #7dd3fc;
+}
+
+.tv-ar-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #e2e8f0;
+}
+
+[data-theme="dark"] .tv-ar-foot {
+    border-top-color: rgba(125, 211, 252, 0.18);
+}
+
+.tv-ar-meta {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+[data-theme="dark"] .tv-ar-meta {
+    color: #94a3b8;
+}
+
+.tv-ar-go {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #0284c7;
+    text-decoration: none;
+}
+
+[data-theme="dark"] .tv-ar-go {
+    color: #3cb1f5;
+}
+
+@media (max-width: 600px) {
+    .tv-book-spread {
+        grid-template-columns: 1fr;
+    }
+    .tv-book-spine {
+        height: 4px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .tv-bars-smooth span {
         animation: none !important;
+    }
+    .tv-book-spread {
+        transition: none !important;
     }
 }
