@@ -1343,7 +1343,9 @@
 
         let cur = (curriculaByLang[activeGrammarLang] || {})[activeLevel];
         if (!cur) {
-            grid.innerHTML = `<div class="gm-empty-state">Loading ${esc(getLangName())} ${esc(activeLevel)} micro-modules...</div>`;
+            grid.innerHTML = window.TalkVanceUI
+                ? window.TalkVanceUI.skeletonCards(6)
+                : `<div class="gm-empty-state">Loading ${esc(getLangName())} ${esc(activeLevel)} micro-modules...</div>`;
             try {
                 cur = await loadLevelData(activeLevel, activeGrammarLang);
             } catch (e) {
@@ -2545,6 +2547,7 @@
                 ${dualBar}
                 ${qa.target_answer ? `<div class="gm-fb-tip">Target Verbal A: <strong>${esc(qa.target_answer)}</strong></div>` : ''}
                 ${proposedBox}
+                ${renderGrammarColorBoxes(grade, transcript)}
             `;
             const nextBtn = document.getElementById('sQaNextBtn');
             if (nextBtn) nextBtn.disabled = false;
@@ -2567,6 +2570,7 @@
                 <div class="gm-heard-line">Your answer: <em>"${esc(transcript || '(no clear speech)')}"</em></div>
                 ${dualBar}
                 ${proposedBox}
+                ${renderGrammarColorBoxes(grade, transcript)}
             `;
         }
     }
@@ -3248,6 +3252,31 @@
         });
     }
 
+    function renderGrammarColorBoxes(grade, transcript) {
+        if (!window.TalkVanceFeedbackBoxes || !grade) return '';
+        const offTopic = !grade.passed && ((grade.score || 0) <= 35 || /off-topic|wrong language/i.test(grade.praise || ''));
+        const fbBoxes = grade.feedback_boxes || {
+            relevancy: {
+                status: offTopic ? 'off_topic' : (grade.passed ? 'good' : 'partial'),
+                text: grade.praise || (grade.passed ? 'Relevant and matches the target language prompt.' : 'Double-check that your answer addresses the prompt in the target language.'),
+            },
+            grammar: {
+                text: grade.fix || grade.proposed_explanation || (grade.passed ? 'Clean grammar and accurate sentence structure.' : 'Check word order and verb agreement.'),
+            },
+            pronunciation: {
+                text: transcript ? 'Keep steady phrasing and stress key content words cleanly.' : 'No speech detected. Speak clearly near your microphone.',
+            },
+            suggestion: {
+                text: grade.corrected_sentence || grade.proposed_fix || '',
+                is_improved_answer: !offTopic,
+            },
+        };
+        return window.TalkVanceFeedbackBoxes.render(fbBoxes, {
+            section: 'grammar',
+            lang: getSpeechLang(),
+        });
+    }
+
     function renderGrammarProposedBox(grade, transcript) {
         const pf = String((grade && (grade.proposed_fix || grade.corrected_sentence)) || '').trim();
         const pe = String((grade && (grade.proposed_explanation || grade.fix)) || '').trim();
@@ -3595,6 +3624,7 @@
                 <div class="gm-heard-line">I heard: <em>"${esc(transcript)}"</em></div>
                 ${dualBar}
                 ${renderGrammarProposedBox(grade, transcript)}
+                ${renderGrammarColorBoxes(grade, transcript)}
             `;
             document.getElementById('s4NextBtn').disabled = false;
             document.getElementById('s4SafetyNetBox').classList.add('hidden');
@@ -3616,6 +3646,7 @@
                 </div>
                 <div class="gm-heard-line">I heard: <em>"${esc(transcript || '(no clear speech)')}"</em></div>
                 ${dualBar}
+                ${renderGrammarColorBoxes(grade, transcript)}
             `;
             renderStep4Prompt();
         }
@@ -3686,6 +3717,7 @@
                 <div class="gm-heard-line">I heard: <em>"${esc(transcript)}"</em></div>
                 ${dualBar}
                 ${renderGrammarProposedBox(grade, transcript)}
+                ${renderGrammarColorBoxes(grade, transcript)}
             `;
             renderStep5Challenge();
         } else {
@@ -3703,6 +3735,7 @@
                 </div>
                 <div class="gm-heard-line">I heard: <em>"${esc(transcript || '(no clear speech)')}"</em></div>
                 ${dualBar}
+                ${renderGrammarColorBoxes(grade, transcript)}
             `;
             renderStep5Challenge();
         }

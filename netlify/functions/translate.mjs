@@ -3,12 +3,15 @@
  * Uses Google Translate with automatic MyMemory API fallback so translations work reliably from serverless IPs.
  */
 
+import { guardRequest, SECURITY_HEADERS } from "./_security.mjs";
+
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
+      "Cache-Control": status === 200 ? "public, max-age=3600" : "no-store",
+      ...SECURITY_HEADERS,
     },
   });
 }
@@ -61,13 +64,15 @@ async function tryMyMemoryTranslate(text, sourceLang, targetLang) {
 }
 
 export default async (req) => {
+  const blocked = guardRequest(req, { bucket: "translate", maxPerMin: 40, maxBytes: 32768 });
+  if (blocked) return blocked;
   if (req.method !== "POST") {
     return jsonResponse({ error: "Method not allowed" }, 405);
   }
 
   try {
     const body = await req.json();
-    const text = String(body.text || "").trim();
+    const text = String(body.text || "").trim().slice(0, 800);
     const sourceLang = String(body.source_lang || "auto").trim();
     const targetLang = String(body.target_lang || "id").trim();
 

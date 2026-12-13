@@ -39,6 +39,16 @@
   status = 200
 
 [[redirects]]
+  from = "/private"
+  to = "/private.html"
+  status = 200
+
+[[redirects]]
+  from = "/private-classes"
+  to = "/private.html"
+  status = 200
+
+[[redirects]]
   from = "/privacy"
   to = "/privacy.html"
   status = 200
@@ -102,8 +112,13 @@
 [[headers]]
   for = "/*"
   [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), geolocation=(), microphone=(self)"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Robots-Tag = "noai, noimageai"
+    tdm-reservation = "1"
 
 [[headers]]
   for = "/data/*"
@@ -142,6 +157,11 @@
 
 [[headers]]
   for = "/vocabulary"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/private"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 

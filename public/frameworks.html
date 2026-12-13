@@ -24,7 +24,7 @@
         <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3cb1f5">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="stylesheet" href="/static/css/style-new.css?v=55">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=60">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
@@ -49,7 +49,7 @@
             background: rgba(16, 185, 129, 0.14);
             border: 1px solid rgba(16, 185, 129, 0.3);
             border-radius: var(--radius-full);
-            color: #059669;
+            color: #047857;
             font-size: 0.76rem;
             font-weight: 700;
             letter-spacing: 0.05em;
@@ -57,7 +57,7 @@
         }
 
         [data-theme="dark"] .framework-hero-badge {
-            color: #34d399;
+            color: #10b981;
         }
 
         .framework-title {
@@ -142,7 +142,7 @@
         .fw-use-case-tag {
             font-size: 0.78rem;
             font-weight: 600;
-            color: #0369A1;
+            color: #0284c7;
             background: rgba(60, 177, 245, 0.12);
             border: 1px solid rgba(60, 177, 245, 0.28);
             padding: 4px 12px;
@@ -169,8 +169,8 @@
             gap: 6px;
         }
 
-        .fw-step-card.stage-p { border-top: 3px solid #6366f1; }
-        .fw-step-card.stage-r { border-top: 3px solid #38bdf8; }
+        .fw-step-card.stage-p { border-top: 3px solid #8b5cf6; }
+        .fw-step-card.stage-r { border-top: 3px solid #3cb1f5; }
         .fw-step-card.stage-e { border-top: 3px solid #10b981; }
         .fw-step-card.stage-p2 { border-top: 3px solid #f59e0b; }
 
@@ -189,7 +189,7 @@
         .fw-step-cue {
             font-size: 0.73rem;
             font-family: var(--font-mono);
-            color: #0284C7;
+            color: #0284c7;
             margin-top: 4px;
             line-height: 1.45;
         }
@@ -222,7 +222,7 @@
         .prompt-badge {
             font-size: 0.78rem;
             font-weight: 700;
-            color: #0369A1;
+            color: #0284c7;
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
@@ -254,7 +254,7 @@
 
         [data-theme="dark"] .prompt-select {
             background: rgba(15, 23, 42, 0.8);
-            color: #E2F4FD;
+            color: #f8fafc;
         }
 
         .prompt-question {
@@ -319,12 +319,12 @@
 
         .check-step-item.detected {
             background: rgba(16, 185, 129, 0.14);
-            color: #059669;
+            color: #047857;
             border-color: rgba(16, 185, 129, 0.35);
         }
 
         [data-theme="dark"] .check-step-item.detected {
-            color: #34d399;
+            color: #10b981;
         }
 
         /* Results & Analysis Dashboard */
@@ -427,27 +427,27 @@
 
         .pause-status-pill.good {
             background: rgba(16, 185, 129, 0.14);
-            color: #059669;
+            color: #047857;
             border: 1px solid rgba(16, 185, 129, 0.35);
         }
 
         .pause-status-pill.moderate,
         .pause-status-pill.rushed {
             background: rgba(245, 158, 11, 0.14);
-            color: #d97706;
+            color: #f97316;
             border: 1px solid rgba(245, 158, 11, 0.35);
         }
 
         .pause-status-pill.hesitant {
             background: rgba(239, 68, 68, 0.14);
-            color: #dc2626;
+            color: #b91c1c;
             border: 1px solid rgba(239, 68, 68, 0.35);
         }
 
-        [data-theme="dark"] .pause-status-pill.good { color: #34d399; }
+        [data-theme="dark"] .pause-status-pill.good { color: #10b981; }
         [data-theme="dark"] .pause-status-pill.moderate,
-        [data-theme="dark"] .pause-status-pill.rushed { color: #fbbf24; }
-        [data-theme="dark"] .pause-status-pill.hesitant { color: #f87171; }
+        [data-theme="dark"] .pause-status-pill.rushed { color: #f59e0b; }
+        [data-theme="dark"] .pause-status-pill.hesitant { color: #ef4444; }
 
         .pause-timeline-wrap {
             display: flex;
@@ -529,17 +529,17 @@
         .pause-chip.strategic {
             background: rgba(56, 189, 248, 0.14);
             border-color: rgba(56, 189, 248, 0.35);
-            color: #0284C7;
+            color: #0284c7;
         }
 
         .pause-chip.long {
             background: rgba(239, 68, 68, 0.14);
             border-color: rgba(239, 68, 68, 0.35);
-            color: #dc2626;
+            color: #b91c1c;
         }
 
         [data-theme="dark"] .pause-chip.strategic { color: #7dd3fc; }
-        [data-theme="dark"] .pause-chip.long { color: #f87171; }
+        [data-theme="dark"] .pause-chip.long { color: #ef4444; }
 
         .pause-feedback-note {
             font-size: 0.82rem;
@@ -613,19 +613,19 @@
         .rep-chip.filler {
             background: rgba(239, 68, 68, 0.12);
             border-color: rgba(239, 68, 68, 0.3);
-            color: #dc2626;
+            color: #b91c1c;
             font-weight: 700;
         }
 
         .rep-chip.repeated {
             background: rgba(245, 158, 11, 0.12);
             border-color: rgba(245, 158, 11, 0.3);
-            color: #d97706;
+            color: #f97316;
             font-weight: 600;
         }
 
-        [data-theme="dark"] .rep-chip.filler { color: #f87171; }
-        [data-theme="dark"] .rep-chip.repeated { color: #fbbf24; }
+        [data-theme="dark"] .rep-chip.filler { color: #ef4444; }
+        [data-theme="dark"] .rep-chip.repeated { color: #f59e0b; }
 
         .rep-count-badge {
             background: rgba(0, 0, 0, 0.12);
@@ -639,7 +639,8 @@
     <meta name="twitter:title" content="Speaking Frameworks Studio (PREP, STAR, PPF) | TalkVance">
     <meta name="twitter:description" content="Structure your thoughts for clear, persuasive speaking using PREP, STAR, What-So What-Now What, and Past-Present-Future with acoustic pacing feedback.">
     <meta name="twitter:image" content="https://talkvance.netlify.app/static/images/talkvance_hero_stack_light.webp">
-    <script src="/static/javascript/talkvance-mascots.js?v=55"></script>
+    <script src="/static/javascript/talkvance-guard.js?v=58"></script>
+    <script src="/static/javascript/talkvance-mascots.js?v=58"></script>
 </head>
 <body>
     <div class="bg-glow bg-glow-1"></div>
@@ -659,7 +660,6 @@
                             <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
                         </a>
                         <span class="brand-slogan">Advance Your Voice</span>
-                        <span class="brand-author">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I.</a></span>
                     </div>
                 </div>
 
@@ -682,23 +682,23 @@
                         <div class="nav-more-menu nav-speaking-menu hidden" role="menu">
                             <a href="/arena" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
-                                <span>Speaking Accuracy</span>
+                                <span class="tv-nav-txt"><span>Speaking Accuracy</span><small class="tv-nav-sub">Speak aloud and check your score</small></span>
                             </a>
                             <a href="/phonics" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 4v16"/><path d="M14 7v10"/><path d="M18 10v4"/><path d="M22 12h-2"/></svg>
-                                <span>Phonemes</span>
+                                <span class="tv-nav-txt"><span>Phonemes &amp; Alphabets</span><small class="tv-nav-sub">Learn every sound and letter</small></span>
                             </a>
                             <a href="/conversations" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
-                                <span>Roleplay</span>
+                                <span class="tv-nav-txt"><span>Roleplay</span><small class="tv-nav-sub">Practice real-life conversations</small></span>
                             </a>
                             <a href="/frameworks" class="nav-more-item active-sub" role="menuitem" onclick="closeNavMoreMenus()">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                                <span>Frameworks</span>
+                                <span class="tv-nav-txt"><span>Frameworks</span><small class="tv-nav-sub">Organize clear spoken answers</small></span>
                             </a>
                             <a href="/stories" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                                <span>Stories</span>
+                                <span class="tv-nav-txt"><span>Stories</span><small class="tv-nav-sub">Listen and read along slowly</small></span>
                             </a>
                         </div>
                     </div>
@@ -710,6 +710,10 @@
                         <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span>
                         <span>Vocabulary</span>
                     </a>
+                    <a href="/private" class="nav-tab" title="1-on-1 Classes &amp; Teaching Schedule">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                        <span>Private Classes</span>
+                    </a>
                     <div class="nav-more-wrap">
                         <button type="button" class="nav-tab nav-more-btn nav-more-only-btn" onclick="toggleNavMoreMenu(this)" aria-expanded="false" aria-haspopup="true" title="More">
                             <span class="nav-more-lbl">More</span>
@@ -718,15 +722,11 @@
                         <div class="nav-more-menu hidden" role="menu">
                             <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openRealConvModal();">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                                <span>Real Conversations</span>
-                            </button>
-                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openPrivateCourseModal();">
-                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                                <span>Private Classes</span>
+                                <span class="tv-nav-txt"><span>Talk with People</span><small class="tv-nav-sub">Practice live with learners worldwide</small></span>
                             </button>
                             <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openSupportUsModal();">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-                                <span>Support Us</span>
+                                <span class="tv-nav-txt"><span>Support Us</span><small class="tv-nav-sub">Help keep TalkVance 100% free</small></span>
                             </button>
                         </div>
                     </div>
@@ -773,6 +773,9 @@
             <button class="fw-tab-btn" id="tabPast" onclick="selectFramework('PAST_PRESENT_FUTURE')">
                 <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Past &bull; Present &bull; Future</span>
             </button>
+            <button class="fw-tab-btn" id="tabAaa" onclick="selectFramework('AAA')">
+                <span><svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> AAA (Answer &bull; Add &bull; Anecdote)</span>
+            </button>
         </div>
 
         <!-- Framework Structural Guide Box -->
@@ -792,9 +795,24 @@
                 </div>
             </div>
 
+            <div id="aaaModeBar" class="fw-aaa-mode-bar hidden">
+                <div class="fw-aaa-pills">
+                    <button type="button" id="aaaBtnQuestions" class="fw-aaa-pill active" onclick="setAaaMode('questions')">50 Practice Questions</button>
+                    <button type="button" id="aaaBtnIelts" class="fw-aaa-pill" onclick="setAaaMode('ielts')">IELTS Cue Cards Mode (15 Cards)</button>
+                </div>
+                <div class="ie-stopwatch-bar fw-aaa-sw" id="aaaStopwatchBar">
+                    <span class="ie-sw-label">Stopwatch</span>
+                    <span id="fwSwTime" class="ie-sw-time">0:00</span>
+                    <span id="fwSwOver" class="ie-sw-overrun hidden"></span>
+                    <button type="button" id="fwSwToggleBtn" class="ie-sw-btn" onclick="toggleFwStopwatch()">Start</button>
+                    <button type="button" class="ie-sw-btn reset" onclick="resetFwStopwatch()">Reset</button>
+                </div>
+            </div>
+
             <h2 class="prompt-question" id="displayPromptQuestion">
                 What's the best way to start the day?
             </h2>
+            <div id="aaaCueCardBullets" class="fw-aaa-cue-bullets hidden"></div>
 
             <!-- Mental Checklist -->
             <div class="framework-checklist" id="mentalChecklistStrip">
@@ -931,6 +949,7 @@
                     <p id="coachText">Deliver another response to continue refining your structured thought delivery.</p>
                 </div>
             </div>
+            <div id="fwColorFeedbackBoxes" style="margin-top:16px;"></div>
         </section>
 
         <!-- Footer -->
@@ -993,8 +1012,8 @@
         <a href="/speaking" class="mobile-drawer-item active"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span><span>Speaking</span></span></a>
         <a href="/grammar" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg></span><span>Grammar</span></span></a>
         <a href="/vocabulary" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span><span>Vocabulary</span></span></a>
-        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span>Private Classes</span></span></button>
-        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openRealConvModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Real Conversations</span></span></button>
+        <a href="/private" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>Private Classes</span></span></a>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openRealConvModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Talk with People</span></span></button>
         <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openSupportUsModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span>Support Us</span></span></button>
     </nav>
 
@@ -1169,8 +1188,8 @@
         </div>
     </div>
 
-    <script src="/static/javascript/talkvance-audio.js?v=55"></script>
-    <script src="/static/javascript/talkvance-engine.js?v=55"></script>
+    <script src="/static/javascript/talkvance-audio.js?v=58"></script>
+    <script src="/static/javascript/talkvance-engine.js?v=58"></script>
     <!-- Frameworks Database (150 Prompts from TalkVance Study Guide) & Engine -->
     <script>
         const FRAMEWORKS_DATA = {
@@ -1479,11 +1498,90 @@
                     "Tell me about a time you stayed persistent on a long-term project despite slow progress.",
                     "Describe a defining moment that shaped how you work or lead today."
                 ]
+            },
+            AAA: {
+                title: "AAA (Answer &bull; Add Details &bull; Anecdote)",
+                tagline: "Everyday Conversations, Interviews & IELTS Speaking",
+                steps: [
+                    { name: "A - Answer Directly", desc: "Give a clear, direct, confident answer in the very first sentence.", cue: "• \"Yes, I definitely prefer...\" • \"For me, the best choice is...\" • \"To be honest, I usually...\"" },
+                    { name: "A - Add Details", desc: "Expand with 2 specific reasons, feelings, or concrete details (Who, What, Why).", cue: "• \"Specifically, what I love most is...\" • \"Another big reason is...\" • \"On top of that...\"" },
+                    { name: "A - Anecdote (Mini-Story)", desc: "Bring your answer to life with a brief real moment or memorable example.", cue: "• \"For instance, just last month...\" • \"I remember one time when...\" • \"In fact, back when I was...\"" }
+                ],
+                prompts: [
+                    "Do you prefer living in a lively big city or a quiet town?",
+                    "What is one daily habit that gives you the most energy?",
+                    "Do you enjoy cooking meals at home or eating out at restaurants?",
+                    "How has your favorite hobby changed the way you spend weekends?",
+                    "Is it better to study or work early in the morning or late at night?",
+                    "What is a book, film, or podcast you would recommend to almost anyone?",
+                    "Do you prefer traveling alone, with close friends, or with family?",
+                    "What skill do you think every young adult should learn early?",
+                    "Do you like celebrating special occasions with a big party or a small gathering?",
+                    "How do you usually relax after a stressful week?",
+                    "What kind of weather puts you in the best mood?",
+                    "Do you prefer handwritten notes or digital apps for organizing your life?",
+                    "What is one tradition in your family or culture that you cherish?",
+                    "Would you rather have a job you love with moderate pay or a dull job with high pay?",
+                    "What type of music do you listen to while commuting or working?",
+                    "Do you think people rely too much on smartphones in social situations?",
+                    "What is the best piece of advice someone older ever shared with you?",
+                    "Do you prefer reading physical paper books or e-books?",
+                    "What outdoor activity do you wish you had more time for?",
+                    "How do you stay motivated when learning a difficult new language?",
+                    "Do you enjoy shopping in physical stores or buying things online?",
+                    "What is a small luxury or treat that instantly improves your day?",
+                    "Do you find it easy or challenging to make friends in a new place?",
+                    "What local food would you serve first to a visitor from abroad?",
+                    "Do you prefer planning every detail of a trip or exploring spontaneously?",
+                    "How important is regular exercise in your weekly routine?",
+                    "What childhood memory still makes you smile whenever you think of it?",
+                    "Do you prefer working independently or collaborating closely in a team?",
+                    "What household chore do you actually find oddly satisfying?",
+                    "Do you think learning a foreign language is easier in class or through immersion?",
+                    "What public space in your city or neighborhood do you visit most often?",
+                    "Do you prefer watching movies at home or going to the cinema?",
+                    "What goal are you most excited to achieve over the next twelve months?",
+                    "How do you usually prepare for an important exam or presentation?",
+                    "Do you think social media brings people closer together or pushes them apart?",
+                    "What item in your bag or room could you not go a week without?",
+                    "Do you enjoy trying unfamiliar cuisines or sticking to dishes you know well?",
+                    "What season of the year suits your lifestyle best, and why?",
+                    "Would you rather spend extra money on experiences or physical possessions?",
+                    "How has technology changed the way families communicate nowadays?",
+                    "What kind of volunteer or community work would you like to try?",
+                    "Do you remember the first time you felt truly proud of your own effort?",
+                    "What makes a teacher or mentor unforgettable in your eyes?",
+                    "Do you prefer listening to podcasts, audiobooks, or music while walking?",
+                    "What is one mistake you made that taught you a surprisingly valuable lesson?",
+                    "How do you handle days when you feel completely uninspired?",
+                    "What city or country is at the very top of your travel bucket list?",
+                    "Do you think children should learn musical instruments or coding first?",
+                    "What quality do you value most in a lifelong friend?",
+                    "If you had an unexpected free weekend with zero obligations, how would you spend it?"
+                ],
+                ielts_cue_cards: [
+                    { prompt: "Describe a memorable trip you took with friends or family.", bullets: ["Where you went and when it happened", "Who traveled with you", "What unexpected or funny moment occurred", "And explain why this trip stays vivid in your memory"] },
+                    { prompt: "Describe a useful skill you learned outside of school.", bullets: ["What the skill is", "How and from whom you learned it", "How long it took to become confident", "And explain how this skill helps your daily life"] },
+                    { prompt: "Describe a person who had a strong positive influence on you.", bullets: ["Who this person is and how you met", "What qualities make them admirable", "One specific moment when they guided or helped you", "And explain how they shaped your mindset"] },
+                    { prompt: "Describe a favorite cafe, park, or quiet place where you go to relax.", bullets: ["Where it is located", "What the atmosphere looks and sounds like", "What you usually do when you are there", "And explain why it helps you recharge"] },
+                    { prompt: "Describe a time you received an unexpected piece of good news.", bullets: ["What the news was", "Where you were and who told you", "How you reacted in that exact moment", "And explain why it meant so much to you"] },
+                    { prompt: "Describe an important festival or celebration in your country.", bullets: ["When and why people celebrate it", "Traditional foods, music, or customs involved", "A specific memory from celebrating it last year", "And explain why this celebration matters to communities"] },
+                    { prompt: "Describe a movie or documentary that made you think deeply.", bullets: ["What it was about", "Where and with whom you watched it", "Which scene or message stood out most", "And explain why you would recommend it to others"] },
+                    { prompt: "Describe a challenging goal you set for yourself and achieved.", bullets: ["What the goal was", "Why it felt intimidating at first", "What daily steps kept you going", "And explain how reaching it changed your confidence"] },
+                    { prompt: "Describe a piece of technology you find indispensable in everyday life.", bullets: ["What device or app it is", "How often you use it", "One situation where it saved you real trouble", "And explain how your routine would change without it"] },
+                    { prompt: "Describe an interesting conversation you had with a stranger.", bullets: ["Where the conversation took place", "What started the conversation", "What topics you talked about", "And explain why that brief encounter felt special"] },
+                    { prompt: "Describe a gift you chose carefully and gave to someone.", bullets: ["Who you gave it to and why", "What the gift was", "How you came up with the idea", "And explain how the person reacted when opening it"] },
+                    { prompt: "Describe a healthy habit you started recently.", bullets: ["What the habit is", "What inspired you to begin", "How a typical session fits into your day", "And explain what benefits you have already noticed"] },
+                    { prompt: "Describe an outdoor sport or physical activity you enjoyed trying.", bullets: ["What activity it was", "Where and when you tried it", "What was easy or awkward on your first attempt", "And explain whether you want to do it again"] },
+                    { prompt: "Describe a time you helped a friend, neighbor, or colleague solve a problem.", bullets: ["What problem they were facing", "How you noticed or got asked to help", "What concrete actions you took together", "And explain how both of you felt afterward"] },
+                    { prompt: "Describe an old building or landmark in your city you find fascinating.", bullets: ["Where it stands and what it looks like", "What you know about its history", "What happened when you visited it", "And explain why preserving places like it matters"] }
+                ]
             }
         };
 
         // State
         let currentFwKey = 'PREP';
+        let aaaMode = 'questions'; // 'questions' | 'ielts'
         let currentPromptIndex = 0;
         let isRecordingFw = false;
         let fwMediaStream = null;
@@ -1493,6 +1591,8 @@
         let fwRecordedAudio = null;
         let fwTimerInterval = null;
         let fwSeconds = 0;
+        let fwSwInterval = null;
+        let fwSwSeconds = 0;
 
         // Waveform Visualizer
         let fwAudioCtx = null;
@@ -1503,16 +1603,80 @@
             selectFramework('PREP');
         });
 
+        function fmtFwSw(sec) {
+            const m = Math.floor(sec / 60);
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function toggleFwStopwatch() {
+            const btn = document.getElementById('fwSwToggleBtn');
+            const timeEl = document.getElementById('fwSwTime');
+            const overEl = document.getElementById('fwSwOver');
+            if (fwSwInterval) {
+                clearInterval(fwSwInterval);
+                fwSwInterval = null;
+                if (btn) { btn.classList.remove('running'); btn.textContent = fwSwSeconds > 0 ? 'Resume' : 'Start'; }
+                return;
+            }
+            if (btn) { btn.classList.add('running'); btn.textContent = 'Pause'; }
+            fwSwInterval = setInterval(() => {
+                fwSwSeconds++;
+                if (timeEl) timeEl.textContent = fmtFwSw(fwSwSeconds);
+                if (aaaMode === 'ielts' && fwSwSeconds > 120) {
+                    const diff = fwSwSeconds - 120;
+                    if (timeEl) timeEl.classList.add('overrun');
+                    if (overEl) { overEl.textContent = `+${fmtFwSw(diff)} over 2:00`; overEl.classList.remove('hidden'); }
+                }
+            }, 1000);
+        }
+
+        function resetFwStopwatch() {
+            if (fwSwInterval) { clearInterval(fwSwInterval); fwSwInterval = null; }
+            fwSwSeconds = 0;
+            const btn = document.getElementById('fwSwToggleBtn');
+            const timeEl = document.getElementById('fwSwTime');
+            const overEl = document.getElementById('fwSwOver');
+            if (timeEl) { timeEl.textContent = '0:00'; timeEl.classList.remove('overrun'); }
+            if (overEl) { overEl.textContent = ''; overEl.classList.add('hidden'); }
+            if (btn) { btn.classList.remove('running'); btn.textContent = 'Start'; }
+        }
+
+        function setAaaMode(mode) {
+            aaaMode = mode === 'ielts' ? 'ielts' : 'questions';
+            const btnQ = document.getElementById('aaaBtnQuestions');
+            const btnI = document.getElementById('aaaBtnIelts');
+            if (btnQ) btnQ.classList.toggle('active', aaaMode === 'questions');
+            if (btnI) btnI.classList.toggle('active', aaaMode === 'ielts');
+            currentPromptIndex = 0;
+            resetFwStopwatch();
+            populatePromptSelect(FRAMEWORKS_DATA[currentFwKey]);
+            updatePromptDisplay();
+        }
+
+        function getActivePromptsList(fw) {
+            if (currentFwKey === 'AAA' && aaaMode === 'ielts' && Array.isArray(fw.ielts_cue_cards)) {
+                return fw.ielts_cue_cards;
+            }
+            return fw.prompts || [];
+        }
+
         function selectFramework(key) {
             currentFwKey = key;
             const fw = FRAMEWORKS_DATA[key];
             if (!fw) return;
 
             document.querySelectorAll('.fw-tab-btn').forEach(btn => btn.classList.remove('active'));
-            if (key === 'PREP') document.getElementById('tabPrep').classList.add('active');
-            if (key === 'STAR') document.getElementById('tabStar').classList.add('active');
-            if (key === 'WHAT_SO_WHAT_NOW_WHAT') document.getElementById('tabWhat').classList.add('active');
-            if (key === 'PAST_PRESENT_FUTURE') document.getElementById('tabPast').classList.add('active');
+            if (key === 'PREP') document.getElementById('tabPrep')?.classList.add('active');
+            if (key === 'STAR') document.getElementById('tabStar')?.classList.add('active');
+            if (key === 'WHAT_SO_WHAT_NOW_WHAT') document.getElementById('tabWhat')?.classList.add('active');
+            if (key === 'PAST_PRESENT_FUTURE') document.getElementById('tabPast')?.classList.add('active');
+            if (key === 'AAA') document.getElementById('tabAaa')?.classList.add('active');
+
+            const aaaBar = document.getElementById('aaaModeBar');
+            if (aaaBar) aaaBar.classList.toggle('hidden', key !== 'AAA');
+            if (key !== 'AAA') aaaMode = 'questions';
+            resetFwStopwatch();
 
             renderFrameworkGuide(fw);
             populatePromptSelect(fw);
@@ -1524,8 +1688,10 @@
         function populatePromptSelect(fw) {
             const sel = document.getElementById('promptJumpSelect');
             if (!sel) return;
-            sel.innerHTML = fw.prompts.map((p, idx) => {
-                const shortLabel = p.length > 42 ? p.slice(0, 42) + '…' : p;
+            const list = getActivePromptsList(fw);
+            sel.innerHTML = list.map((item, idx) => {
+                const raw = typeof item === 'string' ? item : item.prompt;
+                const shortLabel = raw.length > 42 ? raw.slice(0, 42) + '…' : raw;
                 return `<option value="${idx}">#${idx + 1}: ${shortLabel}</option>`;
             }).join('');
         }
@@ -1568,25 +1734,40 @@
 
         function updatePromptDisplay() {
             const fw = FRAMEWORKS_DATA[currentFwKey];
-            const q = fw.prompts[currentPromptIndex];
-            document.getElementById('displayPromptQuestion').innerText = q;
-            document.getElementById('promptCategoryBadge').innerText = `${fw.title} • Prompt ${currentPromptIndex + 1} of ${fw.prompts.length}`;
+            const list = getActivePromptsList(fw);
+            const item = list[currentPromptIndex] || list[0];
+            const bulletsBox = document.getElementById('aaaCueCardBullets');
+            if (typeof item === 'object' && item && item.prompt) {
+                document.getElementById('displayPromptQuestion').innerText = item.prompt;
+                document.getElementById('promptCategoryBadge').innerText = `AAA IELTS Cue Card ${currentPromptIndex + 1} of ${list.length}`;
+                if (bulletsBox) {
+                    bulletsBox.classList.remove('hidden');
+                    bulletsBox.innerHTML = `<div class="fw-cue-lbl">You should say:</div><ul>${(item.bullets || []).map(b => `<li>${b}</li>`).join('')}</ul>`;
+                }
+            } else {
+                document.getElementById('displayPromptQuestion').innerText = item || '';
+                document.getElementById('promptCategoryBadge').innerText = `${fw.title} • Prompt ${currentPromptIndex + 1} of ${list.length}`;
+                if (bulletsBox) {
+                    bulletsBox.classList.add('hidden');
+                    bulletsBox.innerHTML = '';
+                }
+            }
             const sel = document.getElementById('promptJumpSelect');
             if (sel) sel.value = String(currentPromptIndex);
         }
 
         function stepPrompt(delta) {
-            const fw = FRAMEWORKS_DATA[currentFwKey];
-            currentPromptIndex = (currentPromptIndex + delta + fw.prompts.length) % fw.prompts.length;
+            const list = getActivePromptsList(FRAMEWORKS_DATA[currentFwKey]);
+            currentPromptIndex = (currentPromptIndex + delta + list.length) % list.length;
             updatePromptDisplay();
         }
 
         function rollRandomPrompt() {
-            const fw = FRAMEWORKS_DATA[currentFwKey];
-            if (fw.prompts.length <= 1) return;
+            const list = getActivePromptsList(FRAMEWORKS_DATA[currentFwKey]);
+            if (list.length <= 1) return;
             let nextIdx = currentPromptIndex;
             while (nextIdx === currentPromptIndex) {
-                nextIdx = Math.floor(Math.random() * fw.prompts.length);
+                nextIdx = Math.floor(Math.random() * list.length);
             }
             currentPromptIndex = nextIdx;
             updatePromptDisplay();
@@ -1594,8 +1775,8 @@
 
         function jumpToPrompt(val) {
             const idx = parseInt(val, 10);
-            const fw = FRAMEWORKS_DATA[currentFwKey];
-            if (!isNaN(idx) && idx >= 0 && idx < fw.prompts.length) {
+            const list = getActivePromptsList(FRAMEWORKS_DATA[currentFwKey]);
+            if (!isNaN(idx) && idx >= 0 && idx < list.length) {
                 currentPromptIndex = idx;
                 updatePromptDisplay();
             }
@@ -1651,7 +1832,7 @@
             document.getElementById('btnRecordFw').classList.remove('recording');
             document.getElementById('fwMicIcon').classList.remove('hidden');
             document.getElementById('fwStopIcon').classList.add('hidden');
-            document.getElementById('fwStatusLabel').innerText = 'Analyzing speech structure, pacing & acoustic pauses...';
+            document.getElementById('fwStatusLabel').innerHTML = '<span class="tv-loading-inline compact"><span class="tv-spinner" aria-hidden="true"></span><span>Analyzing speech structure, pacing &amp; acoustic pauses...</span></span>';
 
             stopTimer();
             stopWaveform();
@@ -1707,10 +1888,22 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
 
+        function mapFrameworkApiKey(key) {
+            const map = {
+                PREP: 'prep',
+                STAR: 'star',
+                WHAT_SO_WHAT_NOW_WHAT: 'wsnw',
+                PAST_PRESENT_FUTURE: 'ppf',
+                AAA: 'aaa',
+            };
+            return map[key] || String(key || 'prep').toLowerCase();
+        }
+
         async function enrichWithSemanticFrameworkAI(data, audioBlob) {
             if (!data || !data.transcript || navigator.onLine === false) return data;
             try {
-                const promptEl = document.getElementById('promptQuestionText');
+                const promptEl = document.getElementById('displayPromptQuestion') || document.getElementById('promptQuestionText');
+                const fwApiKey = mapFrameworkApiKey(currentFwKey);
                 let audioFields = {};
                 if (audioBlob && audioBlob.size >= 250 && audioBlob.size <= 3500000) {
                     try {
@@ -1728,7 +1921,7 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        framework: currentFwKey,
+                        framework: fwApiKey,
                         prompt: promptEl ? promptEl.innerText : '',
                         transcript: data.transcript,
                         duration_sec: data.duration_sec || 0,
@@ -1746,8 +1939,9 @@
                         wsnw: ['what', 'so_what', 'now_what'],
                         ppf: ['past', 'present', 'future'],
                         star: ['situation', 'task', 'action', 'result'],
+                        aaa: ['answer', 'details', 'anecdote'],
                     };
-                    const keys = orderMap[currentFwKey] || Object.keys(ai.stages);
+                    const keys = orderMap[fwApiKey] || Object.keys(ai.stages);
                     if (Array.isArray(data.framework_stages)) {
                         data.framework_stages = data.framework_stages.map((st, idx) => {
                             const k = keys[idx];
@@ -1912,6 +2106,36 @@
                 coachText.innerText = `You achieved ${data.structure_score}% structure alignment. Try using the sentence starters shown above to signal each transition clearly. ${data.pause_feedback || ''}`;
             }
 
+            // Render unified 5-color feedback boxes (Yellow, Purple, Blue, Orange Framework & Fluency, Green Suggestion)
+            const boxesHost = document.getElementById('fwColorFeedbackBoxes');
+            if (boxesHost && window.TalkVanceFeedbackBoxes) {
+                const offTopic = (data.word_count || 0) < 4 || (data.structure_score || 0) < 25;
+                const fwSummary = `Structure: ${data.structure_score}% | Pace: ${data.wpm} WPM (${data.duration_sec}s) | Fillers: ${data.total_fillers} | Long Pauses: ${data.long_pauses || 0}. ${(aiEval && aiEval.next_fix) || data.pause_feedback || ''}`;
+                const fbBoxes = (aiEval && aiEval.feedback_boxes) || {
+                    relevancy: {
+                        status: offTopic ? 'off_topic' : (data.structure_score >= 65 ? 'good' : 'partial'),
+                        text: (aiEval && aiEval.coaching_summary) || `You covered ${data.structure_score}% of the ${FRAMEWORKS_DATA[currentFwKey].title} stages.`,
+                    },
+                    grammar: {
+                        text: (aiEval && aiEval.grammar_note) || (aiEval && aiEval.next_fix) || 'Keep verb tenses consistent and join ideas cleanly with clear linkers.',
+                    },
+                    pronunciation: {
+                        text: (aiEval && aiEval.pronunciation_note) || data.pacing_feedback || 'Deliver transitions smoothly with natural word stress and breathing pauses.',
+                    },
+                    framework_fluency: {
+                        text: fwSummary.trim(),
+                    },
+                    suggestion: {
+                        text: (aiEval && aiEval.model_rewrite) || '',
+                        is_improved_answer: !offTopic,
+                    },
+                };
+                boxesHost.innerHTML = window.TalkVanceFeedbackBoxes.render(fbBoxes, {
+                    section: 'frameworks',
+                    lang: 'en',
+                });
+            }
+
             // Update Mr. Fray's calm gentleman advice at the bottom
             const frayBox = document.getElementById('frayFrameworksAdviceBox');
             if (frayBox && window.TalkVanceMascots) {
@@ -2069,7 +2293,7 @@
             });
         }
     </script>
-    <script src="/static/javascript/talkvance-modals.js?v=55"></script>
-    <script src="/static/javascript/talkvance-i18n.js?v=55"></script>
+    <script src="/static/javascript/talkvance-modals.js?v=58"></script>
+    <script src="/static/javascript/talkvance-i18n.js?v=58"></script>
 </body>
 </html>

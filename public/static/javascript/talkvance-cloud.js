@@ -178,6 +178,7 @@
         st.updatedAt = Date.now();
         localStorage.setItem(STREAK_KEY, JSON.stringify(st));
         scheduleCloudPush();
+        if (typeof updateHeaderAccountUI === 'function') updateHeaderAccountUI();
         return st;
     }
 
@@ -637,6 +638,7 @@
             fbDb = fsMod.getFirestore(app);
             fbMod = { ...authMod, ...fsMod };
             firebaseReady = true;
+            try { window.dispatchEvent(new CustomEvent('talkvance:firebase-ready')); } catch (_) {}
 
             authMod.onAuthStateChanged(fbAuth, (user) => {
                 currentUser = user || null;
@@ -648,10 +650,12 @@
                 }
                 refreshAccountModalBody();
             });
+            initVisitorPresenceAndCap();
         } catch (err) {
             console.warn('TalkVance Firebase unavailable (offline mode active):', err && err.message ? err.message : err);
             syncStatus = 'offline';
             updateHeaderAccountUI();
+            updateVisitorChipUI(1, null, true);
         }
     }
 
@@ -723,7 +727,6 @@
             await setDoc(doc(fbDb, 'classes', code, 'students', currentUser.uid), {
                 uid: currentUser.uid,
                 displayName: currentUser.displayName || (currentUser.email || 'Student').split('@')[0],
-                email: currentUser.email || '',
                 streakDays: s.streakDays,
                 completedMods: s.completedMods,
                 passedExams: s.passedExams,
@@ -857,8 +860,218 @@
         return added;
     }
 
+    const PRESENCE_CAP = 5;
+    const PRESENCE_TTL_MS = 95000;
+    const PRESENCE_STALE_DELETE_MS = 125000;
+    let presenceHeartbeatTimer = null;
+    let presenceRetryTimer = null;
+    let presenceSessionId = '';
+    let presenceJoined = false;
+
+    function getPresenceSessionId() {
+        if (presenceSessionId) return presenceSessionId;
+        try {
+            let sid = sessionStorage.getItem('tv_presence_sid') || '';
+            if (!sid || !/^[a-z0-9]{10,36}$/i.test(sid)) {
+                sid = (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).replace(/[^a-z0-9]/gi, '').slice(0, 32);
+                sessionStorage.setItem('tv_presence_sid', sid);
+            }
+            presenceSessionId = sid;
+        } catch (_) {
+            presenceSessionId = 'tv' + Math.random().toString(36).slice(2, 14);
+        }
+        return presenceSessionId;
+    }
+
+    function isVisitorCapBypassed() {
+        try {
+            if (global.TalkVanceAccess && typeof global.TalkVanceAccess.isUnlocked === 'function' && global.TalkVanceAccess.isUnlocked()) {
+                return true;
+            }
+            if (localStorage.getItem('talkvance_dev_unlock') === '3333') return true;
+            if (localStorage.getItem('talkvance_private_student')) return true;
+        } catch (_) {}
+        return false;
+    }
+
+    function updateVisitorChipUI(liveCount, totalVisits, isLocalFallback = false) {
+        const chip = document.getElementById('tvVisitorStatsChip');
+        if (!chip) return;
+        const safeLive = Math.max(1, Math.min(PRESENCE_CAP, Number(liveCount || 1)));
+        const lvlCls = safeLive <= 2 ? 'lvl-green' : (safeLive <= 4 ? 'lvl-yellow' : 'lvl-red');
+        chip.classList.remove('lvl-green', 'lvl-yellow', 'lvl-red');
+        chip.classList.add(lvlCls);
+        const dotEl = chip.querySelector('#tvLiveDot');
+        if (dotEl) {
+            dotEl.classList.remove('lvl-green', 'lvl-yellow', 'lvl-red');
+            dotEl.classList.add(lvlCls);
+        }
+        const liveEl = chip.querySelector('#tvLiveCount');
+        const totWrap = chip.querySelector('#tvTotalVisitsWrap');
+        const totEl = chip.querySelector('#tvTotalVisits');
+        if (liveEl) liveEl.textContent = String(safeLive);
+        if (typeof totalVisits === 'number' && !isNaN(totalVisits) && totalVisits > 0) {
+            if (totEl) totEl.textContent = totalVisits.toLocaleString();
+            if (totWrap) totWrap.classList.remove('hidden');
+            chip.title = `${safeLive}/5 online now · ${totalVisits.toLocaleString()} total visits`;
+        } else {
+            if (totWrap) totWrap.classList.add('hidden');
+            chip.title = isLocalFallback ? `${safeLive}/5 online now` : `${safeLive}/5 online now`;
+        }
+    }
+
+    function showCapacityOverlay(activeCount) {
+        if (isVisitorCapBypassed()) return;
+        let ov = document.getElementById('tvCapacityOverlay');
+        if (!ov) {
+            ov = document.createElement('div');
+            ov.id = 'tvCapacityOverlay';
+            ov.className = 'tv-capacity-backdrop';
+            ov.innerHTML = `
+                <div class="tv-capacity-card" role="dialog" aria-modal="true" aria-labelledby="tvCapTitle">
+                    <div class="tv-cap-pill"><span class="tv-live-dot full"></span> Live Limit Reached (<span id="tvCapCount">${activeCount}</span>/${PRESENCE_CAP})</div>
+                    <h2 id="tvCapTitle">TalkVance Practice Room is Currently Full</h2>
+                    <p>To keep AI speech grading fast and responsive, simultaneous live visitors are capped at <strong>${PRESENCE_CAP} learners</strong> at once. Your slot opens automatically as soon as someone finishes.</p>
+                    <div class="tv-cap-actions">
+                        <button type="button" id="tvCapRetryBtn" class="tv-acct-primary-btn">Check Availability Now</button>
+                        <button type="button" id="tvCapStudentBtn" class="tv-acct-link-btn">Private Student Code</button>
+                    </div>
+                    <p class="tv-cap-sub">Auto-checking every 15 seconds...</p>
+                </div>
+            `;
+            document.body.appendChild(ov);
+            ov.querySelector('#tvCapRetryBtn')?.addEventListener('click', () => checkPresenceAndJoin());
+            ov.querySelector('#tvCapStudentBtn')?.addEventListener('click', () => {
+                if (global.TalkVanceAccess && typeof global.TalkVanceAccess.openModal === 'function') {
+                    global.TalkVanceAccess.openModal();
+                } else if (typeof openAccountModal === 'function') {
+                    openAccountModal();
+                }
+            });
+        }
+        const cnt = ov.querySelector('#tvCapCount');
+        if (cnt) cnt.textContent = String(Math.max(PRESENCE_CAP, Number(activeCount || PRESENCE_CAP)));
+        ov.classList.remove('hidden');
+        if (!presenceRetryTimer) {
+            presenceRetryTimer = setInterval(() => checkPresenceAndJoin(), 15000);
+        }
+    }
+
+    function hideCapacityOverlay() {
+        const ov = document.getElementById('tvCapacityOverlay');
+        if (ov) ov.classList.add('hidden');
+        if (presenceRetryTimer) {
+            clearInterval(presenceRetryTimer);
+            presenceRetryTimer = null;
+        }
+    }
+
+    async function bumpAndReadTotalVisits() {
+        if (!fbDb || !fbMod) return null;
+        try {
+            const { doc, getDoc, setDoc, updateDoc, increment } = fbMod;
+            const statsRef = doc(fbDb, 'siteStats', 'visitors');
+            let counted = false;
+            try { counted = sessionStorage.getItem('tv_visit_counted') === '1'; } catch (_) {}
+            if (!counted) {
+                try {
+                    await updateDoc(statsRef, { totalVisits: increment(1), updatedAt: Date.now() });
+                } catch (_) {
+                    await setDoc(statsRef, { totalVisits: 1, updatedAt: Date.now() });
+                }
+                try { sessionStorage.setItem('tv_visit_counted', '1'); } catch (_) {}
+            }
+            const snap = await getDoc(statsRef);
+            const val = snap.exists() ? Number(snap.data()?.totalVisits || 1) : 1;
+            try { localStorage.setItem('tv_cached_total_visits', String(val)); } catch (_) {}
+            return val;
+        } catch (_) {
+            const cached = Number(localStorage.getItem('tv_cached_total_visits') || 0);
+            return cached > 0 ? cached : null;
+        }
+    }
+
+    async function checkPresenceAndJoin() {
+        if (!fbDb || !fbMod || navigator.onLine === false) {
+            updateVisitorChipUI(1, null, true);
+            return;
+        }
+        try {
+            const { collection, getDocs, doc, setDoc, deleteDoc } = fbMod;
+            const sid = getPresenceSessionId();
+            const now = Date.now();
+            const snap = await getDocs(collection(fbDb, 'presence'));
+            const activeOthers = [];
+            snap.forEach((d) => {
+                const data = d.data() || {};
+                const ts = Number(data.lastSeen || 0);
+                if (now - ts > PRESENCE_STALE_DELETE_MS) {
+                    deleteDoc(doc(fbDb, 'presence', d.id)).catch(() => {});
+                } else if (now - ts <= PRESENCE_TTL_MS && d.id !== sid) {
+                    activeOthers.push(d.id);
+                }
+            });
+
+            if (activeOthers.length >= PRESENCE_CAP && !isVisitorCapBypassed()) {
+                const tot = await bumpAndReadTotalVisits();
+                updateVisitorChipUI(PRESENCE_CAP, tot, false);
+                showCapacityOverlay(activeOthers.length);
+                return;
+            }
+
+            await setDoc(doc(fbDb, 'presence', sid), { lastSeen: now });
+            presenceJoined = true;
+            hideCapacityOverlay();
+            const tot = await bumpAndReadTotalVisits();
+            updateVisitorChipUI(Math.min(PRESENCE_CAP, activeOthers.length + 1), tot, false);
+        } catch (_) {
+            hideCapacityOverlay();
+            updateVisitorChipUI(1, Number(localStorage.getItem('tv_cached_total_visits') || 0) || null, true);
+        }
+    }
+
+    function initVisitorPresenceAndCap() {
+        checkPresenceAndJoin();
+        if (!presenceHeartbeatTimer) {
+            presenceHeartbeatTimer = setInterval(() => {
+                checkPresenceAndJoin();
+            }, 40000);
+        }
+        if (!global.__tvPresenceUnloadHooked) {
+            global.__tvPresenceUnloadHooked = true;
+            const cleanupSlot = () => {
+                if (!presenceJoined || !fbDb || !fbMod || !presenceSessionId) return;
+                try {
+                    const { doc, deleteDoc } = fbMod;
+                    deleteDoc(doc(fbDb, 'presence', presenceSessionId)).catch(() => {});
+                } catch (_) {}
+            };
+            global.addEventListener('pagehide', cleanupSlot);
+            global.addEventListener('beforeunload', cleanupSlot);
+            global.addEventListener('talkvance:access-changed', () => {
+                if (isVisitorCapBypassed()) hideCapacityOverlay();
+            });
+        }
+    }
+
+    function buildFireStreakHtml(days) {
+        const d = Number(days || 0);
+        const cls = d > 0 ? 'lit' : 'cold';
+        return `<span class="tv-acct-streak ${cls}" id="tvHeaderStreakPill" title="${d > 0 ? d + '-day active study streak' : 'Practice today to light your streak flame!'}"><svg class="tv-fire-svg" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><defs><linearGradient id="tvFlameGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="55%" stop-color="#f97316"/><stop offset="100%" stop-color="#ef4444"/></linearGradient></defs><path fill="${d > 0 ? 'url(#tvFlameGrad)' : 'currentColor'}" d="M13.5 2.2c.2 2.4-1.3 4.2-2.7 5.7-1.1 1.2-2.3 2.5-2.3 4.4 0 1.4.8 2.6 1.8 3.2-.5-1.1-.2-2.3.7-3.1.8-.7 1.3-1.6 1.4-2.6 1.7 1.3 3.1 3.3 3.1 5.5 0 2.9-2.2 5.2-5 5.6 4.7-.1 8.5-3.8 8.5-8.4 0-3.8-2.2-7.3-5.5-10.3zM12 22c-3.9 0-7-3-7-6.8 0-2.8 1.5-5 3.6-7.1C10.5 6.2 12 4.3 12 2c4.4 2.8 7 6.8 7 11.2C19 18.1 15.9 22 12 22z"/></svg><span class="tv-fire-count">${d}</span></span>`;
+    }
+
     function mountHeaderAccountButton() {
         const actions = document.querySelector('.header-actions');
+        if (actions && !document.getElementById('tvVisitorStatsChip')) {
+            const chip = document.createElement('span');
+            chip.id = 'tvVisitorStatsChip';
+            chip.className = 'tv-visitor-chip lvl-green';
+            chip.title = '1/5 online now';
+            chip.innerHTML = `<span id="tvLiveDot" class="tv-live-dot lvl-green"></span><span id="tvLiveCount">1</span><span class="tv-live-slash">/${PRESENCE_CAP}</span><span id="tvTotalVisitsWrap" class="tv-live-total hidden"><span class="tv-live-sep">&middot;</span><span id="tvTotalVisits"></span></span>`;
+            actions.appendChild(chip);
+        }
+        const staleStreakHost = document.getElementById('tvHeaderStreakHost');
+        if (staleStreakHost && staleStreakHost.parentNode) staleStreakHost.parentNode.removeChild(staleStreakHost);
         if (actions && !document.getElementById('tvAccountBtn')) {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -886,6 +1099,9 @@
         const btn = document.getElementById('tvAccountBtn');
         const mbtn = document.getElementById('tvMobileAccountBtn');
         const due = getDueCards('all').length;
+        const streakDays = computeStreakDays(loadStreak().dates);
+        const streakHtml = buildFireStreakHtml(streakDays);
+        const mStreakHtml = `<span class="tv-acct-streak ${streakDays > 0 ? 'lit' : 'cold'}">🔥 ${streakDays}</span>`;
         if (currentUser) {
             const name = (currentUser.displayName || currentUser.email || 'Student').split('@')[0].split(' ')[0];
             const initials = getUserInitials(currentUser);
@@ -895,20 +1111,20 @@
                 : `<span class="tv-acct-avatar">${esc(initials)}</span>`;
             if (btn) {
                 btn.classList.add('signed-in');
-                btn.innerHTML = `${avatar}<span class="tv-acct-name">${esc(name)}</span><span class="tv-sync-dot ${dotCls}" title="Cloud Sync: ${esc(syncStatus)}"></span>${due > 0 ? `<span class="tv-due-pill" title="${due} flashcards due">${due}</span>` : ''}`;
+                btn.innerHTML = `${avatar}<span class="tv-acct-name">${esc(name)}</span>${streakHtml}<span class="tv-sync-dot ${dotCls}" title="Cloud Sync: ${esc(syncStatus)}"></span>${due > 0 ? `<span class="tv-due-pill" title="${due} flashcards due">${due}</span>` : ''}`;
                 btn.setAttribute('aria-label', `Account: ${name}`);
             }
             if (mbtn) {
-                mbtn.innerHTML = `${avatar} <span>${esc(name)} &bull; Cloud Synced</span>${due > 0 ? `<span class="tv-due-pill">${due} due</span>` : ''}`;
+                mbtn.innerHTML = `${avatar} <span>${esc(name)} &bull; Cloud Synced</span>${mStreakHtml}${due > 0 ? `<span class="tv-due-pill">${due} due</span>` : ''}`;
             }
         } else {
             if (btn) {
                 btn.classList.remove('signed-in');
-                btn.innerHTML = `${SVG_USER}<span class="tv-acct-label">Sign In</span>${due > 0 ? `<span class="tv-due-pill" title="${due} flashcards due">${due}</span>` : ''}`;
+                btn.innerHTML = `${SVG_USER}<span class="tv-acct-label">Sign In</span>${streakHtml}${due > 0 ? `<span class="tv-due-pill" title="${due} flashcards due">${due}</span>` : ''}`;
                 btn.setAttribute('aria-label', 'Sign in to sync progress and flashcards');
             }
             if (mbtn) {
-                mbtn.innerHTML = `${SVG_USER} <span>Sign In / Sync Progress</span>`;
+                mbtn.innerHTML = `${SVG_USER} <span>Sign In / Sync Progress</span>${mStreakHtml}`;
             }
         }
     }
@@ -1032,7 +1248,7 @@
                                 <strong>Shared Class Flashcard Decks</strong>
                                 <button type="button" id="tvClsRefreshDecksBtn" class="tv-acct-sec-btn tv-cls-sm-btn">Refresh</button>
                             </div>
-                            <div id="tvClsDecksList" class="tv-cls-decks-list"><div class="tv-cls-muted">Loading class decks...</div></div>
+                            <div id="tvClsDecksList" class="tv-cls-decks-list"><div class="tv-loading-inline compact"><span class="tv-spinner" aria-hidden="true"></span><span>Loading class decks...</span></div></div>
                         ` : `
                             <form id="tvClsJoinForm" class="tv-cls-join-row">
                                 <input type="text" id="tvClsCodeInput" class="tv-acct-input" placeholder="Class Code (e.g. BAYU-IELTS-26)" maxlength="24" required>
@@ -1065,7 +1281,7 @@
                                     <button type="button" id="tvRefreshRosterBtn" class="tv-acct-sec-btn tv-cls-sm-btn">Refresh Roster</button>
                                 </div>
                             </div>
-                            <div id="tvTeacherRosterWrap" class="tv-cls-roster-wrap"><div class="tv-cls-muted">Loading student roster...</div></div>
+                            <div id="tvTeacherRosterWrap" class="tv-cls-roster-wrap"><div class="tv-loading-inline compact"><span class="tv-spinner" aria-hidden="true"></span><span>Loading student roster...</span></div></div>
                             <form id="tvTeacherDeckForm" class="tv-cls-deck-form">
                                 <strong>Push Shared Weekly Flashcard Deck</strong>
                                 <div class="tv-cls-deck-meta-row">
@@ -1417,6 +1633,7 @@
 
     global.TalkVanceCloud = {
         getUser: () => currentUser,
+        getFirestore: () => (firebaseReady && fbDb && fbMod ? { db: fbDb, mod: fbMod } : null),
         getSyncStatus: () => ({ status: syncStatus, lastSyncedAt }),
         openAccountModal,
         closeAccountModal,

@@ -2293,16 +2293,18 @@
             translateUiPhrases(lang);
             syncOpenPhonemeExplanations(lang);
 
-            // 7. Update switcher button & mobile select
+            // 7. Update switcher buttons in Desktop More menu & Mobile Drawer
             const curMeta = UI_LANGUAGES.find(x => x.code === lang) || UI_LANGUAGES[0];
             const btnFlag = document.getElementById('tvSiteLangFlag');
             const btnCode = document.getElementById('tvSiteLangCode');
             if (btnFlag) btnFlag.innerHTML = MINI_FLAGS[curMeta.code] || MINI_FLAGS.en;
             if (btnCode) btnCode.textContent = curMeta.short;
-            const mobSel = document.getElementById('tvMobileLangSelect');
-            if (mobSel && mobSel.value !== lang) mobSel.value = lang;
+            const moreFlag = document.getElementById('tvMoreLangFlag');
+            const moreCode = document.getElementById('tvMoreLangCode');
+            if (moreFlag) moreFlag.innerHTML = MINI_FLAGS[curMeta.code] || MINI_FLAGS.en;
+            if (moreCode) moreCode.textContent = curMeta.short;
 
-            document.querySelectorAll('.tv-site-lang-opt').forEach(opt => {
+            document.querySelectorAll('.tv-site-lang-opt, .tv-lang-choice-btn').forEach(opt => {
                 opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
             });
         } finally {
@@ -2325,65 +2327,108 @@
         const btn = document.getElementById('tvSiteLangBtn');
         if (menu) menu.classList.add('hidden');
         if (btn) btn.setAttribute('aria-expanded', 'false');
+        const mGrid = document.getElementById('tvMoreLangGrid');
+        const mBtn = document.getElementById('tvMoreLangBtn');
+        if (mGrid) mGrid.classList.add('hidden');
+        if (mBtn) mBtn.setAttribute('aria-expanded', 'false');
     }
 
     function toggleSiteLangMenu() {
-        const menu = document.getElementById('tvSiteLangMenu');
-        const btn = document.getElementById('tvSiteLangBtn');
-        if (!menu) return;
-        const willOpen = menu.classList.contains('hidden');
-        if (global.closeNavMoreMenus) global.closeNavMoreMenus();
-        menu.classList.toggle('hidden', !willOpen);
+        const grid = document.getElementById('tvMoreLangGrid');
+        const btn = document.getElementById('tvMoreLangBtn');
+        if (!grid) return;
+        const willOpen = grid.classList.contains('hidden');
+        grid.classList.toggle('hidden', !willOpen);
         if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
     }
 
     function mountSiteLangSwitcher() {
-        const actions = document.querySelector('.header-actions');
-        if (!actions || document.getElementById('tvSiteLangWrap')) return;
-
         const cur = UI_LANGUAGES.find(x => x.code === getLang()) || UI_LANGUAGES[0];
-        const wrap = document.createElement('div');
-        wrap.id = 'tvSiteLangWrap';
-        wrap.className = 'tv-site-lang-wrap';
-        wrap.innerHTML = `
-            <button type="button" id="tvSiteLangBtn" class="tv-site-lang-btn" aria-haspopup="true" aria-expanded="false" title="Change website language">
-                <span id="tvSiteLangFlag" class="tv-mini-flag">${MINI_FLAGS[cur.code] || MINI_FLAGS.en}</span>
-                <span id="tvSiteLangCode">${cur.short}</span>
-                <svg class="tv-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div id="tvSiteLangMenu" class="tv-site-lang-menu hidden" role="menu">
-                <div class="tv-site-lang-head" data-i18n="site_lang">Site Language</div>
-                ${UI_LANGUAGES.map(l => `
-                    <button type="button" class="tv-site-lang-opt ${l.code === cur.code ? 'active' : ''}" data-lang="${l.code}" role="menuitem">
-                        <span class="tv-mini-flag">${MINI_FLAGS[l.code] || ''}</span>
-                        <span>${l.label}</span>
+
+        // 1. Desktop "More" dropdown settings (Appearance + Language with flags)
+        const moreMenu = document.querySelector('.nav-more-wrap:not(.nav-speaking-wrap) .nav-more-menu');
+        if (moreMenu && !document.getElementById('tvMoreSettingsBlock')) {
+            const block = document.createElement('div');
+            block.id = 'tvMoreSettingsBlock';
+            block.className = 'tv-more-settings-block';
+            block.innerHTML = `
+                <div class="tv-more-divider"></div>
+                <button type="button" id="tvMoreThemeBtn" class="nav-more-item tv-more-theme-btn" role="menuitem">
+                    <span class="tv-more-theme-ico">${SUN_SVG}</span>
+                    <span class="tv-more-theme-lbl">Light Mode</span>
+                    <span class="tv-theme-pill-indicator" aria-hidden="true"><span class="tv-theme-pill-dot"></span></span>
+                </button>
+                <div class="tv-more-lang-wrap">
+                    <button type="button" id="tvMoreLangBtn" class="nav-more-item tv-more-lang-btn" aria-expanded="false">
+                        <span id="tvMoreLangFlag" class="tv-mini-flag">${MINI_FLAGS[cur.code] || MINI_FLAGS.en}</span>
+                        <span data-i18n="site_lang">Language</span>
+                        <span id="tvMoreLangCode" class="tv-more-lang-code">${cur.short}</span>
+                        <svg class="tv-ico tv-more-lang-chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
-                `).join('')}
-            </div>
-        `;
-        actions.insertBefore(wrap, actions.firstChild);
-
-        wrap.querySelector('#tvSiteLangBtn').addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleSiteLangMenu();
-        });
-        wrap.querySelectorAll('.tv-site-lang-opt').forEach(opt => {
-            opt.addEventListener('click', () => setLang(opt.getAttribute('data-lang')));
-        });
-
-        const drawer = document.getElementById('mobileNavDrawer');
-        if (drawer && !document.getElementById('tvMobileLangRow')) {
-            const row = document.createElement('div');
-            row.id = 'tvMobileLangRow';
-            row.className = 'tv-mobile-lang-row';
-            row.innerHTML = `
-                <label for="tvMobileLangSelect" data-i18n="site_lang">Site Language</label>
-                <select id="tvMobileLangSelect" class="tv-mobile-lang-select">
-                    ${UI_LANGUAGES.map(l => `<option value="${l.code}" ${l.code === cur.code ? 'selected' : ''}>${l.label}</option>`).join('')}
-                </select>
+                    <div id="tvMoreLangGrid" class="tv-more-lang-grid hidden">
+                        ${UI_LANGUAGES.map(l => `
+                            <button type="button" class="tv-lang-choice-btn ${l.code === cur.code ? 'active' : ''}" data-lang="${l.code}" title="${l.label}">
+                                <span class="tv-mini-flag">${MINI_FLAGS[l.code] || ''}</span>
+                                <span>${l.short}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
             `;
-            drawer.appendChild(row);
-            row.querySelector('#tvMobileLangSelect').addEventListener('change', (e) => setLang(e.target.value));
+            moreMenu.appendChild(block);
+
+            block.querySelector('#tvMoreThemeBtn')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                runCelestialThemeToggle();
+            });
+            block.querySelector('#tvMoreLangBtn')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleSiteLangMenu();
+            });
+            block.querySelectorAll('.tv-lang-choice-btn').forEach(opt => {
+                opt.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    setLang(opt.getAttribute('data-lang'));
+                });
+            });
+        }
+
+        // 2. Mobile Hamburger Drawer settings (Light/Dark Mode + Language with flags)
+        const drawer = document.getElementById('mobileNavDrawer');
+        if (drawer && !document.getElementById('tvMobileSettingsBlock')) {
+            const sec = document.createElement('div');
+            sec.id = 'tvMobileSettingsBlock';
+            sec.className = 'tv-drawer-settings';
+            sec.innerHTML = `
+                <button type="button" id="tvDrawerThemeBtn" class="tv-drawer-theme-btn">
+                    <span class="tv-drawer-theme-left">
+                        <span class="tv-drawer-theme-ico">${SUN_SVG}</span>
+                        <span class="tv-drawer-theme-lbl">Light Mode</span>
+                    </span>
+                    <span class="tv-theme-pill-indicator" aria-hidden="true"><span class="tv-theme-pill-dot"></span></span>
+                </button>
+                <div class="tv-drawer-lang-section">
+                    <div class="tv-drawer-lang-head" data-i18n="site_lang">Website Language</div>
+                    <div id="tvDrawerLangGrid" class="tv-drawer-lang-grid">
+                        ${UI_LANGUAGES.map(l => `
+                            <button type="button" class="tv-lang-choice-btn ${l.code === cur.code ? 'active' : ''}" data-lang="${l.code}">
+                                <span class="tv-mini-flag">${MINI_FLAGS[l.code] || ''}</span>
+                                <span>${l.label}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            drawer.appendChild(sec);
+
+            sec.querySelector('#tvDrawerThemeBtn')?.addEventListener('click', () => {
+                runCelestialThemeToggle();
+            });
+            sec.querySelectorAll('.tv-lang-choice-btn').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    setLang(opt.getAttribute('data-lang'));
+                });
+            });
         }
     }
 
@@ -2455,6 +2500,22 @@
             btn.classList.toggle('dark-active', isDark);
             btn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
             btn.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+        }
+        const moreThemeBtn = document.getElementById('tvMoreThemeBtn');
+        if (moreThemeBtn) {
+            moreThemeBtn.classList.toggle('dark-active', isDark);
+            const ico = moreThemeBtn.querySelector('.tv-more-theme-ico');
+            const lbl = moreThemeBtn.querySelector('.tv-more-theme-lbl');
+            if (ico) ico.innerHTML = isDark ? MOON_SVG : SUN_SVG;
+            if (lbl) lbl.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+        }
+        const drawerThemeBtn = document.getElementById('tvDrawerThemeBtn');
+        if (drawerThemeBtn) {
+            drawerThemeBtn.classList.toggle('dark-active', isDark);
+            const ico = drawerThemeBtn.querySelector('.tv-drawer-theme-ico');
+            const lbl = drawerThemeBtn.querySelector('.tv-drawer-theme-lbl');
+            if (ico) ico.innerHTML = isDark ? MOON_SVG : SUN_SVG;
+            if (lbl) lbl.textContent = isDark ? 'Dark Mode' : 'Light Mode';
         }
         document.querySelectorAll('img[data-light-src][data-dark-src]').forEach(img => {
             img.src = isDark ? img.getAttribute('data-dark-src') : img.getAttribute('data-light-src');
@@ -2537,7 +2598,7 @@
         if (document.getElementById('tvCloudScriptLoader') || global.TalkVanceCloud) return;
         const s = document.createElement('script');
         s.id = 'tvCloudScriptLoader';
-        s.src = '/static/javascript/talkvance-cloud.js?v=44';
+        s.src = '/static/javascript/talkvance-cloud.js?v=60';
         s.defer = true;
         document.head.appendChild(s);
     }

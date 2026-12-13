@@ -24,7 +24,7 @@
         <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3cb1f5">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="stylesheet" href="/static/css/style-new.css?v=55">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=60">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
@@ -79,7 +79,7 @@
             background: rgba(99, 102, 241, 0.15);
             border: 1px solid rgba(99, 102, 241, 0.3);
             border-radius: var(--radius-full);
-            color: #a5b4fc;
+            color: #7dd3fc;
             font-size: 0.82rem;
             font-weight: 600;
         }
@@ -307,7 +307,7 @@
 
         .speed-pill-btn.active {
             background: var(--accent-cyan);
-            color: #090d16;
+            color: #090d1a;
             border-color: var(--accent-cyan);
         }
 
@@ -337,7 +337,7 @@
             font-family: 'Newsreader', Georgia, serif;
             font-size: 1.25rem;
             line-height: 1.85;
-            color: #e5e7eb;
+            color: #e2e8f0;
             display: flex;
             flex-direction: column;
             gap: 22px;
@@ -371,7 +371,7 @@
             border-radius: var(--radius-full);
             background: rgba(99, 102, 241, 0.15);
             border: 1px solid rgba(99, 102, 241, 0.3);
-            color: #a5b4fc;
+            color: #7dd3fc;
             font-family: var(--font-main);
             font-size: 0.78rem;
             font-weight: 700;
@@ -388,7 +388,7 @@
         /* Phoneme Highlights */
         .focus-r {
             font-weight: 700;
-            color: #38bdf8;
+            color: #3cb1f5;
             background: rgba(56, 189, 248, 0.12);
             padding: 1px 4px;
             border-radius: 4px;
@@ -398,7 +398,7 @@
 
         .focus-t {
             font-weight: 700;
-            color: #facc15;
+            color: #f59e0b;
             background: rgba(250, 204, 21, 0.12);
             padding: 1px 4px;
             border-radius: 4px;
@@ -417,7 +417,7 @@
         }
 
         [data-theme="dark"] .focus-sound {
-            color: #38bdf8;
+            color: #3cb1f5;
             background: rgba(56, 189, 248, 0.14);
         }
 
@@ -488,7 +488,8 @@
     <meta name="twitter:title" content="Folklore Stories & Phonemic Shadowing | TalkVance">
     <meta name="twitter:description" content="Read and shadow classic world folklore stories in a 3D flip-book with phoneme highlights, word translations, and native audio.">
     <meta name="twitter:image" content="https://talkvance.netlify.app/static/images/talkvance_hero_stack_light.webp">
-    <script src="/static/javascript/talkvance-mascots.js?v=55"></script>
+    <script src="/static/javascript/talkvance-guard.js?v=58"></script>
+    <script src="/static/javascript/talkvance-mascots.js?v=58"></script>
 </head>
 <body>
     <div class="bg-glow bg-glow-1"></div>
@@ -508,7 +509,6 @@
                             <span class="brand-name">Talk<span class="brand-blue">Vance</span></span>
                         </a>
                         <span class="brand-slogan">Advance Your Voice</span>
-                        <span class="brand-author">Made by <a href="https://www.linkedin.com/in/bayuaji-istanto" target="_blank" rel="noopener noreferrer" class="creator-link">Bayuaji A.I.</a></span>
                     </div>
                 </div>
 
@@ -531,23 +531,23 @@
                         <div class="nav-more-menu nav-speaking-menu hidden" role="menu">
                             <a href="/arena" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
-                                <span>Speaking Accuracy</span>
+                                <span class="tv-nav-txt"><span>Speaking Accuracy</span><small class="tv-nav-sub">Speak aloud and check your score</small></span>
                             </a>
                             <a href="/phonics" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 4v16"/><path d="M14 7v10"/><path d="M18 10v4"/><path d="M22 12h-2"/></svg>
-                                <span>Phonemes</span>
+                                <span class="tv-nav-txt"><span>Phonemes &amp; Alphabets</span><small class="tv-nav-sub">Learn every sound and letter</small></span>
                             </a>
                             <a href="/conversations" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
-                                <span>Roleplay</span>
+                                <span class="tv-nav-txt"><span>Roleplay</span><small class="tv-nav-sub">Practice real-life conversations</small></span>
                             </a>
                             <a href="/frameworks" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus()">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                                <span>Frameworks</span>
+                                <span class="tv-nav-txt"><span>Frameworks</span><small class="tv-nav-sub">Organize clear spoken answers</small></span>
                             </a>
                             <a href="/stories" class="nav-more-item active-sub" role="menuitem" onclick="closeNavMoreMenus()">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                                <span>Stories</span>
+                                <span class="tv-nav-txt"><span>Stories</span><small class="tv-nav-sub">Listen and read along slowly</small></span>
                             </a>
                         </div>
                     </div>
@@ -559,6 +559,10 @@
                         <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span>
                         <span>Vocabulary</span>
                     </a>
+                    <a href="/private" class="nav-tab" title="1-on-1 Classes &amp; Teaching Schedule">
+                        <span class="nav-symbol"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                        <span>Private Classes</span>
+                    </a>
                     <div class="nav-more-wrap">
                         <button type="button" class="nav-tab nav-more-btn nav-more-only-btn" onclick="toggleNavMoreMenu(this)" aria-expanded="false" aria-haspopup="true" title="More">
                             <span class="nav-more-lbl">More</span>
@@ -567,15 +571,11 @@
                         <div class="nav-more-menu hidden" role="menu">
                             <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openRealConvModal();">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                                <span>Real Conversations</span>
-                            </button>
-                            <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openPrivateCourseModal();">
-                                <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                                <span>Private Classes</span>
+                                <span class="tv-nav-txt"><span>Talk with People</span><small class="tv-nav-sub">Practice live with learners worldwide</small></span>
                             </button>
                             <button type="button" class="nav-more-item" role="menuitem" onclick="closeNavMoreMenus(); openSupportUsModal();">
                                 <svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-                                <span>Support Us</span>
+                                <span class="tv-nav-txt"><span>Support Us</span><small class="tv-nav-sub">Help keep TalkVance 100% free</small></span>
                             </button>
                         </div>
                     </div>
@@ -851,8 +851,8 @@
         <a href="/speaking" class="mobile-drawer-item active"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span><span>Speaking</span></span></a>
         <a href="/grammar" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/><path d="M17.5 14v7"/></svg></span><span>Grammar</span></span></a>
         <a href="/vocabulary" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span><span>Vocabulary</span></span></a>
-        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openPrivateCourseModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span>Private Classes</span></span></button>
-        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openRealConvModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Real Conversations</span></span></button>
+        <a href="/private" class="mobile-drawer-item"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>Private Classes</span></span></a>
+        <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openRealConvModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Talk with People</span></span></button>
         <button type="button" class="mobile-drawer-item" onclick="closeMobileNav(); openSupportUsModal();"><span class="mobile-drawer-item-left"><span><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span>Support Us</span></span></button>
     </nav>
 
@@ -1028,8 +1028,8 @@
     </div>
 
     <!-- Stories Audio & Icon Engines -->
-    <script src="/static/javascript/talkvance-audio.js?v=55"></script>
-    <script src="/static/javascript/talkvance-icons.js?v=55"></script>
+    <script src="/static/javascript/talkvance-audio.js?v=58"></script>
+    <script src="/static/javascript/talkvance-icons.js?v=58"></script>
     <!-- Stories Database & Controller (Lazy Per-Language Packs) -->
     <script>
         const IS_NETLIFY_STORIES = (window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost') || true;
@@ -1133,7 +1133,7 @@
             const icons = window.TalkVanceIcons;
             const cardsHtml = STORY_LANGUAGES_META.map(l => {
                 const flagHtml = icons ? icons.renderFlag(l.code, 74) : '';
-                const photoUrl = `${l.img || ('/static/images/story_cards/' + l.code + '.webp')}?v=55`;
+                const photoUrl = `${l.img || ('/static/images/story_cards/' + l.code + '.webp')}?v=58`;
                 const countLabel = l.meta || `${l.count || 0} Stories`;
                 return `
                     <button type="button" class="gm-lang-slide-card live" data-lang="${l.code}" onclick="if(!window.__storyCarouselDragged)selectStoryLanguage('${l.code}')">
@@ -2211,7 +2211,7 @@
             });
         }
     </script>
-    <script src="/static/javascript/talkvance-modals.js?v=55"></script>
-    <script src="/static/javascript/talkvance-i18n.js?v=55"></script>
+    <script src="/static/javascript/talkvance-modals.js?v=58"></script>
+    <script src="/static/javascript/talkvance-i18n.js?v=58"></script>
 </body>
 </html>

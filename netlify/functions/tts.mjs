@@ -6,6 +6,8 @@
  * - Supports all 14 practice languages + Google Translate output languages
  */
 
+import { guardRequest, SECURITY_HEADERS } from "./_security.mjs";
+
 const LANG_CODE_MAP = {
   en: "en",
   de: "de",
@@ -100,11 +102,11 @@ async function fetchFromEndpoint(ttsUrl, timeoutMs = 1600) {
       throw new Error(`Upstream HTTP ${upstream.status}`);
     }
     const ct = (upstream.headers.get("content-type") || "").toLowerCase();
-    const buf = Buffer.from(await upstream.arrayBuffer());
-    if (buf.length < 128 || (ct && ct.includes("text/html"))) {
+    const bytes = new Uint8Array(await upstream.arrayBuffer());
+    if (bytes.byteLength < 128 || (ct && ct.includes("text/html"))) {
       throw new Error("Invalid non-audio TTS response");
     }
-    return buf;
+    return bytes;
   } finally {
     clearTimeout(timer);
   }
@@ -122,23 +124,39 @@ async function fetchTtsChunk(tl, part) {
   }
 }
 
+function concatUint8Arrays(chunks) {
+  let total = 0;
+  for (const c of chunks) total += c.byteLength;
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    out.set(c, offset);
+    offset += c.byteLength;
+  }
+  return out;
+}
+
 function audioResponse(audio) {
   return new Response(audio, {
     status: 200,
     headers: {
       "Content-Type": "audio/mpeg",
-      "Content-Length": String(audio.length),
+      "Content-Length": String(audio.byteLength),
       "Accept-Ranges": "bytes",
       "Cache-Control": "public, max-age=31536000, immutable",
       "Netlify-CDN-Cache-Control": "public, durable, max-age=31536000, immutable",
       "Netlify-Vary": "query=text|lang",
+      ...SECURITY_HEADERS,
     },
   });
 }
 
 export default async (req) => {
+  const blocked = guardRequest(req, { bucket: "tts", maxPerMin: 90, maxBytes: 16384 });
+  if (blocked) return blocked;
+
   const url = new URL(req.url);
-  const text = (url.searchParams.get("text") || "").trim();
+  const text = (url.searchParams.get("text") || "").trim().slice(0, 600);
   const lang = (url.searchParams.get("lang") || "en").toLowerCase().trim();
 
   if (!text) {
@@ -156,7 +174,7 @@ export default async (req) => {
 
   try {
     const buffers = await Promise.all(parts.map((part) => fetchTtsChunk(tl, part)));
-    const audio = buffers.length === 1 ? buffers[0] : Buffer.concat(buffers);
+    const audio = buffers.length === 1 ? buffers[0] : concatUint8Arrays(buffers);
     memSet(cacheKey, audio);
     return audioResponse(audio);
   } catch (err) {

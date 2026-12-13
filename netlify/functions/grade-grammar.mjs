@@ -6,13 +6,44 @@
 
 import { analyzeEnglishProposedFix } from "./_english_coach.mjs";
 import { callTalkVanceAI } from "./_ai_client.mjs";
+import { getEnvVar, guardRequest, SECURITY_HEADERS } from "./_security.mjs";
+
+function enrichGrammarFeedback(payload) {
+  if (!payload || typeof payload !== "object" || payload.strength !== undefined || payload.error) {
+    return payload;
+  }
+  const fb = payload.feedback_boxes && typeof payload.feedback_boxes === "object" ? payload.feedback_boxes : {};
+  const passed = Boolean(payload.passed);
+  const corr = String(payload.corrected_sentence || payload.proposed_fix || "").trim();
+  const rel = String(fb.relevancy || (passed
+    ? "On-topic! Your spoken response matches the prompt and task goal."
+    : (payload.fix || "Your response missed the target prompt or language requirement. Answer the task cue directly."))).trim();
+  const gr = String(fb.grammar || (passed && !payload.fix
+    ? "Clean grammar! Your sentence structure accurately follows the lesson rule."
+    : (payload.fix || payload.proposed_explanation || "Review the grammar formula above and adjust the verb or particle form."))).trim();
+  const pr = String(fb.pronunciation || (passed
+    ? "Clear vocal delivery. Maintain steady stress on content words and smooth sentence rhythm."
+    : "Speak slightly slower and articulate each target syllable clearly near your microphone.")).trim();
+  const sug = String(fb.suggestion || corr).trim();
+  return {
+    ...payload,
+    feedback_boxes: {
+      relevancy: rel,
+      grammar: gr,
+      pronunciation: pr,
+      suggestion: sug,
+    },
+  };
+}
 
 function jsonResponse(payload, status = 200) {
-  return new Response(JSON.stringify(payload), {
+  const out = enrichGrammarFeedback(payload);
+  return new Response(JSON.stringify(out), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
+      ...SECURITY_HEADERS,
     },
   });
 }
@@ -499,6 +530,8 @@ async function callGroqJson(_unusedKey, messages) {
 }
 
 export default async (req) => {
+  const blocked = guardRequest(req, { bucket: "grade-grammar", maxPerMin: 45, maxBytes: 128 * 1024 });
+  if (blocked) return blocked;
   if (req.method !== "POST") {
     return jsonResponse({ error: "Method not allowed" }, 405);
   }
@@ -515,19 +548,15 @@ export default async (req) => {
       de: "German",
       ja: "Japanese",
       ko: "Korean",
+      ru: "Russian",
+      pt: "Portuguese",
+      tr: "Turkish",
+      id: "Indonesian",
       en: "English",
     };
     const langName = String(body.language_name || langMap[langCode] || "English").trim();
-    const groqApiKey = (
-      (typeof Netlify !== "undefined" && Netlify.env?.get("GROQ_API_KEY")) ||
-      process.env.GROQ_API_KEY ||
-      ""
-    ).trim();
-    const geminiApiKey = (
-      (typeof Netlify !== "undefined" && Netlify.env?.get("GEMINI_API_KEY")) ||
-      process.env.GEMINI_API_KEY ||
-      ""
-    ).trim();
+    const groqApiKey = getEnvVar("GROQ_API_KEY");
+    const geminiApiKey = getEnvVar("GEMINI_API_KEY");
     const hasAiKey = Boolean(groqApiKey || geminiApiKey);
 
     const cefrLevel = String(body.level || "A1").toUpperCase();
@@ -607,7 +636,8 @@ export default async (req) => {
       "- If they spoke the wrong language, gave an unrelated/nonsense answer, missed the prompt cue, or broke the must_check rule, you MUST set passed: false, score between 15 and 55, directly reference what they actually said in `fix` (in " + coachLangDesc + ", max 25 words), write `praise` in " + coachLangDesc + ", and provide a natural `corrected_sentence` in " + langName + ". " +
       "- Only set passed: true (score 82-100) when the spoken sentence genuinely satisfies the task and grammar rule in " + langName + ". " +
       "Ignore missing punctuation/capitalization from speech-to-text, and ignore rules listed in ignore_rules. " +
-      "Return ONLY valid JSON: {\"passed\": boolean, \"score\": number, \"praise\": string, \"fix\": string, \"corrected_sentence\": string}.";
+      "Also include feedback_boxes with exact keys: relevancy (whether it fits the topic/task, and if not what is missing), grammar (specific grammar mistakes and how to fix them), pronunciation (practical pronunciation/fluency tip), and suggestion (polished improved version of THEIR answer, or a natural on-topic sentence if completely off-topic). " +
+      "Return ONLY valid JSON: {\"passed\": boolean, \"score\": number, \"praise\": string, \"fix\": string, \"corrected_sentence\": string, \"feedback_boxes\": {\"relevancy\": string, \"grammar\": string, \"pronunciation\": string, \"suggestion\": string}}.";
 
     const userPayload = {
       language: langName,
@@ -639,6 +669,7 @@ export default async (req) => {
         praise: String(parsed.praise || (passed ? "Great job!" : "Needs a quick fix!")).trim(),
         fix: passed ? "" : String(parsed.fix || "Check the formula above and try again.").trim(),
         corrected_sentence: String(parsed.corrected_sentence || (passed ? transcript : body.model_answer || "")).trim(),
+        feedback_boxes: parsed.feedback_boxes && typeof parsed.feedback_boxes === "object" ? parsed.feedback_boxes : undefined,
         ai_used: true,
       });
     } catch {

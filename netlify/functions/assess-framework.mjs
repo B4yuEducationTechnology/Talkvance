@@ -5,6 +5,7 @@
  */
 
 import { callTalkVanceAI } from "./_ai_client.mjs";
+import { guardRequest, SECURITY_HEADERS } from "./_security.mjs";
 
 const FRAMEWORK_SPECS = {
   prep: {
@@ -14,6 +15,14 @@ const FRAMEWORK_SPECS = {
       { id: "reason", label: "R - Reason", desc: "Logical explanation of why the stance holds" },
       { id: "example", label: "E - Example", desc: "Concrete real-life illustration, detail, or story" },
       { id: "point2", label: "P - Point (Wrap)", desc: "Crisp concluding takeaway reinforcing the main claim" },
+    ],
+  },
+  aaa: {
+    name: "AAA (Answer, Add Details, Anecdote)",
+    stages: [
+      { id: "answer", label: "A - Answer", desc: "Direct, clear answer to the prompt in the opening sentence" },
+      { id: "details", label: "A - Add Details", desc: "Specific reasons, descriptions, or concrete context explaining your answer" },
+      { id: "anecdote", label: "A - Anecdote", desc: "A short personal story, real moment, or specific experience illustrating the point" },
     ],
   },
   wsnw: {
@@ -43,10 +52,34 @@ const FRAMEWORK_SPECS = {
   },
 };
 
+function enrichFrameworkBoxes(payload) {
+  if (!payload || typeof payload !== "object" || payload.error || !payload.stages) {
+    return payload;
+  }
+  const fb = payload.feedback_boxes && typeof payload.feedback_boxes === "object" ? payload.feedback_boxes : {};
+  const missing = Object.values(payload.stages || {}).filter((s) => s && !s.detected).map((s) => s.label);
+  const rel = String(fb.relevancy || payload.coaching_summary || (missing.length ? `Complete the missing stage(s): ${missing.join(", ")}.` : "Strong relevant answer covering every stage.")).trim();
+  const gr = String(fb.grammar || "Review verb tense consistency and sentence connectors across your transitions.").trim();
+  const pr = String(fb.pronunciation || payload.pronunciation_note || "Articulate key content words clearly and pause briefly between framework sections.").trim();
+  const sug = String(fb.suggestion || payload.model_rewrite || "").trim();
+  const fwFlu = String(fb.framework_fluency || `${payload.next_fix || ""} ${payload.strength ? "Strength: " + payload.strength : ""}`.trim()).trim();
+  return {
+    ...payload,
+    feedback_boxes: {
+      relevancy: rel,
+      grammar: gr,
+      pronunciation: pr,
+      suggestion: sug,
+      framework_fluency: fwFlu,
+    },
+  };
+}
+
 function jsonResponse(payload, status = 200) {
-  return new Response(JSON.stringify(payload), {
+  const out = enrichFrameworkBoxes(payload);
+  return new Response(JSON.stringify(out), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...SECURITY_HEADERS },
   });
 }
 
@@ -69,6 +102,9 @@ function deterministicFallback(frameworkKey, transcript, spec) {
     task: /\b(my role|responsible for|needed to|had to|goal was|challenge was|assigned|expected to|task was)\b/i,
     action: /\b(so i|i decided|i created|i built|i redesigned|i led|i organized|i stepped in|i proposed|i implemented|i worked)\b/i,
     result: /\b(as a result|resulted in|ended up|increased|reduced|saved|improved|successfully|outcome|learned|achieved)\b/i,
+    answer: /\b(yes|no|definitely|personally|i really|my favorite|i prefer|i think|i believe|honestly)\b/i,
+    details: /\b(because|especially|specifically|in fact|usually|what makes it|the reason|moreover|another detail)\b/i,
+    anecdote: /\b(one time|last year|last week|for example|i remember when|there was a time|back when|recently i)\b/i,
   };
 
   const stages = {};
@@ -102,7 +138,8 @@ function deterministicFallback(frameworkKey, transcript, spec) {
 }
 
 export default async (req) => {
-  if (req.method === "OPTIONS") return jsonResponse({ ok: true });
+  const blocked = guardRequest(req, { bucket: "assess-framework", maxPerMin: 40, maxBytes: 4 * 1024 * 1024 });
+  if (blocked) return blocked;
   if (req.method !== "POST") return jsonResponse({ error: "Method not allowed" }, 405);
 
   try {
@@ -141,7 +178,14 @@ Return STRICT JSON ONLY with this exact schema:
   "strength": "1 specific strength quoting their actual words",
   "next_fix": "1 highest-leverage concrete upgrade for their next attempt",
   "pronunciation_note": "1 concise sentence on vocal delivery, stress, or rhythm (empty string if no audio attached)",
-  "model_rewrite": "A crisp, natural 45-70 word model rewrite of the speaker's OWN idea cleanly hitting all ${spec.stages.length} stages of ${spec.name}"
+  "model_rewrite": "A crisp, natural 45-70 word model rewrite of the speaker's OWN idea cleanly hitting all ${spec.stages.length} stages of ${spec.name}",
+  "feedback_boxes": {
+    "relevancy": "Whether answer fits the prompt & task achievement (say directly what is missing if incomplete)",
+    "grammar": "Specific grammatical mistakes made and how to fix them (or praise clean structures)",
+    "pronunciation": "Which parts of pronunciation/clarity can be improved and how",
+    "framework_fluency": "Specific advice on pacing WPM, filler words, awkward pauses, and ${spec.name} stage transitions",
+    "suggestion": "1 polished improved sentence of the speaker's OWN previous answer (or natural on-topic sentence if off-topic)"
+  }
 }`;
 
     const userPrompt = `Prompt: "${prompt || "General speaking topic"}"
@@ -187,6 +231,7 @@ Speaker transcript: "${transcript}"`;
         next_fix: String(data?.next_fix || "").trim(),
         pronunciation_note: String(data?.pronunciation_note || "").trim(),
         model_rewrite: String(data?.model_rewrite || "").trim(),
+        feedback_boxes: data?.feedback_boxes && typeof data.feedback_boxes === "object" ? data.feedback_boxes : undefined,
         ai_used: true,
         provider,
         model,

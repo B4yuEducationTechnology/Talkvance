@@ -97,6 +97,10 @@
     let activeInterval = null;
     let recTimerInterval = null;
     let recStartTime = 0;
+    let swIntervals = {};
+    let swElapsed = {};
+    let ayaSeqToken = 0;
+    let ayaSeqTimeout = null;
     let mediaStream = null;
     let mediaRecorder = null;
     let audioChunks = [];
@@ -195,12 +199,189 @@
         }
     }
 
+    function stopAyaSequence() {
+        ayaSeqToken += 1;
+        if (ayaSeqTimeout) {
+            clearTimeout(ayaSeqTimeout);
+            ayaSeqTimeout = null;
+        }
+        const pill = document.getElementById('ieAyaSpeakingPill');
+        if (pill) pill.classList.add('hidden');
+    }
+
     function clearTimersAndMedia() {
         if (activeInterval) { clearInterval(activeInterval); activeInterval = null; }
         if (recTimerInterval) { clearInterval(recTimerInterval); recTimerInterval = null; }
+        Object.keys(swIntervals).forEach(k => {
+            if (swIntervals[k]) { clearInterval(swIntervals[k]); delete swIntervals[k]; }
+        });
+        stopAyaSequence();
         stopRecordingIfActive(true);
         if (window.TalkVanceAudio) window.TalkVanceAudio.stopAll();
     }
+
+    function speakAyaSequence(segments, opts = {}) {
+        const list = (Array.isArray(segments) ? segments : []).filter(s => s && s.text);
+        stopAyaSequence();
+        if (!list.length) {
+            if (typeof opts.onDone === 'function') opts.onDone();
+            return;
+        }
+        const myToken = ayaSeqToken;
+        const setPill = (active, txt) => {
+            const p = document.getElementById(opts.pillId || 'ieAyaSpeakingPill');
+            if (!p) return;
+            p.classList.toggle('hidden', !active);
+            const lbl = p.querySelector('.ie-aya-pill-txt');
+            if (lbl && txt) lbl.textContent = txt;
+        };
+        setPill(true, opts.label || 'Examiner Aya is speaking...');
+
+        function runAt(idx) {
+            if (myToken !== ayaSeqToken) return;
+            if (idx >= list.length) {
+                setPill(false);
+                if (typeof opts.onDone === 'function') opts.onDone();
+                return;
+            }
+            const seg = list[idx];
+            if (list[idx + 1] && list[idx + 1].text) {
+                preloadIeltsAudio(list[idx + 1].text);
+            }
+            const advance = () => {
+                if (myToken !== ayaSeqToken) return;
+                const pauseMs = typeof seg.pauseMs === 'number' ? seg.pauseMs : 600;
+                ayaSeqTimeout = setTimeout(() => {
+                    ayaSeqTimeout = null;
+                    runAt(idx + 1);
+                }, pauseMs);
+            };
+            if (window.TalkVanceAudio && typeof window.TalkVanceAudio.playText === 'function') {
+                window.TalkVanceAudio.playText(seg.text, 'en', seg.rate || 0.94, advance);
+            } else {
+                advance();
+            }
+        }
+        runAt(0);
+    }
+
+    function formatExamDateNatural() {
+        try {
+            return new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        } catch (_) {
+            return 'today';
+        }
+    }
+
+    function getTimeOfDayGreeting() {
+        const hr = new Date().getHours();
+        if (hr < 12) return 'Good morning';
+        if (hr < 18) return 'Good afternoon';
+        return 'Good evening';
+    }
+
+    function extractFirstName(raw) {
+        let s = String(raw || '').trim();
+        if (!s) return '';
+        s = s.replace(/^(?:hello|hi|hey|good\s+(?:morning|afternoon|evening))[,.\s!]*/i, '');
+        s = s.replace(/^(?:my\s+full\s+name\s+is|my\s+name\s+is|you\s+can\s+call\s+me|call\s+me|this\s+is|it'?s|i\s+am|i'?m)\s+/i, '');
+        s = s.replace(/[^a-zA-Z\s'-]/g, ' ').trim();
+        const first = (s.split(/\s+/).filter(Boolean)[0] || '').slice(0, 24);
+        if (!first) return '';
+        return first.charAt(0).toUpperCase() + first.slice(1);
+    }
+
+    function formatPart2DescribeTopic(prompt) {
+        let s = String(prompt || '').trim().replace(/[.!?]+$/, '');
+        if (/^describe\b/i.test(s)) return s.charAt(0).toLowerCase() + s.slice(1);
+        return 'describe ' + (s.charAt(0).toLowerCase() + s.slice(1));
+    }
+
+    function formatPart2SummaryPhrase(part2Obj) {
+        const raw = (part2Obj && (part2Obj.title || part2Obj.prompt)) || 'that topic';
+        let s = String(raw).trim().replace(/^describe\s+/i, '').replace(/[.!?]+$/, '');
+        if (!s) return 'that topic';
+        return s.charAt(0).toLowerCase() + s.slice(1);
+    }
+
+    function renderIeltsStopwatchHtml(swKey, targetSec = 0) {
+        const sec = Number(swElapsed[swKey] || 0);
+        const running = Boolean(swIntervals[swKey]);
+        const over = targetSec > 0 && sec > targetSec ? (sec - targetSec) : 0;
+        const overBadge = over > 0 ? `+${fmtSec(over)} over ${fmtSec(targetSec)}` : '';
+        return `
+            <div class="ie-stopwatch-bar" data-sw-key="${esc(swKey)}" data-sw-target="${targetSec}">
+                <span class="ie-sw-label">${ICO.clock} Stopwatch</span>
+                <span id="ieSwTime_${esc(swKey)}" class="ie-sw-time ${over > 0 ? 'overrun' : ''}">${fmtSec(sec)}</span>
+                <span id="ieSwOver_${esc(swKey)}" class="ie-sw-overrun ${over > 0 ? '' : 'hidden'}">${esc(overBadge)}</span>
+                <button type="button" id="ieSwToggle_${esc(swKey)}" class="ie-sw-btn ${running ? 'running' : ''}" onclick="toggleIeltsStopwatch('${esc(swKey)}', ${targetSec})">${running ? 'Pause' : (sec > 0 ? 'Resume' : 'Start Stopwatch')}</button>
+                <button type="button" class="ie-sw-btn reset" onclick="resetIeltsStopwatch('${esc(swKey)}', ${targetSec})">Reset</button>
+            </div>
+        `;
+    }
+
+    window.toggleIeltsStopwatch = function (swKey, targetSec = 0) {
+        if (!swKey) return;
+        const timeEl = document.getElementById(`ieSwTime_${swKey}`);
+        const overEl = document.getElementById(`ieSwOver_${swKey}`);
+        const btnEl = document.getElementById(`ieSwToggle_${swKey}`);
+        if (swIntervals[swKey]) {
+            clearInterval(swIntervals[swKey]);
+            delete swIntervals[swKey];
+            if (btnEl) {
+                btnEl.classList.remove('running');
+                btnEl.textContent = (swElapsed[swKey] || 0) > 0 ? 'Resume' : 'Start Stopwatch';
+            }
+            return;
+        }
+        if (btnEl) {
+            btnEl.classList.add('running');
+            btnEl.textContent = 'Pause';
+        }
+        swIntervals[swKey] = setInterval(() => {
+            swElapsed[swKey] = Number(swElapsed[swKey] || 0) + 1;
+            const s = swElapsed[swKey];
+            const tEl = document.getElementById(`ieSwTime_${swKey}`);
+            const oEl = document.getElementById(`ieSwOver_${swKey}`);
+            if (!tEl) {
+                clearInterval(swIntervals[swKey]);
+                delete swIntervals[swKey];
+                return;
+            }
+            tEl.textContent = fmtSec(s);
+            if (targetSec > 0 && s > targetSec) {
+                const diff = s - targetSec;
+                tEl.classList.add('overrun');
+                if (oEl) {
+                    oEl.textContent = `+${fmtSec(diff)} over ${fmtSec(targetSec)}`;
+                    oEl.classList.remove('hidden');
+                }
+            }
+        }, 1000);
+        if (timeEl) timeEl.textContent = fmtSec(swElapsed[swKey] || 0);
+        if (overEl && (!targetSec || (swElapsed[swKey] || 0) <= targetSec)) overEl.classList.add('hidden');
+    };
+
+    window.resetIeltsStopwatch = function (swKey, targetSec = 0) {
+        if (!swKey) return;
+        if (swIntervals[swKey]) { clearInterval(swIntervals[swKey]); delete swIntervals[swKey]; }
+        swElapsed[swKey] = 0;
+        const timeEl = document.getElementById(`ieSwTime_${swKey}`);
+        const overEl = document.getElementById(`ieSwOver_${swKey}`);
+        const btnEl = document.getElementById(`ieSwToggle_${swKey}`);
+        if (timeEl) {
+            timeEl.textContent = '0:00';
+            timeEl.classList.remove('overrun');
+        }
+        if (overEl) {
+            overEl.textContent = '';
+            overEl.classList.add('hidden');
+        }
+        if (btnEl) {
+            btnEl.classList.remove('running');
+            btnEl.textContent = 'Start Stopwatch';
+        }
+    };
 
     window.playIeltsAudio = function (text, rate = 1.0, onEnd = null) {
         if (!text) return;
@@ -352,8 +533,15 @@
             if (timerEl) {
                 timerEl.innerText = '0:00';
                 recTimerInterval = setInterval(() => {
+                    const secNow = (Date.now() - recStartTime) / 1000;
                     const el = document.getElementById(timerId);
-                    if (el) el.innerText = fmtSec((Date.now() - recStartTime) / 1000);
+                    if (el) el.innerText = fmtSec(secNow);
+                    if (btnId === 'ieMockMicBtn' && mockState && mockState.phase === 'part2' && secNow >= 120 && !mockState.p2TwoMinCued) {
+                        mockState.p2TwoMinCued = true;
+                        playIeltsAudio('Thank you.', 0.94);
+                        const stEl = document.getElementById('ieMockStatus');
+                        if (stEl) stEl.innerText = '2:00 reached. Examiner Aya: "Thank you." Tap Stop whenever you finish your sentence.';
+                    }
                 }, 250);
             }
         } catch (err) {
@@ -496,8 +684,40 @@
             isRel && data.proposed_fix && data.proposed_fix.toLowerCase() !== String(transcript || '').toLowerCase()
         );
         const tier1Html = renderTier1DiagnosticBlock(data.tier1, isRel, Boolean(data.multimodal_audio));
+        const fallbackBoxes = {
+            relevancy: {
+                status: isRel ? 'good' : 'off_topic',
+                text: p.green || data.timing_note || 'Evaluated for task achievement and topic relevance.',
+            },
+            grammar: {
+                text: (data.proposed_explanation || p.red || 'Check complex structures and clause accuracy.')
+                    + (data.proposed_fix ? ` Fix: "${data.proposed_fix}"` : ''),
+            },
+            pronunciation: {
+                text: (data.tier1 && Array.isArray(data.tier1.criteria_table)
+                    ? ((data.tier1.criteria_table.find(r => r && r.short === 'P') || {}).evidence_diagnosis || '')
+                    : '') || 'Stress key content words and pause clearly between thought groups.',
+            },
+            lexical: {
+                text: ((data.lexical_upgrade && data.lexical_upgrade.to)
+                    ? `Upgrade "${data.lexical_upgrade.from}" toward: ${data.lexical_upgrade.to}. `
+                    : '') + (p.orange || p.red || 'Use precise topic collocations and natural cohesive linkers.'),
+            },
+            suggestion: {
+                text: String(data.band_up_rewrite || (data.tier1 && data.tier1.band75_rewrite) || '').replace(/\*\*/g, '').trim(),
+                is_improved_answer: isRel,
+            },
+        };
+        const boxesHtml = window.TalkVanceFeedbackBoxes
+            ? window.TalkVanceFeedbackBoxes.render(data.feedback_boxes || fallbackBoxes, { section: 'ielts', lang: 'en' })
+            : '';
+        const candName = (mockState && mockState.candidateFirstName) ? mockState.candidateFirstName : '';
+        const nameGreetingBanner = candName && !mockState?.introStep
+            ? `<div class="ie-candidate-praise" style="font-weight:700;font-size:0.9rem;margin-bottom:8px;color:var(--accent-secondary,#0284c7);">${isRel ? `Good job, ${esc(candName)}! Review your personalized feedback below:` : `Nice effort, ${esc(candName)}. Let's get back on topic together:`}</div>`
+            : '';
         return `
             <div class="ie-diag-card">
+                ${nameGreetingBanner}
                 <div class="ie-diag-top-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
                     <span class="cv-rel-badge ${isRel ? 'rel-yes' : 'rel-no'}">${isRel ? 'On-Topic' : 'Off-Topic / Wrong Language'}</span>
                     ${pScore !== null ? `<span class="cv-score-pill">${pScore}% Practice Score</span>` : ''}
@@ -518,6 +738,7 @@
                 ${(data.linkers_detected && data.linkers_detected.length)
                     ? `<div class="ie-linkers-found">Cohesive Linkers Used: ${data.linkers_detected.map(l => `<span class="ie-orange-hl">${esc(l)}</span>`).join(' ')}</div>`
                     : ''}
+                ${boxesHtml}
                 ${tier1Html || `
                     <div class="ie-4color-grid">
                         <div class="ie-ptr ie-ptr-green"><strong>Strength &amp; Logic</strong><p>${esc(p.green || '')}</p></div>
@@ -1052,6 +1273,7 @@
                         <span id="ieP1G4Timer" class="ie-live-timer">0:00</span>
                         <span id="ieP1G4Status" class="ie-mic-status">Aim for 2 to 4 connected sentences (15 to 25 seconds).</span>
                     </div>
+                    ${renderIeltsStopwatchHtml('p1g4_' + st.guidedIdx, 0)}
                     <div class="ie-model-toggle-row">
                         <button type="button" class="action-btn" onclick="document.getElementById('ieP1G4Model').classList.toggle('hidden')">Toggle Band 7.5 Model Answer</button>
                     </div>
@@ -1083,6 +1305,7 @@
                         <span id="ieP1F5Timer" class="ie-live-timer">0:00</span>
                         <span id="ieP1F5Status" class="ie-mic-status">Speak 15 to 25 seconds with 1 reason and 1 tiny detail.</span>
                     </div>
+                    ${renderIeltsStopwatchHtml('p1f5_' + st.freeIdx, 0)}
                     <div id="ieP1F5Fb" class="hidden"></div>
                     <div class="ie-slide-nav">
                         <button type="button" class="action-btn" onclick="goIeltsPartStep('part1', 4)">&larr; Back</button>
@@ -1218,6 +1441,7 @@
                         <span id="ieP2BridgeTimer" class="ie-live-timer">0:00</span>
                         <span id="ieP2BridgeStatus" class="ie-mic-status">Aim for 40 to 50s with 2+ narrative linkers.</span>
                     </div>
+                    ${renderIeltsStopwatchHtml('p2s3', 0)}
                     <div id="ieP2BridgeFb" class="hidden"></div>
                     <div class="ie-slide-nav">
                         <button type="button" class="action-btn" onclick="goIeltsPartStep('part2', 2)">&larr; Back</button>
@@ -1247,16 +1471,17 @@
                     </div>
                     <div class="ie-p2-exam-box">
                         <div class="ie-p2-timer-head">
-                            <span id="ieP2PhaseLabel" class="ie-phase-badge">Ready: 1:00 Prep &rarr; Chime &rarr; 2:00 Speaking</span>
+                            <span id="ieP2PhaseLabel" class="ie-phase-badge">Ready: 1:00 Prep &rarr; Chime &rarr; Open Speaking Stopwatch (2:00 Mark)</span>
                             <span id="ieP2Countdown" class="ie-live-timer lg">1:00</span>
                         </div>
                         <textarea id="ieP2Scratchpad" class="ie-scratch-area" rows="3" placeholder="1-Minute Prep Scratchpad: jot down 6 to 10 keywords only..."></textarea>
                         <div class="ie-mic-bar">
                             <button type="button" id="ieP2StartPrepBtn" class="action-btn next-btn" onclick="startP2PrepPhase()">${ICO.clock} Start 1:00 Prep Timer</button>
-                            <button type="button" id="ieP2SpeakMic" class="ie-mic-btn" onclick="runPartPracticeMic('part2', 4)">${ICO.mic} <span>Record 2-Minute Long Turn</span></button>
+                            <button type="button" id="ieP2SpeakMic" class="ie-mic-btn" onclick="runPartPracticeMic('part2', 4)">${ICO.mic} <span>Record Long Turn (2:00+ Timed)</span></button>
                             <span id="ieP2SpeakTimer" class="ie-live-timer">0:00</span>
                         </div>
-                        <span id="ieP2SpeakStatus" class="ie-mic-status">Start the 1:00 prep timer (a gentle chime cues speaking), or tap Record when ready!</span>
+                        ${renderIeltsStopwatchHtml('p2s4_' + st.selectedCardIdx, 120)}
+                        <span id="ieP2SpeakStatus" class="ie-mic-status">Use the 1:00 prep timer, speak freely (stopwatch tracks any seconds over 2:00), or tap Record when ready!</span>
                     </div>
                     <div id="ieP2FullFb" class="hidden"></div>
                     <div class="ie-slide-nav">
@@ -1419,6 +1644,7 @@
                         <span id="ieP3G4Timer" class="ie-live-timer">0:00</span>
                         <span id="ieP3G4Status" class="ie-mic-status">Aim for 4 to 6 analytical sentences (35 to 50 seconds).</span>
                     </div>
+                    ${renderIeltsStopwatchHtml('p3g4_' + st.guidedIdx, 0)}
                     <div class="ie-model-toggle-row">
                         <button type="button" class="action-btn" onclick="document.getElementById('ieP3G4Model').classList.toggle('hidden')">Toggle Band 7.5+ Model Answer</button>
                     </div>
@@ -1450,6 +1676,7 @@
                         <span id="ieP3F5Timer" class="ie-live-timer">0:00</span>
                         <span id="ieP3F5Status" class="ie-mic-status">Weigh both sides, hedge naturally, and explain causes and effects.</span>
                     </div>
+                    ${renderIeltsStopwatchHtml('p3f5_' + st.freeIdx, 0)}
                     <div id="ieP3F5Fb" class="hidden"></div>
                     <div class="ie-slide-nav">
                         <button type="button" class="action-btn" onclick="goIeltsPartStep('part3', 4)">&larr; Back</button>
@@ -1564,7 +1791,9 @@
             host.innerHTML = '<div class="ie-muted" style="margin-top:8px;">Record at least 1 spoken practice answer in this part to generate your Tier 2 Post-Part Diagnostic Report.</div>';
             return;
         }
-        host.innerHTML = '<div class="ie-muted" style="margin-top:8px;">Generating Official Tier 2 Post-Part Diagnostic Report...</div>';
+        host.innerHTML = window.TalkVanceUI
+            ? window.TalkVanceUI.spinner('Generating Official Tier 2 Post-Part Diagnostic Report...')
+            : '<div class="ie-muted" style="margin-top:8px;">Generating Official Tier 2 Post-Part Diagnostic Report...</div>';
         try {
             const res = await fetch('/api/assess-ielts', {
                 method: 'POST',
@@ -1618,7 +1847,9 @@
     function renderMockTab() {
         const stage = document.getElementById('ieltsStage');
         if (!ieltsMocksData) {
-            stage.innerHTML = `<div class="ie-card"><div class="gm-empty-state">Loading IELTS Academic Mock Tests (17-21)...</div></div>`;
+            stage.innerHTML = window.TalkVanceUI
+                ? `<div class="ie-card">${window.TalkVanceUI.spinner('Loading IELTS Academic Mock Tests (17-21)...')}${window.TalkVanceUI.skeletonCards(6)}</div>`
+                : `<div class="ie-card"><div class="gm-empty-state">Loading IELTS Academic Mock Tests (17-21)...</div></div>`;
             ensureMocksLoaded()
                 .then(() => { if (activeSection === 'mock') renderMockTab(); })
                 .catch(() => { stage.innerHTML = '<div class="ie-card"><div class="gm-empty-state">Could not load mock tests. Please refresh.</div></div>'; });
@@ -1716,6 +1947,67 @@
             return;
         }
 
+        const test = mockState.test;
+        if (mockState.phase === 'intro') {
+            const isReady = mockState.introStep !== 'greeting';
+            const dateStr = formatExamDateNatural();
+            const greetingStr = getTimeOfDayGreeting();
+            const p3Themes = (test.part3.themes || []).map(th => th.name).join(' & ');
+            if (isReady) {
+                stage.innerHTML = `
+                    <div class="ie-card">
+                        <div class="ie-mock-header">
+                            <span class="ie-sec-badge">${esc(test.title)} &bull; Full Official Simulation</span>
+                            <button type="button" class="action-btn" onclick="exitMockTest()">&larr; All Mock Tests</button>
+                        </div>
+                        ${renderAyaCard('mock', 'Examiner Aya', 'Take a slow breath. When you press Start Mock Test, I will open the official IELTS exam recording just like a live test room.', '', 'compact')}
+                        <h2 class="ie-card-title" style="margin-top:10px;">${esc(test.title)}</h2>
+                        <div class="ie-aya-script-card">
+                            <div class="ie-aya-script-line"><strong>Exam Room Setup (3 Parts):</strong></div>
+                            <div class="ie-aya-script-line">&bull; <strong>Part 1 (Interview):</strong> ${esc(test.part1.topic)} (${test.part1.questions.length} audio-first questions)</div>
+                            <div class="ie-aya-script-line">&bull; <strong>Part 2 (Long Turn):</strong> Official 1:00 briefing &amp; note-taking &rarr; 1 to 2 minute solo cue card talk</div>
+                            <div class="ie-aya-script-line">&bull; <strong>Part 3 (Two-Way Discussion):</strong> ${esc(p3Themes)}</div>
+                        </div>
+                        <div class="ie-slide-nav" style="margin-top:16px;">
+                            <button type="button" class="action-btn" onclick="exitMockTest()">Back</button>
+                            <button type="button" class="action-btn next-btn" onclick="beginMockExaminerIntro()">Start Mock Test &rarr;</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                stage.innerHTML = `
+                    <div class="ie-card">
+                        <div class="ie-mock-header">
+                            <span class="ie-sec-badge">${esc(test.title)} &bull; Official Examiner Introduction</span>
+                            <button type="button" class="action-btn" onclick="exitMockTest()">Exit Test</button>
+                        </div>
+                        <div id="ieAyaSpeakingPill" class="ie-aya-script-pill hidden"><span class="tv-spinner" style="width:13px;height:13px;border-width:2px;"></span><span class="ie-aya-pill-txt">Examiner Aya is speaking...</span></div>
+                        ${renderAyaCard('mock', 'Examiner Aya', 'Listen carefully to the official test greeting, then tell me or type your full name.', '', 'compact')}
+                        <div class="ie-aya-script-card">
+                            <p class="ie-aya-script-line"><em>"This is the Speaking Test of the International English Language Testing System, taking place on <strong>${esc(dateStr)}</strong>, at <strong>TalkVance</strong>, Centre number <strong>1</strong>."</em></p>
+                            <p class="ie-aya-script-line"><em>"${esc(greetingStr)}. My name is Aya. Welcome to the IELTS Speaking Test. Can you tell me your full name, please?"</em></p>
+                            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                                <button type="button" class="gm-mini-speak-btn" onclick="playMockIntroAudio()">${ICO.repeat} Replay Examiner Intro</button>
+                            </div>
+                        </div>
+                        <div class="ie-name-entry-box">
+                            <label for="ieMockNameInput" style="font-weight:700;font-size:0.9rem;">Your Full Name (type or speak aloud for personalized feedback):</label>
+                            <div class="ie-name-input-row">
+                                <input type="text" id="ieMockNameInput" class="ie-name-input" value="${esc(mockState.candidateName || '')}" placeholder="e.g. Alex Morgan" maxlength="60" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmMockNameAndBegin();}">
+                                <button type="button" id="ieMockNameMicBtn" class="ie-mic-btn" onclick="recordMockCandidateName()">${ICO.mic} <span>Speak Your Name</span></button>
+                            </div>
+                            <span id="ieMockNameStatus" class="ie-mic-status">Optional: enter your name or speak it, then press Begin.</span>
+                        </div>
+                        <div class="ie-slide-nav" style="margin-top:16px;">
+                            <button type="button" class="action-btn" onclick="exitMockTest()">Exit Test</button>
+                            <button type="button" class="action-btn next-btn" onclick="confirmMockNameAndBegin()">Begin &rarr;</button>
+                        </div>
+                    </div>
+                `;
+            }
+            return;
+        }
+
         const devMockBar = isDevUnlocked()
             ? `
                 <div class="tv-dev-skip-bar" style="margin-bottom:14px;">
@@ -1730,7 +2022,6 @@
             `
             : '';
 
-        const test = mockState.test;
         if (mockState.phase === 'part1' || mockState.phase === 'part3') {
             const isP1 = mockState.phase === 'part1';
             const qList = isP1
@@ -1750,6 +2041,18 @@
                 ? 'Repeat Again & Reveal Question Text'
                 : 'Replay Examiner Audio';
 
+            const keyNow = `${mockState.phase}_${mockState.qIdx}`;
+            const needP1Intro = isP1 && !mockState.p1IntroPlayed && mockState.qIdx === 0;
+            const needP3Intro = !isP1 && !mockState.p3IntroPlayed && mockState.qIdx === 0;
+            const needP3ThemeBridge = !isP1 && mockState.p3IntroPlayed && mockState.lastP3Theme && qObj.theme !== mockState.lastP3Theme;
+            const displayPlays = (plays === 0 && (needP1Intro || needP3Intro || needP3ThemeBridge || mockState.autoPlayedKey !== keyNow)) ? 1 : plays;
+            const displayRevealed = displayPlays >= 3;
+            const displayRepeatLabel = displayPlays <= 1
+                ? 'Repeat Audio Once (Text Stays Hidden)'
+                : displayPlays === 2
+                ? 'Repeat Again & Reveal Question Text'
+                : 'Replay Examiner Audio';
+
             stage.innerHTML = `
                 <div class="ie-card">
                     ${devMockBar}
@@ -1757,20 +2060,21 @@
                         <span class="ie-sec-badge">${esc(test.title)} &bull; ${isP1 ? 'Part 1: Interview' : 'Part 3: Discussion'} (${mockState.qIdx + 1}/${qList.length})</span>
                         <button type="button" class="action-btn" onclick="exitMockTest()">Exit Test</button>
                     </div>
-                    ${renderAyaCard('mock', 'Examiner Aya', 'Listen to the words carefully, sport, you can do it', '', 'compact')}
+                    <div id="ieAyaSpeakingPill" class="ie-aya-script-pill hidden"><span class="tv-spinner" style="width:13px;height:13px;border-width:2px;"></span><span class="ie-aya-pill-txt">Examiner Aya is speaking...</span></div>
+                    ${renderAyaCard('mock', 'Examiner Aya', isP1 ? `Part 1 Topic: ${test.part1.topic}. Listen carefully and answer naturally.` : `Part 3 Discussion: ${qObj.theme}. Zoom out to general ideas.`, '', 'compact')}
                     <h2 class="ie-card-title">Topic: ${esc(qObj.theme)}</h2>
 
-                    <div class="ie-audio-gate ${revealed ? 'revealed' : ''}">
+                    <div class="ie-audio-gate ${displayRevealed ? 'revealed' : ''}">
                         <div class="ie-gate-status">
-                            ${revealed ? ICO.eye : ICO.eyeOff}
-                            <span>${revealed ? 'Question Text Revealed (Repeat #2)' : (plays === 0 ? 'Audio-First Mode: Tap Play to hear the examiner' : `Audio Play #${plays}: Question text hidden (real exam simulation)`)}</span>
+                            ${displayRevealed ? ICO.eye : ICO.eyeOff}
+                            <span>${displayRevealed ? 'Question Text Revealed (Repeat #2)' : (displayPlays === 0 ? 'Audio-First Mode: Tap Play to hear the examiner' : `Audio Play #${displayPlays}: Question text hidden (real exam simulation)`)}</span>
                         </div>
-                        ${revealed
+                        ${displayRevealed
                             ? `<p class="ie-revealed-q">"${esc(qObj.text)}"</p>`
                             : `<div class="ie-hidden-q-mask">Examiner question is spoken aloud only. Listen carefully!</div>`
                         }
                         <div class="ie-gate-actions">
-                            <button type="button" class="action-btn next-btn" onclick="playMockQuestionAudio()">${plays === 0 ? ICO.vol : ICO.repeat} ${esc(repeatLabel)}</button>
+                            <button type="button" class="action-btn next-btn" onclick="playMockQuestionAudio()">${displayPlays === 0 ? ICO.vol : ICO.repeat} ${esc(displayRepeatLabel)}</button>
                         </div>
                     </div>
 
@@ -1779,11 +2083,21 @@
                         <span id="ieMockTimer" class="ie-live-timer">0:00</span>
                         <span id="ieMockStatus" class="ie-mic-status">${isP1 ? 'Target 15 to 25s (2 to 4 sentences).' : 'Target 35 to 50s (societal, balanced answer).'}</span>
                     </div>
+                    ${renderIeltsStopwatchHtml('mock_' + mockState.phase + '_' + mockState.qIdx, 0)}
                     <div id="ieMockTranscriptPreview" class="${mockState.currentTranscript ? 'ie-heard-box' : 'hidden'}" style="margin-top:12px;">
-                        ${mockState.currentTranscript ? `<strong>Recorded Answer (${mockState.currentDur}s):</strong> <em>"${esc(mockState.currentTranscript)}"</em>` : ''}
+                        ${mockState.currentTranscript ? `
+                            <div class="ie-mock-prev-head">
+                                <strong>Recorded Answer (${mockState.currentDur}s):</strong>
+                                <button type="button" class="gm-mini-speak-btn" onclick="fetchMockQuestionFeedback(null)">Refresh Question Feedback</button>
+                            </div>
+                            <textarea class="ie-mock-edit-box" rows="2" oninput="updateMockTranscriptManual(this.value)">${esc(mockState.currentTranscript)}</textarea>
+                        ` : ''}
+                    </div>
+                    <div id="ieMockQuestionFeedback" class="${mockState.currentFeedback ? '' : 'hidden'}" style="margin-top:14px;">
+                        ${mockState.currentFeedback ? renderPracticeDiagnosticHtml(mockState.currentFeedback.diag, mockState.currentFeedback.transcript, mockState.currentFeedback.durSec, {}) : ''}
                     </div>
                     <div class="ie-slide-nav">
-                        <span class="ie-muted">${plays < 1 ? 'Listen to the question first, then record your answer.' : ''}</span>
+                        <span class="ie-muted">${displayPlays < 1 ? 'Listen to the question first, then record your answer.' : ''}</span>
                         <button type="button" id="ieMockNextBtn" class="action-btn next-btn" ${mockState.currentTranscript ? '' : 'disabled'} onclick="advanceMockQuestion()">
                             ${mockState.qIdx < qList.length - 1
                                 ? `Next Question (${mockState.qIdx + 2}/${qList.length}) &rarr;`
@@ -1792,10 +2106,40 @@
                     </div>
                 </div>
             `;
-            const keyNow = `${mockState.phase}_${mockState.qIdx}`;
-            if (plays === 0 && mockState.autoPlayedKey !== keyNow) {
+            if (needP1Intro) {
+                mockState.p1IntroPlayed = true;
                 mockState.autoPlayedKey = keyNow;
-                window.playMockQuestionAudio();
+                mockState.playCount = 1;
+                const fn = mockState.candidateFirstName ? `, ${mockState.candidateFirstName}` : '';
+                speakAyaSequence([
+                    { text: `Thank you${fn}.`, pauseMs: 550, rate: 0.94 },
+                    { text: "Now, in this first part, I'd like to ask you some questions about yourself.", pauseMs: 700, rate: 0.94 },
+                    { text: `Now, let's talk about ${test.part1.topic.toLowerCase()}.`, pauseMs: 750, rate: 0.94 },
+                    { text: qObj.text, pauseMs: 100, rate: 0.96 },
+                ], { label: 'Examiner Aya is opening Part 1...' });
+            } else if (needP3Intro) {
+                mockState.p3IntroPlayed = true;
+                mockState.lastP3Theme = qObj.theme;
+                mockState.autoPlayedKey = keyNow;
+                mockState.playCount = 1;
+                speakAyaSequence([
+                    { text: `We've been talking about ${formatPart2SummaryPhrase(test.part2)}, and now I'd like to discuss with you one or two more general questions related to this.`, pauseMs: 650, rate: 0.94 },
+                    { text: `Let's consider first of all, ${qObj.theme.toLowerCase()}.`, pauseMs: 700, rate: 0.94 },
+                    { text: qObj.text, pauseMs: 100, rate: 0.96 },
+                ], { label: 'Examiner Aya is introducing Part 3...' });
+            } else if (needP3ThemeBridge) {
+                mockState.lastP3Theme = qObj.theme;
+                mockState.autoPlayedKey = keyNow;
+                mockState.playCount = 1;
+                speakAyaSequence([
+                    { text: `Now, let's consider ${qObj.theme.toLowerCase()}.`, pauseMs: 600, rate: 0.94 },
+                    { text: qObj.text, pauseMs: 100, rate: 0.96 },
+                ], { label: 'Examiner Aya is introducing next topic...' });
+            } else if (plays === 0 && mockState.autoPlayedKey !== keyNow) {
+                if (!isP1) mockState.lastP3Theme = qObj.theme;
+                mockState.autoPlayedKey = keyNow;
+                mockState.playCount = 1;
+                playIeltsAudio(qObj.text, 0.96);
             }
         } else if (mockState.phase === 'part2') {
             const c = test.part2;
@@ -1806,7 +2150,8 @@
                         <span class="ie-sec-badge">${esc(test.title)} &bull; Part 2: The Long Turn (Cue Card)</span>
                         <button type="button" class="action-btn" onclick="exitMockTest()">Exit Test</button>
                     </div>
-                    ${renderAyaCard('mock', 'Examiner Aya (Part 2)', 'Listen to the words carefully, sport, you can do it', '', 'compact')}
+                    <div id="ieAyaSpeakingPill" class="ie-aya-script-pill hidden"><span class="tv-spinner" style="width:13px;height:13px;border-width:2px;"></span><span class="ie-aya-pill-txt">Examiner Aya is briefing Part 2...</span></div>
+                    ${renderAyaCard('mock', 'Examiner Aya (Part 2)', "You'll have one minute to prepare your notes before speaking for one to two minutes.", '', 'compact')}
                     <div class="ie-cue-card">
                         <span class="ie-cue-tag">Official Cue Card (Visible During Prep &amp; Speaking)</span>
                         <h3>${esc(c.prompt)}</h3>
@@ -1815,19 +2160,32 @@
                     </div>
                     <div class="ie-p2-exam-box">
                         <div class="ie-p2-timer-head">
-                            <span id="ieMockP2Phase" class="ie-phase-badge">1:00 Preparation Timer: Jot Keywords Below</span>
+                            <span id="ieMockP2Phase" class="ie-phase-badge">1:00 Preparation Timer &rarr; Open Speaking Stopwatch (2:00 Mark)</span>
                             <span id="ieMockP2Countdown" class="ie-live-timer lg">1:00</span>
                         </div>
-                        <textarea id="ieMockP2Notes" class="ie-scratch-area" rows="3" placeholder="Write 6 to 10 keywords only..."></textarea>
+                        <textarea id="ieMockP2Notes" class="ie-scratch-area" rows="3" placeholder="Make brief keyword notes here during your 1-minute prep (please do not write on the card)..."></textarea>
                         <div class="ie-mic-bar">
-                            <button type="button" class="action-btn" onclick="startMockP2Prep()">${ICO.clock} Start / Restart 1:00 Prep</button>
-                            <button type="button" id="ieMockMicBtn" class="ie-mic-btn" onclick="recordMockAnswer()">${ICO.mic} <span>Record 2-Minute Speech</span></button>
+                            <button type="button" class="action-btn" onclick="stopAyaSequenceAndPrep()">${ICO.clock} Start / Restart 1:00 Prep</button>
+                            <button type="button" id="ieMockMicBtn" class="ie-mic-btn" onclick="recordMockAnswer()">${ICO.mic} <span>Record Long Turn (2:00+ Timed)</span></button>
                             <span id="ieMockTimer" class="ie-live-timer">0:00</span>
                         </div>
-                        <span id="ieMockStatus" class="ie-mic-status">Aim for 1:45 to 2:00 uninterrupted solo speaking!</span>
+                        ${renderIeltsStopwatchHtml('mock_p2', 120)}
+                        <span id="ieMockStatus" class="ie-mic-status">Aim for 1:45+ uninterrupted solo speaking (stopwatch tracks how many seconds over 2:00 you run)!</span>
+                        <div id="ieMockFollowUpBanner" class="ie-examiner-followup-banner ${mockState.part2ShortWarned ? '' : 'hidden'}">
+                            <strong>Examiner Aya:</strong> "Would you like to add anything? Can you tell me anything more about that?"
+                        </div>
                     </div>
                     <div id="ieMockTranscriptPreview" class="${mockState.currentTranscript ? 'ie-heard-box' : 'hidden'}" style="margin-top:12px;">
-                        ${mockState.currentTranscript ? `<strong>Recorded Part 2 (${mockState.currentDur}s):</strong> <em>"${esc(mockState.currentTranscript)}"</em>` : ''}
+                        ${mockState.currentTranscript ? `
+                            <div class="ie-mock-prev-head">
+                                <strong>Recorded Part 2 (${mockState.currentDur}s):</strong>
+                                <button type="button" class="gm-mini-speak-btn" onclick="fetchMockQuestionFeedback(null)">Refresh Question Feedback</button>
+                            </div>
+                            <textarea class="ie-mock-edit-box" rows="2" oninput="updateMockTranscriptManual(this.value)">${esc(mockState.currentTranscript)}</textarea>
+                        ` : ''}
+                    </div>
+                    <div id="ieMockQuestionFeedback" class="${mockState.currentFeedback ? '' : 'hidden'}" style="margin-top:14px;">
+                        ${mockState.currentFeedback ? renderPracticeDiagnosticHtml(mockState.currentFeedback.diag, mockState.currentFeedback.transcript, mockState.currentFeedback.durSec, {}) : ''}
                     </div>
                     <div class="ie-slide-nav">
                         <span></span>
@@ -1835,6 +2193,22 @@
                     </div>
                 </div>
             `;
+            if (!mockState.p2IntroPlayed) {
+                mockState.p2IntroPlayed = true;
+                speakAyaSequence([
+                    { text: "Now, I'm going to give you a topic, and I'd like you to talk about it for one to two minutes.", pauseMs: 550, rate: 0.94 },
+                    { text: "Before you talk, you'll have one minute to think about what you're going to say. You can make some notes if you wish. Do you understand?", pauseMs: 750, rate: 0.94 },
+                    { text: `Here is some paper and a pencil for making notes, and here is your topic. Please don't write anything on the booklet or card. I'd like you to ${formatPart2DescribeTopic(c.prompt)}.`, pauseMs: 650, rate: 0.94 },
+                    { text: "Your one-minute preparation time starts now.", pauseMs: 250, rate: 0.95 },
+                ], {
+                    label: 'Examiner Aya is briefing Part 2...',
+                    onDone: () => {
+                        if (mockState && mockState.phase === 'part2' && !mockState.p2PrepStarted) {
+                            window.startMockP2Prep();
+                        }
+                    },
+                });
+            }
         }
     }
 
@@ -1846,21 +2220,115 @@
         // Preload first 2 Part 1 questions right away for zero-delay audio!
         if (t.part1.questions[0]) preloadIeltsAudio(t.part1.questions[0]);
         if (t.part1.questions[1]) preloadIeltsAudio(t.part1.questions[1]);
+        const acctUser = window.TalkVanceCloud && typeof window.TalkVanceCloud.getUser === 'function' ? window.TalkVanceCloud.getUser() : null;
+        const acctName = (acctUser && acctUser.displayName) ? String(acctUser.displayName).trim() : '';
         mockState = {
             test: t,
-            phase: 'part1',
+            phase: 'intro',
+            introStep: 'ready',
+            candidateName: acctName,
+            candidateFirstName: extractFirstName(acctName),
+            p1IntroPlayed: false,
+            p2IntroPlayed: false,
+            p2PrepStarted: false,
+            p2TwoMinCued: false,
+            part2ShortWarned: false,
+            p3IntroPlayed: false,
+            lastP3Theme: '',
             qIdx: 0,
             playCount: 0,
             autoPlayedKey: '',
             currentTranscript: '',
             currentDur: 0,
             currentAudioUrl: '',
+            currentFeedback: null,
             part1Answers: [],
             part2Answer: null,
             part3Answers: [],
             report: null,
         };
         renderMockTab();
+    };
+
+    window.playMockIntroAudio = function () {
+        if (!mockState) return;
+        const dateStr = formatExamDateNatural();
+        const greetingStr = getTimeOfDayGreeting();
+        speakAyaSequence([
+            {
+                text: `This is the Speaking Test of the International English Language Testing System, taking place on ${dateStr}, at TalkVance, Centre number 1.`,
+                pauseMs: 800,
+                rate: 0.94,
+            },
+            {
+                text: `${greetingStr}.`,
+                pauseMs: 450,
+                rate: 0.94,
+            },
+            {
+                text: 'My name is Aya. Welcome to the IELTS Speaking Test. Can you tell me your full name, please?',
+                pauseMs: 150,
+                rate: 0.94,
+            },
+        ], { label: 'Examiner Aya is speaking...' });
+    };
+
+    window.beginMockExaminerIntro = function () {
+        if (!mockState) return;
+        mockState.introStep = 'greeting';
+        renderMockTab();
+        window.playMockIntroAudio();
+    };
+
+    window.recordMockCandidateName = function () {
+        toggleMic('ieMockNameMicBtn', 'ieMockNameStatus', null, async (blob) => {
+            const st = document.getElementById('ieMockNameStatus');
+            const inp = document.getElementById('ieMockNameInput');
+            if (blob.size < 200) {
+                if (st) st.innerText = 'Recording too short. Say your full name clearly or type it above.';
+                return;
+            }
+            try {
+                if (st) st.innerText = 'Listening to your name...';
+                const asr = await transcribeEn(blob, false, 'Candidate stating full name in IELTS Speaking Test intro.');
+                const txt = String(asr.text || '').trim().replace(/[.!?]+$/, '');
+                if (!txt) {
+                    if (st) st.innerText = 'Could not catch your name. Please type it or tap Speak Your Name again.';
+                    return;
+                }
+                const first = extractFirstName(txt);
+                if (inp) inp.value = txt;
+                if (mockState) {
+                    mockState.candidateName = txt;
+                    mockState.candidateFirstName = first;
+                }
+                if (st) st.innerText = first ? `Nice to meet you, ${first}! Press Begin to enter Part 1.` : 'Name saved! Press Begin to enter Part 1.';
+            } catch (_) {
+                if (st) st.innerText = 'Voice capture unavailable. Type your name above and press Begin.';
+            }
+        });
+    };
+
+    window.confirmMockNameAndBegin = function () {
+        if (!mockState) return;
+        const inp = document.getElementById('ieMockNameInput');
+        if (inp) {
+            const raw = String(inp.value || '').trim();
+            mockState.candidateName = raw;
+            mockState.candidateFirstName = extractFirstName(raw);
+        }
+        clearTimersAndMedia();
+        mockState.phase = 'part1';
+        mockState.qIdx = 0;
+        mockState.playCount = 0;
+        mockState.autoPlayedKey = '';
+        renderMockTab();
+    };
+
+    window.stopAyaSequenceAndPrep = function () {
+        stopAyaSequence();
+        if (window.TalkVanceAudio) window.TalkVanceAudio.stopAll();
+        window.startMockP2Prep();
     };
     window.exitMockTest = function () { clearTimersAndMedia(); mockState = null; renderMockTab(); };
     window.devRevealMockQuestion = function () {
@@ -1974,6 +2442,7 @@
     };
     window.startMockP2Prep = function () {
         if (activeInterval) clearInterval(activeInterval);
+        if (mockState) mockState.p2PrepStarted = true;
         let left = 60;
         const ph = document.getElementById('ieMockP2Phase');
         const cd = document.getElementById('ieMockP2Countdown');
@@ -1987,8 +2456,20 @@
                 clearInterval(activeInterval);
                 activeInterval = null;
                 playChimeBeep();
-                if (ph) ph.innerText = 'TIME UP: Tap Record and Speak for 2 Minutes!';
-                showToast('1 minute prep complete! Begin your 2-minute speech.');
+                if (ph) ph.innerText = 'TIME UP: Tap Record and Speak for 1 to 2 Minutes!';
+                showToast('1 minute prep complete! Begin your Part 2 speech.');
+                speakAyaSequence([
+                    {
+                        text: "All right? Remember, you have one to two minutes for this, so don't worry if I stop you. I'll tell you when the time is up.",
+                        pauseMs: 550,
+                        rate: 0.94,
+                    },
+                    {
+                        text: 'Can you start speaking now, please?',
+                        pauseMs: 100,
+                        rate: 0.95,
+                    },
+                ], { label: 'Examiner Aya: Your turn to speak...' });
             }
         }, 1000);
     };
@@ -2000,6 +2481,64 @@
         const p3Qs = t.part3.themes.flatMap(th => th.questions);
         return p3Qs[mockState.qIdx] || '';
     }
+    window.fetchMockQuestionFeedback = async function (audioBlob = null) {
+        if (!mockState || !mockState.currentTranscript) return;
+        const fbHost = document.getElementById('ieMockQuestionFeedback');
+        const t = mockState.test;
+        const partNum = mockState.phase === 'part1' ? 1 : mockState.phase === 'part2' ? 2 : 3;
+        const payload = {
+            mode: 'practice',
+            part: partNum,
+            candidate_name: mockState.candidateFirstName || '',
+            transcript: mockState.currentTranscript,
+            duration_sec: mockState.currentDur || 0,
+        };
+        if (partNum === 1) {
+            payload.topic = t.part1.topic;
+            payload.question = t.part1.questions[mockState.qIdx] || '';
+            payload.target_min = 15;
+            payload.target_max = 25;
+        } else if (partNum === 2) {
+            payload.topic = 'Cue Card Long Turn';
+            payload.cue_card = t.part2.prompt || '';
+            payload.question = t.part2.prompt || '';
+            payload.bullets = t.part2.bullets || [];
+            payload.target_min = 105;
+            payload.target_max = 120;
+        } else {
+            const p3List = t.part3.themes.flatMap(th => th.themes ? [] : th.questions.map(q => ({ theme: th.name, text: q })));
+            const qObj = p3List[mockState.qIdx] || {};
+            payload.topic = qObj.theme || 'Part 3 Discussion';
+            payload.question = qObj.text || '';
+            payload.target_min = 35;
+            payload.target_max = 50;
+            payload.zoom_out_mode = true;
+        }
+        if (fbHost) {
+            fbHost.classList.remove('hidden');
+            fbHost.innerHTML = window.TalkVanceUI
+                ? window.TalkVanceUI.skeletonBlock('Scoring this question with Examiner AI (5-color diagnostic)...')
+                : '<div class="ie-muted" style="padding:10px 0;">Scoring this question with Examiner AI (5-color diagnostic)...</div>';
+        }
+        try {
+            const audioFields = audioBlob ? await encodeAudioForAI(audioBlob) : {};
+            const res = await fetch('/api/assess-ielts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ...payload, ...audioFields }),
+            });
+            const diag = await res.json();
+            diag._showICount = Boolean(payload.zoom_out_mode);
+            mockState.currentFeedback = { diag, transcript: mockState.currentTranscript, durSec: mockState.currentDur || 0 };
+            if (fbHost) {
+                fbHost.classList.remove('hidden');
+                fbHost.innerHTML = renderPracticeDiagnosticHtml(diag, mockState.currentTranscript, mockState.currentDur || 0, {});
+            }
+        } catch (err) {
+            if (fbHost) fbHost.innerHTML = '<div class="ie-muted">Could not fetch per-question feedback right now.</div>';
+        }
+    };
+
     window.recordMockAnswer = function () {
         toggleMic('ieMockMicBtn', 'ieMockStatus', 'ieMockTimer', async (blob, durSec) => {
             const st = document.getElementById('ieMockStatus');
@@ -2016,6 +2555,16 @@
                 mockState.currentTranscript = txt;
                 mockState.currentDur = durSec;
                 mockState.currentAudioUrl = URL.createObjectURL(blob);
+                mockState.currentFeedback = null;
+                mockState.part2ShortWarned = mockState.phase === 'part2' && durSec < 60;
+                const fBanner = document.getElementById('ieMockFollowUpBanner');
+                if (fBanner) fBanner.classList.toggle('hidden', !mockState.part2ShortWarned);
+                if (mockState.part2ShortWarned) {
+                    speakAyaSequence([
+                        { text: 'Would you like to add anything?', pauseMs: 450, rate: 0.94 },
+                        { text: 'Can you tell me anything more about that?', pauseMs: 100, rate: 0.94 },
+                    ], { label: 'Examiner Aya follow-up...' });
+                }
                 const wc = txt.split(/\s+/).filter(Boolean).length;
                 const minWarn = mockState.phase === 'part2' ? 45 : (mockState.phase === 'part3' ? 14 : 9);
                 const shortWarnHtml = wc < minWarn
@@ -2026,14 +2575,16 @@
                     prev.innerHTML = `
                         <div class="ie-mock-prev-head">
                             <strong>Recorded Answer (${durSec}s &bull; ${wc} ${wc === 1 ? 'word' : 'words'}):</strong>
-                            <span class="ie-muted" style="font-size:0.78rem;">Misheard a proper noun (e.g., holiday or place name)? You can tweak it below:</span>
+                            <button type="button" class="gm-mini-speak-btn" onclick="fetchMockQuestionFeedback(null)">Refresh Question Feedback</button>
                         </div>
+                        <span class="ie-muted" style="font-size:0.78rem;display:block;margin-bottom:6px;">Misheard a proper noun (e.g., holiday or place name)? You can tweak it below:</span>
                         <textarea class="ie-mock-edit-box" rows="2" oninput="updateMockTranscriptManual(this.value)">${esc(txt)}</textarea>
                         ${shortWarnHtml}
                     `;
                 }
                 if (nextBtn) nextBtn.disabled = false;
-                if (st) st.innerText = 'Answer captured! You may re-record, fix any misheard proper noun, or proceed.';
+                if (st) st.innerText = 'Answer captured! Generating instant per-question AI feedback below...';
+                window.fetchMockQuestionFeedback(blob);
             } catch (e) {
                 if (st) st.innerText = 'Transcription failed. Please try recording again.';
             }
@@ -2060,6 +2611,7 @@
             mockState.currentTranscript = '';
             mockState.currentDur = 0;
             mockState.currentAudioUrl = '';
+            mockState.currentFeedback = null;
             mockState.playCount = 0;
             mockState.autoPlayedKey = '';
             if (mockState.qIdx < test.part1.questions.length - 1) mockState.qIdx += 1;
@@ -2077,6 +2629,7 @@
             mockState.currentTranscript = '';
             mockState.currentDur = 0;
             mockState.currentAudioUrl = '';
+            mockState.currentFeedback = null;
             mockState.playCount = 0;
             mockState.autoPlayedKey = '';
             mockState.phase = 'part3';
@@ -2097,8 +2650,7 @@
             mockState.currentTranscript = '';
             mockState.currentDur = 0;
             mockState.currentAudioUrl = '';
-            mockState.playCount = 0;
-            mockState.autoPlayedKey = '';
+            mockState.currentFeedback = null;
             if (mockState.qIdx < p3Qs.length - 1) {
                 mockState.qIdx += 1;
                 renderMockTab();
@@ -2111,13 +2663,16 @@
 
     async function generateMockReport() {
         const stage = document.getElementById('ieltsStage');
-        stage.innerHTML = `<div class="ie-card"><div class="gm-empty-state">${ICO.spark} Examiner Aya is assessing every single response from ${esc(mockState.test.title)} (relevance, length, grammar fixes, and upgraded phrasings)...</div></div>`;
+        stage.innerHTML = window.TalkVanceUI
+            ? `<div class="ie-card">${window.TalkVanceUI.skeletonBlock(`Examiner Aya is assessing every response from ${mockState.test.title}...`)}</div>`
+            : `<div class="ie-card"><div class="gm-empty-state">${ICO.spark} Examiner Aya is assessing every single response from ${esc(mockState.test.title)} (relevance, length, grammar fixes, and upgraded phrasings)...</div></div>`;
         try {
             const res = await fetch('/api/assess-ielts', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     mode: 'mock_report',
+                    candidate_name: mockState.candidateFirstName || '',
                     test_title: mockState.test.title,
                     part1_answers: mockState.part1Answers,
                     part2_answer: mockState.part2Answer,
@@ -2178,20 +2733,16 @@
             saveIeltsMockScore(mockState.test, estBand);
         }
 
-        const ayaHeadline = estBand >= 8.0
-            ? 'Aya · Band ' + estBand.toFixed(1)
-            : estBand >= 7.0
-            ? 'Aya · Band ' + estBand.toFixed(1)
-            : estBand >= 6.0
-            ? 'Aya · Band ' + estBand.toFixed(1)
-            : 'Aya · Band ' + estBand.toFixed(1);
+        const candFirst = mockState.candidateFirstName || '';
+        const nameComma = candFirst ? `, ${candFirst}` : '';
+        const ayaHeadline = 'Aya · Band ' + estBand.toFixed(1) + (candFirst ? ` · ${candFirst}` : '');
         const ayaMsg = estBand >= 8.0
-            ? 'Fantastic! You\'re the champion!'
+            ? `Fantastic work${nameComma}! You are the champion!`
             : estBand >= 7.0
-            ? 'Great job, sport, I knew you had it in you!'
+            ? `Great job${nameComma || ', sport'}! I knew you had it in you!`
             : estBand >= 6.0
-            ? 'You\'re getting there, a true winner always learns from the past!'
-            : 'Remember, a smooth sea never made a skilled sailor. Next time, sport!';
+            ? `Good job${nameComma}, you are getting there! Keep improving with the roadmap below.`
+            : `Keep going${nameComma || ', sport'}! A smooth sea never made a skilled sailor.`;
 
         const tier3Html = t3 ? `
                     ${renderOfficialIeltsNoticeHtml()}
@@ -2630,8 +3181,8 @@
 
     window.addEventListener('talkvance:cloud-synced', () => {
         try {
-            if (typeof renderActiveIeltsTab === 'function') renderActiveIeltsTab();
-            else if (typeof renderMockTab === 'function') renderMockTab();
+            if (activeSection === 'hub' && ieltsData) renderIeltsHub();
+            else if (activeSection === 'mock' && !mockState && ieltsMocksData) renderMockTab();
         } catch (_) {}
     });
 

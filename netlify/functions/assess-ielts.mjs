@@ -15,13 +15,48 @@
 
 import { analyzeEnglishProposedFix, checkIeltsTopicRelevance, evaluateIeltsMockFull } from "./_english_coach.mjs";
 import { callTalkVanceAI } from "./_ai_client.mjs";
+import { getEnvVar, guardRequest, SECURITY_HEADERS } from "./_security.mjs";
+
+function enrichIeltsPracticeBoxes(payload) {
+  if (!payload || typeof payload !== "object" || payload.error || !payload.tier1) {
+    return payload;
+  }
+  const fb = payload.feedback_boxes && typeof payload.feedback_boxes === "object" ? payload.feedback_boxes : {};
+  const rows = Array.isArray(payload.tier1?.criteria_table) ? payload.tier1.criteria_table : [];
+  const fcRow = rows.find((r) => r.short === "FC") || {};
+  const lrRow = rows.find((r) => r.short === "LR") || {};
+  const graRow = rows.find((r) => r.short === "GRA") || {};
+  const pRow = rows.find((r) => r.short === "P") || {};
+  const relevantOk = payload.relevant !== false;
+  const rel = String(fb.relevancy || (relevantOk
+    ? `${payload.pointers?.green || "On-topic answer."} ${fcRow.targeted_band_up ? "Next: " + fcRow.targeted_band_up : ""}`
+    : (payload.timing_note || "Off-topic: address the exact IELTS prompt directly."))).trim();
+  const gr = String(fb.grammar || payload.proposed_explanation || `${graRow.evidence_diagnosis || ""} ${graRow.targeted_band_up || ""}`.trim() || "Vary complex clauses while keeping tense agreement clean.").trim();
+  const pr = String(fb.pronunciation || `${pRow.evidence_diagnosis || ""} ${pRow.targeted_band_up || ""}`.trim() || "Keep steady pacing, stress key content words, and pause naturally between ideas.").trim();
+  const sug = String(fb.suggestion || (!relevantOk ? "" : (payload.proposed_fix || payload.band_up_rewrite || ""))).trim();
+  const lex = String(fb.lexical || (payload.lexical_upgrade && payload.lexical_upgrade.to
+    ? `Upgrade from ${payload.lexical_upgrade.from || "basic phrasing"} -> ${payload.lexical_upgrade.to}. ${lrRow.targeted_band_up || ""}`.trim()
+    : (`${lrRow.evidence_diagnosis || ""} ${lrRow.targeted_band_up || ""}`.trim() || "Add idiomatic collocations and natural cohesive linkers."))).trim();
+  return {
+    ...payload,
+    feedback_boxes: {
+      relevancy: rel,
+      grammar: gr,
+      pronunciation: pr,
+      suggestion: sug,
+      lexical: lex,
+    },
+  };
+}
 
 function jsonResponse(payload, status = 200) {
-  return new Response(JSON.stringify(payload), {
+  const out = enrichIeltsPracticeBoxes(payload);
+  return new Response(JSON.stringify(out), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
+      ...SECURITY_HEADERS,
     },
   });
 }
@@ -613,6 +648,8 @@ function fallbackMockReport(body) {
 }
 
 export default async (req) => {
+  const blocked = guardRequest(req, { bucket: "assess-ielts", maxPerMin: 40, maxBytes: 4 * 1024 * 1024 });
+  if (blocked) return blocked;
   if (req.method !== "POST") {
     return jsonResponse({ error: "Method not allowed" }, 405);
   }
@@ -620,28 +657,33 @@ export default async (req) => {
   try {
     const body = await req.json();
     const mode = String(body.mode || "practice").toLowerCase();
-    const hasAiKey = Boolean(
-      ((typeof Netlify !== "undefined" && Netlify.env?.get("GROQ_API_KEY")) || process.env.GROQ_API_KEY || "").trim() ||
-      ((typeof Netlify !== "undefined" && Netlify.env?.get("GEMINI_API_KEY")) || process.env.GEMINI_API_KEY || "").trim()
-    );
+    const hasAiKey = Boolean(getEnvVar("GROQ_API_KEY") || getEnvVar("GEMINI_API_KEY"));
 
     if (mode === "practice") {
       const transcript = String(body.transcript || "").trim();
       if (!transcript) {
         return jsonResponse({ error: "No spoken transcript detected. Please speak into the mic." }, 400);
       }
+      const candName = String(body.candidate_name || "").trim().replace(/[^a-zA-Z\s'-]/g, "").slice(0, 32);
       const fb = fallbackPractice(body);
+      if (candName && fb.pointers && fb.pointers.green) {
+        fb.pointers.green = `Good effort, ${candName}! ${fb.pointers.green}`;
+      }
       if (!hasAiKey) return jsonResponse(fb);
       try {
         const audioB64 = String(body.audio_base64 || "").trim();
         const audioMime = String(body.audio_mime || "audio/webm").trim();
         const { audio_base64: _a, audio_mime: _m, ...bodyForPrompt } = body;
+        const nameRule = candName
+          ? `PERSONALIZATION: Address the candidate naturally by their first name ("${candName}") in coaching pointers and feedback_boxes (e.g. "Good job, ${candName}!" or "Nice try, ${candName}, you can keep improving..."). `
+          : "";
         const { data: parsed, multimodal_audio } = await callTalkVanceAI(
           [
             {
               role: "system",
               content:
                 "You are a STRICT, certified IELTS Speaking Examiner & Mentor delivering a Tier 1 Single-Question Criterion Diagnostic strictly calibrated to the Official IELTS Speaking Band Descriptors Matrix (Bands 4-9). " +
+                nameRule +
                 "ANTI-INFLATION CALIBRATION RULES: Do NOT flatter or inflate bands! Band 5.0 = short/hesitant/repetitive/frequent basic errors; Band 6.0 = willing to speak at length with noticeable errors, basic linkers, or limited paraphrasing; Band 7.0 = speaks at length without noticeable effort, uses less common & idiomatic vocabulary + flexible complex structures with mostly error-free sentences; Band 8.0+ = sustained fluency, precise collocations, wide error-free grammar, and effortless abstract reasoning in Part 3. " +
                 "If a Part 1 turn is <10 words, Part 2 is <65 words, or Part 3 stays purely personal ('I/my') without societal generalization, cap Fluency & Coherence (FC) at <= 5.5. " +
                 "Verify English & topic relevance first: if off-topic/wrong language, set relevant=false, practice_score<=25, and bands <=4.5. " +
@@ -650,10 +692,12 @@ export default async (req) => {
                   ? "An actual audio recording of the candidate's voice is attached: listen directly to their pronunciation, word/sentence stress, thought-group chunking, rhythm, hesitation, and intonation when scoring Pronunciation (P) and Fluency (FC)! Never penalize regional accent — score intelligibility and prosody. "
                   : "Never penalize regional accent in Pronunciation (only intelligibility, stress, chunking, intonation). ") +
                 "In band75_rewrite, rewrite the student's OWN exact idea into a natural target-length Band 7.5+ response with cohesive markers wrapped in **double asterisks** so the UI bolds them. " +
+                "Also include feedback_boxes with 5 exact keys: relevancy (topic relevance + task achievement, stating what is missing if incomplete), grammar (specific grammar errors and how to fix them), pronunciation (pronunciation/fluency delivery tip + how to improve), lexical (specific lexical resource upgrades: idioms, cohesive linkers, higher-band collocations), and suggestion (a single polished sentence directly improving their own previous answer, or empty string if completely off-topic). " +
                 "Return STRICT JSON ONLY: " +
                 "{\"relevant\":boolean,\"practice_score\":number,\"timing_status\":\"green\"|\"short\"|\"long\",\"timing_note\":string,\"linkers_detected\":string[]," +
                 "\"proposed_fix\":string,\"proposed_explanation\":string," +
                 "\"pointers\":{\"green\":string,\"orange\":string,\"red\":string,\"blue\":string}," +
+                "\"feedback_boxes\":{\"relevancy\":string,\"grammar\":string,\"pronunciation\":string,\"lexical\":string,\"suggestion\":string}," +
                 "\"lexical_upgrade\":{\"from\":string,\"to\":string},\"band_up_rewrite\":string," +
                 "\"tier1\":{\"pace_verdict\":string,\"framework_slots\":[{\"slot\":string,\"hit\":boolean}]," +
                 "\"criteria_table\":[{\"short\":\"FC\"|\"LR\"|\"GRA\"|\"P\",\"band\":number,\"evidence_diagnosis\":string,\"targeted_band_up\":string}]," +
@@ -710,6 +754,7 @@ export default async (req) => {
           },
           lexical_upgrade: parsed.lexical_upgrade || fb.lexical_upgrade,
           band_up_rewrite: tier1Merged.band75_rewrite.replace(/\*\*/g, ""),
+          feedback_boxes: parsed.feedback_boxes && typeof parsed.feedback_boxes === "object" ? parsed.feedback_boxes : undefined,
           tier1: tier1Merged,
           ai_used: true,
           multimodal_audio: Boolean(multimodal_audio),
@@ -824,15 +869,23 @@ export default async (req) => {
     }
 
     if (mode === "mock_report") {
+      const candName = String(body.candidate_name || "").trim().replace(/[^a-zA-Z\s'-]/g, "").slice(0, 32);
       const fb = fallbackMockReport(body);
+      if (candName && fb.criteria?.fluency?.how_to_band_up) {
+        fb.criteria.fluency.how_to_band_up = `${candName}, ${fb.criteria.fluency.how_to_band_up.charAt(0).toLowerCase() + fb.criteria.fluency.how_to_band_up.slice(1)}`;
+      }
       if (!hasAiKey) return jsonResponse(fb);
       try {
+        const nameRuleReport = candName
+          ? `Address the candidate warmly by their first name ("${candName}") in per_question_reviews assessments and roadmap mentorship advice (e.g., "Good job, ${candName}! But you can keep improving..."). `
+          : "";
         const { data: parsed } = await callTalkVanceAI(
           [
             {
               role: "system",
               content:
                 "You are a STRICT, certified IELTS Speaking Examiner & Mentor issuing an Official Tier 3 Overall Evaluation Report after a full Mock Test (Parts 1, 2, 3), strictly calibrated to the Official IELTS Band Descriptors Matrix (Bands 4-9). " +
+                nameRuleReport +
                 "ANTI-INFLATION CALIBRATION: Be 100% honest and never flatter or inflate bands! Band 5.0 = short/hesitant/frequent basic errors; Band 6.0 = speaks at length with noticeable grammar/vocab gaps or basic linkers; Band 7.0 = sustained fluency, less common collocations, flexible complex sentences with mostly error-free delivery; Band 8.0+ = effortless fluency, idiomatic precision, and abstract Part 3 societal reasoning. Cap FC <= 5.5 if Part 2 < 75 words or answers are overly brief; NEVER praise 1-word replies; penalize Part 3 ceilings accurately. " +
                 "For each of the 4 criteria (FC, LR, GRA, P), assign P1, P2, P3, and Final Band (0-9, 0.5 steps) + a Holistic Descriptor Justification explaining WHY THIS BAND AND NOT +0.5 (citing exact transcript evidence!). " +
                 "Provide Cross-Part Trajectory Analysis and a Prioritized 2-Week Mentorship Roadmap (primary_bottleneck, secondary_upgrade, next_mock_benchmark). " +

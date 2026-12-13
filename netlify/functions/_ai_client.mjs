@@ -11,6 +11,8 @@
  * Returns { data, provider, model, multimodal_audio } or throws if all providers fail.
  */
 
+import { getEnvVar } from "./_security.mjs";
+
 const GROQ_PRIMARY_MODEL = "openai/gpt-oss-120b";
 const GROQ_MULTILINGUAL_MODEL = "qwen/qwen3.8-27b";
 const GROQ_FAST_MODEL = "openai/gpt-oss-20b";
@@ -148,8 +150,8 @@ export async function callTalkVanceAI(messages, {
   audioMime = "audio/webm",
   preferAudioMultimodal = false,
 } = {}) {
-  const groqKey = ((typeof Netlify !== "undefined" && Netlify.env?.get("GROQ_API_KEY")) || process.env.GROQ_API_KEY || "").trim();
-  const geminiKey = ((typeof Netlify !== "undefined" && Netlify.env?.get("GEMINI_API_KEY")) || process.env.GEMINI_API_KEY || "").trim();
+  const groqKey = getEnvVar("GROQ_API_KEY");
+  const geminiKey = getEnvVar("GEMINI_API_KEY");
   const errors = [];
 
   if (preferAudioMultimodal && audioBase64 && geminiKey) {

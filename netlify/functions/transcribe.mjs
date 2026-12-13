@@ -1,17 +1,27 @@
 /**
  * TalkVance Netlify Function: High-Speed Groq Whisper Speech-to-Text Proxy
- * Supports all 14 languages (en, de, az, id, es, zh, tr, it, ru, fr, hi, ur, ja, ko).
+ * Supports all 16 languages (en, de, az, id, es, zh, tr, it, ru, fr, hi, ur, ja, ko, ar, pt).
  * Uses temperature=0 greedy decoding and optional mode="fast" (omits word timestamps for Frameworks).
  */
 
 import { repairCulturalProperNouns } from "./_english_coach.mjs";
+import { getEnvVar, guardRequest, SECURITY_HEADERS } from "./_security.mjs";
 
-const ALLOWED_LANGS = new Set(["en", "de", "az", "id", "es", "zh", "tr", "it", "ru", "fr", "hi", "ur", "ja", "ko"]);
+const ALLOWED_LANGS = new Set(["en", "de", "az", "id", "es", "zh", "tr", "it", "ru", "fr", "hi", "ur", "ja", "ko", "ar", "pt"]);
 const FULL_TO_ISO = {
   english: "en", german: "de", azerbaijani: "az", indonesian: "id", spanish: "es",
   chinese: "zh", turkish: "tr", italian: "it", russian: "ru", french: "fr",
-  hindi: "hi", urdu: "ur", japanese: "ja", korean: "ko",
+  hindi: "hi", urdu: "ur", japanese: "ja", korean: "ko", arabic: "ar", portuguese: "pt",
 };
+
+function base64ToUint8Array(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) {
+    bytes[i] = bin.charCodeAt(i);
+  }
+  return bytes;
+}
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -19,20 +29,19 @@ function jsonResponse(payload, status = 200) {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
+      ...SECURITY_HEADERS,
     },
   });
 }
 
 export default async (req) => {
+  const blocked = guardRequest(req, { bucket: "transcribe", maxPerMin: 35, maxBytes: 8 * 1024 * 1024 });
+  if (blocked) return blocked;
   if (req.method !== "POST") {
     return jsonResponse({ error: "Method not allowed" }, 405);
   }
 
-  const groqApiKey = (
-    (typeof Netlify !== "undefined" && Netlify.env?.get("GROQ_API_KEY")) ||
-    process.env.GROQ_API_KEY ||
-    ""
-  ).trim();
+  const groqApiKey = getEnvVar("GROQ_API_KEY");
 
   if (!groqApiKey) {
     return jsonResponse(
@@ -86,7 +95,7 @@ export default async (req) => {
       if (!b64) {
         return jsonResponse({ error: "No audio payload provided." }, 400);
       }
-      const bytes = Buffer.from(b64, "base64");
+      const bytes = base64ToUint8Array(b64);
       const ext = mime.includes("mp4") ? "mp4" : mime.includes("wav") ? "wav" : mime.includes("ogg") ? "ogg" : "webm";
       fileName = `recording.${ext}`;
       audioBlob = new Blob([bytes], { type: mime });

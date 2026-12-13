@@ -326,7 +326,9 @@
         const grid = document.getElementById('convScenarioGrid');
         if (grid) {
             const langObj = ROLEPLAY_LANGUAGES.find(l => l.code === code) || ROLEPLAY_LANGUAGES[0];
-            grid.innerHTML = `<div class="gm-empty-state" style="grid-column:1/-1;padding:32px;">Loading ${esc(langObj.name)} scenarios...</div>`;
+            grid.innerHTML = window.TalkVanceUI
+                ? window.TalkVanceUI.skeletonCards(6)
+                : `<div class="gm-empty-state" style="grid-column:1/-1;padding:32px;">Loading ${esc(langObj.name)} scenarios...</div>`;
         }
         const url = IS_NETLIFY
             ? `/data/conversations_${encodeURIComponent(code)}.json?v=${DATA_VER}`
@@ -1164,6 +1166,13 @@
                 ${data.relevance_note ? `<div class="cv-rel-note">${esc(data.relevance_note)}</div>` : ''}
             </div>
 
+            ${window.TalkVanceFeedbackBoxes ? window.TalkVanceFeedbackBoxes.render(data.feedback_boxes || {
+                relevancy: { status: data.relevant === 'no' ? 'off_topic' : (data.relevant === 'partial' ? 'partial' : 'good'), text: data.relevance_note || data.encouragement || '' },
+                grammar: { text: data.proposed_explanation || ((data.improvements && data.improvements[0] && data.improvements[0].tip) || 'Clean conversational grammar.') },
+                pronunciation: { text: data.pronunciation_note || 'Keep natural stress and conversational intonation throughout your sentence.' },
+                suggestion: { text: data.proposed_fix || data.natural_rewrite || '', is_improved_answer: data.relevant !== 'no' },
+            }, { section: 'conversations', lang: activeLang }) : ''}
+
             ${proposedHtml}
 
             <div class="cv-coach-body">
@@ -1309,7 +1318,11 @@
         if (natVal) natVal.innerText = `${avgScore}%`;
         if (natBar) natBar.style.width = `${avgScore}%`;
 
-        if (overallEl) overallEl.innerText = 'Generating your personalized conversation summary...';
+        if (overallEl) {
+            overallEl.innerHTML = window.TalkVanceUI
+                ? window.TalkVanceUI.spinner('Generating your personalized conversation summary...')
+                : 'Generating your personalized conversation summary...';
+        }
         if (strengthsEl) strengthsEl.innerHTML = '<li>Analyzing your responses...</li>';
         if (impsEl) impsEl.innerHTML = '<li>Gathering top improvement points...</li>';
 

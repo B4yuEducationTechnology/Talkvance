@@ -7,13 +7,37 @@
 
 import { analyzeEnglishProposedFix } from "./_english_coach.mjs";
 import { callTalkVanceAI } from "./_ai_client.mjs";
+import { getEnvVar, guardRequest, SECURITY_HEADERS } from "./_security.mjs";
+
+function enrichConversationFeedback(payload) {
+  if (!payload || typeof payload !== "object" || payload.error || payload.overall_feedback !== undefined) {
+    return payload;
+  }
+  const fb = payload.feedback_boxes && typeof payload.feedback_boxes === "object" ? payload.feedback_boxes : {};
+  const relNote = String(fb.relevancy || payload.relevance_note || "Directly respond to the partner's question.").trim();
+  const impText = (Array.isArray(payload.improvements) ? payload.improvements.map((x) => x && x.tip).filter(Boolean).join(" ") : "");
+  const gr = String(fb.grammar || payload.proposed_explanation || impText || "Clean grammar! Keep natural tense and word order.").trim();
+  const pr = String(fb.pronunciation || payload.pronunciation_note || "Speak clearly at a steady pace with natural rising/falling intonation.").trim();
+  const sug = String(fb.suggestion || payload.proposed_fix || payload.natural_rewrite || "").trim();
+  return {
+    ...payload,
+    feedback_boxes: {
+      relevancy: relNote,
+      grammar: gr,
+      pronunciation: pr,
+      suggestion: sug,
+    },
+  };
+}
 
 function jsonResponse(payload, status = 200) {
-  return new Response(JSON.stringify(payload), {
+  const out = enrichConversationFeedback(payload);
+  return new Response(JSON.stringify(out), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
+      ...SECURITY_HEADERS,
     },
   });
 }
@@ -377,6 +401,8 @@ async function callGroqJson(_unusedKey, messages, maxTokens = 400) {
 }
 
 export default async (req) => {
+  const blocked = guardRequest(req, { bucket: "assess-conversation", maxPerMin: 40, maxBytes: 4 * 1024 * 1024 });
+  if (blocked) return blocked;
   if (req.method !== "POST") {
     return jsonResponse({ error: "Method not allowed" }, 405);
   }
@@ -384,16 +410,8 @@ export default async (req) => {
   try {
     const body = await req.json();
     const mode = String(body.mode || "turn").toLowerCase();
-    const groqApiKey = (
-      (typeof Netlify !== "undefined" && Netlify.env?.get("GROQ_API_KEY")) ||
-      process.env.GROQ_API_KEY ||
-      ""
-    ).trim();
-    const geminiApiKey = (
-      (typeof Netlify !== "undefined" && Netlify.env?.get("GEMINI_API_KEY")) ||
-      process.env.GEMINI_API_KEY ||
-      ""
-    ).trim();
+    const groqApiKey = getEnvVar("GROQ_API_KEY");
+    const geminiApiKey = getEnvVar("GEMINI_API_KEY");
     const hasAiKey = Boolean(groqApiKey || geminiApiKey);
 
     const langName = String(body.language_name || "English").trim();
@@ -482,7 +500,8 @@ export default async (req) => {
       `- Only set relevant: "yes" when they genuinely answered the partner's question in ${langName}. ` +
       "Step 2: PARTIAL CREDIT + PROPOSED FIX + TAILORED COACHING: Always reference what the learner ACTUALLY said. If they are on-topic and understandable with small grammar slips (e.g. 'I want apple' -> 'I want an apple.'), STILL award partial credit (68-82), put the corrected version of THEIR sentence in `proposed_fix`, and explain WHY clearly in `proposed_explanation`. " +
       (hasAudio ? "Step 3: DIRECT AUDIO PROSODY CHECK: Listen directly to the attached voice recording for pronunciation clarity, natural tone, stress, and polite intonation, and write one brief actionable sentence in `pronunciation_note`. " : "") +
-      `Return ONLY valid JSON: {"relevant": "yes"|"partial"|"no", "relevance_note": string, "score": number (0-100), "encouragement": string, "proposed_fix": string, "proposed_explanation": string, "pronunciation_note": string, "improvements": [{"label": "Point A", "tip": string}], "natural_rewrite": string}.`;
+      `Step 4: POPULATE feedback_boxes: relevancy (is it relevant & complete; if not, what is missing), grammar (specific mistakes + how to fix them), pronunciation (what pronunciation/fluency part to improve + how), suggestion (polished version of THEIR own answer unless completely off-topic). ` +
+      `Return ONLY valid JSON: {"relevant": "yes"|"partial"|"no", "relevance_note": string, "score": number (0-100), "encouragement": string, "proposed_fix": string, "proposed_explanation": string, "pronunciation_note": string, "improvements": [{"label": "Point A", "tip": string}], "natural_rewrite": string, "feedback_boxes": {"relevancy": string, "grammar": string, "pronunciation": string, "suggestion": string}}.`;
 
     try {
       const { data: parsed, multimodal_audio } = await callTalkVanceAI(
@@ -565,6 +584,7 @@ export default async (req) => {
         pronunciation_note: String(parsed.pronunciation_note || "").trim(),
         improvements,
         natural_rewrite: naturalRewrite || pickModelSuggestion(body) || transcript,
+        feedback_boxes: parsed.feedback_boxes && typeof parsed.feedback_boxes === "object" ? parsed.feedback_boxes : undefined,
         ai_used: true,
         multimodal_audio: Boolean(multimodal_audio),
       });

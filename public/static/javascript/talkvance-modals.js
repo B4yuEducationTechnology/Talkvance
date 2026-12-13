@@ -23,27 +23,97 @@
     const SVG_LOCK = '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
     const PRIVATE_STUDENT_STORAGE_KEY = 'talkvance_private_student';
-    const PRIVATE_STUDENT_CODES = [
-        'Rahma1', 'Dhon2i', 'Kayru2', 'Aqil1',
-        'Keyla3', 'Patricia2', 'Riki1', 'Bayu0'
-    ];
+    // SHA-256 hashes of lowercased approved student access codes -> Student Display Name
+    const PRIVATE_STUDENT_HASHES = {
+        'f35ea6528abdfc72ef54cbfe754346b4fd33bc11766793cc4eca6456adc869ae': 'Rahma',
+        'fa4c16b5fb949845cf3ed5d05011994ba18ac0a83d8558e7fac2b8711557466c': 'Dhoni',
+        'e990dc9584f38c3ca4045800023160b021cecbc5c5493ceef311f13029e2f39c': 'Kayru',
+        '29d43de9c2b4941a9c0d397c79a5c961d6ecfc70b711fb4a0fd36633b68fa138': 'Aqil',
+        '6b4017e4378e7a6005db2d744810c6b5f6be27372a1c447808a465c8868a6efa': 'Keyla',
+        'e6a7549c6991059f99670d098311dd4d0cb8924a90b75738caed878f03be6111': 'Patricia',
+        'e776877f98891b576b9fbe87aad5bded140b9f49446feacab39982dd7fdd06cf': 'Riki',
+        '94c269521d105695ad95d8482c43e103349d7e5f7ad7c6e17ec246433e699d0d': 'Bayu',
+        'cfffa2e7b886bc03409ed8fa7e6cfb69d6b7caa2bd0f036a4f0f5bc5b8a50d8d': 'Alifia',
+        '835176773d8bc1751753f79a57cc7075779b5396b34159dfa6ddde9cebd14423': 'Alfiani',
+        '658bb25977ada0891ca4118a78de98a85aabd3a88bbfc9d233ca28a35c90d300': 'Ariana',
+        'b0c4eb7e26d25490b0dab42db7d0a63527b7b12fb72f21fbce6d0c9140a18ed5': 'Lia',
+        '6575e4fb3b23d431cb8168bb445082b41b220fbc2b4d10ffc3fbeba24af4686d': 'Lutfia',
+    };
 
-    function findCanonicalStudentCode(raw) {
-        const clean = String(raw || '').trim();
-        if (!clean) return null;
-        const low = clean.toLowerCase();
-        for (const code of PRIVATE_STUDENT_CODES) {
-            if (code.toLowerCase() === low) return code;
+    // Compact synchronous UTF-8 SHA-256 so verification works identically on HTTP localhost & HTTPS
+    function sha256Hex(str) {
+        const bytes = new TextEncoder().encode(String(str || ''));
+        const K = [
+            0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+            0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+            0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+            0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+            0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+            0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+            0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+            0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        const bitLen = bytes.length * 8;
+        const padLen = ((bytes.length + 9 + 63) >> 6) << 6;
+        const padded = new Uint8Array(padLen);
+        padded.set(bytes);
+        padded[bytes.length] = 0x80;
+        const view = new DataView(padded.buffer);
+        view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+        view.setUint32(padLen - 4, bitLen >>> 0, false);
+        const w = new Uint32Array(64);
+        const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+        for (let i = 0; i < padLen; i += 64) {
+            for (let t = 0; t < 16; t++) w[t] = view.getUint32(i + t * 4, false);
+            for (let t = 16; t < 64; t++) {
+                const s0 = rotr(7, w[t - 15]) ^ rotr(18, w[t - 15]) ^ (w[t - 15] >>> 3);
+                const s1 = rotr(17, w[t - 2]) ^ rotr(19, w[t - 2]) ^ (w[t - 2] >>> 10);
+                w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+            }
+            let [a, b, c, d, e, f, g, h] = H;
+            for (let t = 0; t < 64; t++) {
+                const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+                const ch = (e & f) ^ (~e & g);
+                const temp1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+                const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+                const maj = (a & b) ^ (a & c) ^ (b & c);
+                const temp2 = (S0 + maj) >>> 0;
+                h = g; g = f; f = e; e = (d + temp1) >>> 0;
+                d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+            }
+            H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+            H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
         }
-        return null;
+        return Array.from(H, (x) => x.toString(16).padStart(8, '0')).join('');
     }
 
-    function getActiveStudentCode() {
+    function verifyStudentHash(raw) {
+        const clean = String(raw || '').trim();
+        if (!clean) return null;
+        if (PRIVATE_STUDENT_HASHES[clean]) return clean;
+        const digest = sha256Hex(clean.toLowerCase());
+        return PRIVATE_STUDENT_HASHES[digest] ? digest : null;
+    }
+
+    function getActiveStudentHash() {
         try {
-            return findCanonicalStudentCode(localStorage.getItem(PRIVATE_STUDENT_STORAGE_KEY)) || '';
+            const stored = localStorage.getItem(PRIVATE_STUDENT_STORAGE_KEY);
+            return verifyStudentHash(stored) || '';
         } catch (e) {
             return '';
         }
+    }
+
+    function getActiveStudentName() {
+        const hash = getActiveStudentHash();
+        if (!hash) return '';
+        const val = PRIVATE_STUDENT_HASHES[hash];
+        return typeof val === 'string' && val ? val : 'Private Student';
+    }
+
+    function getActiveStudentCode() {
+        return getActiveStudentName();
     }
 
     function isDevOnlyUnlocked() {
@@ -51,29 +121,32 @@
     }
 
     const TalkVanceAccess = {
-        CODES: PRIVATE_STUDENT_CODES.slice(),
+        HASH_COUNT: Object.keys(PRIVATE_STUDENT_HASHES).length,
         getStudentCode: getActiveStudentCode,
-        isPrivateStudent: function () { return Boolean(getActiveStudentCode()); },
+        getStudentName: getActiveStudentName,
+        getStudentHash: getActiveStudentHash,
+        isPrivateStudent: function () { return Boolean(getActiveStudentHash()); },
         isDevOnly: isDevOnlyUnlocked,
-        isUnlocked: function () { return isDevOnlyUnlocked() || Boolean(getActiveStudentCode()); },
+        isUnlocked: function () { return isDevOnlyUnlocked() || Boolean(getActiveStudentHash()); },
         unlockStudent: function (rawCode) {
-            const canonical = findCanonicalStudentCode(rawCode);
-            if (!canonical) return { ok: false, code: '' };
-            try { localStorage.setItem(PRIVATE_STUDENT_STORAGE_KEY, canonical); } catch (e) {}
+            const hash = verifyStudentHash(rawCode);
+            if (!hash) return { ok: false, code: '', name: '', hash: '' };
+            const studentName = typeof PRIVATE_STUDENT_HASHES[hash] === 'string' ? PRIVATE_STUDENT_HASHES[hash] : 'Private Student';
+            try { localStorage.setItem(PRIVATE_STUDENT_STORAGE_KEY, hash); } catch (e) {}
             refreshPrivateStudentUI();
             try {
                 global.dispatchEvent(new CustomEvent('talkvance:access-changed', {
-                    detail: { unlocked: true, student: canonical }
+                    detail: { unlocked: true, student: studentName, name: studentName, hash: hash }
                 }));
             } catch (e) {}
-            return { ok: true, code: canonical };
+            return { ok: true, code: studentName, name: studentName, hash: hash };
         },
         lockStudent: function () {
             try { localStorage.removeItem(PRIVATE_STUDENT_STORAGE_KEY); } catch (e) {}
             refreshPrivateStudentUI();
             try {
                 global.dispatchEvent(new CustomEvent('talkvance:access-changed', {
-                    detail: { unlocked: false, student: '' }
+                    detail: { unlocked: false, student: '', name: '', hash: '' }
                 }));
             } catch (e) {}
         }
@@ -671,9 +744,9 @@
     global.toggleNavMoreMenu = toggleNavMoreMenu;
     global.closeNavMoreMenus = closeNavMoreMenus;
 
-    // Silent Developer Mode triggers (zero visible debug UI for normal visitors):
+    // Silent Developer / Teacher Mode triggers (zero visible debug UI for normal visitors):
     // 1. URL: ?dev=3333 (unlock) or ?dev=0 (re-lock) - auto-cleaned from URL bar
-    // 2. Keyboard: Alt + Shift + D
+    // 2. Keyboard: Ctrl + Shift + D (or Alt + Shift + D) in capture phase
     // 3. Mobile/Touch: tap the footer credit block 5 times within 2.5 seconds
     (function initSilentDevTriggers() {
         const DEV_KEY = 'talkvance_dev_unlock';
@@ -690,7 +763,83 @@
             }
         } catch (e) {}
 
+        function openSilentDevModal() {
+            let m = document.getElementById('tvSilentDevModal');
+            if (!m && document.body) {
+                const wrap = document.createElement('div');
+                wrap.innerHTML = `
+                    <div id="tvSilentDevModal" class="modal-backdrop hidden" onclick="if(event.target.id==='tvSilentDevModal')document.getElementById('tvSilentDevModal').classList.add('hidden')">
+                        <div class="modal-dialog compact-modal" style="max-width:380px;" onclick="event.stopPropagation()">
+                            <div class="modal-header">
+                                <div class="modal-title-group">
+                                    <span class="modal-icon-badge">${SVG_KEY}</span>
+                                    <div>
+                                        <h3 class="modal-title">Teacher &amp; Developer Access</h3>
+                                        <span class="modal-subheading">Enter access code 3333 to toggle Teacher Mode</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="modal-close-btn" onclick="document.getElementById('tvSilentDevModal').classList.add('hidden')" aria-label="Close modal">&times;</button>
+                            </div>
+                            <form id="tvSilentDevForm">
+                                <div class="modal-body" style="padding:18px 22px;">
+                                    <input type="password" id="tvSilentDevInput" class="gm-dev-input" placeholder="Enter access code..." autocomplete="off">
+                                    <div id="tvSilentDevErr" class="gm-dev-err hidden" style="margin-top:8px;"></div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="control-btn" onclick="document.getElementById('tvSilentDevModal').classList.add('hidden')">Cancel</button>
+                                    <button type="submit" class="action-btn next-btn">Unlock</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+                if (wrap.firstElementChild) {
+                    document.body.appendChild(wrap.firstElementChild);
+                    m = document.getElementById('tvSilentDevModal');
+                    const form = document.getElementById('tvSilentDevForm');
+                    if (form) {
+                        form.addEventListener('submit', function (ev) {
+                            ev.preventDefault();
+                            const inp = document.getElementById('tvSilentDevInput');
+                            const err = document.getElementById('tvSilentDevErr');
+                            const val = String((inp && inp.value) || '').trim();
+                            if (val === DEV_CODE) {
+                                try { localStorage.setItem(DEV_KEY, DEV_CODE); } catch (e) {}
+                                if (m) m.classList.add('hidden');
+                                try {
+                                    global.dispatchEvent(new CustomEvent('talkvance:access-changed', {
+                                        detail: { unlocked: true, dev: true }
+                                    }));
+                                } catch (e) {}
+                                if (typeof global.handlePrivateTeacherUnlock !== 'function') {
+                                    window.location.reload();
+                                }
+                            } else if (err) {
+                                err.textContent = 'Invalid access code.';
+                                err.classList.remove('hidden');
+                            }
+                        });
+                    }
+                }
+            }
+            if (!m) {
+                const entered = window.prompt('Teacher / Developer access code:');
+                if (entered && entered.trim() === DEV_CODE) {
+                    try { localStorage.setItem(DEV_KEY, DEV_CODE); } catch (e) {}
+                    try { global.dispatchEvent(new CustomEvent('talkvance:access-changed', { detail: { unlocked: true, dev: true } })); } catch (e) {}
+                }
+                return;
+            }
+            const inp = document.getElementById('tvSilentDevInput');
+            const err = document.getElementById('tvSilentDevErr');
+            if (inp) inp.value = '';
+            if (err) { err.textContent = ''; err.classList.add('hidden'); }
+            m.classList.remove('hidden');
+            if (inp) setTimeout(() => inp.focus(), 40);
+        }
+
         function triggerPageDevToggle() {
+            if (typeof global.handlePrivateTeacherUnlock === 'function') { global.handlePrivateTeacherUnlock(); return; }
             if (typeof global.handleDevUnlockClick === 'function') { global.handleDevUnlockClick(); return; }
             if (typeof global.handleConvDevUnlockClick === 'function') { global.handleConvDevUnlockClick(); return; }
             if (typeof global.handleIeltsDevUnlockClick === 'function') { global.handleIeltsDevUnlockClick(); return; }
@@ -699,21 +848,19 @@
                     localStorage.removeItem(DEV_KEY);
                     window.location.reload();
                 } else {
-                    const entered = window.prompt('Developer access code:');
-                    if (entered && entered.trim() === DEV_CODE) {
-                        localStorage.setItem(DEV_KEY, DEV_CODE);
-                        window.location.reload();
-                    }
+                    openSilentDevModal();
                 }
             } catch (e) {}
         }
 
         document.addEventListener('keydown', function (e) {
-            if (e.altKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+            const key = String(e.key || '').toLowerCase();
+            if (e.shiftKey && key === 'd' && (e.ctrlKey || e.metaKey || e.altKey)) {
                 e.preventDefault();
+                e.stopPropagation();
                 triggerPageDevToggle();
             }
-        });
+        }, { capture: true });
 
         let footerTapCount = 0;
         let footerTapTimer = null;
@@ -730,6 +877,254 @@
                 }
             }
         });
+    })();
+
+    // Unified 6-color structured AI feedback renderer (Grammar, Roleplay, IELTS, Frameworks)
+    (function initFeedbackBoxesRenderer() {
+        function escHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function speakText(text, lang) {
+            const clean = String(text || '').trim();
+            if (!clean) return;
+            if (typeof global.speakUniversalAudio === 'function') {
+                global.speakUniversalAudio(clean, lang || 'en');
+            } else if (typeof global.playCloudAudio === 'function') {
+                global.playCloudAudio(clean, lang || 'en', null);
+            } else if (global.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
+                try {
+                    global.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(clean);
+                    u.lang = lang || 'en';
+                    global.speechSynthesis.speak(u);
+                } catch (_) {}
+            }
+        }
+
+        function buildBoxesList(boxes, section, opts) {
+            const b = (boxes && typeof boxes === 'object') ? boxes : {};
+            const rel = (b.relevancy && typeof b.relevancy === 'object') ? b.relevancy : { text: b.relevancy || '' };
+            const gram = (b.grammar && typeof b.grammar === 'object') ? b.grammar : { text: b.grammar || '' };
+            const pron = (b.pronunciation && typeof b.pronunciation === 'object') ? b.pronunciation : { text: b.pronunciation || '' };
+            const sugg = (b.suggestion && typeof b.suggestion === 'object') ? b.suggestion : { text: b.suggestion || '', is_improved_answer: true };
+            const lex = (b.lexical && typeof b.lexical === 'object') ? b.lexical : { text: b.lexical || '' };
+            const fw = (b.framework_fluency && typeof b.framework_fluency === 'object') ? b.framework_fluency : { text: b.framework_fluency || '' };
+
+            const relStatus = String(rel.status || '').toLowerCase();
+            const relBadge = relStatus === 'off_topic' ? 'Off-Topic / Missing' : (relStatus === 'partial' ? 'Needs More Focus' : 'Relevant & On-Task');
+            const out = [
+                {
+                    key: 'relevancy',
+                    cls: 'tv-fb-yellow',
+                    icon: '🎯',
+                    title: 'Relevancy & Task Achievement',
+                    badge: relBadge,
+                    text: String(rel.text || opts.fallbackRel || 'Direct response checked against the prompt requirements.').trim(),
+                },
+                {
+                    key: 'grammar',
+                    cls: 'tv-fb-purple',
+                    icon: '🛠️',
+                    title: 'Grammar',
+                    badge: '',
+                    text: String(gram.text || opts.fallbackGrammar || 'Clean grammar and sentence structure.').trim(),
+                },
+                {
+                    key: 'pronunciation',
+                    cls: 'tv-fb-blue',
+                    icon: '🎙️',
+                    title: 'Pronunciation & Fluency',
+                    badge: '',
+                    text: String(pron.text || opts.fallbackPron || 'Speak clearly at a steady pace and emphasize key content words.').trim(),
+                },
+            ];
+
+            if (section === 'ielts') {
+                out.push({
+                    key: 'lexical',
+                    cls: 'tv-fb-red',
+                    icon: '📚',
+                    title: 'Lexical Resource (IELTS)',
+                    badge: '',
+                    text: String(lex.text || opts.fallbackLex || 'Upgrade everyday phrasing with precise topic collocations, idioms, and natural cohesive linkers.').trim(),
+                });
+            }
+
+            if (section === 'frameworks') {
+                out.push({
+                    key: 'framework_fluency',
+                    cls: 'tv-fb-orange',
+                    icon: '🧭',
+                    title: 'Framework & Fluency',
+                    badge: '',
+                    text: String(fw.text || opts.fallbackFw || 'Check pauses, filler words, speaking pace, and transition signals across your framework stages.').trim(),
+                });
+            }
+
+            const suggText = String(sugg.text || opts.fallbackSuggestion || '').trim();
+            if (suggText) {
+                const improvedFlag = sugg.is_improved_answer !== false;
+                out.push({
+                    key: 'suggestion',
+                    cls: 'tv-fb-green',
+                    icon: '✨',
+                    title: improvedFlag ? 'Suggestion (Upgraded Version of Your Answer)' : 'Suggestion (On-Topic Model Answer)',
+                    badge: improvedFlag ? 'Your Answer Polished' : 'Model Answer',
+                    text: suggText,
+                    hearText: suggText,
+                });
+            }
+            return out;
+        }
+
+        function render(boxes, options) {
+            const opts = options || {};
+            const section = String(opts.section || '').toLowerCase();
+            const lang = String(opts.lang || 'en').trim();
+            const items = buildBoxesList(boxes, section, opts);
+            const html = items.map(item => {
+                const badgeHtml = item.badge ? `<span class="tv-fb-badge">${escHtml(item.badge)}</span>` : '';
+                const hearBtn = item.hearText
+                    ? `<button type="button" class="tv-fb-hear-btn" data-tv-fb-hear="${escHtml(item.hearText)}" data-tv-fb-lang="${escHtml(lang)}">🔊 Hear</button>`
+                    : '';
+                return `<div class="tv-fb-box ${item.cls}">`
+                    + `<div class="tv-fb-head"><span class="tv-fb-title">${item.icon} ${escHtml(item.title)}</span>${badgeHtml}${hearBtn}</div>`
+                    + `<div class="tv-fb-body">${escHtml(item.text)}</div>`
+                    + `</div>`;
+            }).join('');
+            return `<div class="tv-fb-grid" data-tv-fb-section="${escHtml(section)}">${html}</div>`;
+        }
+
+        document.addEventListener('click', function (e) {
+            const btn = e.target && e.target.closest ? e.target.closest('.tv-fb-hear-btn') : null;
+            if (!btn) return;
+            speakText(btn.getAttribute('data-tv-fb-hear') || '', btn.getAttribute('data-tv-fb-lang') || 'en');
+        });
+
+        global.TalkVanceFeedbackBoxes = { render: render };
+    })();
+
+    // V58 Commercial UI Loaders (Spinners & Shimmer Skeletons) + Universal Modal Scroll-Lock
+    (function initCommercialUIHelpers() {
+        function escHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function spinner(text, size) {
+            const cls = size === 'lg' ? 'tv-spinner tv-spinner-lg' : 'tv-spinner';
+            return `<div class="tv-loading-inline" role="status" aria-live="polite"><span class="${cls}" aria-hidden="true"></span><span>${escHtml(text || 'Loading...')}</span></div>`;
+        }
+
+        function skeletonCards(count) {
+            const n = Math.max(1, Math.min(12, parseInt(count, 10) || 6));
+            let cards = '';
+            for (let i = 0; i < n; i++) {
+                cards += `
+                    <div class="tv-skeleton-card">
+                        <div class="tv-skeleton tv-skel-badge"></div>
+                        <div class="tv-skeleton tv-skel-title"></div>
+                        <div class="tv-skeleton tv-skel-line"></div>
+                        <div class="tv-skeleton tv-skel-line short"></div>
+                    </div>
+                `;
+            }
+            return `<div class="tv-skeleton-grid" aria-busy="true" aria-label="Loading">${cards}</div>`;
+        }
+
+        function skeletonBlock(label) {
+            return `
+                <div class="tv-skeleton-block" role="status" aria-live="polite" aria-busy="true">
+                    <div class="tv-loading-inline compact"><span class="tv-spinner" aria-hidden="true"></span><span>${escHtml(label || 'Loading...')}</span></div>
+                    <div class="tv-skeleton tv-skel-line"></div>
+                    <div class="tv-skeleton tv-skel-line short"></div>
+                </div>
+            `;
+        }
+
+        global.TalkVanceUI = {
+            spinner: spinner,
+            skeletonCards: skeletonCards,
+            skeletonBlock: skeletonBlock,
+        };
+
+        const MODAL_SELECTOR = '.modal-backdrop:not(.hidden), .tv-acct-modal-backdrop:not(.hidden), .tv-capacity-backdrop:not(.hidden), .mobile-nav-drawer.open, #countdownOverlay:not(.hidden)';
+        let rafPending = false;
+        let savedPadRight = '';
+
+        function isAnyModalOpen() {
+            const nodes = document.querySelectorAll(MODAL_SELECTOR);
+            for (let i = 0; i < nodes.length; i++) {
+                const el = nodes[i];
+                try {
+                    const cs = window.getComputedStyle(el);
+                    if (cs && cs.display !== 'none' && cs.visibility !== 'hidden') return true;
+                } catch (_) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function syncScrollLock() {
+            rafPending = false;
+            const open = isAnyModalOpen();
+            const docEl = document.documentElement;
+            const body = document.body;
+            if (!docEl || !body) return;
+            if (open) {
+                if (!body.classList.contains('tv-modal-open')) {
+                    const sbw = Math.max(0, window.innerWidth - docEl.clientWidth);
+                    savedPadRight = body.style.paddingRight || '';
+                    if (sbw > 0) body.style.paddingRight = sbw + 'px';
+                    docEl.classList.add('tv-modal-open');
+                    body.classList.add('tv-modal-open');
+                }
+            } else if (body.classList.contains('tv-modal-open')) {
+                docEl.classList.remove('tv-modal-open');
+                body.classList.remove('tv-modal-open');
+                body.style.paddingRight = savedPadRight;
+            }
+        }
+
+        function scheduleSync() {
+            if (rafPending) return;
+            rafPending = true;
+            if (typeof requestAnimationFrame === 'function') requestAnimationFrame(syncScrollLock);
+            else setTimeout(syncScrollLock, 16);
+        }
+
+        function attachScrollObserver() {
+            if (!document.body || typeof MutationObserver === 'undefined') return;
+            const obs = new MutationObserver(scheduleSync);
+            obs.observe(document.body, {
+                attributes: true,
+                attributeFilter: ['class', 'style'],
+                childList: true,
+                subtree: true,
+            });
+            syncScrollLock();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', attachScrollObserver);
+        } else {
+            attachScrollObserver();
+        }
+
+        global.TalkVanceScrollLock = {
+            sync: syncScrollLock,
+            isOpen: isAnyModalOpen,
+        };
     })();
 
     document.addEventListener('DOMContentLoaded', ensurePrivateCourseModal);
