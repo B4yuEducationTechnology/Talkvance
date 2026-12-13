@@ -45,7 +45,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3cb1f5">
-    <link rel="stylesheet" href="/static/css/style-new.css?v=61">
+    <link rel="stylesheet" href="/static/css/style-new.css?v=62">
     <script>
         (function() {
             const savedTheme = localStorage.getItem('talkvance_theme') || 'light';
@@ -158,84 +158,70 @@
         </header>
 
         <main class="main-content tv-landing-main">
-            <!-- 1. VOLINGO-INSPIRED EDITORIAL CENTERED HERO + LIVE SHOWCASE FRAME -->
-            <section class="tv-vol-hero">
-                <div class="tv-vol-hero-badge">
-                    <span class="tv-vol-badge-dot" aria-hidden="true"></span>
-                    <span>16 LANGUAGES &bull; 100% FREE &bull; SPEAKING-FIRST AI</span>
+            <!-- 1. AUTHENTIC TALKVANCE SPLIT HERO (Mascot-Logo Centerpiece + Subtle Multilingual Pops) -->
+            <section class="tv-land-hero tv-hero-multilingual">
+                <div class="tv-hero-script-bg" aria-hidden="true">
+                    <span class="tv-script-glyph g1">あ</span>
+                    <span class="tv-script-glyph g2">한</span>
+                    <span class="tv-script-glyph g3">Ж</span>
+                    <span class="tv-script-glyph g4">Ñ</span>
+                    <span class="tv-script-glyph g5">Ü</span>
+                    <span class="tv-script-glyph g6">Ə</span>
                 </div>
 
-                <h1 class="tv-vol-h1" data-i18n="home_headline">Speak <span class="tv-hl tv-hl-blue">16 languages</span><br>for real.</h1>
-
-                <p class="tv-vol-sub">
-                    No monthly subscriptions, no silent tap-only drills, <span class="tv-hl tv-hl-orange">100% free forever</span> with Whisper ASR, IPA phoneme feedback, and 20 IELTS speaking mock tests.
-                </p>
-
-                <div class="tv-vol-cta-row">
-                    <a href="/arena" class="tv-land-cta-btn tv-cta-primary">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
-                        <span data-i18n="home_cta_acc">Practice Your Accuracy</span>
-                    </a>
-                    <a href="/ielts" class="tv-land-cta-btn tv-cta-secondary">
-                        <span class="tv-cta-ielts-pill" aria-hidden="true">IELTS</span>
-                        <span data-i18n="home_cta_ielts">Prepare for IELTS Speaking!</span>
-                    </a>
-                </div>
-
-                <div class="tv-hero-trust-row">
-                    <span class="tv-trust-chip">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                        <span>100% Free</span>
-                    </span>
-                    <span class="tv-trust-chip">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                        <span>Multilingual</span>
-                    </span>
-                    <span class="tv-trust-chip">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-                        <span>IPA &amp; AI Coach</span>
-                    </span>
-                </div>
-
-                <!-- Dark Obsidian Showcase Frame (Mascots + Interactive Live Studio Preview) -->
-                <div class="tv-vol-hero-frame">
-                    <div class="tv-vol-hero-frame-left">
+                <div class="tv-land-hero-visual">
+                    <div class="tv-hero-mascot-stage">
                         <div class="tv-land-big-mark tv-hero-mascot-stack">
                             <span class="tv-hero-stack-aura" aria-hidden="true"></span>
                             <img src="/static/images/talkvance_hero_stack_light.webp?v=58" alt="TalkVance Mascots Stacking Logo" class="logo-light tv-hero-stack-img">
                             <img src="/static/images/talkvance_hero_stack_dark.webp?v=58" alt="TalkVance Mascots Stacking Logo" class="logo-dark tv-hero-stack-img">
                         </div>
-                        <p class="tv-vol-frame-cap">6 Mascot Coaches &bull; Built for Spoken Fluency</p>
+                        <button type="button" class="tv-pop-chip tv-pop-blue tv-pop-tl" onclick="speakPopPhrase('こんにちは！', 'ja-JP')" title="Hear Japanese greeting">
+                            <span class="tv-pop-code">JP</span>
+                            <span>こんにちは!</span>
+                        </button>
+                        <button type="button" class="tv-pop-chip tv-pop-ink tv-pop-bl" onclick="speakPopPhrase('안녕하세요!', 'ko-KR')" title="Hear Korean greeting">
+                            <span class="tv-pop-code">KR</span>
+                            <span>안녕하세요</span>
+                        </button>
+                        <button type="button" id="tvHeroCycleChip" class="tv-pop-chip tv-pop-surface tv-pop-tr" onclick="speakCyclingPopPhrase()" title="Hear multilingual greeting">
+                            <span id="tvHeroCycleFlag" class="tv-pop-code">RU</span>
+                            <span id="tvHeroCycleText">Привет! &bull; ¡Hola! &bull; Hallo!</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tv-land-hero-copy">
+                    <h1 class="tv-land-headline" data-i18n="home_headline">A Fun and Practical Way to Learn Languages!</h1>
+
+                    <p class="tv-hero-sub-clean">
+                        Speak into your mic for instant IPA clarity feedback, prepare for IELTS Speaking, and build grammar aloud across 16 languages.
+                    </p>
+
+                    <div class="tv-land-cta-stack">
+                        <a href="/arena" class="tv-land-cta-btn tv-cta-primary">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+                            <span data-i18n="home_cta_acc">Practice Your Accuracy</span>
+                        </a>
+                        <a href="/ielts" class="tv-land-cta-btn tv-cta-secondary">
+                            <span class="tv-cta-ielts-pill" aria-hidden="true">IELTS</span>
+                            <span data-i18n="home_cta_ielts">Prepare for IELTS Speaking!</span>
+                        </a>
                     </div>
 
-                    <div class="tv-vol-hero-frame-right">
-                        <div class="tv-vol-preview-card">
-                            <div class="tv-vol-preview-tabs" role="tablist" aria-label="Studio Preview Mode">
-                                <button type="button" class="tv-vol-ptab active" onclick="setHeroPreviewTab('pron', this)">Pronunciation</button>
-                                <button type="button" class="tv-vol-ptab" onclick="setHeroPreviewTab('role', this)">Roleplay</button>
-                                <button type="button" class="tv-vol-ptab" onclick="setHeroPreviewTab('ielts', this)">IELTS 21</button>
-                            </div>
-                            <div id="tvHeroPreviewBody" class="tv-vol-preview-body">
-                                <div class="tv-vol-preview-meta">
-                                    <span class="tv-vol-live-pill"><i class="tv-live-dot lvl-green" aria-hidden="true"></i> LIVE IPA CHECK</span>
-                                    <strong class="tv-vol-score-big">94% Match</strong>
-                                </div>
-                                <div class="tv-vol-preview-quote">"The river ran smoothly through the valley."</div>
-                                <div class="tv-mock-tokens tv-tokens-animated">
-                                    <span class="tv-tk-ok">/ðə/</span>
-                                    <span class="tv-tk-ok">/ˈrɪv.ər/</span>
-                                    <span class="tv-tk-ok">/ræn/</span>
-                                    <span class="tv-tk-hi">/θruː/</span>
-                                </div>
-                                <div class="tv-vol-preview-actions">
-                                    <button type="button" class="tv-vol-hear-btn" onclick="speakHeroDemo()">
-                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                                        <span>Hear Target Audio</span>
-                                    </button>
-                                    <a href="/arena" class="tv-vol-try-link">Try Speaking &rarr;</a>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="tv-hero-trust-row">
+                        <span class="tv-trust-chip">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            <span>100% Free</span>
+                        </span>
+                        <span class="tv-trust-chip">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            <span>Multilingual</span>
+                        </span>
+                        <span class="tv-trust-chip">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                            <span>IPA &amp; AI Coach</span>
+                        </span>
                     </div>
                 </div>
             </section>
@@ -254,172 +240,143 @@
             <!-- 2.5 CONTINUE WHERE YOU LEFT OFF -->
             <section id="tvHomeResumeMount" class="tv-resume-section hidden" aria-label="Continue Learning"></section>
 
-            <!-- 3. SECTION 01: THE REAL PROBLEM (Light Editorial Cards) -->
-            <section class="tv-vol-band tv-reveal">
-                <div class="tv-vol-kicker">
-                    <span class="tv-vol-num">01</span>
-                    <span>THE REAL PROBLEM</span>
-                </div>
-                <h2 class="tv-vol-h2">Why most learners study for months and <span class="tv-hl tv-hl-orange">still freeze</span> when speaking?</h2>
-                <p class="tv-vol-lead">Most learners do not quit because they are lazy. They quit because traditional courses and gamified apps do not train real voice output.</p>
-
-                <div class="tv-vol-pain-grid">
-                    <article class="tv-vol-pain-card">
-                        <div class="tv-vol-pain-top"><span class="tv-vol-pain-tag">PAIN 01</span><span>COST BARRIER</span></div>
-                        <h3>Expensive courses, only 1 language.</h3>
-                        <p>Live bootcamps and premium apps charge steep monthly or yearly fees just for one course. Miss a class due to work, and you fall behind.</p>
-                        <div class="tv-vol-pain-fix">TalkVance Fix: <strong>100% Free across 16 languages, forever.</strong></div>
-                    </article>
-                    <article class="tv-vol-pain-card">
-                        <div class="tv-vol-pain-top"><span class="tv-vol-pain-tag">PAIN 02</span><span>SILENT STREAKS</span></div>
-                        <h3>500-day streaks, still stuck on hello.</h3>
-                        <p>Tapping multiple-choice bubbles trains thumb recognition, not mouth muscle memory or real-time spontaneous sentence building.</p>
-                        <div class="tv-vol-pain-fix">TalkVance Fix: <strong>Speak first in Grammar, Roleplay, and IELTS.</strong></div>
-                    </article>
-                    <article class="tv-vol-pain-card">
-                        <div class="tv-vol-pain-top"><span class="tv-vol-pain-tag">PAIN 03</span><span>ZERO DIAGNOSTICS</span></div>
-                        <h3>No clue which exact sound went wrong.</h3>
-                        <p>Knowing a word in your head does not fix pronunciation if nobody points out exact consonant, vowel, or intonation gaps.</p>
-                        <div class="tv-vol-pain-fix">TalkVance Fix: <strong>Whisper ASR + IPA phoneme-by-phoneme feedback.</strong></div>
-                    </article>
-                    <article class="tv-vol-pain-card">
-                        <div class="tv-vol-pain-top"><span class="tv-vol-pain-tag">PAIN 04</span><span>NO STRUCTURE</span></div>
-                        <h3>Random YouTube videos, zero roadmap.</h3>
-                        <p>Jumping between scattered PDFs and disconnected tips leaves you guessing whether you are A1, B2, or ready for IELTS Band 7+.</p>
-                        <div class="tv-vol-pain-fix">TalkVance Fix: <strong>Pre-A1 to C2 modules, skip exams &amp; PREP/STAR/AAA.</strong></div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- 4. SECTION 02: INTERACTIVE LANGUAGE EXPLORER (High-Contrast Dark Obsidian Band) -->
-            <section class="tv-vol-dark-band tv-reveal" aria-label="Interactive Language Explorer">
-                <div class="tv-vol-kicker is-dark">
-                    <span class="tv-vol-num">02</span>
-                    <span>SOLUTION &bull; MULTI-LANGUAGE ENGINE</span>
-                </div>
-                <h2 class="tv-vol-h2 is-dark"><span class="tv-hl tv-hl-blue">What makes TalkVance</span> different.</h2>
-                <p class="tv-vol-lead is-dark">Pick a language below to preview its Pre-A1 to C2 roadmap, hear a live native phrase, and jump straight into speaking.</p>
-
-                <div id="tvVolLangPills" class="tv-vol-lang-pills" role="tablist" aria-label="Select Language Preview"></div>
-
-                <div id="tvVolLangStage" class="tv-vol-lang-stage">
-                    <!-- Populated live by selectVolLang() -->
-                </div>
-            </section>
-
-            <!-- 5. SECTION 03: INSIDE TALKVANCE - 6 INTERACTIVE STUDIOS (Light Bento Grid) -->
-            <section class="tv-vol-band tv-reveal" aria-label="Inside TalkVance Studios">
-                <div class="tv-vol-kicker">
-                    <span class="tv-vol-num">03</span>
-                    <span>INSIDE TALKVANCE &bull; 6 STUDIOS</span>
-                </div>
-                <h2 class="tv-vol-h2">Every tool you need, <span class="tv-hl tv-hl-blue">built for your voice</span>.</h2>
-                <p class="tv-vol-lead">Test the interactive tools right here on the home page, or open any studio full-screen with one click.</p>
-
-                <div class="tv-vol-bento-grid">
-                    <!-- Studio 01: Speaking Accuracy & Phonemes -->
-                    <div class="tv-vol-bento-card">
-                        <div class="tv-vol-bento-head">
-                            <span class="tv-vol-num-sm">01</span>
-                            <span class="tv-vol-tag-muted">VOICE &amp; PHONEMES</span>
+            <!-- 3. AUTHENTIC 4 ALTERNATING FEATURE ROWS (60fps Smooth Previews + Multilingual Pops) -->
+            <section class="tv-alt-features">
+                <!-- Row 1: Pronunciation & Multilingual Voice Check -->
+                <div class="tv-alt-row tv-reveal">
+                    <div class="tv-alt-copy">
+                        <div class="tv-alt-title-row">
                             <span class="tv-row-mascot-cluster" aria-hidden="true">
                                 <img src="/static/mascots/mike.png?v=58" alt="Mike" class="tv-row-mascot-img" loading="lazy">
                                 <img src="/static/mascots/paige.png?v=58" alt="Paige" class="tv-row-mascot-img" loading="lazy">
                             </span>
+                            <h2 class="tv-alt-title tv-accent-blue" data-i18n="home_f1_title">Free. Practical. Speaking-first.</h2>
                         </div>
-                        <div class="tv-mock-card tv-anim-voice">
+                        <p class="tv-alt-desc" data-i18n="home_f1_desc">Speak into your mic and see how accurate your speech is to the native tongue, clarity feedback backed by Whisper ASR and IPA phoneme alignment.</p>
+                        <a href="/arena" class="tv-alt-link"><span data-i18n="home_f1_btn">Open Practice Arena</span> &rarr;</a>
+                    </div>
+                    <div class="tv-alt-visual">
+                        <div id="tvVoicePreviewCard" class="tv-mock-card tv-anim-voice tv-smooth-card">
                             <div class="tv-mock-top">
                                 <span class="tv-mock-pill"><span class="tv-live-dot lvl-green" aria-hidden="true"></span>IPA Voice Check</span>
-                                <span class="tv-mock-score">94%</span>
+                                <div class="tv-mini-lang-pills" role="tablist" aria-label="Voice Preview Language">
+                                    <button type="button" class="tv-mini-pill active" onclick="setVoicePreviewLang('en', this)">EN</button>
+                                    <button type="button" class="tv-mini-pill" onclick="setVoicePreviewLang('ja', this)">日本語</button>
+                                    <button type="button" class="tv-mini-pill" onclick="setVoicePreviewLang('ko', this)">한국어</button>
+                                    <button type="button" class="tv-mini-pill" onclick="setVoicePreviewLang('ru', this)">РУ</button>
+                                    <button type="button" class="tv-mini-pill" onclick="setVoicePreviewLang('es', this)">ES</button>
+                                    <button type="button" class="tv-mini-pill" onclick="setVoicePreviewLang('de', this)">DE</button>
+                                </div>
                             </div>
-                            <div class="tv-mock-bars tv-bars-animated" aria-hidden="true">
-                                <span style="--bar-h:34%;--d:0s"></span><span style="--bar-h:70%;--d:0.12s"></span><span style="--bar-h:94%;--d:0.24s"></span><span style="--bar-h:54%;--d:0.36s"></span><span style="--bar-h:86%;--d:0.48s"></span><span style="--bar-h:42%;--d:0.60s"></span><span style="--bar-h:78%;--d:0.72s"></span><span style="--bar-h:62%;--d:0.84s"></span>
+                            <div id="tvVoiceSwapBox" class="tv-fade-swap">
+                                <div class="tv-preview-phrase-row">
+                                    <span id="tvVoicePhrase" class="tv-preview-phrase">"The river ran smoothly through."</span>
+                                    <button type="button" class="tv-mini-hear-btn" onclick="speakVoicePreview()" title="Hear phrase">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                        <span>Hear</span>
+                                    </button>
+                                </div>
+                                <div class="tv-mock-bars tv-bars-smooth" aria-hidden="true">
+                                    <span style="--bar-h:0.38;--d:0s"></span><span style="--bar-h:0.74;--d:0.14s"></span><span style="--bar-h:0.95;--d:0.28s"></span><span style="--bar-h:0.56;--d:0.42s"></span><span style="--bar-h:0.86;--d:0.56s"></span><span style="--bar-h:0.44;--d:0.70s"></span><span style="--bar-h:0.78;--d:0.84s"></span><span style="--bar-h:0.62;--d:0.98s"></span><span style="--bar-h:0.90;--d:1.12s"></span><span style="--bar-h:0.40;--d:1.26s"></span>
+                                </div>
+                                <div id="tvVoiceTokens" class="tv-mock-tokens">
+                                    <span class="tv-tk-ok">/ðə/</span>
+                                    <span class="tv-tk-ok">/ˈrɪv.ər/</span>
+                                    <span class="tv-tk-ok">/ræn/</span>
+                                    <span class="tv-tk-hi">/θruː/</span>
+                                </div>
                             </div>
-                            <div class="tv-mock-tokens tv-tokens-animated">
-                                <span class="tv-tk-ok">/ðə/</span>
-                                <span class="tv-tk-ok">/ˈrɪv.ər/</span>
-                                <span class="tv-tk-ok">/ræn/</span>
-                                <span class="tv-tk-hi">/θruː/</span>
-                            </div>
-                        </div>
-                        <h3 class="tv-vol-bento-title tv-accent-blue" data-i18n="home_f1_title">Free. Practical. Speaking-first.</h3>
-                        <p class="tv-vol-bento-desc" data-i18n="home_f1_desc">Speak into your mic and see how accurate your speech is to the native tongue, clarity feedback backed by Whisper ASR and IPA phoneme alignment.</p>
-                        <div class="tv-vol-bento-links">
-                            <a href="/arena" class="tv-alt-link"><span data-i18n="home_f1_btn">Open Practice Arena</span> &rarr;</a>
-                            <a href="/phonics" class="tv-vol-ghost-link">Phonemes &amp; Alphabets</a>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Studio 02: Speaking-First Grammar -->
-                    <div class="tv-vol-bento-card">
-                        <div class="tv-vol-bento-head">
-                            <span class="tv-vol-num-sm">02</span>
-                            <span class="tv-vol-tag-muted">INTERACTIVE GRAMMAR</span>
+                <!-- Row 2 (Reversed): Speak Your Grammar -->
+                <div class="tv-alt-row tv-alt-reverse tv-reveal">
+                    <div class="tv-alt-copy">
+                        <div class="tv-alt-title-row">
                             <span class="tv-row-mascot-cluster" aria-hidden="true">
                                 <img src="/static/mascots/graham.png?v=58" alt="Graham" class="tv-row-mascot-img" loading="lazy">
                             </span>
+                            <h2 class="tv-alt-title tv-accent-emerald" data-i18n="home_f2_title">Speak Your Grammar!</h2>
                         </div>
-                        <div class="tv-mock-card tv-anim-grammar">
+                        <p class="tv-alt-desc" data-i18n="home_f2_desc">Some people understand the theory but struggle to use it in speech, now you can learn by doing using our interactive modules.</p>
+                        <a href="/grammar" class="tv-alt-link"><span data-i18n="home_f2_btn">Explore Grammar</span> &rarr;</a>
+                    </div>
+                    <div class="tv-alt-visual">
+                        <div class="tv-mock-card tv-anim-grammar tv-smooth-card">
                             <div class="tv-mock-top">
                                 <span class="tv-mock-pill">A1 &rarr; C2</span>
-                                <span class="tv-mock-pill-soft">Skip-Ahead Exams</span>
+                                <div class="tv-mini-lang-pills" role="tablist" aria-label="Grammar Preview Language">
+                                    <button type="button" class="tv-mini-pill active" onclick="setGrammarPreviewLang('en', this)">EN</button>
+                                    <button type="button" class="tv-mini-pill" onclick="setGrammarPreviewLang('ja', this)">日本語</button>
+                                    <button type="button" class="tv-mini-pill" onclick="setGrammarPreviewLang('ko', this)">한국어</button>
+                                    <button type="button" class="tv-mini-pill" onclick="setGrammarPreviewLang('ru', this)">РУ</button>
+                                    <button type="button" class="tv-mini-pill" onclick="setGrammarPreviewLang('es', this)">ES</button>
+                                    <button type="button" class="tv-mini-pill" onclick="setGrammarPreviewLang('de', this)">DE</button>
+                                </div>
                             </div>
-                            <div class="tv-mock-lego tv-lego-animated">
-                                <span class="gm-block gm-role-subj">Subject</span>
-                                <span class="gm-op">+</span>
-                                <span class="gm-block gm-role-verb">Verb</span>
-                                <span class="gm-op">+</span>
-                                <span class="gm-block gm-role-obj">Object</span>
+                            <div id="tvGrammarSwapBox" class="tv-fade-swap">
+                                <div id="tvGrammarBlocks" class="tv-mock-lego tv-lego-smooth">
+                                    <span class="gm-block tv-gb-1">Subject</span>
+                                    <span class="gm-op">+</span>
+                                    <span class="gm-block tv-gb-2">Verb</span>
+                                    <span class="gm-op">+</span>
+                                    <span class="gm-block tv-gb-3">Object</span>
+                                </div>
+                                <div id="tvGrammarExample" class="tv-grammar-ex-line">I speak clearly every day.</div>
                             </div>
                             <div class="tv-mock-caption">English (EN, ID &amp; AZ) &bull; Bahasa Indonesia &bull; Français &bull; Italiano &bull; Azərbaycan dili &bull; Español &bull; Deutsch &bull; 日本語 &bull; 한국어</div>
                         </div>
-                        <h3 class="tv-vol-bento-title tv-accent-emerald" data-i18n="home_f2_title">Speak Your Grammar!</h3>
-                        <p class="tv-vol-bento-desc" data-i18n="home_f2_desc">Some people understand the theory but struggle to use it in speech, now you can learn by doing using our interactive modules.</p>
-                        <div class="tv-vol-bento-links">
-                            <a href="/grammar" class="tv-alt-link"><span data-i18n="home_f2_btn">Explore Grammar</span> &rarr;</a>
-                        </div>
                     </div>
+                </div>
 
-                    <!-- Studio 03: Roleplay & IELTS 21 Mock Tests -->
-                    <div class="tv-vol-bento-card">
-                        <div class="tv-vol-bento-head">
-                            <span class="tv-vol-num-sm">03</span>
-                            <span class="tv-vol-tag-muted">ROLEPLAY &amp; IELTS MOCKS</span>
+                <!-- Row 3: Real-Life Fluency & IELTS -->
+                <div class="tv-alt-row tv-reveal">
+                    <div class="tv-alt-copy">
+                        <div class="tv-alt-title-row">
                             <span class="tv-row-mascot-cluster" aria-hidden="true">
                                 <img src="/static/mascots/aya.png?v=58" alt="Aya" class="tv-row-mascot-img" loading="lazy">
                                 <img src="/static/mascots/romeo.png?v=58" alt="Romeo" class="tv-row-mascot-img" loading="lazy">
                             </span>
+                            <h2 class="tv-alt-title tv-accent-purple" data-i18n="home_f3_title">Real-life Fluency &amp; IELTS.</h2>
                         </div>
-                        <div class="tv-mock-card tv-mock-stats-grid tv-stats-animated">
+                        <p class="tv-alt-desc" data-i18n="home_f3_desc">Use our roleplay scenarios to immerse yourself in real-life situations and use our IELTS guide alongside mock tests to practice for your upcoming IELTS test.</p>
+                        <a href="/conversations" class="tv-alt-link"><span data-i18n="home_f3_btn">Start Roleplay</span> &rarr;</a>
+                    </div>
+                    <div class="tv-alt-visual">
+                        <div class="tv-mock-card tv-mock-stats-grid tv-stats-smooth">
                             <a href="/conversations" class="tv-stat-chip"><strong>Roleplay</strong><span>Real-Life Scenes</span></a>
                             <a href="/stories" class="tv-stat-chip"><strong>Stories</strong><span>Shadowing Library</span></a>
                             <a href="/ielts" class="tv-stat-chip"><strong>IELTS</strong><span>Guide &amp; Mocks</span></a>
                             <a href="/frameworks" class="tv-stat-chip"><strong>Frameworks</strong><span>PREP, STAR &amp; AAA</span></a>
                         </div>
-                        <h3 class="tv-vol-bento-title tv-accent-purple" data-i18n="home_f3_title">Real-life Fluency &amp; IELTS.</h3>
-                        <p class="tv-vol-bento-desc" data-i18n="home_f3_desc">Use our roleplay scenarios to immerse yourself in real-life situations and use our IELTS guide alongside mock tests to practice for your upcoming IELTS test.</p>
-                        <div class="tv-vol-bento-links">
-                            <a href="/conversations" class="tv-alt-link"><span data-i18n="home_f3_btn">Start Roleplay</span> &rarr;</a>
-                            <a href="/ielts" class="tv-vol-ghost-link">Open IELTS Studio</a>
-                        </div>
                     </div>
+                </div>
 
-                    <!-- Studio 04: Speaking Frameworks (PREP / STAR / AAA) -->
-                    <div class="tv-vol-bento-card">
-                        <div class="tv-vol-bento-head">
-                            <span class="tv-vol-num-sm">04</span>
-                            <span class="tv-vol-tag-muted">SPEAKING FRAMEWORKS</span>
+                <!-- Row 4 (Reversed): Structure Your Thoughts -->
+                <div class="tv-alt-row tv-alt-reverse tv-reveal">
+                    <div class="tv-alt-copy">
+                        <div class="tv-alt-title-row">
                             <span class="tv-row-mascot-cluster" aria-hidden="true">
                                 <img src="/static/mascots/fray.png?v=58" alt="Mr. Fray" class="tv-row-mascot-img" loading="lazy">
                             </span>
+                            <h2 class="tv-alt-title tv-accent-amber" data-i18n="home_f4_title">Structure your thoughts!</h2>
                         </div>
-                        <div class="tv-mock-card tv-anim-prep">
+                        <p class="tv-alt-desc" data-i18n="home_f4_desc">Speech clarity is achieved by having a clear idea of what you want to say, so practice to plan and structure your mind, and achieve fluency.</p>
+                        <a href="/frameworks" class="tv-alt-link"><span data-i18n="home_f4_btn">Open Frameworks</span> &rarr;</a>
+                    </div>
+                    <div class="tv-alt-visual">
+                        <div class="tv-mock-card tv-anim-prep tv-smooth-card">
                             <div class="tv-mock-top">
-                                <span class="tv-mock-pill tv-pill-amber-soft">PREP / STAR / AAA</span>
+                                <div class="tv-mini-lang-pills" role="tablist" aria-label="Framework Selector">
+                                    <button type="button" class="tv-mini-pill active" onclick="setFrameworkPreview('PREP', this)">PREP</button>
+                                    <button type="button" class="tv-mini-pill" onclick="setFrameworkPreview('STAR', this)">STAR</button>
+                                    <button type="button" class="tv-mini-pill" onclick="setFrameworkPreview('AAA', this)">AAA</button>
+                                </div>
                                 <span class="tv-mock-pill-soft">6-Box AI Feedback</span>
                             </div>
-                            <div class="tv-prep-flow" aria-label="Point, Reason, Example, Point">
-                                <div class="tv-prep-node"><span class="tv-prep-letter">P</span><span class="tv-prep-word">Point</span></div>
+                            <div id="tvFwFlow" class="tv-prep-flow tv-fade-swap" aria-label="Speaking Framework Steps">
+                                <div class="tv-prep-node is-active"><span class="tv-prep-letter">P</span><span class="tv-prep-word">Point</span></div>
                                 <span class="tv-prep-arrow" aria-hidden="true">&rarr;</span>
                                 <div class="tv-prep-node"><span class="tv-prep-letter">R</span><span class="tv-prep-word">Reason</span></div>
                                 <span class="tv-prep-arrow" aria-hidden="true">&rarr;</span>
@@ -427,167 +384,30 @@
                                 <span class="tv-prep-arrow" aria-hidden="true">&rarr;</span>
                                 <div class="tv-prep-node"><span class="tv-prep-letter">P</span><span class="tv-prep-word">Point</span></div>
                             </div>
-                            <div class="tv-mock-caption">Clear opening &bull; Logical proof &bull; Memorable finish</div>
-                        </div>
-                        <h3 class="tv-vol-bento-title tv-accent-amber" data-i18n="home_f4_title">Structure your thoughts!</h3>
-                        <p class="tv-vol-bento-desc" data-i18n="home_f4_desc">Speech clarity is achieved by having a clear idea of what you want to say, so practice to plan and structure your mind, and achieve fluency.</p>
-                        <div class="tv-vol-bento-links">
-                            <a href="/frameworks" class="tv-alt-link"><span data-i18n="home_f4_btn">Open Frameworks</span> &rarr;</a>
-                        </div>
-                    </div>
-
-                    <!-- Studio 05: Vocabulary Acquisition & Interactive Flashcard Flip -->
-                    <div class="tv-vol-bento-card">
-                        <div class="tv-vol-bento-head">
-                            <span class="tv-vol-num-sm">05</span>
-                            <span class="tv-vol-tag-muted">VOCABULARY &amp; SRS FLASHCARDS</span>
-                        </div>
-                        <div class="tv-mock-card tv-vol-flash-demo">
-                            <div class="tv-mock-top">
-                                <span class="tv-mock-pill">SM-2 Spaced Repetition</span>
-                                <span class="tv-mock-pill-soft">Top 100 Verbs Included</span>
-                            </div>
-                            <button type="button" id="tvVolFlashCard" class="tv-vol-flash-inner" onclick="flipHomeFlashDemo()">
-                                <span class="tv-vol-flash-kicker">INTERACTIVE PREVIEW &bull; TAP TO FLIP</span>
-                                <strong id="tvVolFlashFront">Articulate (v.)</strong>
-                                <span id="tvVolFlashBack" class="tv-vol-flash-back hidden">/ɑːrˈtɪk.jə.leɪt/ &bull; To express an idea clearly and effectively in speech.</span>
-                            </button>
-                        </div>
-                        <h3 class="tv-vol-bento-title">Vocabulary Science That Sticks</h3>
-                        <p class="tv-vol-bento-desc">Master high-frequency words with Zipf's Law, built-in SM-2 SRS flashcards, and the full Infinitive to V5 100-Verb Reference Table.</p>
-                        <div class="tv-vol-bento-links">
-                            <a href="/vocabulary" class="tv-alt-link">Open Vocabulary &amp; Verbs &rarr;</a>
-                        </div>
-                    </div>
-
-                    <!-- Studio 06: Private Classes & Live Schedule -->
-                    <div class="tv-vol-bento-card">
-                        <div class="tv-vol-bento-head">
-                            <span class="tv-vol-num-sm">06</span>
-                            <span class="tv-vol-tag-muted">1-ON-1 PRIVATE CLASSES</span>
-                        </div>
-                        <div class="tv-mock-card tv-vol-sched-mini">
-                            <div class="tv-mock-top">
-                                <span class="tv-mock-pill">WIB (UTC+7) Live Calendar</span>
-                                <span class="tv-mock-pill-soft">Auto Monday Rollover</span>
-                            </div>
-                            <div class="tv-vol-mini-slots">
-                                <div class="tv-vol-mini-slot open"><span>Wed 2:00 PM - 3:00 PM</span><em>Available</em></div>
-                                <div class="tv-vol-mini-slot open"><span>Thu 6:00 PM - 7:00 PM</span><em>Available</em></div>
-                                <div class="tv-vol-mini-slot busy"><span>Fri 8:00 PM - 9:00 PM</span><em>Taken</em></div>
-                            </div>
-                        </div>
-                        <h3 class="tv-vol-bento-title">Live Teacher Coaching &amp; Schedule</h3>
-                        <p class="tv-vol-bento-desc">View Bayuaji's live weekly schedule in WIB time, use your Private Student Code to request open hours, or book a tailored 1-on-1 IELTS session.</p>
-                        <div class="tv-vol-bento-links">
-                            <a href="/private" class="tv-alt-link">View Teaching Schedule &rarr;</a>
+                            <div id="tvFwCaption" class="tv-mock-caption">Clear opening &bull; Logical proof &bull; Memorable finish</div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 6. SECTION 04: HONEST COMPARISON TABLE + SAVINGS CALCULATOR -->
-            <section class="tv-vol-band tv-reveal" aria-label="Comparison and Cost Savings">
-                <div class="tv-vol-kicker">
-                    <span class="tv-vol-num">04</span>
-                    <span>COMPARISON</span>
+            <!-- 4. ENCOURAGEMENT PHOTO BANNER ("Bring Your Thoughts to The International Stage") -->
+            <section class="tv-stage-banner tv-reveal" aria-label="International Stage">
+                <div class="tv-stage-photos" aria-hidden="true">
+                    <div class="tv-stage-photo"><img src="/static/images/stage_globe.webp" alt="" loading="lazy"></div>
+                    <div class="tv-stage-photo"><img src="/static/images/stage_unity.webp" alt="" loading="lazy"></div>
+                    <div class="tv-stage-photo"><img src="/static/images/stage_global.webp" alt="" loading="lazy"></div>
                 </div>
-                <h2 class="tv-vol-h2">TalkVance vs <span class="tv-hl tv-hl-orange">paid alternatives</span>.</h2>
-                <p class="tv-vol-lead">Compare what you get side by side for free on TalkVance against recurring language subscriptions and paid courses.</p>
-
-                <div class="tv-vol-table-wrap">
-                    <table class="tv-vol-cmp-table">
-                        <thead>
-                            <tr>
-                                <th>Feature</th>
-                                <th class="tv-cmp-highlight">TalkVance</th>
-                                <th>Gamified Apps</th>
-                                <th>Courses / Tutors</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Price</strong></td>
-                                <td class="tv-cmp-highlight"><strong>$0 (100% Free)</strong></td>
-                                <td>$8 to $14 / month</td>
-                                <td>$80 to $250+ / month</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Languages Included</strong></td>
-                                <td class="tv-cmp-highlight">16 languages unlocked</td>
-                                <td>Limited unless subscribed</td>
-                                <td>1 language per package</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Whisper ASR + IPA Feedback</strong></td>
-                                <td class="tv-cmp-highlight">Built-in phoneme alignment</td>
-                                <td>No IPA diagnostics</td>
-                                <td>Manual tutor notes only</td>
-                            </tr>
-                            <tr>
-                                <td><strong>IELTS 21 Mock Tests (Parts 1-3)</strong></td>
-                                <td class="tv-cmp-highlight">Examiner Aya + Band scoring</td>
-                                <td>Not included</td>
-                                <td>Paid add-on</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Speaking-First Grammar &amp; Frameworks</strong></td>
-                                <td class="tv-cmp-highlight">Pre-A1 to C2 + PREP/STAR/AAA</td>
-                                <td>Tap-only exercises</td>
-                                <td>Textbook pace</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Interactive Cost-Savings Calculator -->
-                <div class="tv-vol-calc-card">
-                    <div class="tv-vol-calc-head">
-                        <div>
-                            <h3>Calculate what you keep in your wallet.</h3>
-                            <p>Move the two sliders below to compare subscription costs over time.</p>
-                        </div>
-                        <div class="tv-vol-save-badge">You save <strong id="tvVolSaveTotal">$360</strong></div>
-                    </div>
-                    <div class="tv-vol-sliders">
-                        <label class="tv-vol-slider-box">
-                            <span>Languages you want to practice: <strong id="tvCalcLangVal">2</strong></span>
-                            <input type="range" id="tvCalcLangs" min="1" max="6" value="2" oninput="updateVolCalculator()">
-                        </label>
-                        <label class="tv-vol-slider-box">
-                            <span>Study duration: <strong id="tvCalcMonthsVal">12 months</strong></span>
-                            <input type="range" id="tvCalcMonths" min="3" max="24" step="3" value="12" oninput="updateVolCalculator()">
-                        </label>
-                    </div>
-                    <div class="tv-vol-calc-bars">
-                        <div class="tv-calc-row">
-                            <span class="tv-calc-name">TalkVance</span>
-                            <div class="tv-calc-track"><div class="tv-calc-fill is-tv" style="width:3%;"></div></div>
-                            <strong class="tv-calc-amt">$0</strong>
-                        </div>
-                        <div class="tv-calc-row">
-                            <span class="tv-calc-name">Gamified App Subscription</span>
-                            <div class="tv-calc-track"><div id="tvCalcBarApp" class="tv-calc-fill" style="width:28%;"></div></div>
-                            <strong id="tvCalcAmtApp" class="tv-calc-amt">$120</strong>
-                        </div>
-                        <div class="tv-calc-row">
-                            <span class="tv-calc-name">Weekly Online Tutors</span>
-                            <div class="tv-calc-track"><div id="tvCalcBarTutor" class="tv-calc-fill" style="width:86%;"></div></div>
-                            <strong id="tvCalcAmtTutor" class="tv-calc-amt">$360</strong>
-                        </div>
-                    </div>
+                <div class="tv-stage-veil" aria-hidden="true"></div>
+                <div class="tv-stage-copy">
+                    <h2 class="tv-stage-title" data-i18n="home_stage_title">Bring Your Thoughts to The International Stage</h2>
                 </div>
             </section>
 
-            <!-- 7. SECTION 05: WHO IS TALKVANCE FOR? (6 Persona Cards) -->
+            <!-- 5. WHO IS TALKVANCE FOR? -->
             <section class="tv-who-section tv-reveal">
-                <div class="tv-vol-kicker">
-                    <span class="tv-vol-num">05</span>
-                    <span>WHO IT'S FOR</span>
-                </div>
-                <h2 class="tv-vol-h2" data-i18n="home_who_title">Built for <span class="tv-hl tv-hl-blue">6 types of learners</span>.</h2>
+                <h2 class="tv-sec-heading" data-i18n="home_who_title">Who is TalkVance for?</h2>
                 <p class="tv-sec-sub" data-i18n="home_who_sub">Built for anyone who wants to speak clearly and confidently.</p>
-                <div class="tv-who-grid tv-vol-persona-grid">
+                <div class="tv-who-grid">
                     <div class="tv-who-card tv-who-c1">
                         <span class="tv-who-ico-ring"><svg class="tv-who-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
                         <h3 data-i18n="home_who1_t">IELTS Candidates</h3>
@@ -608,33 +428,10 @@
                         <h3 data-i18n="home_who4_t">Everyday Speakers</h3>
                         <p data-i18n="home_who4_d">Objective, judgment-free voice coaching anytime at your own pace.</p>
                     </div>
-                    <div class="tv-who-card tv-who-c1">
-                        <span class="tv-who-ico-ring"><svg class="tv-who-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
-                        <h3>Students &amp; Scholarship Applicants</h3>
-                        <p>Prepare for university interviews, overseas exchange programs, and spoken entrance exams.</p>
-                    </div>
-                    <div class="tv-who-card tv-who-c2">
-                        <span class="tv-who-ico-ring"><svg class="tv-who-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
-                        <h3>Self-Taught Polyglots</h3>
-                        <p>Switch cleanly between European, East Asian, Turkish, and Semitic scripts without paying extra per language.</p>
-                    </div>
                 </div>
             </section>
 
-            <!-- 8. ENCOURAGEMENT PHOTO BANNER -->
-            <section class="tv-stage-banner tv-reveal" aria-label="International Stage">
-                <div class="tv-stage-photos" aria-hidden="true">
-                    <div class="tv-stage-photo"><img src="/static/images/stage_globe.webp" alt="" loading="lazy"></div>
-                    <div class="tv-stage-photo"><img src="/static/images/stage_unity.webp" alt="" loading="lazy"></div>
-                    <div class="tv-stage-photo"><img src="/static/images/stage_global.webp" alt="" loading="lazy"></div>
-                </div>
-                <div class="tv-stage-veil" aria-hidden="true"></div>
-                <div class="tv-stage-copy">
-                    <h2 class="tv-stage-title" data-i18n="home_stage_title">Bring Your Thoughts to The International Stage</h2>
-                </div>
-            </section>
-
-            <!-- 9. COMPACT ABOUT & COMMUNITY STRIP -->
+            <!-- 6. COMPACT ABOUT & COMMUNITY STRIP -->
             <section id="aboutTalkVance" class="tv-compact-about">
                 <div class="tv-about-mini-head">
                     <div class="tv-about-mini-copy">
@@ -669,8 +466,8 @@
                 </div>
             </section>
 
-            <!-- 10. CLOSING CTA BAND WITH FULL MASCOT CAST -->
-            <section class="tv-end-banner tv-vol-end-dark">
+            <!-- 7. CLOSING CTA BAND WITH FULL MASCOT CAST -->
+            <section class="tv-end-banner">
                 <div style="position:relative;z-index:2;">
                     <h2 data-i18n="home_end_title">Ready to advance your voice?</h2>
                     <p class="tv-end-cast-sub">(with Mike, Paige, Aya, Fray, Graham, and Romeo)</p>
@@ -682,10 +479,7 @@
                         <img src="/static/mascots/graham.webp?v=58" alt="Graham" loading="lazy">
                         <img src="/static/mascots/romeo.webp?v=58" alt="Romeo" loading="lazy">
                     </div>
-                    <div class="tv-vol-end-actions">
-                        <a href="/arena" class="tv-land-cta-btn tv-cta-primary tv-end-cta-btn" data-i18n="home_end_cta">Start Speaking Free</a>
-                        <a href="/ielts" class="tv-land-cta-btn tv-cta-secondary tv-end-cta-btn">Take a Free IELTS Mock</a>
-                    </div>
+                    <a href="/arena" class="tv-land-cta-btn tv-cta-primary tv-end-cta-btn" data-i18n="home_end_cta">Start Speaking Free</a>
                 </div>
             </section>
         </main>
@@ -947,184 +741,156 @@
             items.forEach(el => obs.observe(el));
         })();
 
-        // Interactive Hero Preview Tabs + Speech Demo
-        const HERO_PREVIEWS = {
-            pron: {
-                pill: '<i class="tv-live-dot lvl-green" aria-hidden="true"></i> LIVE IPA CHECK',
-                score: '94% Match',
-                quote: '"The river ran smoothly through the valley."',
-                tts: 'The river ran smoothly through the valley.',
-                tokens: ['<span class="tv-tk-ok">/ðə/</span>', '<span class="tv-tk-ok">/ˈrɪv.ər/</span>', '<span class="tv-tk-ok">/ræn/</span>', '<span class="tv-tk-hi">/θruː/</span>'],
-                href: '/arena',
-                cta: 'Try Speaking'
-            },
-            role: {
-                pill: '<i class="tv-live-dot lvl-green" aria-hidden="true"></i> CAFE ROLEPLAY',
-                score: 'Turn 2 / 4',
-                quote: '"Could I get an oat milk latte to go, please?"',
-                tts: 'Could I get an oat milk latte to go, please?',
-                tokens: ['<span class="tv-tk-ok">Polite Tone</span>', '<span class="tv-tk-ok">Natural Pacing</span>', '<span class="tv-tk-ok">Clear R</span>'],
-                href: '/conversations',
-                cta: 'Enter Roleplay'
-            },
-            ielts: {
-                pill: '<i class="tv-live-dot lvl-green" aria-hidden="true"></i> EXAMINER AYA',
-                score: 'Band 7.5 Est.',
-                quote: '"On balance, public transport reduces city congestion significantly."',
-                tts: 'On balance, public transport reduces city congestion significantly.',
-                tokens: ['<span class="tv-tk-ok">Fluency 7.5</span>', '<span class="tv-tk-ok">Lexical 7.5</span>', '<span class="tv-tk-ok">Grammar 7.0</span>'],
-                href: '/ielts',
-                cta: 'Try IELTS Mock'
-            }
-        };
-        let activeHeroKey = 'pron';
-        window.setHeroPreviewTab = function (key, btn) {
-            const d = HERO_PREVIEWS[key];
-            if (!d) return;
-            activeHeroKey = key;
-            document.querySelectorAll('.tv-vol-ptab').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            const body = document.getElementById('tvHeroPreviewBody');
-            if (!body) return;
-            body.innerHTML = `
-                <div class="tv-vol-preview-meta">
-                    <span class="tv-vol-live-pill">${d.pill}</span>
-                    <strong class="tv-vol-score-big">${d.score}</strong>
-                </div>
-                <div class="tv-vol-preview-quote">${d.quote}</div>
-                <div class="tv-mock-tokens tv-tokens-animated">${d.tokens.join('')}</div>
-                <div class="tv-vol-preview-actions">
-                    <button type="button" class="tv-vol-hear-btn" onclick="speakHeroDemo()">
-                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                        <span>Hear Target Audio</span>
-                    </button>
-                    <a href="${d.href}" class="tv-vol-try-link">${d.cta} &rarr;</a>
-                </div>
-            `;
-        };
-        window.speakHeroDemo = function () {
-            const d = HERO_PREVIEWS[activeHeroKey] || HERO_PREVIEWS.pron;
+        // Subtle multilingual hero pop cycler + click-to-hear
+        window.speakPopPhrase = function (text, bcp) {
             if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
                 window.speechSynthesis.cancel();
-                const u = new SpeechSynthesisUtterance(d.tts);
-                u.lang = 'en-US';
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = bcp || 'en-US';
                 window.speechSynthesis.speak(u);
             }
         };
 
-        // Interactive Language Explorer (Section 02)
-        const VOL_LANG_DATA = [
-            { code: 'en', bcp: 'en-US', name: 'English', native: 'English & IELTS', href: '/grammar', sample: 'Consistent spoken practice builds lasting fluency.', reading: '/kənˈsɪs.tənt ˈspoʊ.kən ˈpræk.tɪs/', bars: [45, 72, 84, 92, 88, 76, 68], perks: ['76 Grammar Modules (Pre-A1 to C2)', '20 IELTS Speaking Mock Tests + Examiner Aya', 'IPA Phoneme Diagnostics + 44 Speech Sounds', 'Top 100 Irregular Verbs & SM-2 SRS Flashcards'] },
-            { code: 'id', bcp: 'id-ID', name: 'Bahasa Indonesia', native: 'Bahasa Indonesia', href: '/grammar', sample: 'Latihan berbicara setiap hari membuat Anda lebih percaya diri.', reading: 'Daily speaking practice makes you more confident.', bars: [40, 68, 82, 90, 80, 66, 54], perks: ['Structured Imbuhan & Word Class Grammar', 'Real-Life Roleplay Conversations', 'Native Pronunciation & Clear Audio', 'Shadowing Stories & Cultural Context'] },
-            { code: 'ja', bcp: 'ja-JP', name: '日本語', native: 'Japanese (N5 to N1)', href: '/grammar', sample: '毎日少しずつ声に出して練習しましょう。', reading: 'Mainichi sukoshizutsu koe ni dashite renshuu shimashou.', bars: [52, 88, 78, 78, 78, 64, 58], perks: ['65 Modules (Pre-N5 to N1) + 6 Gate Exams', 'Complete Hiragana & Katakana Audio Studio', 'Natural Pitch & Spoken Politeness Roleplay', 'Curated Japanese Folklore Shadowing'] },
-            { code: 'ko', bcp: 'ko-KR', name: '한국어', native: 'Korean', href: '/grammar', sample: '안녕하세요! 오늘도 소리 내어 연습해 볼까요?', reading: 'Annyeonghaseyo! Oneuldo sori naeeo yeonseuphae bolkkayo?', bars: [48, 74, 82, 76, 68, 56, 48], perks: ['Complete Hangul Consonant & Vowel Studio', 'Particles, Honorifics & Natural Conversation', 'Roleplay Scenes for Everyday Korean', 'Spaced Repetition Vocabulary Guide'] },
-            { code: 'es', bcp: 'es-ES', name: 'Español', native: 'Spanish', href: '/grammar', sample: 'Hablar en voz alta es la mejor forma de aprender español.', reading: 'Speaking aloud is the best way to learn Spanish.', bars: [44, 70, 82, 76, 68, 58, 46], perks: ['Ser vs Estar, Por vs Para & Subjunctive Drills', 'Spanish Phonics & Accent Mark Studio', '20+ Everyday Roleplay Scenes', 'Folklore Stories with Slow Audio'] },
-            { code: 'fr', bcp: 'fr-FR', name: 'Français', native: 'French', href: '/grammar', sample: 'Parler à voix haute améliore votre accent rapidement.', reading: 'Speaking aloud improves your accent quickly.', bars: [46, 76, 86, 80, 74, 62, 52], perks: ['56 Modules (Pre-A1 to B2) + 7 Exams', 'Nasal Vowels & Liaison Pronunciation Coach', 'Parisian Everyday Roleplays', 'Classic French Literature Shadowing'] },
-            { code: 'it', bcp: 'it-IT', name: 'Italiano', native: 'Italian', href: '/grammar', sample: 'Praticare ad alta voce rende naturale ogni frase italiana.', reading: 'Practicing aloud makes every Italian sentence natural.', bars: [42, 72, 80, 74, 64, 54, 44], perks: ['Essential Prepositions, Clitics & Verb Tenses', 'Clear Syllable Rhythm & Roll-R Practice', 'Cafe, Travel & Work Roleplays', 'Regional Stories with Transcripts'] },
-            { code: 'de', bcp: 'de-DE', name: 'Deutsch', native: 'German', href: '/grammar', sample: 'Lautes Sprechen gibt Ihnen Sicherheit im Alltag und Beruf.', reading: 'Speaking aloud gives you confidence in daily life and work.', bars: [44, 72, 82, 76, 68, 58, 48], perks: ['Word Order (V2), Cases & Modal Verbs', 'Challenging Umlaut & Ch-Sound Coach', 'Work & Relocation Roleplays', 'Grimm-Style Stories & Audio'] },
-            { code: 'ru', bcp: 'ru-RU', name: 'Русский', native: 'Russian', href: '/grammar', sample: 'Регулярная разговорная практика делает речь уверенной.', reading: 'Regulyarnaya razgovornaya praktika delayet rech uverennoy.', bars: [48, 70, 78, 72, 60, 50, 42], perks: ['Complete 33-Letter Cyrillic Studio', '24 Modules (Pre-A1 to A2) + 3 Exams', 'Hard vs Soft Consonant Pairs Practice', '6 Traditional Russian Folklore Stories'] },
-            { code: 'pt', bcp: 'pt-PT', name: 'Português', native: 'Portuguese', href: '/grammar', sample: 'Falar todos os dias transforma sua fluência em português.', reading: 'Speaking every day transforms your Portuguese fluency.', bars: [44, 70, 76, 70, 60, 50, 40], perks: ['Complete Portuguese Alphabet & Nasal Sounds', '24 Modules (Pre-A1 to A2) + 3 Exams', 'Travel & Workplace Conversation Roleplay', '6 Folklore Stories with Audio'] },
-            { code: 'tr', bcp: 'tr-TR', name: 'Türkçe', native: 'Turkish', href: '/grammar', sample: 'Her gün sesli pratik yapmak konuşmanızı güçlendirir.', reading: 'Daily voice practice strengthens your speaking.', bars: [44, 70, 76, 68, 56, 46, 38], perks: ['24 Modules (Pre-A1 to A2) + 3 Exams', 'Vowel Harmony & Agglutination Builder', '15 Everyday Turkish Roleplay Scenarios', '6 Turkish Folklore Stories'] },
-            { code: 'az', bcp: 'az-AZ', name: 'Azərbaycan dili', native: 'Azərbaycan dili', href: '/grammar', sample: 'Hər gün səsli məşq etmək nitqinizi daha aydın edir.', reading: 'Practicing aloud every day makes your speech clearer.', bars: [46, 74, 84, 78, 70, 62, 54], perks: ['Native-Quality Grammar & Vowel Harmony', 'Unique Ə/Ü/Ö/Ğ/X Phoneme Coach', 'Baku Daily Conversation Roleplays', 'Classic Stories & English via AZ Track'] },
+        const HERO_POP_CYCLE = [
+            { tag: 'RU', text: 'Привет, как дела?', tts: 'Привет, как дела?', bcp: 'ru-RU' },
+            { tag: 'ES', text: '¡Hola! ¿Qué tal?', tts: 'Hola, qué tal?', bcp: 'es-ES' },
+            { tag: 'DE', text: 'Hallo! Alles klar?', tts: 'Hallo, alles klar?', bcp: 'de-DE' },
+            { tag: 'JP', text: 'おはようございます', tts: 'おはようございます', bcp: 'ja-JP' },
+            { tag: 'KR', text: '오늘도 화이팅!', tts: '오늘도 화이팅', bcp: 'ko-KR' },
         ];
-        const VOL_LEVEL_LABELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-        let activeVolLangCode = 'en';
+        let heroPopIdx = 0;
+        window.speakCyclingPopPhrase = function () {
+            const cur = HERO_POP_CYCLE[heroPopIdx] || HERO_POP_CYCLE[0];
+            window.speakPopPhrase(cur.tts, cur.bcp);
+        };
+        (function initHeroPopCycle() {
+            const chip = document.getElementById('tvHeroCycleChip');
+            const fl = document.getElementById('tvHeroCycleFlag');
+            const tx = document.getElementById('tvHeroCycleText');
+            if (!chip || !fl || !tx) return;
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced) return;
+            setInterval(() => {
+                if (document.hidden) return;
+                chip.classList.add('is-swapping');
+                setTimeout(() => {
+                    heroPopIdx = (heroPopIdx + 1) % HERO_POP_CYCLE.length;
+                    const item = HERO_POP_CYCLE[heroPopIdx];
+                    fl.textContent = item.tag;
+                    tx.textContent = item.text;
+                    chip.classList.remove('is-swapping');
+                }, 220);
+            }, 3400);
+        })();
 
-        function renderVolLanguageExplorer() {
-            const pillsEl = document.getElementById('tvVolLangPills');
-            if (pillsEl) {
-                pillsEl.innerHTML = VOL_LANG_DATA.map(l => `
-                    <button type="button" class="tv-vol-lang-pill ${l.code === activeVolLangCode ? 'active' : ''}" onclick="selectVolLang('${l.code}')">
-                        ${window.TalkVanceIcons ? window.TalkVanceIcons.renderFlag(l.code, 22) : ''}
-                        <span>${l.name}</span>
-                    </button>
-                `).join('');
+        // Row 1 Smooth Multilingual Voice Check Preview
+        const VOICE_PREVIEWS = {
+            en: { bcp: 'en-US', phrase: '"The river ran smoothly through."', tts: 'The river ran smoothly through.', tokens: ['/ðə/', '/ˈrɪv.ər/', '/ræn/', '/θruː/'], hi: 3 },
+            ja: { bcp: 'ja-JP', phrase: '"こんにちは、お元気ですか。"', tts: 'こんにちは、お元気ですか。', tokens: ['/koɴ/', '/ɲitɕi/', '/wa/', '/oɡeŋki/'], hi: 1 },
+            ko: { bcp: 'ko-KR', phrase: '"안녕하세요, 만나서 반가워요."', tts: '안녕하세요, 만나서 반가워요.', tokens: ['/annjʌŋ/', '/hasejo/', '/mannasʌ/', '/panɡawʌjo/'], hi: 2 },
+            ru: { bcp: 'ru-RU', phrase: '"Привет! Рад тебя видеть."', tts: 'Привет! Рад тебя видеть.', tokens: ['/prʲɪˈvʲet/', '/rat/', '/tʲɪˈbʲa/', '/ˈvʲidʲɪtʲ/'], hi: 0 },
+            es: { bcp: 'es-ES', phrase: '"¡Hola! Mucho gusto en hablar."', tts: 'Hola, mucho gusto en hablar.', tokens: ['/ˈo.la/', '/ˈmu.tʃo/', '/ˈɡus.to/', '/aˈβlar/'], hi: 3 },
+            de: { bcp: 'de-DE', phrase: '"Guten Tag! Sprechen wir heute."', tts: 'Guten Tag! Sprechen wir heute.', tokens: ['/ˈɡuːtn̩/', '/taːk/', '/ˈʃprɛçn̩/', '/ˈhɔʏ̯tə/'], hi: 2 },
+        };
+        let activeVoiceLang = 'en';
+        window.setVoicePreviewLang = function (code, btn) {
+            const d = VOICE_PREVIEWS[code];
+            if (!d) return;
+            activeVoiceLang = code;
+            const box = document.getElementById('tvVoiceSwapBox');
+            const ph = document.getElementById('tvVoicePhrase');
+            const tk = document.getElementById('tvVoiceTokens');
+            if (btn && btn.parentElement) {
+                btn.parentElement.querySelectorAll('.tv-mini-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
             }
-            const stageEl = document.getElementById('tvVolLangStage');
-            const cur = VOL_LANG_DATA.find(l => l.code === activeVolLangCode) || VOL_LANG_DATA[0];
-            if (stageEl && cur) {
-                const barsHtml = cur.bars.map((h, i) => `
-                    <div class="tv-vol-lvl-col">
-                        <div class="tv-vol-lvl-track"><div class="tv-vol-lvl-fill" style="height:${h}%;"></div></div>
-                        <span>${VOL_LEVEL_LABELS[i]}</span>
-                    </div>
-                `).join('');
-                stageEl.innerHTML = `
-                    <div class="tv-vol-stage-left">
-                        <div class="tv-vol-stage-id">
-                            <span class="tv-vol-stage-flag">${window.TalkVanceIcons ? window.TalkVanceIcons.renderFlag(cur.code, 44) : ''}</span>
-                            <div>
-                                <div class="tv-vol-stage-native">${cur.name}</div>
-                                <div class="tv-vol-stage-sub">${cur.native}</div>
-                            </div>
-                        </div>
-                        <div class="tv-vol-lvl-chart" aria-label="Curriculum Depth">${barsHtml}</div>
-                        <div class="tv-vol-sample-box">
-                            <div class="tv-vol-sample-top">
-                                <span>LIVE PHRASE AUDIO</span>
-                                <button type="button" class="tv-vol-hear-btn sm" onclick="speakVolLangSample()">Hear Sample</button>
-                            </div>
-                            <div class="tv-vol-sample-txt">${cur.sample}</div>
-                            <div class="tv-vol-sample-sub">${cur.reading}</div>
-                        </div>
-                    </div>
-                    <div class="tv-vol-stage-right">
-                        <div class="tv-vol-perks-title">INCLUDED FREE IN ${cur.name.toUpperCase()}</div>
-                        <ul class="tv-vol-perks-list">
-                            ${cur.perks.map(p => `<li><span class="tv-vol-chk">&#10003;</span><span>${p}</span></li>`).join('')}
-                        </ul>
-                        <div class="tv-vol-stage-ctas">
-                            <a href="${cur.href}" class="tv-land-cta-btn tv-cta-primary">Start ${cur.name} Free &rarr;</a>
-                            <a href="/arena" class="tv-vol-dark-ghost">Open Speaking Arena</a>
-                        </div>
-                    </div>
+            if (!box || !ph || !tk) return;
+            box.classList.add('is-swapping');
+            setTimeout(() => {
+                ph.textContent = d.phrase;
+                tk.innerHTML = d.tokens.map((t, i) => `<span class="${i === d.hi ? 'tv-tk-hi' : 'tv-tk-ok'}">${t}</span>`).join('');
+                box.classList.remove('is-swapping');
+            }, 180);
+        };
+        window.speakVoicePreview = function () {
+            const d = VOICE_PREVIEWS[activeVoiceLang] || VOICE_PREVIEWS.en;
+            window.speakPopPhrase(d.tts, d.bcp);
+        };
+
+        // Row 2 Smooth Multilingual Grammar Builder Preview
+        const GRAMMAR_PREVIEWS = {
+            en: { blocks: ['Subject', 'Verb', 'Object'], ex: 'I speak clearly every day.' },
+            ja: { blocks: ['私 (Topic)', '日本語を', '話します'], ex: 'Watashi wa Nihongo o hanashimasu.' },
+            ko: { blocks: ['저는 (Subj)', '한국어를', '말해요'], ex: 'Jeoneun Hangugeoreul malhaeyo.' },
+            ru: { blocks: ['Я (Subj)', 'говорю', 'по-русски'], ex: 'Ya govoryu po-russki.' },
+            es: { blocks: ['Yo (Subj)', 'hablo', 'español'], ex: 'Yo hablo español todos los días.' },
+            de: { blocks: ['Ich (Subj)', 'spreche', 'Deutsch'], ex: 'Ich spreche jeden Tag Deutsch.' },
+        };
+        window.setGrammarPreviewLang = function (code, btn) {
+            const d = GRAMMAR_PREVIEWS[code];
+            if (!d) return;
+            if (btn && btn.parentElement) {
+                btn.parentElement.querySelectorAll('.tv-mini-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+            const box = document.getElementById('tvGrammarSwapBox');
+            const bl = document.getElementById('tvGrammarBlocks');
+            const ex = document.getElementById('tvGrammarExample');
+            if (!box || !bl || !ex) return;
+            box.classList.add('is-swapping');
+            setTimeout(() => {
+                bl.innerHTML = `
+                    <span class="gm-block tv-gb-1">${d.blocks[0]}</span>
+                    <span class="gm-op">+</span>
+                    <span class="gm-block tv-gb-2">${d.blocks[1]}</span>
+                    <span class="gm-op">+</span>
+                    <span class="gm-block tv-gb-3">${d.blocks[2]}</span>
                 `;
+                ex.textContent = d.ex;
+                box.classList.remove('is-swapping');
+            }, 180);
+        };
+
+        // Row 4 Smooth Framework Flow Switcher + Gliding Step Highlight
+        const FW_PREVIEWS = {
+            PREP: { steps: [['P', 'Point'], ['R', 'Reason'], ['E', 'Example'], ['P', 'Point']], cap: 'Clear opening &bull; Logical proof &bull; Memorable finish' },
+            STAR: { steps: [['S', 'Situation'], ['T', 'Task'], ['A', 'Action'], ['R', 'Result']], cap: 'Built for interviews &bull; Work &amp; scholarship answers' },
+            AAA:  { steps: [['A', 'Answer'], ['A', 'Add Detail'], ['A', 'Anecdote']], cap: 'Natural storytelling &bull; Ideal for IELTS Cue Cards' },
+        };
+        let fwActiveStep = 0;
+        let fwStepCount = 4;
+        window.setFrameworkPreview = function (key, btn) {
+            const d = FW_PREVIEWS[key];
+            if (!d) return;
+            if (btn && btn.parentElement) {
+                btn.parentElement.querySelectorAll('.tv-mini-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
             }
-        }
-        window.selectVolLang = function (code) {
-            activeVolLangCode = code;
-            renderVolLanguageExplorer();
+            const flow = document.getElementById('tvFwFlow');
+            const cap = document.getElementById('tvFwCaption');
+            if (!flow || !cap) return;
+            fwStepCount = d.steps.length;
+            fwActiveStep = 0;
+            flow.classList.add('is-swapping');
+            setTimeout(() => {
+                flow.innerHTML = d.steps.map((s, idx) => (idx > 0 ? '<span class="tv-prep-arrow" aria-hidden="true">&rarr;</span>' : '')
+                    + `<div class="tv-prep-node ${idx === 0 ? 'is-active' : ''}"><span class="tv-prep-letter">${s[0]}</span><span class="tv-prep-word">${s[1]}</span></div>`).join('');
+                cap.innerHTML = d.cap;
+                flow.classList.remove('is-swapping');
+            }, 180);
         };
-        window.speakVolLangSample = function () {
-            const cur = VOL_LANG_DATA.find(l => l.code === activeVolLangCode) || VOL_LANG_DATA[0];
-            if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
-                window.speechSynthesis.cancel();
-                const u = new SpeechSynthesisUtterance(cur.sample);
-                u.lang = cur.bcp;
-                window.speechSynthesis.speak(u);
-            }
-        };
-        renderVolLanguageExplorer();
-
-        window.flipHomeFlashDemo = function () {
-            const back = document.getElementById('tvVolFlashBack');
-            if (back) back.classList.toggle('hidden');
-        };
-
-        window.updateVolCalculator = function () {
-            const langs = parseInt((document.getElementById('tvCalcLangs') || {}).value || '2', 10);
-            const months = parseInt((document.getElementById('tvCalcMonths') || {}).value || '12', 10);
-            const appCost = langs * months * 10;
-            const tutorCost = langs * months * 80;
-            const maxCost = Math.max(100, 6 * 24 * 80);
-
-            const lv = document.getElementById('tvCalcLangVal');
-            const mv = document.getElementById('tvCalcMonthsVal');
-            const st = document.getElementById('tvVolSaveTotal');
-            const aa = document.getElementById('tvCalcAmtApp');
-            const at = document.getElementById('tvCalcAmtTutor');
-            const ba = document.getElementById('tvCalcBarApp');
-            const bt = document.getElementById('tvCalcBarTutor');
-
-            if (lv) lv.textContent = String(langs);
-            if (mv) mv.textContent = months + ' months';
-            if (st) st.textContent = '$' + tutorCost.toLocaleString('en-US');
-            if (aa) aa.textContent = '$' + appCost.toLocaleString('en-US');
-            if (at) at.textContent = '$' + tutorCost.toLocaleString('en-US');
-            if (ba) ba.style.width = Math.max(8, Math.round((appCost / maxCost) * 100)) + '%';
-            if (bt) bt.style.width = Math.max(16, Math.round((tutorCost / maxCost) * 100)) + '%';
-        };
-        window.updateVolCalculator();
+        (function initSmoothFrameworkStepPulse() {
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced) return;
+            setInterval(() => {
+                const flow = document.getElementById('tvFwFlow');
+                if (!flow || document.hidden) return;
+                const nodes = flow.querySelectorAll('.tv-prep-node');
+                if (!nodes.length) return;
+                fwActiveStep = (fwActiveStep + 1) % nodes.length;
+                nodes.forEach((n, i) => n.classList.toggle('is-active', i === fwActiveStep));
+            }, 1600);
+        })();
     </script>
 </body>
 </html>
