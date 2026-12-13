@@ -1,4 +1,4 @@
-const CACHE_NAME = "talkvance-v62";
+const CACHE_NAME = "talkvance-v63";
 const TTS_CACHE_NAME = "talkvance-tts-v1";
 const SHELL_ASSETS = [
   "/",
@@ -27,7 +27,7 @@ const SHELL_ASSETS = [
   "/static/javascript/talkvance-alphabets.js?v=58",
   "/static/javascript/talkvance-srs-ui.js?v=58",
   "/static/javascript/talkvance-verbs.js?v=58",
-  "/static/javascript/talkvance-private.js?v=60",
+  "/static/javascript/talkvance-private.js?v=61",
   "/static/javascript/phoneme-diagnostics.js?v=1",
   "/static/javascript/callbacks.js?v=58",
   "/static/javascript/grammar.js?v=58",

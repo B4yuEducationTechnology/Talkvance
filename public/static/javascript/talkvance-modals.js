@@ -88,6 +88,8 @@
         return Array.from(H, (x) => x.toString(16).padStart(8, '0')).join('');
     }
 
+    const TEACHER_MOBILE_HASH = '85ceca27777fe10ca56e7e6dd2f1e80ad63b5109135b92d92eefd0499471b9a4';
+
     function verifyStudentHash(raw) {
         const clean = String(raw || '').trim();
         if (!clean) return null;
@@ -129,7 +131,18 @@
         isDevOnly: isDevOnlyUnlocked,
         isUnlocked: function () { return isDevOnlyUnlocked() || Boolean(getActiveStudentHash()); },
         unlockStudent: function (rawCode) {
-            const hash = verifyStudentHash(rawCode);
+            const clean = String(rawCode || '').trim();
+            if (clean && sha256Hex(clean.toLowerCase()) === TEACHER_MOBILE_HASH) {
+                try { localStorage.setItem('talkvance_dev_unlock', '3333'); } catch (e) {}
+                refreshPrivateStudentUI();
+                try {
+                    global.dispatchEvent(new CustomEvent('talkvance:access-changed', {
+                        detail: { unlocked: true, dev: true, teacher: true }
+                    }));
+                } catch (e) {}
+                return { ok: true, teacher: true, dev: true, code: 'Teacher', name: 'Teacher', hash: '' };
+            }
+            const hash = verifyStudentHash(clean);
             if (!hash) return { ok: false, code: '', name: '', hash: '' };
             const studentName = typeof PRIVATE_STUDENT_HASHES[hash] === 'string' ? PRIVATE_STUDENT_HASHES[hash] : 'Private Student';
             try { localStorage.setItem(PRIVATE_STUDENT_STORAGE_KEY, hash); } catch (e) {}
@@ -142,11 +155,15 @@
             return { ok: true, code: studentName, name: studentName, hash: hash };
         },
         lockStudent: function () {
+            const hadStudent = Boolean(getActiveStudentHash());
             try { localStorage.removeItem(PRIVATE_STUDENT_STORAGE_KEY); } catch (e) {}
+            if (!hadStudent && isDevOnlyUnlocked()) {
+                try { localStorage.removeItem('talkvance_dev_unlock'); } catch (e) {}
+            }
             refreshPrivateStudentUI();
             try {
                 global.dispatchEvent(new CustomEvent('talkvance:access-changed', {
-                    detail: { unlocked: false, student: '', name: '', hash: '' }
+                    detail: { unlocked: false, dev: false, student: '', name: '', hash: '' }
                 }));
             } catch (e) {}
         }
@@ -159,11 +176,16 @@
         const keyBtn = document.getElementById('tvPrivateStudentKeyBtn');
         const panel = document.getElementById('tvPrivateStudentPanel');
         const activeCode = getActiveStudentCode();
+        const teacherActive = !activeCode && isDevOnlyUnlocked();
         if (keyBtn) {
-            keyBtn.classList.toggle('unlocked', Boolean(activeCode));
-            keyBtn.innerHTML = activeCode
-                ? `${SVG_LOCK} <span>Student Access (${_escHtml(activeCode)})</span>`
-                : `${SVG_KEY} <span>Private Student Access</span>`;
+            keyBtn.classList.toggle('unlocked', Boolean(activeCode || teacherActive));
+            if (activeCode) {
+                keyBtn.innerHTML = `${SVG_LOCK} <span>Student Access (${_escHtml(activeCode)})</span>`;
+            } else if (teacherActive) {
+                keyBtn.innerHTML = `${SVG_LOCK} <span>Teacher Mode</span>`;
+            } else {
+                keyBtn.innerHTML = `${SVG_KEY} <span>Private Student Access</span>`;
+            }
         }
         if (panel) {
             if (activeCode) {
@@ -174,6 +196,16 @@
                             <span class="tv-student-active-sub">All lessons, levels, Roleplay, and IELTS steps are unlocked.</span>
                         </div>
                         <button type="button" class="action-btn tv-student-lock-btn" onclick="lockPrivateStudentAccess()">${SVG_LOCK} Lock Access</button>
+                    </div>
+                `;
+            } else if (teacherActive) {
+                panel.innerHTML = `
+                    <div class="tv-student-active-bar">
+                        <div class="tv-student-active-info">
+                            <span class="tv-student-active-badge">${SVG_KEY} Teacher Mode Active</span>
+                            <span class="tv-student-active-sub">Schedule editor and lesson controls are unlocked.</span>
+                        </div>
+                        <button type="button" class="action-btn tv-student-lock-btn" onclick="lockPrivateStudentAccess()">${SVG_LOCK} Exit Teacher Mode</button>
                     </div>
                 `;
             } else {
