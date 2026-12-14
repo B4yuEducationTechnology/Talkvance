@@ -1,5 +1,5 @@
 /**
- * TalkVance: 10-Language Alphabets & Writing Systems Studio
+ * TalkVolve: 10-Language Alphabets & Writing Systems Studio
  * Languages: English, Bahasa Indonesia, Azerbaijani, Arabic, Japanese (Hiragana & Katakana),
  *            Korean (Hangul), Spanish, German, Turkish, Italian.
  * Audio playback powered by TalkVanceAudio.

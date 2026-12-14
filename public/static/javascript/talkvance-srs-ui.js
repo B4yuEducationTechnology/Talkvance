@@ -1,5 +1,5 @@
 /**
- * TalkVance Interactive SM-2 Spaced Repetition (SRS) Flashcard Studio UI
+ * TalkVolve Interactive SM-2 Spaced Repetition (SRS) Flashcard Studio UI
  * Mounts into #srsStudioMount on vocabulary.html (both Local Flask & Netlify).
  * Uses window.TalkVanceCloud.srs + window.TalkVanceAudio for native voice playback.
  */

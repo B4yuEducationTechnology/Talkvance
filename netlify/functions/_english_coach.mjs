@@ -636,7 +636,7 @@ export function evaluateIeltsMockFull(body, knownLinkers = []) {
     ? `Brisk speaking pace (~${avgWpm} WPM across ${Math.round(totalSec)}s). Evaluated strictly on intelligibility and rhythm, never native accent.`
     : avgWpm < 85
     ? `Deliberate/hesitant pace (~${avgWpm} WPM across ${Math.round(totalSec)}s), partly affected by short paused replies.`
-    : `Clear, natural conversational pace (~${avgWpm} WPM across ${Math.round(totalSec)}s). TalkVance evaluates clarity and rhythm, never native accent.`;
+    : `Clear, natural conversational pace (~${avgWpm} WPM across ${Math.round(totalSec)}s). TalkVolve evaluates clarity and rhythm, never native accent.`;
   const pronTip = "Enunciate proper nouns and final consonants clearly, and pause briefly between clauses instead of repeating words (e.g., 'when when').";
 
   return {

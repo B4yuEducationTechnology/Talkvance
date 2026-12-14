@@ -1,7 +1,7 @@
 /**
- * TalkVance Shared Modals: "Real Conversations" (Talk with others! TalkTastic & Episoden)
+ * TalkVolve Shared Modals: "Real Conversations" (Talk with others! TalkTastic & Episoden)
  * and "Support us!" (Secure SociaBuzz support page at https://sociabuzz.com/talkvance).
- * Auto-injects cleanly across every TalkVance page (Netlify & Local Flask).
+ * Auto-injects cleanly across every TalkVolve page (Netlify & Local Flask).
  */
 (function (global) {
     'use strict';
@@ -346,14 +346,14 @@
                                 <img src="/static/images/whatsapp_circle.png" alt="WhatsApp" class="wa-btn-icon">
                                 <span>Message me!</span>
                             </a>
-                            <a href="mailto:talkvance@gmail.com?subject=TalkVance%20Private%20Course%20Inquiry" class="private-action-link primary-cta">
+                            <a href="mailto:talkvance@gmail.com?subject=TalkVolve%20Private%20Course%20Inquiry" class="private-action-link primary-cta">
                                 <span>${SVG_MAIL} Send Email</span>
                             </a>
                             <a href="${SCHEDULE_URL}" target="_blank" rel="noopener noreferrer" class="private-action-link schedule-cta">
                                 <span>${SVG_CALENDAR} My schedule</span>
                             </a>
                             <a href="https://linktr.ee/talkvance" target="_blank" rel="noopener noreferrer" class="private-action-link">
-                                <span>${SVG_INFO} More about TalkVance!</span>
+                                <span>${SVG_INFO} More about TalkVolve!</span>
                             </a>
                         </div>
                     </div>
@@ -476,20 +476,20 @@
                             <span class="modal-icon-badge tv-support-ico">${SVG_HEART}</span>
                             <div>
                                 <h3 class="modal-title">Support us!</h3>
-                                <span class="modal-subheading">Keep TalkVance free &amp; growing for every learner</span>
+                                <span class="modal-subheading">Keep TalkVolve free &amp; growing for every learner</span>
                             </div>
                         </div>
                         <button type="button" class="modal-close-btn" onclick="closeSupportUsModal()" aria-label="Close modal">&times;</button>
                     </div>
                     <div class="modal-body">
                         <p class="modest-desc">
-                            Support TalkVance securely via SociaBuzz to help maintain our servers and keep building new languages and features!
+                            Support TalkVolve securely via SociaBuzz to help maintain our servers and keep building new languages and features!
                         </p>
                         <div class="tv-donate-card tv-sociabuzz-card">
                             <div class="tv-donate-top">
                                 <span class="tv-sociabuzz-badge" aria-hidden="true">${SVG_SHIELD}</span>
                                 <div class="tv-donate-meta">
-                                    <span class="tv-donate-label">SociaBuzz &middot; TalkVance</span>
+                                    <span class="tv-donate-label">SociaBuzz &middot; TalkVolve</span>
                                     <span class="tv-donate-sub">Secure checkout (Cards, QRIS, E-Wallets &amp; Bank)</span>
                                 </div>
                             </div>
@@ -547,7 +547,7 @@
                             <span class="modal-icon-badge"><svg class="tv-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
                             <div>
                                 <h3 class="modal-title">Privacy Policy &amp; Trademarks</h3>
-                                <span class="modal-subheading">Lightweight Transparency Notice &bull; TalkVance</span>
+                                <span class="modal-subheading">Lightweight Transparency Notice &bull; TalkVolve</span>
                             </div>
                         </div>
                         <button class="modal-close-btn" onclick="closePrivacyModal()" aria-label="Close modal">&times;</button>
@@ -555,11 +555,11 @@
                     <div class="modal-body">
                         <div class="legal-modal-block">
                             <h4>Audio &amp; Text Privacy</h4>
-                            <p>Microphone access starts only when you press Record. In the <strong>Local Offline</strong> edition, speech recognition and scoring run on your own device. On the <strong>Public Web</strong> edition, audio or transcripts are sent securely over HTTPS to TalkVance's serverless API (or your browser's Web Speech API) only to return instant feedback and are <strong>not</strong> permanently stored, sold, or used to build voice profiles. Progress and theme settings stay in your browser's <code>localStorage</code> with no accounts or ads.</p>
+                            <p>Microphone access starts only when you press Record. In the <strong>Local Offline</strong> edition, speech recognition and scoring run on your own device. On the <strong>Public Web</strong> edition, audio or transcripts are sent securely over HTTPS to TalkVolve's serverless API (or your browser's Web Speech API) only to return instant feedback and are <strong>not</strong> permanently stored, sold, or used to build voice profiles. Progress and theme settings stay in your browser's <code>localStorage</code> with no accounts or ads.</p>
                         </div>
                         <div class="legal-modal-block">
                             <h4>Trademarks &amp; Third-Party References</h4>
-                            <p><strong>IELTS&trade;</strong> is a registered trademark of the British Council, IDP: IELTS Australia, and Cambridge University Press &amp; Assessment. TalkVance is an independent, free open-source educational tool (<a href="/license" target="_blank" rel="noopener noreferrer">TalkVance Proprietary</a>) and is not affiliated with or endorsed by IELTS, JLPT, CEFR, or Anki. TalkVance does not issue official exam scores.</p>
+                            <p><strong>IELTS&trade;</strong> is a registered trademark of the British Council, IDP: IELTS Australia, and Cambridge University Press &amp; Assessment. TalkVolve is an independent, free open-source educational tool (<a href="/license" target="_blank" rel="noopener noreferrer">TalkVolve Proprietary</a>) and is not affiliated with or endorsed by IELTS, JLPT, CEFR, or Anki. TalkVolve does not issue official exam scores.</p>
                         </div>
                     </div>
                     <div class="modal-footer" style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;">

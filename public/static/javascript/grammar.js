@@ -1,5 +1,5 @@
 /**
- * TalkVance: Speaking-First Grammar Studio + Level-Up & Skip-Ahead Exam Engine
+ * TalkVolve: Speaking-First Grammar Studio + Level-Up & Skip-Ahead Exam Engine
  * Live Curricula:
  *   - English: A1 to C2 (61 Micro-Modules + 6 Level-Up & Final Mastery Exams · EN & ID)
  *   - Italian: Pre-A1 to C2 (66 Micro-Modules + 7 Level-Up & Final Mastery Exams)

@@ -1,5 +1,5 @@
 /**
- * TalkVance Universal Tap-a-Word Translation & Pronunciation Popover
+ * TalkVolve Universal Tap-a-Word Translation & Pronunciation Popover
  * Powers word-level tap-to-translate + instant audio across Roleplay (7 languages)
  * and Speaking-First Grammar (English & Italian), including Japanese Intl.Segmenter.
  */

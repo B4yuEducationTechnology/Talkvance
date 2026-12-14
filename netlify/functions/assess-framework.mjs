@@ -1,5 +1,5 @@
 /**
- * TalkVance Netlify Function: Semantic Communication Framework Assessor (PREP / WSNW / PPF / STAR)
+ * TalkVolve Netlify Function: Semantic Communication Framework Assessor (PREP / WSNW / PPF / STAR)
  * Replaces keyword-only stage guessing with semantic LLM evaluation (Llama 3.3 70B -> Gemini 2.5 Flash -> Llama 3.1 8B)
  * while preserving deterministic acoustic fallback when offline.
  */

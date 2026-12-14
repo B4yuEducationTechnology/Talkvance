@@ -1,5 +1,5 @@
 /**
- * TalkVance IELTS Speaking Coach & 2026 Exam Studio (v2)
+ * TalkVolve IELTS Speaking Coach & 2026 Exam Studio (v2)
  * Dedicated Hub -> 7 Separate Sections: What is IELTS? | Part 1 | Part 2 | Part 3 | IELTS 21 (2026) Mock Tests 1-4 | 32 Idioms | 32 Cohesive Agents
  * Uses TalkVanceAudio (anti-double-play + preloader) and TalkVanceSFX (gentle acoustic chimes).
  */
@@ -1984,7 +1984,7 @@
                         <div id="ieAyaSpeakingPill" class="ie-aya-script-pill hidden"><span class="tv-spinner" style="width:13px;height:13px;border-width:2px;"></span><span class="ie-aya-pill-txt">Examiner Aya is speaking...</span></div>
                         ${renderAyaCard('mock', 'Examiner Aya', 'Listen carefully to the official test greeting, then tell me or type your full name.', '', 'compact')}
                         <div class="ie-aya-script-card">
-                            <p class="ie-aya-script-line"><em>"This is the Speaking Test of the International English Language Testing System, taking place on <strong>${esc(dateStr)}</strong>, at <strong>TalkVance</strong>, Centre number <strong>1</strong>."</em></p>
+                            <p class="ie-aya-script-line"><em>"This is the Speaking Test of the International English Language Testing System, taking place on <strong>${esc(dateStr)}</strong>, at <strong>TalkVolve</strong>, Centre number <strong>1</strong>."</em></p>
                             <p class="ie-aya-script-line"><em>"${esc(greetingStr)}. My name is Aya. Welcome to the IELTS Speaking Test. Can you tell me your full name, please?"</em></p>
                             <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
                                 <button type="button" class="gm-mini-speak-btn" onclick="playMockIntroAudio()">${ICO.repeat} Replay Examiner Intro</button>
@@ -2256,7 +2256,7 @@
         const greetingStr = getTimeOfDayGreeting();
         speakAyaSequence([
             {
-                text: `This is the Speaking Test of the International English Language Testing System, taking place on ${dateStr}, at TalkVance, Centre number 1.`,
+                text: `This is the Speaking Test of the International English Language Testing System, taking place on ${dateStr}, at TalkVolve, Centre number 1.`,
                 pauseMs: 800,
                 rate: 0.94,
             },
@@ -3044,7 +3044,7 @@
                         ` : ''}
                         <div class="ie-mic-bar">
                             <button type="button" id="ieVocUseMic" class="ie-mic-btn" onclick="runVocabUseMic('${kind}')">${ICO.mic} <span>Speak Your Own Sentence</span></button>
-                            <span id="ieVocUseStatus" class="ie-mic-status">TalkVance checks logic, phrasing, and gives 4-color pointers!</span>
+                            <span id="ieVocUseStatus" class="ie-mic-status">TalkVolve checks logic, phrasing, and gives 4-color pointers!</span>
                         </div>
                         <div id="ieVocUseFb" class="${st.lastEval ? '' : 'hidden'}">${st.lastEval || ''}</div>
                     </div>

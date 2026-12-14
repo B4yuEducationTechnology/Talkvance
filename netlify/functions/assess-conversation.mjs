@@ -1,5 +1,5 @@
 /**
- * TalkVance Netlify Function: Real-Life Conversation Turn & Summary Assessor (v2 Strict & Tailored)
+ * TalkVolve Netlify Function: Real-Life Conversation Turn & Summary Assessor (v2 Strict & Tailored)
  * Uses dual-provider AI (Gemini 3.5 Flash Lite raw-audio -> Groq openai/gpt-oss-120b -> qwen/qwen3.8-27b) with a strict semantic-relevance
  * and wrong-language-aware deterministic fallback so off-topic or wrong-language answers are NEVER
  * falsely praised or echoed back as "Natural Native Version".
@@ -490,7 +490,7 @@ export default async (req) => {
     const hasAudio = audioB64.length > 200;
 
     const systemPrompt =
-      `You are TalkVance's STRICT, HONEST, and TAILORED ${langName} conversation coach assessing ONE spoken turn in a real-life ${langName} roleplay. ` +
+      `You are TalkVolve's STRICT, HONEST, and TAILORED ${langName} conversation coach assessing ONE spoken turn in a real-life ${langName} roleplay. ` +
       "DO NOT be overly forgiving! DO NOT blindly praise off-topic, nonsensical, or wrong-language answers. " +
       `Step 1: LANGUAGE & RELEVANCE CHECK: ` +
       `First verify the learner actually spoke in ${langName} (not another language) AND directly answered the partner's exact question for this scenario. ` +

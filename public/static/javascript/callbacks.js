@@ -1,5 +1,5 @@
 /**
- * TalkVance - AI Pronunciation Assessment Platform
+ * TalkVolve - AI Pronunciation Assessment Platform
  * Controller & Audio Processing Engine
  */
 
@@ -132,10 +132,10 @@ function copyPrivateEmail() {
                 setTimeout(() => { btnText.innerText = 'Copy'; }, 2500);
             }
         }).catch(() => {
-            prompt('Contact email for TalkVance Private Course:', email);
+            prompt('Contact email for TalkVolve Private Course:', email);
         });
     } else {
-        prompt('Contact email for TalkVance Private Course:', email);
+        prompt('Contact email for TalkVolve Private Course:', email);
     }
 }
 

@@ -1,5 +1,5 @@
 /**
- * TalkVance Visual Icon & Country Flag Library (Zero Emojis, Crisp Inline SVGs)
+ * TalkVolve Visual Icon & Country Flag Library (Zero Emojis, Crisp Inline SVGs)
  * Provides Roleplay-style circular colored icon badges and circular country flags
  * for Grammar (Languages, Pre-A1..C2 Level Progression, Modules) & Stories (Countries + 34 Stories).
  */

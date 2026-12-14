@@ -1,9 +1,9 @@
 /**
- * TalkVance: Real-Life Situations Conversations & Roleplay Studio (A1–B2)
+ * TalkVolve: Real-Life Situations Conversations & Roleplay Studio (A1–B2)
  * 16 pre-scripted universal-transition scenarios with turn-by-turn voice practice,
  * live waveform, transcript & WPM pacing, AI relevance + Point A/B coaching,
  * native rewrite audio shadowing, and end-of-conversation summary.
- * Works seamlessly on both Netlify Always-On and Local Offline TalkVance.
+ * Works seamlessly on both Netlify Always-On and Local Offline TalkVolve.
  */
 (function () {
     'use strict';

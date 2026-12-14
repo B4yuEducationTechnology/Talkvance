@@ -1,5 +1,5 @@
 /**
- * TalkVance: Culturally Authentic Multi-Language Shadowing Stories Catalog
+ * TalkVolve: Culturally Authentic Multi-Language Shadowing Stories Catalog
  * Languages: Japanese (ja), German (de), Spanish (es), Italian (it), Korean (ko)
  * English (en) and Azerbaijani (az) remain in their primary audio/glossary bundles.
  */

@@ -1,5 +1,5 @@
 /**
- * TalkVance: Arena Phoneme Weakness Diagnostics & Per-Session Tracker
+ * TalkVolve: Arena Phoneme Weakness Diagnostics & Per-Session Tracker
  * Isolates mispronounced IPA phonemes within each spoken sentence, groups
  * affected words (e.g., /θ/ in "thin" and "path"), delivers plain-English
  * articulatory coaching, and tracks the user's most-struggled phonemes

@@ -1,5 +1,5 @@
 /**
- * TalkVance Netlify Function: 3-Tier Official IELTS Speaking Examiner, Proctor & Mentor Feedback Engine
+ * TalkVolve Netlify Function: 3-Tier Official IELTS Speaking Examiner, Proctor & Mentor Feedback Engine
  * Calibrated strictly to the Official IELTS Speaking Band Descriptors Matrix (Bands 4-9) and
  * official arithmetic-mean rounding-down rule: floor(((FC + LR + GRA + P) / 4) * 2) / 2.
  *
@@ -814,7 +814,7 @@ export default async (req) => {
           {
             role: "system",
             content:
-              "You are TalkVance's IELTS & Real-Life Idioms Coach. Evaluate whether the learner used the target idiom naturally, with accurate figurative logic and locked fixed wording. " +
+              "You are TalkVolve's IELTS & Real-Life Idioms Coach. Evaluate whether the learner used the target idiom naturally, with accurate figurative logic and locked fixed wording. " +
               "Return ONLY valid JSON: {\"passed\":boolean,\"score\":number,\"pointers\":{\"green_logic\":string,\"orange_phrasing\":string,\"red_fix\":string,\"blue_rewrite\":string},\"band_up_rewrite\":string}.",
           },
           { role: "user", content: JSON.stringify(body) },
@@ -845,7 +845,7 @@ export default async (req) => {
           {
             role: "system",
             content:
-              "You are TalkVance's IELTS Cohesive Agents Coach. Evaluate TRUE LOGICAL ACCURACY between Clause 1 and Clause 2 AND grammatical placement. " +
+              "You are TalkVolve's IELTS Cohesive Agents Coach. Evaluate TRUE LOGICAL ACCURACY between Clause 1 and Clause 2 AND grammatical placement. " +
               "Return ONLY valid JSON: {\"passed\":boolean,\"score\":number,\"pointers\":{\"green_logic\":string,\"orange_placement\":string,\"red_fix\":string,\"blue_rewrite\":string},\"band_up_rewrite\":string}.",
           },
           { role: "user", content: JSON.stringify(body) },

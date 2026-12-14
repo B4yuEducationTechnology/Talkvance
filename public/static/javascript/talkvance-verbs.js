@@ -1,5 +1,5 @@
 /**
- * TalkVance Top 100 Most Used English Verbs Studio
+ * TalkVolve Top 100 Most Used English Verbs Studio
  * Interactive table with Infinitive, V1, V2, V3, V4, V5 explanations, examples, search, filter, and audio.
  */
 (function (global) {

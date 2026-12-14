@@ -1,5 +1,5 @@
 /**
- * TalkVance Private Classes & Calendar-Connected Teaching Schedule (WIB / UTC+7)
+ * TalkVolve Private Classes & Calendar-Connected Teaching Schedule (WIB / UTC+7)
  * - Public & student schedule view with automatic Monday rollover (Next Week -> This Week)
  * - Private Student Access unlock + 1-tap Class Request submission
  * - Hidden Teacher Mode (Ctrl+Shift+D -> 3333, zero visible toggle) to edit hourly slots
@@ -198,7 +198,7 @@
             cloudMode = 'cloud';
             saveLocalState();
         } catch (err) {
-            console.warn('TalkVance Private Schedule cloud read skipped:', err && err.message ? err.message : err);
+            console.warn('TalkVolve Private Schedule cloud read skipped:', err && err.message ? err.message : err);
         }
         renderAll();
     }
@@ -218,7 +218,7 @@
             });
             cloudMode = 'cloud';
         } catch (err) {
-            console.warn('TalkVance Private Schedule cloud write failed:', err && err.message ? err.message : err);
+            console.warn('TalkVolve Private Schedule cloud write failed:', err && err.message ? err.message : err);
         }
     }
 
@@ -244,7 +244,7 @@
             await setDoc(doc(fs.db, 'privateRequests', reqObj.id), payload);
             cloudMode = 'cloud';
         } catch (err) {
-            console.warn('TalkVance Private Request cloud write failed:', err && err.message ? err.message : err);
+            console.warn('TalkVolve Private Request cloud write failed:', err && err.message ? err.message : err);
         }
     }
 
@@ -426,7 +426,7 @@
                         <div>
                             <span class="pv-student-pill is-guest">Private Student Code</span>
                             <h2>Have a Student Code?</h2>
-                            <p>Enter your personal student code (for example: Rahma, Patricia, Bayu) to request an open hour and unlock every lesson on TalkVance.</p>
+                            <p>Enter your personal student code (for example: Rahma, Patricia, Bayu) to request an open hour and unlock every lesson on TalkVolve.</p>
                         </div>
                         <form class="pv-code-form" onsubmit="return tvPrivateSubmitCode(event)">
                             <input type="text" id="tvPrivateCodeInput" class="pv-code-input" placeholder="Enter student code..." autocomplete="off">

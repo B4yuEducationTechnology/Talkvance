@@ -1,8 +1,8 @@
 /**
- * TalkVance Browser Pronunciation Engine v2 (Clean-Room Proprietary Engine)
- * Copyright (c) TalkVance. All Rights Reserved.
+ * TalkVolve Browser Pronunciation Engine v2 (Clean-Room Proprietary Engine)
+ * Copyright (c) TalkVolve. All Rights Reserved.
  *
- * Implements TalkVance's Articulatory-Feature Phonetic Distance, Needleman-Wunsch
+ * Implements TalkVolve's Articulatory-Feature Phonetic Distance, Needleman-Wunsch
  * global alignment, 16-language G2P/IPA engine, offline dictionary, phoneme-balanced
  * sentence sampler, prosody/fluency metrics, and acoustic framework analyzer.
  */

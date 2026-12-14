@@ -1,5 +1,5 @@
 /**
- * TalkVance Netlify Function: High-Reliability Native Multi-Language TTS Proxy
+ * TalkVolve Netlify Function: High-Reliability Native Multi-Language TTS Proxy
  * - 3-endpoint automatic fallback cascade (tw-ob -> gtx -> dict-chrome-ex)
  * - Per-instance warm RAM LRU cache + Netlify Global Durable CDN cache
  * - Concurrent multi-chunk fetching for long Hard sentences

@@ -1,5 +1,5 @@
 /**
- * TalkVance Cloud Accounts, Cross-Device Progress Sync & SM-2 Spaced Repetition Engine
+ * TalkVolve Cloud Accounts, Cross-Device Progress Sync & SM-2 Spaced Repetition Engine
  * - Firebase Auth (Email/Password + Google Sign-In) + Cloud Firestore (Spark Free Plan)
  * - Offline-safe: dynamic ESM import so Guest Mode & local SRS work 100% offline too.
  * - Quota-friendly: stores progress & SRS in 2 compact Firestore docs per student
@@ -354,7 +354,7 @@
             '#separator:tab',
             '#html:true',
             '#notetype:Basic',
-            '#deck:TalkVance Flashcards',
+            '#deck:TalkVolve Flashcards',
             '#tags column:3',
         ];
         const rows = cards.map(c => {
@@ -569,7 +569,7 @@
             window.dispatchEvent(new CustomEvent('talkvance:cloud-synced'));
             window.dispatchEvent(new CustomEvent('talkvance:srs-updated'));
         } catch (err) {
-            console.warn('TalkVance cloud sync warning:', err && err.message ? err.message : err);
+            console.warn('TalkVolve cloud sync warning:', err && err.message ? err.message : err);
             syncStatus = navigator.onLine === false ? 'offline' : 'error';
             updateHeaderAccountUI();
         }
@@ -595,7 +595,7 @@
             lastSyncedAt = Date.now();
             updateHeaderAccountUI();
         } catch (err) {
-            console.warn('TalkVance cloud push warning:', err && err.message ? err.message : err);
+            console.warn('TalkVolve cloud push warning:', err && err.message ? err.message : err);
             syncStatus = navigator.onLine === false ? 'offline' : 'error';
             updateHeaderAccountUI();
         }
@@ -607,7 +607,7 @@
         pushTimer = setTimeout(() => { pushToCloudNow(); }, 2200);
     }
 
-    // Non-invasively listen to localStorage writes for TalkVance progress keys so
+    // Non-invasively listen to localStorage writes for TalkVolve progress keys so
     // Grammar, Gate Exams, and IELTS automatically sync to Firestore!
     try {
         const rawSetItem = Storage.prototype.setItem;
@@ -652,7 +652,7 @@
             });
             initVisitorPresenceAndCap();
         } catch (err) {
-            console.warn('TalkVance Firebase unavailable (offline mode active):', err && err.message ? err.message : err);
+            console.warn('TalkVolve Firebase unavailable (offline mode active):', err && err.message ? err.message : err);
             syncStatus = 'offline';
             updateHeaderAccountUI();
             updateVisitorChipUI(1, null, true);
@@ -778,7 +778,7 @@
 
     async function createTeacherClass(className, rawCode) {
         if (!currentUser || !fbDb || !fbMod) throw new Error('Sign in first to create a class.');
-        const cleanName = String(className || '').trim() || 'My TalkVance Class';
+        const cleanName = String(className || '').trim() || 'My TalkVolve Class';
         let code = normalizeClassCode(rawCode);
         if (!code) {
             const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
@@ -930,7 +930,7 @@
             ov.innerHTML = `
                 <div class="tv-capacity-card" role="dialog" aria-modal="true" aria-labelledby="tvCapTitle">
                     <div class="tv-cap-pill"><span class="tv-live-dot full"></span> Live Limit Reached (<span id="tvCapCount">${activeCount}</span>/${PRESENCE_CAP})</div>
-                    <h2 id="tvCapTitle">TalkVance Practice Room is Currently Full</h2>
+                    <h2 id="tvCapTitle">TalkVolve Practice Room is Currently Full</h2>
                     <p>To keep AI speech grading fast and responsive, simultaneous live visitors are capped at <strong>${PRESENCE_CAP} learners</strong> at once. Your slot opens automatically as soon as someone finishes.</p>
                     <div class="tv-cap-actions">
                         <button type="button" id="tvCapRetryBtn" class="tv-acct-primary-btn">Check Availability Now</button>

@@ -1,5 +1,5 @@
 /**
- * TalkVance Unified Audio Controller, Persistent Cache & Gentle Web Audio SFX Engine (v2)
+ * TalkVolve Unified Audio Controller, Persistent Cache & Gentle Web Audio SFX Engine (v2)
  * 1. Eliminates double-playback via a strict global monotonic playSeq lock & AbortError suppression.
  * 2. Eliminates playback delays via RAM Blob LRU + persistent Cache API + strict 3.2s abort timeout.
  * 3. Eliminates language-switch audio lag via warmLanguage() + mascot-colored readiness loader/timer.
@@ -199,7 +199,7 @@
         romeo:  { name: 'Romeo',    from: '#d97706', to: '#fbbf24', glow: 'rgba(251,191,36,0.34)',  ring: '#f59e0b' },
         aya:    { name: 'Aya',      from: '#e11d48', to: '#fb7185', glow: 'rgba(251,113,133,0.34)', ring: '#f43f5e' },
         fray:   { name: 'Mr. Fray', from: '#ea580c', to: '#fb923c', glow: 'rgba(251,146,60,0.34)',  ring: '#f97316' },
-        all:    { name: 'TalkVance', from: '#0ea5e9', to: '#a855f7', glow: 'rgba(99,102,241,0.34)', ring: '#38bdf8', multi: true },
+        all:    { name: 'TalkVolve', from: '#0ea5e9', to: '#a855f7', glow: 'rgba(99,102,241,0.34)', ring: '#38bdf8', multi: true },
     };
 
     function detectPageMascot() {
