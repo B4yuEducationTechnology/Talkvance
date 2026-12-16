@@ -1,5 +1,5 @@
 /**
- * TalkVolve Netlify Function: Strict Multilingual Rule-Scoped AI Grammar & Exam Grader (v2)
+ * TalkVance Netlify Function: Strict Multilingual Rule-Scoped AI Grammar & Exam Grader (v2)
  * Rejects wrong-language replies, off-topic/irrelevant transcripts, and rule violations cleanly  - 
  * never blindly passing random words or over-autocorrecting broken grammar.
  */

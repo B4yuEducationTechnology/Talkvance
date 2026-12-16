@@ -1,18 +1,18 @@
-TalkVolve Proprietary Software License
-Copyright (c) 2026 TalkVolve (Bayuaji A.I.). All Rights Reserved.
+TalkVance Proprietary Software License
+Copyright (c) 2026 TalkVance (Bayuaji A.I.). All Rights Reserved.
 
-This software, curriculum content, audio coaching workflows, and the TalkVolve
+This software, curriculum content, audio coaching workflows, and the TalkVance
 Pronunciation Engine v2 (including articulatory-feature phonetic distance,
 Needleman-Wunsch sequence alignment, 16-language G2P/IPA rules, prosody metrics,
-and AI speaking studios) are the proprietary intellectual property of TalkVolve.
+and AI speaking studios) are the proprietary intellectual property of TalkVance.
 
 Unauthorized copying, redistribution, commercial resale, or derivative
 republishing of this codebase or its curriculum packs without prior written
-permission from TalkVolve is strictly prohibited.
+permission from TalkVance is strictly prohibited.
 
 Third-Party Trademarks:
 IELTS is a registered trademark of the British Council, IDP: IELTS Australia,
-and Cambridge University Press & Assessment. TalkVolve is an independent
+and Cambridge University Press & Assessment. TalkVance is an independent
 practice platform and is not affiliated with, endorsed by, or sponsored by any
 IELTS test partner.
 

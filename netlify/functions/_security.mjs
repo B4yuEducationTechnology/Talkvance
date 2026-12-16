@@ -4,11 +4,6 @@
  */
 
 const ALLOWED_HOSTS = new Set([
-  "talkvolve.com",
-  "www.talkvolve.com",
-  "talkvolve.pages.dev",
-  "talkvolve.web.id",
-  "www.talkvolve.web.id",
   "talkvance.netlify.app",
   "talkvance.pages.dev",
   "talkvance.web.id",
@@ -63,7 +58,7 @@ function hostIsAllowed(hostname) {
   const h = String(hostname || "").toLowerCase().trim();
   if (!h) return false;
   if (ALLOWED_HOSTS.has(h)) return true;
-  if (/^([a-z0-9-]+\.)?talk(vance|volve)[a-z0-9-]*\.pages\.dev$/.test(h) || h.endsWith("--talkvance.netlify.app")) return true;
+  if (/^([a-z0-9-]+\.)?talkvance[a-z0-9-]*\.pages\.dev$/.test(h) || h.endsWith("--talkvance.netlify.app")) return true;
   const extra = getEnvVar("ALLOWED_ORIGIN");
   if (extra) {
     for (const part of extra.split(",")) {

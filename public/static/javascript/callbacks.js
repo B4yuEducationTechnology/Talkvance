@@ -1,5 +1,5 @@
 /**
- * TalkVolve - AI Pronunciation Assessment Platform
+ * TalkVance - AI Pronunciation Assessment Platform
  * Controller & Audio Processing Engine
  */
 
@@ -132,10 +132,10 @@ function copyPrivateEmail() {
                 setTimeout(() => { btnText.innerText = 'Copy'; }, 2500);
             }
         }).catch(() => {
-            prompt('Contact email for TalkVolve Private Course:', email);
+            prompt('Contact email for TalkVance Private Course:', email);
         });
     } else {
-        prompt('Contact email for TalkVolve Private Course:', email);
+        prompt('Contact email for TalkVance Private Course:', email);
     }
 }
 
@@ -416,6 +416,25 @@ window.addEventListener('click', (e) => {
     }
 });
 
+const STARTER_PHRASES_BY_LANG = {
+    en: { text: 'The weather is nice today.', ipa: 'ðə ˈwɛð.ər ɪz naɪs təˈdeɪ' },
+    id: { text: 'Cuaca hari ini sangat cerah.', ipa: 'tʃu.a.tʃa ha.ri i.ni sa.ŋat tʃə.rah' },
+    es: { text: 'El clima está muy agradable hoy.', ipa: 'el ˈklima esˈta mwi aɣɾaˈðable oj' },
+    de: { text: 'Das Wetter ist heute sehr schön.', ipa: 'das ˈvɛtɐ ɪst ˈhɔɪ̯tə zeːɐ̯ ˈʃøːn' },
+    fr: { text: 'Il fait très beau aujourd’hui.', ipa: 'il fɛ tʁɛ bo oʒuʁdɥi' },
+    it: { text: 'Oggi il tempo è molto bello.', ipa: 'ˈɔddʒi il ˈtɛmpo ɛ ˈmolto ˈbɛllo' },
+    pt: { text: 'O tempo está muito bom hoje.', ipa: 'u ˈtẽpu isˈta ˈmũjtu bõ ˈoʒi' },
+    ru: { text: 'Сегодня очень хорошая погода.', ipa: 'sʲɪˈvodnʲə ˈotɕɪnʲ xɐˈroʂəjə pɐˈɡodə' },
+    ja: { text: '今日はとてもいい天気です。', ipa: 'kʲoː wa totemo iː teŋki desɯ' },
+    ko: { text: '오늘 날씨가 정말 좋네요.', ipa: 'onɯl nalɕ͈iɡa tɕʌŋmal tɕonnejo' },
+    tr: { text: 'Bugün hava gerçekten çok güzel.', ipa: 'buˈɟyn haˈva ɟeɾˈtʃekten tʃok ɟyˈzel' },
+    az: { text: 'Bu gün hava çox gözəldir.', ipa: 'bu ɟyn hɑˈvɑ tʃox ɟøˈzældiɾ' },
+    ar: { text: 'الطقس جميل جداً اليوم.', ipa: 'atˤtˤaqsu dʒamiːlun dʒiddan aljawm' },
+    zh: { text: '今天天气非常好。', ipa: 'tɕin˥˥ tʰjɛn˥˥ tʰjɛn˥˥ tɕʰi˥˩ feɪ˥˥ tʂʰɑŋ˧˥ xɑʊ˨˩' },
+    hi: { text: 'आज मौसम बहुत अच्छा है।', ipa: 'aːdʒ mɔːsəm bəɦʊt ətʃtʃʰaː ɦɛː' },
+    ur: { text: 'آج موسم بہت اچھا ہے۔', ipa: 'aːdʒ mɔːsəm bəɦʊt ətʃtʃʰaː ɦɛː' },
+};
+
 // --- Fetch Next Practice Sample ---
 async function getNextSample(langLoader = null) {
     const mySeq = ++sampleRequestSeq;
@@ -424,17 +443,13 @@ async function getNextSample(langLoader = null) {
     setLoadingState(true);
     resetUserFeedback();
 
-    try {
-        const data = await window.TalkVanceEngine.getNextSample(reqLang, reqDiff);
-        if (mySeq !== sampleRequestSeq) return;
-        const sentence = Array.isArray(data.real_transcript) ? data.real_transcript[0] : data.real_transcript;
-
-        currentText = sentence;
-        currentIpa = data.ipa_transcript || "";
-        currentSampleAudioUrl = data.audio_url || null;
+    const applySample = (sentence, ipaText, audioUrl, offlineTrans) => {
+        const starter = STARTER_PHRASES_BY_LANG[reqLang] || STARTER_PHRASES_BY_LANG.en;
+        currentText = (sentence && String(sentence).trim()) ? String(sentence).trim() : starter.text;
+        currentIpa = (ipaText && String(ipaText).trim()) ? String(ipaText).trim() : starter.ipa;
+        currentSampleAudioUrl = audioUrl || null;
         hasEvaluatedCurrentPhrase = false;
 
-        // Warm up native reference audio & tie language-switch mascot loader directly to preload completion!
         const preloadPromise = preloadReferenceAudio(currentText, reqLang, currentSampleAudioUrl);
         if (langLoader && typeof langLoader.waitFor === 'function') {
             langLoader.waitFor(preloadPromise);
@@ -442,9 +457,8 @@ async function getNextSample(langLoader = null) {
         preloadSentenceWords(currentText, reqLang);
 
         renderInteractivePhrase(currentText, currentIpa);
-        document.getElementById('ipa_script').innerText = currentIpa ? `/ ${currentIpa} /` : "";
+        document.getElementById('ipa_script').innerText = currentIpa ? `/ ${currentIpa} /` : '';
 
-        // Category Badge aligned with Easy (3-5w), Medium (6-10w), Hard (10+w)
         const catBadge = document.getElementById('categoryBadge');
         if (catBadge) {
             let catName = 'Short Phrase';
@@ -460,24 +474,34 @@ async function getNextSample(langLoader = null) {
             catBadge.innerText = catName;
         }
 
-        // Dual Translation: auto-select Offline translation whenever pack exists (all 16 languages!)
-        updateOfflineTargetLabels(reqLang, data.offline_translation && data.offline_translation.target_lang_name);
-        if (data.offline_translation && data.offline_translation.available) {
-            currentOfflineData = data.offline_translation;
+        updateOfflineTargetLabels(reqLang, offlineTrans && offlineTrans.target_lang_name);
+        if (offlineTrans && offlineTrans.available) {
+            currentOfflineData = offlineTrans;
             setTranslationMode('offline', true);
             renderOfflineTranslation(currentOfflineData);
         } else {
-            currentOfflineData = data.offline_translation || { available: false, english: '', translation: '', words: [] };
+            currentOfflineData = offlineTrans || { available: false, english: '', translation: '', words: [] };
             if (currentTranslationMode === 'offline') {
                 setTranslationMode('google', true);
             }
             renderOfflineTranslation(currentOfflineData);
             translateCurrentPhrase();
         }
+    };
+
+    try {
+        if (!window.TalkVanceEngine || typeof window.TalkVanceEngine.getNextSample !== 'function') {
+            applySample(null, null, null, null);
+            return;
+        }
+        const data = await window.TalkVanceEngine.getNextSample(reqLang, reqDiff);
+        if (mySeq !== sampleRequestSeq) return;
+        const sentence = Array.isArray(data.real_transcript) ? data.real_transcript[0] : data.real_transcript;
+        applySample(sentence, data.ipa_transcript || '', data.audio_url || null, data.offline_translation || null);
     } catch (err) {
         if (mySeq === sampleRequestSeq) {
-            console.error('Error fetching sample:', err);
-            document.getElementById('original_script').innerText = "Click Next Phrase to retry or type your own sentence.";
+            console.warn('Using starter phrase fallback:', err && err.message ? err.message : err);
+            applySample(null, null, null, null);
         }
     } finally {
         if (mySeq === sampleRequestSeq) {

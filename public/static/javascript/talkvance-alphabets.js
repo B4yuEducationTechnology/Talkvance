@@ -1,5 +1,5 @@
 /**
- * TalkVolve: 10-Language Alphabets & Writing Systems Studio
+ * TalkVance: 10-Language Alphabets & Writing Systems Studio
  * Languages: English, Bahasa Indonesia, Azerbaijani, Arabic, Japanese (Hiragana & Katakana),
  *            Korean (Hangul), Spanish, German, Turkish, Italian.
  * Audio playback powered by TalkVanceAudio.
@@ -674,7 +674,7 @@
                                 </div>
                                 <div class="alpha-tile-name">${esc(p.name)}</div>
                                 <div class="alpha-tile-sub">${esc(p.nativeName)}</div>
-                                <span class="alpha-tile-cta">Open Alphabet &rarr;</span>
+                                <span class="alpha-tile-cta"><span>Open Alphabet</span> <span class="tv-arrow-slide" aria-hidden="true">&rarr;</span></span>
                             </button>
                         `;
                     }).join('')}

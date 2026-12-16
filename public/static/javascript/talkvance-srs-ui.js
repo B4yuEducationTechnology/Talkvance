@@ -1,5 +1,5 @@
 /**
- * TalkVolve Interactive SM-2 Spaced Repetition (SRS) Flashcard Studio UI
+ * TalkVance Interactive SM-2 Spaced Repetition (SRS) Flashcard Studio UI
  * Mounts into #srsStudioMount on vocabulary.html (both Local Flask & Netlify).
  * Uses window.TalkVanceCloud.srs + window.TalkVanceAudio for native voice playback.
  */
@@ -223,10 +223,10 @@
                 </div>
 
                 <div class="srs-metrics-row">
-                    <div class="srs-metric-box due"><strong>${dueCards.length}</strong><span>Due Today</span></div>
-                    <div class="srs-metric-box"><strong>${allCards.length}</strong><span>Total Cards</span></div>
-                    <div class="srs-metric-box mastered"><strong>${mastered}</strong><span>Mastered (21d+)</span></div>
-                    <div class="srs-metric-box streak"><strong>${streak}</strong><span>Day Streak</span></div>
+                    <div class="srs-metric-box due"><strong class="tv-ipa-mono">${dueCards.length}</strong><span>Due Today</span></div>
+                    <div class="srs-metric-box total"><strong class="tv-ipa-mono">${allCards.length}</strong><span>Total Cards</span></div>
+                    <div class="srs-metric-box mastered"><strong class="tv-ipa-mono">${mastered}</strong><span>Mastered (21d+)</span></div>
+                    <div class="srs-metric-box streak"><strong class="tv-ipa-mono">${streak}</strong><span>Day Streak</span></div>
                 </div>
 
                 <div class="srs-toolbar">

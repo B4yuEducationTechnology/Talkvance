@@ -1,5 +1,5 @@
 /**
- * TalkVolve Health Check (Netlify Functions & Cloudflare Pages)
+ * TalkVance Health Check (Netlify Functions & Cloudflare Pages)
  */
 
 import { getEnvVar, guardRequest, secureJson } from "./_security.mjs";
@@ -14,7 +14,7 @@ export default async (req) => {
 
   return secureJson({
     status: "ok",
-    app: "TalkVolve",
+    app: "TalkVance",
     platform: globalThis.__TV_CF_ENV ? "cloudflare" : "netlify",
     asr_configured: hasGroqKey,
     ai_configured: hasGroqKey || hasGeminiKey,

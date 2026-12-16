@@ -1,5 +1,5 @@
 /**
- * TalkVolve IELTS Speaking Coach & 2026 Exam Studio (v2)
+ * TalkVance IELTS Speaking Coach & 2026 Exam Studio (v2)
  * Dedicated Hub -> 7 Separate Sections: What is IELTS? | Part 1 | Part 2 | Part 3 | IELTS 21 (2026) Mock Tests 1-4 | 32 Idioms | 32 Cohesive Agents
  * Uses TalkVanceAudio (anti-double-play + preloader) and TalkVanceSFX (gentle acoustic chimes).
  */
@@ -177,12 +177,60 @@
         return `${m}:${r < 10 ? '0' : ''}${r}`;
     }
 
-    function highlightSpan(sentence, target) {
-        if (!target) return esc(sentence);
-        const escapedTarget = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const re = new RegExp(`(${escapedTarget})`, 'i');
+    function highlightSpans(sentence, targets) {
+        const list = (Array.isArray(targets) ? targets : [targets]).filter(Boolean);
+        if (!list.length) return esc(sentence);
+        const alt = list.map(t => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+        const re = new RegExp(`(${alt})`, 'gi');
         return esc(sentence).replace(re, '<span class="ie-orange-hl">$1</span>');
     }
+
+    function highlightSpan(sentence, target) {
+        return highlightSpans(sentence, target ? [target] : []);
+    }
+
+    function cleanUpgradeText(raw) {
+        let s = String(raw || '').trim();
+        if (!s) return '';
+        s = s.replace(/^(?:answer|upgraded(?:\s+version)?|model(?:\s+answer)?|band\s*[\d.]+\s*(?:polish|upgrade)?)\s*[:\-]\s*/i, '').trim();
+        for (let i = 0; i < 3; i++) {
+            if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'")) || (s.startsWith('\u201c') && s.endsWith('\u201d'))) {
+                s = s.slice(1, -1).trim();
+            } else {
+                break;
+            }
+        }
+        return s.replace(/^"{2,}|"{2,}$/g, '').trim();
+    }
+
+    function dedupeListCI(arr) {
+        const seen = new Set();
+        const out = [];
+        for (const x of (Array.isArray(arr) ? arr : [])) {
+            const s = String(x || '').trim();
+            const k = s.toLowerCase();
+            if (s && !seen.has(k)) { seen.add(k); out.push(s); }
+        }
+        return out;
+    }
+
+    function renderSmartTimerHtml(timerId, minSec = 15, maxSec = 25, idealLabel = 'Ideal Zone ✓') {
+        return `
+            <div class="tv-smart-timer-wrap" data-timer-id="${esc(timerId)}">
+                <div class="tv-smart-timer-top">
+                    <span class="tv-smart-clock"><span id="${esc(timerId)}" class="ie-live-timer" data-target-min="${minSec}" data-target-max="${maxSec}" data-ideal-label="${esc(idealLabel)}">0:00</span> <span class="ie-muted">/ ${fmtSec(maxSec)}</span></span>
+                    <span id="${esc(timerId)}_zone" class="tv-smart-zone-lbl ie-muted">Target ${minSec}-${maxSec}s</span>
+                </div>
+                <div class="tv-smart-bar"><div id="${esc(timerId)}_bar" class="tv-smart-bar-fill"></div></div>
+            </div>
+        `;
+    }
+
+    window.togglePrepSegmentHighlight = function (role, active) {
+        document.querySelectorAll(`.ie-seg-${role}`).forEach(el => {
+            el.classList.toggle('is-hl-pulse', Boolean(active));
+        });
+    };
 
     function playChimeBeep() {
         if (window.TalkVanceSFX) window.TalkVanceSFX.playCue();
@@ -383,10 +431,41 @@
         }
     };
 
-    window.playIeltsAudio = function (text, rate = 1.0, onEnd = null) {
+    let activePlayingBtn = null;
+    let activePlayingHost = null;
+    function clearActivePlayButton() {
+        if (activePlayingBtn && activePlayingBtn.dataset.origHtml !== undefined) {
+            activePlayingBtn.innerHTML = activePlayingBtn.dataset.origHtml;
+            delete activePlayingBtn.dataset.origHtml;
+        }
+        if (activePlayingHost) activePlayingHost.classList.remove('is-audio-playing');
+        activePlayingBtn = null;
+        activePlayingHost = null;
+    }
+
+    window.playIeltsAudio = function (text, rate = 1.0, onEndOrBtn = null) {
         if (!text) return;
+        const btnEl = (onEndOrBtn && typeof onEndOrBtn === 'object' && onEndOrBtn.nodeType === 1) ? onEndOrBtn : null;
+        const cb = typeof onEndOrBtn === 'function' ? onEndOrBtn : null;
+        clearActivePlayButton();
+        if (btnEl) {
+            btnEl.dataset.origHtml = btnEl.innerHTML;
+            btnEl.innerHTML = '<span class="tv-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span> Playing';
+            activePlayingBtn = btnEl;
+            const host = btnEl.closest('.ie-cmp-box, .ie-read-box, .ie-pq-upgrade, .ie-audio-gate, .ie-loop-step, .ie-model-box, .ie-rewrite-box');
+            if (host) {
+                host.classList.add('is-audio-playing');
+                activePlayingHost = host;
+            }
+        }
+        const done = () => {
+            clearActivePlayButton();
+            if (cb) cb();
+        };
         if (window.TalkVanceAudio) {
-            window.TalkVanceAudio.playText(text, 'en', rate, onEnd);
+            window.TalkVanceAudio.playText(text, 'en', rate, done);
+        } else {
+            done();
         }
     };
 
@@ -532,10 +611,30 @@
             if (statusEl) statusEl.innerText = 'Recording... tap the mic button again when finished.';
             if (timerEl) {
                 timerEl.innerText = '0:00';
+                const tMin = parseInt(timerEl.dataset.targetMin || '0', 10) || 0;
+                const tMax = parseInt(timerEl.dataset.targetMax || '0', 10) || 0;
+                const idealLbl = timerEl.dataset.idealLabel || 'Ideal Zone ✓';
+                const zElInit = document.getElementById(`${timerId}_zone`);
+                const bElInit = document.getElementById(`${timerId}_bar`);
+                if (zElInit && tMax > 0) zElInit.innerText = 'Keep going...';
+                if (bElInit) { bElInit.style.width = '0%'; bElInit.classList.remove('zone-ideal', 'zone-over'); }
                 recTimerInterval = setInterval(() => {
                     const secNow = (Date.now() - recStartTime) / 1000;
                     const el = document.getElementById(timerId);
                     if (el) el.innerText = fmtSec(secNow);
+                    const zEl = document.getElementById(`${timerId}_zone`);
+                    const bEl = document.getElementById(`${timerId}_bar`);
+                    if (bEl && tMax > 0) {
+                        const pct = Math.min(100, Math.round((secNow / tMax) * 100));
+                        bEl.style.width = `${pct}%`;
+                        bEl.classList.toggle('zone-ideal', secNow >= tMin && secNow <= tMax);
+                        bEl.classList.toggle('zone-over', secNow > tMax);
+                    }
+                    if (zEl && tMax > 0) {
+                        if (secNow > tMax) zEl.innerText = `Wrap up soon (+${fmtSec(secNow - tMax)} over)`;
+                        else if (secNow >= tMin) zEl.innerText = idealLbl;
+                        else zEl.innerText = 'Keep going...';
+                    }
                     if (btnId === 'ieMockMicBtn' && mockState && mockState.phase === 'part2' && secNow >= 120 && !mockState.p2TwoMinCued) {
                         mockState.p2TwoMinCued = true;
                         playIeltsAudio('Thank you.', 0.94);
@@ -871,7 +970,7 @@
                         <div class="ie-anchor-text">
                             <div class="ie-anchor-title-row">
                                 <h3>What is IELTS?</h3>
-                                <span class="ie-sym-pill">Start Here</span>
+                                <span class="ie-sym-pill ie-start-shimmer">Start Here</span>
                             </div>
                             <p>Test structure, 11-14 minute timing, and the 4 official speaking assessment criteria.</p>
                         </div>
@@ -948,7 +1047,7 @@
         return `
             <div class="ie-official-notice" role="note" style="margin-top:16px;">
                 <div class="ie-official-copy">
-                    <strong>Practice Estimate Notice:</strong> This AI score is for practice only and is <strong>not an official IELTS test</strong>. Certified human examiners remain the most accurate authority for official IELTS scoring.
+                    <strong>Practice Estimate Notice:</strong> This AI score is for practice only and is <span class="ie-not-official">not an official IELTS test</span>. Certified human examiners remain the most accurate authority for official IELTS scoring.
                 </div>
                 <div class="ie-official-partners">
                     <a href="https://takeielts.britishcouncil.org/" target="_blank" rel="noopener noreferrer" class="ie-partner-link" title="British Council IELTS">
@@ -1019,14 +1118,14 @@
                                 </div>
                                 <span class="ie-acc-chev">${ICO.chev}</span>
                             </button>
-                            <div class="ie-acc-body">
+                            <div class="ie-acc-body"><div class="ie-acc-body-inner">
                                 ${c.sections.map(sec => `
                                     <div class="ie-acc-sec">
                                         <h4>${esc(sec.heading)}</h4>
                                         <p>${esc(sec.body)}</p>
                                     </div>
                                 `).join('')}
-                            </div>
+                            </div></div>
                         </div>
                     `).join('')}
                 </div>
@@ -1038,9 +1137,9 @@
                     <button type="button" class="action-btn" onclick="toggleOfficialDescriptors()">View Official Bands 0 to 9 Table</button>
                 </div>
                 <div class="ie-band-ref-grid">
-                    ${ov.band_quick_ref.map(b => `
-                        <div class="ie-band-ref-card">
-                            <div class="ie-band-ref-top"><strong>${esc(b.band)}</strong><span>${esc(b.profile)}</span></div>
+                    ${ov.band_quick_ref.map((b, idx) => `
+                        <div class="ie-band-ref-card ie-band-tier-${Math.min(3, idx)}">
+                            <div class="ie-band-ref-top"><strong class="ie-band-nowrap">${esc(b.band)}</strong><span>${esc(b.profile)}</span></div>
                             <p>${esc(b.desc)}</p>
                         </div>
                     `).join('')}
@@ -1051,7 +1150,7 @@
                         <tbody>
                             ${ov.official_descriptors.map(d => `
                                 <tr>
-                                    <td><strong>Band ${d.band}</strong></td>
+                                    <td><strong class="ie-band-nowrap">Band ${d.band}</strong></td>
                                     <td>${esc(d.fluency)}</td>
                                     <td>${esc(d.lexical)}</td>
                                     <td>${esc(d.grammar)}</td>
@@ -1071,16 +1170,16 @@
                     <div class="ie-cmp-box ie-cmp-low">
                         <div class="ie-cmp-head">
                             <strong>${esc(ov.warmup_exercise.low_label)}</strong>
-                            <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(ov.warmup_exercise.low_text).replace(/"/g, '&quot;')})">${ICO.vol} Listen</button>
+                            <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(ov.warmup_exercise.low_text).replace(/"/g, '&quot;')}, 1.0, this)">${ICO.vol} Listen</button>
                         </div>
                         <p class="ie-cmp-txt">"${esc(ov.warmup_exercise.low_text)}"</p>
                     </div>
                     <div class="ie-cmp-box ie-cmp-high">
                         <div class="ie-cmp-head">
                             <strong>${esc(ov.warmup_exercise.high_label)}</strong>
-                            <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(ov.warmup_exercise.high_text).replace(/"/g, '&quot;')})">${ICO.vol} Listen</button>
+                            <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(ov.warmup_exercise.high_text).replace(/"/g, '&quot;')}, 1.0, this)">${ICO.vol} Listen</button>
                         </div>
-                        <p class="ie-cmp-txt">"${highlightSpan(highlightSpan(ov.warmup_exercise.high_text, 'although'), 'honestly')}"</p>
+                        <p class="ie-cmp-txt">"${highlightSpans(ov.warmup_exercise.high_text, ['although', 'honestly'])}"</p>
                     </div>
                 </div>
                 <p class="ie-focus-line">${ICO.spark} <strong>AI Diagnostic Focus:</strong> ${esc(ov.warmup_exercise.focus_note)}</p>
@@ -1135,6 +1234,7 @@
     function renderStepper(partKey, labels) {
         const st = partState[partKey];
         const maxU = isDevUnlocked() ? labels.length : st.maxUnlocked;
+        const pct = Math.max(8, Math.min(100, Math.round((Math.max(1, st.step) / labels.length) * 100)));
         const devBar = isDevUnlocked()
             ? `
                 <div class="tv-dev-skip-bar" style="margin-top:10px;">
@@ -1145,18 +1245,22 @@
             `
             : '';
         return `
-            <div class="ie-stepper">
-                ${labels.map((lbl, idx) => {
-                    const num = idx + 1;
-                    const locked = num > maxU;
-                    const cls = num === st.step ? 'active' : (num < maxU ? 'done' : (locked ? 'locked' : ''));
-                    return `
-                        <button type="button" class="ie-step-pill ${cls}" onclick="goIeltsPartStep('${partKey}', ${num})">
-                            <span class="ie-step-n">${locked ? ICO.lock : num}</span>
-                            <span>${esc(lbl)}</span>
-                        </button>
-                    `;
-                }).join('')}
+            <div class="ie-stepper-wrap">
+                <div class="ie-stepper-track" aria-hidden="true"><div class="ie-stepper-fill" style="width:${pct}%"></div></div>
+                <div class="ie-stepper">
+                    ${labels.map((lbl, idx) => {
+                        const num = idx + 1;
+                        const locked = num > maxU;
+                        const isDone = num < st.step || (num < maxU && num !== st.step);
+                        const cls = num === st.step ? 'active' : (isDone ? 'done' : (locked ? 'locked' : ''));
+                        return `
+                            <button type="button" class="ie-step-pill ${cls}" onclick="goIeltsPartStep('${partKey}', ${num})">
+                                <span class="ie-step-n">${locked ? ICO.lock : (num < st.step ? ICO.check : num)}</span>
+                                <span>${esc(lbl)}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
             </div>
             ${devBar}
         `;
@@ -1180,17 +1284,26 @@
     // =========================================================================
     // SECTION B: IELTS PART 1 PRACTICE
     // =========================================================================
+    const AYA_P1_STEP_TIPS = {
+        1: 'Keep answers to 2-4 sentences - short, natural, and connected!',
+        2: 'Notice how Band 7.5 uses orange linkers to sound effortless.',
+        3: 'Listen to the rhythm first, then match the natural stress!',
+        4: 'Follow the Mini-PREP colors below - aim for the 15-25s green zone!',
+        5: 'Scaffolds off! Speak 15-25s with 1 clear reason and 1 tiny detail.',
+        6: 'Great Part 1 finish - carry this 20-second fluency rhythm into Part 2!',
+    };
+
     function renderPart1Tab() {
         const p1 = ieltsData.part1;
         const st = partState.part1;
         const stage = document.getElementById('ieltsStage');
         const stepper = renderStepper('part1', ['Rules & Formulas', 'Band Compare', 'Cohesive Warm-Up', 'Guided (5 Qs)', 'Free Challenge', 'Summary']);
-        const ayaTip = renderAyaCard('practice', 'Aya', 'Pay attention closely, a victor is one who is attentive!');
+        const ayaTip = renderAyaCard('practice', 'Aya · Part 1 Coach', AYA_P1_STEP_TIPS[st.step] || AYA_P1_STEP_TIPS[1], '', 'compact ie-aya-compact ie-step-enter');
 
         let body = '';
         if (st.step === 1) {
             body = `
-                <div class="ie-card">
+                <div class="ie-card ie-step-enter">
                     <span class="ie-sec-badge">Part 1 &bull; Step 1 of 6 &bull; Target 15 to 25s per answer</span>
                     <h2 class="ie-card-title">${esc(p1.title)}</h2>
                     <p class="ie-lead">${esc(p1.rules)}</p>
@@ -1207,20 +1320,30 @@
         } else if (st.step === 2) {
             const cmp = p1.comparison;
             preloadIeltsAudio(cmp.high_text);
+            const prepRoles = [
+                { role: 'blue', lbl: 'Natural Opener' },
+                { role: 'green', lbl: 'Direct Point' },
+                { role: 'orange', lbl: 'Reason Linker' },
+                { role: 'purple', lbl: 'Tiny Detail' },
+            ];
             body = `
-                <div class="ie-card">
+                <div class="ie-card ie-step-enter">
                     <span class="ie-sec-badge">Part 1 &bull; Step 2 of 6 &bull; Visual Band Comparison</span>
                     <h2 class="ie-card-title">${esc(cmp.source)}</h2>
                     <div class="ie-prompt-banner">"${esc(cmp.prompt)}"</div>
+                    <div class="ie-fw-slot-bar" style="margin:10px 0 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <span class="ie-fw-slot-name" onmouseover="['blue','green','orange','purple'].forEach(r=>togglePrepSegmentHighlight(r,true))" onmouseout="['blue','green','orange','purple'].forEach(r=>togglePrepSegmentHighlight(r,false))" style="cursor:default;font-weight:800;font-size:0.78rem;">MINI-PREP:</span>
+                        ${prepRoles.map(p => `<span class="ie-seg ie-seg-${p.role}" style="cursor:pointer;padding:3px 9px;border-radius:8px;font-size:0.75rem;font-weight:700;" onmouseenter="togglePrepSegmentHighlight('${p.role}', true)" onmouseleave="togglePrepSegmentHighlight('${p.role}', false)">${p.lbl}</span>`).join('')}
+                    </div>
                     <div class="ie-compare-grid">
                         <div class="ie-cmp-box ie-cmp-low">
-                            <div class="ie-cmp-head"><strong>${esc(cmp.low_band)}</strong><button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(cmp.low_text).replace(/"/g, '&quot;')})">${ICO.vol} Listen</button></div>
+                            <div class="ie-cmp-head"><strong>${esc(cmp.low_band)}</strong><button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(cmp.low_text).replace(/"/g, '&quot;')}, 1.0, this)">${ICO.vol} Listen</button></div>
                             <p class="ie-cmp-txt">"${esc(cmp.low_text)}"</p>
                             <span class="ie-cmp-note">${esc(cmp.low_note)}</span>
                         </div>
                         <div class="ie-cmp-box ie-cmp-high">
-                            <div class="ie-cmp-head"><strong>${esc(cmp.high_band)}</strong><button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(cmp.high_text).replace(/"/g, '&quot;')})">${ICO.vol} Listen</button></div>
-                            <p class="ie-cmp-txt">"${cmp.high_segments.map(s => `<span class="ie-seg ie-seg-${s.role}">${esc(s.text)}</span>`).join(' ')}"</p>
+                            <div class="ie-cmp-head"><strong>${esc(cmp.high_band)}</strong><button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(cmp.high_text).replace(/"/g, '&quot;')}, 1.0, this)">${ICO.vol} Listen</button></div>
+                            <p class="ie-cmp-txt">"${cmp.high_segments.map(s => `<span class="ie-seg ie-seg-${s.role}" onmouseenter="togglePrepSegmentHighlight('${s.role}', true)" onmouseleave="togglePrepSegmentHighlight('${s.role}', false)">${esc(s.text)}</span>`).join(' ')}"</p>
                             <span class="ie-cmp-note">${esc(cmp.high_note)}</span>
                         </div>
                     </div>
@@ -1235,13 +1358,13 @@
             preloadIeltsAudio(item.text);
             if (p1.warmup_read_aloud[st.warmupIdx + 1]) preloadIeltsAudio(p1.warmup_read_aloud[st.warmupIdx + 1].text);
             body = `
-                <div class="ie-card">
+                <div class="ie-card ie-step-enter">
                     <span class="ie-sec-badge">Part 1 &bull; Step 3 of 6 &bull; Cohesive Warm-Up (${st.warmupIdx + 1}/${p1.warmup_read_aloud.length})</span>
                     <h2 class="ie-card-title">Listen-Then-Read Natural Rhythm</h2>
                     <div class="ie-read-box">
                         <p class="ie-read-text">"${esc(item.text)}"</p>
                         <p class="ie-muted">${ICO.spark} ${esc(item.tip)}</p>
-                        <button type="button" class="action-btn" onclick="playIeltsAudio(${JSON.stringify(item.text).replace(/"/g, '&quot;')})">${ICO.vol} Listen to Model Audio</button>
+                        <button type="button" class="action-btn" onclick="playIeltsAudio(${JSON.stringify(item.text).replace(/"/g, '&quot;')}, 1.0, this)">${ICO.vol} Listen to Model Audio</button>
                     </div>
                     <div class="ie-mic-bar">
                         <button type="button" id="ieP1W3Mic" class="ie-mic-btn" onclick="runP1WarmupMic()">${ICO.mic} <span>Speak Sentence Aloud</span></button>
@@ -1259,27 +1382,29 @@
             const tries = st.guidedAttempts[st.guidedIdx] || 0;
             preloadIeltsAudio(item.question);
             body = `
-                <div class="ie-card">
+                <div class="ie-card ie-step-enter">
                     <span class="ie-sec-badge">Part 1 &bull; Step 4 of 6 &bull; Guided Mini-PREP (${st.guidedIdx + 1}/${p1.guided_prompts.length}) &bull; Target 15 to 25s</span>
                     <h2 class="ie-card-title">${esc(item.topic)}</h2>
                     <div class="ie-prompt-banner">
                         <span>"${esc(item.question)}"</span>
-                        <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(item.question).replace(/"/g, '&quot;')})">${ICO.vol} Hear Question</button>
+                        <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(item.question).replace(/"/g, '&quot;')}, 1.0, this)">${ICO.vol} Hear Question</button>
                     </div>
                     ${renderFrameworkRow('Mini-PREP', p1.frameworks[0].blocks)}
                     ${tries >= 1 ? `<div class="ie-hint-box"><strong>Starter Hint:</strong> ${esc(item.hint)}</div>` : ''}
                     <div class="ie-mic-bar">
                         <button type="button" id="ieP1G4Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part1', 4)">${ICO.mic} <span>Record 15 to 25s Answer</span></button>
-                        <span id="ieP1G4Timer" class="ie-live-timer">0:00</span>
+                        ${renderSmartTimerHtml('ieP1G4Timer', 15, 25, 'Ideal Part 1 Zone ✓')}
                         <span id="ieP1G4Status" class="ie-mic-status">Aim for 2 to 4 connected sentences (15 to 25 seconds).</span>
                     </div>
-                    ${renderIeltsStopwatchHtml('p1g4_' + st.guidedIdx, 0)}
                     <div class="ie-model-toggle-row">
                         <button type="button" class="action-btn" onclick="document.getElementById('ieP1G4Model').classList.toggle('hidden')">Toggle Band 7.5 Model Answer</button>
                     </div>
-                    <div id="ieP1G4Model" class="ie-model-box hidden">
-                        <strong>Band 7.5 Model:</strong> "${esc(item.model)}"
-                        <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(item.model).replace(/"/g, '&quot;')})">${ICO.vol} Listen</button>
+                    <div id="ieP1G4Model" class="ie-model-box ie-step-enter hidden">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                            <strong>Band 7.5 Model (Mini-PREP Highlights)</strong>
+                            <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(item.model).replace(/"/g, '&quot;')}, 1.0, this)">${ICO.vol} Listen</button>
+                        </div>
+                        <p style="margin:0;">"${highlightSpans(item.model, ['honestly', 'to be honest', 'mainly because', 'for example', 'for instance', 'since', 'although'])}"</p>
                     </div>
                     <div id="ieP1G4Fb" class="hidden"></div>
                     <div class="ie-slide-nav">
@@ -1292,20 +1417,19 @@
             const item = p1.free_prompts[st.freeIdx];
             preloadIeltsAudio(item.question);
             body = `
-                <div class="ie-card">
+                <div class="ie-card ie-step-enter">
                     <span class="ie-sec-badge">Part 1 &bull; Step 5 of 6 &bull; Unprompted Challenge (${st.freeIdx + 1}/${p1.free_prompts.length}) &bull; Target 15 to 25s</span>
                     <h2 class="ie-card-title">${esc(item.topic)}</h2>
                     <p class="ie-muted">Scaffolds hidden. Answer naturally using your own framework and cohesive linkers!</p>
                     <div class="ie-prompt-banner">
                         <span>"${esc(item.question)}"</span>
-                        <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(item.question).replace(/"/g, '&quot;')})">${ICO.vol} Hear Question</button>
+                        <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(item.question).replace(/"/g, '&quot;')}, 1.0, this)">${ICO.vol} Hear Question</button>
                     </div>
                     <div class="ie-mic-bar">
                         <button type="button" id="ieP1F5Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part1', 5)">${ICO.mic} <span>Record Unprompted Answer</span></button>
-                        <span id="ieP1F5Timer" class="ie-live-timer">0:00</span>
+                        ${renderSmartTimerHtml('ieP1F5Timer', 15, 25, 'Ideal Part 1 Zone ✓')}
                         <span id="ieP1F5Status" class="ie-mic-status">Speak 15 to 25 seconds with 1 reason and 1 tiny detail.</span>
                     </div>
-                    ${renderIeltsStopwatchHtml('p1f5_' + st.freeIdx, 0)}
                     <div id="ieP1F5Fb" class="hidden"></div>
                     <div class="ie-slide-nav">
                         <button type="button" class="action-btn" onclick="goIeltsPartStep('part1', 4)">&larr; Back</button>
@@ -1438,10 +1562,9 @@
                     <p class="ie-muted">Using your notes above, speak ONLY the <strong>Core Details &rarr; Reflection</strong> half (40 to 50 seconds), weaving in at least 2 Orange linkers (<em>What really stood out was..., On top of that..., Looking back...</em>).</p>
                     <div class="ie-mic-bar">
                         <button type="button" id="ieP2BridgeMic" class="ie-mic-btn" onclick="runPartPracticeMic('part2', 3)">${ICO.mic} <span>Record 45s Narrative Bridge</span></button>
-                        <span id="ieP2BridgeTimer" class="ie-live-timer">0:00</span>
+                        ${renderSmartTimerHtml('ieP2BridgeTimer', 40, 50, 'Ideal Bridge Zone ✓')}
                         <span id="ieP2BridgeStatus" class="ie-mic-status">Aim for 40 to 50s with 2+ narrative linkers.</span>
                     </div>
-                    ${renderIeltsStopwatchHtml('p2s3', 0)}
                     <div id="ieP2BridgeFb" class="hidden"></div>
                     <div class="ie-slide-nav">
                         <button type="button" class="action-btn" onclick="goIeltsPartStep('part2', 2)">&larr; Back</button>
@@ -1478,10 +1601,9 @@
                         <div class="ie-mic-bar">
                             <button type="button" id="ieP2StartPrepBtn" class="action-btn next-btn" onclick="startP2PrepPhase()">${ICO.clock} Start 1:00 Prep Timer</button>
                             <button type="button" id="ieP2SpeakMic" class="ie-mic-btn" onclick="runPartPracticeMic('part2', 4)">${ICO.mic} <span>Record Long Turn (2:00+ Timed)</span></button>
-                            <span id="ieP2SpeakTimer" class="ie-live-timer">0:00</span>
+                            ${renderSmartTimerHtml('ieP2SpeakTimer', 105, 120, 'Ideal Part 2 Zone ✓')}
                         </div>
-                        ${renderIeltsStopwatchHtml('p2s4_' + st.selectedCardIdx, 120)}
-                        <span id="ieP2SpeakStatus" class="ie-mic-status">Use the 1:00 prep timer, speak freely (stopwatch tracks any seconds over 2:00), or tap Record when ready!</span>
+                        <span id="ieP2SpeakStatus" class="ie-mic-status">Use the 1:00 prep timer, then tap Record when ready (green zone hits at 1:45 to 2:00)!</span>
                     </div>
                     <div id="ieP2FullFb" class="hidden"></div>
                     <div class="ie-slide-nav">
@@ -1617,7 +1739,7 @@
                     <div class="ie-watchout">${ICO.target} <div><strong>Challenge Rule:</strong> ${esc(zd.rule)}</div></div>
                     <div class="ie-mic-bar">
                         <button type="button" id="ieP3Z3Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part3', 3)">${ICO.mic} <span>Record 30 to 40s Zoom-Out Answer</span></button>
-                        <span id="ieP3Z3Timer" class="ie-live-timer">0:00</span>
+                        ${renderSmartTimerHtml('ieP3Z3Timer', 30, 40, 'Ideal Zoom-Out Zone ✓')}
                         <span id="ieP3Z3Status" class="ie-mic-status">Use "I" at most ONCE. Talk about parents, children, and society.</span>
                     </div>
                     <div id="ieP3Z3Fb" class="hidden"></div>
@@ -1641,16 +1763,15 @@
                     <div class="ie-hint-box"><strong>Assigned Framework:</strong> ${esc(item.framework)} &bull; <strong>Hint:</strong> ${esc(item.hint)}</div>
                     <div class="ie-mic-bar">
                         <button type="button" id="ieP3G4Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part3', 4)">${ICO.mic} <span>Record 35 to 50s Answer</span></button>
-                        <span id="ieP3G4Timer" class="ie-live-timer">0:00</span>
+                        ${renderSmartTimerHtml('ieP3G4Timer', 35, 50, 'Ideal Part 3 Zone ✓')}
                         <span id="ieP3G4Status" class="ie-mic-status">Aim for 4 to 6 analytical sentences (35 to 50 seconds).</span>
                     </div>
-                    ${renderIeltsStopwatchHtml('p3g4_' + st.guidedIdx, 0)}
                     <div class="ie-model-toggle-row">
                         <button type="button" class="action-btn" onclick="document.getElementById('ieP3G4Model').classList.toggle('hidden')">Toggle Band 7.5+ Model Answer</button>
                     </div>
                     <div id="ieP3G4Model" class="ie-model-box hidden">
                         <strong>Band 7.5+ Model:</strong> "${esc(item.model)}"
-                        <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(item.model).replace(/"/g, '&quot;')})">${ICO.vol} Listen</button>
+                        <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(item.model).replace(/"/g, '&quot;')}, 1.0, this)">${ICO.vol} Listen</button>
                     </div>
                     <div id="ieP3G4Fb" class="hidden"></div>
                     <div class="ie-slide-nav">
@@ -1673,10 +1794,9 @@
                     </div>
                     <div class="ie-mic-bar">
                         <button type="button" id="ieP3F5Mic" class="ie-mic-btn" onclick="runPartPracticeMic('part3', 5)">${ICO.mic} <span>Record Unprompted Answer</span></button>
-                        <span id="ieP3F5Timer" class="ie-live-timer">0:00</span>
+                        ${renderSmartTimerHtml('ieP3F5Timer', 35, 50, 'Ideal Part 3 Zone ✓')}
                         <span id="ieP3F5Status" class="ie-mic-status">Weigh both sides, hedge naturally, and explain causes and effects.</span>
                     </div>
-                    ${renderIeltsStopwatchHtml('p3f5_' + st.freeIdx, 0)}
                     <div id="ieP3F5Fb" class="hidden"></div>
                     <div class="ie-slide-nav">
                         <button type="button" class="action-btn" onclick="goIeltsPartStep('part3', 4)">&larr; Back</button>
@@ -1984,7 +2104,7 @@
                         <div id="ieAyaSpeakingPill" class="ie-aya-script-pill hidden"><span class="tv-spinner" style="width:13px;height:13px;border-width:2px;"></span><span class="ie-aya-pill-txt">Examiner Aya is speaking...</span></div>
                         ${renderAyaCard('mock', 'Examiner Aya', 'Listen carefully to the official test greeting, then tell me or type your full name.', '', 'compact')}
                         <div class="ie-aya-script-card">
-                            <p class="ie-aya-script-line"><em>"This is the Speaking Test of the International English Language Testing System, taking place on <strong>${esc(dateStr)}</strong>, at <strong>TalkVolve</strong>, Centre number <strong>1</strong>."</em></p>
+                            <p class="ie-aya-script-line"><em>"This is the Speaking Test of the International English Language Testing System, taking place on <strong>${esc(dateStr)}</strong>, at <strong>TalkVance</strong>, Centre number <strong>1</strong>."</em></p>
                             <p class="ie-aya-script-line"><em>"${esc(greetingStr)}. My name is Aya. Welcome to the IELTS Speaking Test. Can you tell me your full name, please?"</em></p>
                             <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
                                 <button type="button" class="gm-mini-speak-btn" onclick="playMockIntroAudio()">${ICO.repeat} Replay Examiner Intro</button>
@@ -2054,14 +2174,14 @@
                 : 'Replay Examiner Audio';
 
             stage.innerHTML = `
-                <div class="ie-card">
+                <div class="ie-card ie-step-enter">
                     ${devMockBar}
                     <div class="ie-mock-header">
                         <span class="ie-sec-badge">${esc(test.title)} &bull; ${isP1 ? 'Part 1: Interview' : 'Part 3: Discussion'} (${mockState.qIdx + 1}/${qList.length})</span>
                         <button type="button" class="action-btn" onclick="exitMockTest()">Exit Test</button>
                     </div>
-                    <div id="ieAyaSpeakingPill" class="ie-aya-script-pill hidden"><span class="tv-spinner" style="width:13px;height:13px;border-width:2px;"></span><span class="ie-aya-pill-txt">Examiner Aya is speaking...</span></div>
-                    ${renderAyaCard('mock', 'Examiner Aya', isP1 ? `Part 1 Topic: ${test.part1.topic}. Listen carefully and answer naturally.` : `Part 3 Discussion: ${qObj.theme}. Zoom out to general ideas.`, '', 'compact')}
+                    <div id="ieAyaSpeakingPill" class="ie-aya-script-pill hidden"><span class="ie-live-crimson-pill"><span class="ie-live-crimson-dot"></span>LIVE</span><span class="ie-aya-pill-txt">Examiner Aya is speaking...</span></div>
+                    ${renderAyaCard('mock', 'Examiner Aya', isP1 ? `Part 1 Topic: ${test.part1.topic}. Listen carefully and answer naturally.` : `Part 3 Discussion: ${qObj.theme}. Zoom out to general ideas.`, '', 'compact ie-aya-compact')}
                     <h2 class="ie-card-title">Topic: ${esc(qObj.theme)}</h2>
 
                     <div class="ie-audio-gate ${displayRevealed ? 'revealed' : ''}">
@@ -2071,7 +2191,16 @@
                         </div>
                         ${displayRevealed
                             ? `<p class="ie-revealed-q">"${esc(qObj.text)}"</p>`
-                            : `<div class="ie-hidden-q-mask">Examiner question is spoken aloud only. Listen carefully!</div>`
+                            : `
+                                <div class="ie-audio-radar" aria-live="polite">
+                                    <div class="ie-radar-rings" aria-hidden="true"><span></span><span></span>${ICO.vol}</div>
+                                    <div style="text-align:left;">
+                                        <strong style="display:block;font-size:0.9rem;">Examiner Audio Simulation</strong>
+                                        <span class="ie-muted" style="font-size:0.8rem;">Question spoken aloud only - listen carefully!</span>
+                                    </div>
+                                    <span class="tv-eq-bars" style="margin-left:auto;color:rgb(14,165,233);" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                                </div>
+                            `
                         }
                         <div class="ie-gate-actions">
                             <button type="button" class="action-btn next-btn" onclick="playMockQuestionAudio()">${displayPlays === 0 ? ICO.vol : ICO.repeat} ${esc(displayRepeatLabel)}</button>
@@ -2080,10 +2209,9 @@
 
                     <div class="ie-mic-bar" style="margin-top:16px;">
                         <button type="button" id="ieMockMicBtn" class="ie-mic-btn" onclick="recordMockAnswer()">${ICO.mic} <span>Record Your Spoken Answer</span></button>
-                        <span id="ieMockTimer" class="ie-live-timer">0:00</span>
+                        ${renderSmartTimerHtml('ieMockTimer', isP1 ? 15 : 35, isP1 ? 25 : 50, isP1 ? 'Ideal Part 1 Zone ✓' : 'Ideal Part 3 Zone ✓')}
                         <span id="ieMockStatus" class="ie-mic-status">${isP1 ? 'Target 15 to 25s (2 to 4 sentences).' : 'Target 35 to 50s (societal, balanced answer).'}</span>
                     </div>
-                    ${renderIeltsStopwatchHtml('mock_' + mockState.phase + '_' + mockState.qIdx, 0)}
                     <div id="ieMockTranscriptPreview" class="${mockState.currentTranscript ? 'ie-heard-box' : 'hidden'}" style="margin-top:12px;">
                         ${mockState.currentTranscript ? `
                             <div class="ie-mock-prev-head">
@@ -2150,8 +2278,8 @@
                         <span class="ie-sec-badge">${esc(test.title)} &bull; Part 2: The Long Turn (Cue Card)</span>
                         <button type="button" class="action-btn" onclick="exitMockTest()">Exit Test</button>
                     </div>
-                    <div id="ieAyaSpeakingPill" class="ie-aya-script-pill hidden"><span class="tv-spinner" style="width:13px;height:13px;border-width:2px;"></span><span class="ie-aya-pill-txt">Examiner Aya is briefing Part 2...</span></div>
-                    ${renderAyaCard('mock', 'Examiner Aya (Part 2)', "You'll have one minute to prepare your notes before speaking for one to two minutes.", '', 'compact')}
+                    <div id="ieAyaSpeakingPill" class="ie-aya-script-pill hidden"><span class="ie-live-crimson-pill"><span class="ie-live-crimson-dot"></span>LIVE</span><span class="ie-aya-pill-txt">Examiner Aya is briefing Part 2...</span></div>
+                    ${renderAyaCard('mock', 'Examiner Aya (Part 2)', "You'll have one minute to prepare your notes before speaking for one to two minutes.", '', 'compact ie-aya-compact')}
                     <div class="ie-cue-card">
                         <span class="ie-cue-tag">Official Cue Card (Visible During Prep &amp; Speaking)</span>
                         <h3>${esc(c.prompt)}</h3>
@@ -2160,17 +2288,16 @@
                     </div>
                     <div class="ie-p2-exam-box">
                         <div class="ie-p2-timer-head">
-                            <span id="ieMockP2Phase" class="ie-phase-badge">1:00 Preparation Timer &rarr; Open Speaking Stopwatch (2:00 Mark)</span>
+                            <span id="ieMockP2Phase" class="ie-phase-badge">1:00 Prep Timer &rarr; Smart Speaking Timer (1:45 - 2:00 Target)</span>
                             <span id="ieMockP2Countdown" class="ie-live-timer lg">1:00</span>
                         </div>
                         <textarea id="ieMockP2Notes" class="ie-scratch-area" rows="3" placeholder="Make brief keyword notes here during your 1-minute prep (please do not write on the card)..."></textarea>
                         <div class="ie-mic-bar">
                             <button type="button" class="action-btn" onclick="stopAyaSequenceAndPrep()">${ICO.clock} Start / Restart 1:00 Prep</button>
                             <button type="button" id="ieMockMicBtn" class="ie-mic-btn" onclick="recordMockAnswer()">${ICO.mic} <span>Record Long Turn (2:00+ Timed)</span></button>
-                            <span id="ieMockTimer" class="ie-live-timer">0:00</span>
+                            ${renderSmartTimerHtml('ieMockTimer', 105, 120, 'Ideal Part 2 Zone ✓')}
                         </div>
-                        ${renderIeltsStopwatchHtml('mock_p2', 120)}
-                        <span id="ieMockStatus" class="ie-mic-status">Aim for 1:45+ uninterrupted solo speaking (stopwatch tracks how many seconds over 2:00 you run)!</span>
+                        <span id="ieMockStatus" class="ie-mic-status">Aim for 1:45+ uninterrupted solo speaking (Smart Timer tracks exact seconds &amp; overtime past 2:00)!</span>
                         <div id="ieMockFollowUpBanner" class="ie-examiner-followup-banner ${mockState.part2ShortWarned ? '' : 'hidden'}">
                             <strong>Examiner Aya:</strong> "Would you like to add anything? Can you tell me anything more about that?"
                         </div>
@@ -2256,7 +2383,7 @@
         const greetingStr = getTimeOfDayGreeting();
         speakAyaSequence([
             {
-                text: `This is the Speaking Test of the International English Language Testing System, taking place on ${dateStr}, at TalkVolve, Centre number 1.`,
+                text: `This is the Speaking Test of the International English Language Testing System, taking place on ${dateStr}, at TalkVance, Centre number 1.`,
                 pauseMs: 800,
                 rate: 0.94,
             },
@@ -2421,12 +2548,31 @@
             a.play().catch(() => {});
         } catch (e) {}
     };
-    window.playMockNativeUpgrade = function (idx) {
+    window.playMockNativeUpgrade = function (idx, btnEl) {
         if (!mockState || !mockState.report) return;
         const rev = (mockState.report.per_question_reviews || [])[idx];
         if (rev && rev.proposed_upgrade) {
-            playIeltsAudio(rev.proposed_upgrade, 0.96);
+            playIeltsAudio(cleanUpgradeText(rev.proposed_upgrade), 0.96, btnEl || null);
         }
+    };
+    window.shadowMockUpgrade = function (idx) {
+        if (!mockState || !mockState.report) return;
+        const rev = (mockState.report.per_question_reviews || [])[idx];
+        const target = rev ? cleanUpgradeText(rev.proposed_upgrade) : '';
+        if (!target) return;
+        toggleMic(`iePqShadowBtn_${idx}`, `iePqShadowStatus_${idx}`, null, async (blob) => {
+            const st = document.getElementById(`iePqShadowStatus_${idx}`);
+            if (blob.size < 250) { if (st) st.innerText = 'Recording too short - speak clearly.'; return; }
+            try {
+                if (st) st.innerText = 'Checking clarity...';
+                const ev = await evalReadAloud(target, blob);
+                const acc = Math.max(0, Math.min(100, parseInt(ev.pronunciation_accuracy, 10) || 0));
+                if (window.TalkVanceSFX) window.TalkVanceSFX.playByScore(acc);
+                if (st) st.innerHTML = `<strong style="color:rgb(16,185,129);">${acc}% Clarity</strong> &middot; Heard: <em>"${esc(ev.real_transcript || '')}"</em>`;
+            } catch (_) {
+                if (st) st.innerText = 'Could not check audio right now.';
+            }
+        });
     };
     window.playMockQuestionAudio = function () {
         if (!mockState) return;
@@ -2689,6 +2835,44 @@
         renderMockReport();
     }
 
+    let debriefFilter = 'all';
+    let debriefAllExpanded = false;
+
+    window.setDebriefFilter = function (f) {
+        debriefFilter = f || 'all';
+        document.querySelectorAll('.ie-pq-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === debriefFilter));
+        document.querySelectorAll('.ie-pq-card').forEach(card => {
+            const p = card.dataset.part;
+            const fix = card.dataset.needsFix === '1';
+            const show = debriefFilter === 'all' || (debriefFilter === 'fix' ? fix : p === debriefFilter);
+            card.classList.toggle('hidden', !show);
+        });
+    };
+
+    window.toggleAllDebriefCards = function () {
+        debriefAllExpanded = !debriefAllExpanded;
+        document.querySelectorAll('.ie-pq-card').forEach(c => c.classList.toggle('is-open', debriefAllExpanded));
+        const btn = document.getElementById('iePqExpandAllBtn');
+        if (btn) btn.textContent = debriefAllExpanded ? 'Collapse All' : 'Expand All';
+    };
+
+    function animateBandCountUp(elId, targetVal) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) { el.textContent = targetVal.toFixed(1); return; }
+        const start = performance.now();
+        const dur = 680;
+        const step = (ts) => {
+            const t = Math.min(1, (ts - start) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = (targetVal * eased).toFixed(1);
+            if (t < 1) window.requestAnimationFrame(step);
+            else el.textContent = targetVal.toFixed(1);
+        };
+        window.requestAnimationFrame(step);
+    }
+
     function renderMockReport() {
         const stage = document.getElementById('ieltsStage');
         const rep = mockState.report;
@@ -2707,25 +2891,54 @@
         const p2Obj = mockState.part2Answer || null;
         const p3List = mockState.part3Answers || [];
         const totalAnswered = p1List.length + (p2Obj ? 1 : 0) + p3List.length;
-        const totalSpeakSec = p1List.reduce((a, x) => a + (x.duration_sec || 0), 0)
-            + (p2Obj ? (p2Obj.duration_sec || 0) : 0)
-            + p3List.reduce((a, x) => a + (x.duration_sec || 0), 0);
-
-        const stats = rep.summary_stats || {
-            total_questions: totalAnswered,
-            strong_count: 0,
-            needs_polish_count: 0,
-            too_short_count: 0,
-            off_topic_count: 0,
-            total_words: 0,
-            avg_wpm: 0,
-            grammar_fixes_count: 0,
-        };
-        const pqReviews = Array.isArray(rep.per_question_reviews) ? rep.per_question_reviews : [];
-        const audioUrls = mockState.audioUrls || [];
+        const p1SecClient = Math.round(p1List.reduce((a, x) => a + (Number(x.duration_sec) || 0), 0));
+        const p2SecClient = Math.round(p2Obj ? (Number(p2Obj.duration_sec) || 0) : 0);
+        const p3SecClient = Math.round(p3List.reduce((a, x) => a + (Number(x.duration_sec) || 0), 0));
+        const totalSpeakSec = p1SecClient + p2SecClient + p3SecClient;
 
         const t3 = rep.tier3_report || null;
         const t2 = rep.tier2_reports || null;
+        const p1DurFinal = (t3 && t3.part_durations && t3.part_durations.part1 > 0) ? t3.part_durations.part1 : p1SecClient;
+        const p2DurFinal = (t3 && t3.part_durations && t3.part_durations.part2 > 0) ? t3.part_durations.part2 : p2SecClient;
+        const p3DurFinal = (t3 && t3.part_durations && t3.part_durations.part3 > 0) ? t3.part_durations.part3 : p3SecClient;
+        const sumDurFinal = p1DurFinal + p2DurFinal + p3DurFinal || totalSpeakSec;
+
+        const offTopicRe = /\b(off-topic|off topic|unrelated|not relevant|irrelevant|did not answer|does not directly answer|wrong language)\b/i;
+        const rawReviews = Array.isArray(rep.per_question_reviews) ? rep.per_question_reviews : [];
+        const pqReviews = rawReviews.map(r => {
+            const copy = { ...r };
+            copy.proposed_upgrade = cleanUpgradeText(copy.proposed_upgrade || '');
+            copy.linkers_used = dedupeListCI(copy.linkers_used || []);
+            if (copy.assessment) {
+                copy.assessment = String(copy.assessment).replace(/\busing\s+([^.]+)\./i, (m, inner) => {
+                    if (inner.includes(',')) {
+                        const uniq = dedupeListCI(inner.split(',').map(s => s.replace(/^['"]|['"]$/g, '').trim()));
+                        if (uniq.length > 1) return `using ${uniq.slice(0, -1).map(u => `'${u}'`).join(', ')} and '${uniq[uniq.length - 1]}'.`;
+                        if (uniq.length === 1) return `using '${uniq[0]}'.`;
+                    }
+                    return m;
+                });
+            }
+            if ((copy.word_count || 0) > 0 && offTopicRe.test(copy.assessment || '')) {
+                copy.verdict = 'off_topic';
+                copy.verdict_label = 'Off-Topic';
+            }
+            return copy;
+        });
+
+        const stats = {
+            ...(rep.summary_stats || {}),
+            total_questions: totalAnswered || pqReviews.length,
+            strong_count: pqReviews.filter(r => r.verdict === 'strong').length,
+            needs_polish_count: pqReviews.filter(r => r.verdict === 'needs_polish').length,
+            too_short_count: pqReviews.filter(r => r.verdict === 'too_short' || r.verdict === 'empty').length,
+            off_topic_count: pqReviews.filter(r => r.verdict === 'off_topic').length,
+            total_words: rep.summary_stats?.total_words || 0,
+            avg_wpm: rep.summary_stats?.avg_wpm || 0,
+        };
+        const audioUrls = mockState.audioUrls || [];
+        const uniqueCohesiveChips = dedupeListCI(rep.cohesive_devices_used || []);
+
         const bc = t3 && t3.band_calculation ? t3.band_calculation : null;
         const estBand = bc && typeof bc.official_band === 'number' ? Number(bc.official_band) : 6.0;
         if (!mockState._savedToProgress) {
@@ -2751,8 +2964,8 @@
                             <div>
                                 <span class="ie-tier-badge">Tier 3 &bull; Official Overall IELTS Speaking Evaluation Report</span>
                                 <div class="ie-tier-meta">
-                                    Total Test Duration: <strong>${fmtSec(t3.total_duration_sec || totalSpeakSec)}</strong>
-                                    (P1: ${fmtSec(t3.part_durations?.part1 || 0)} | P2: ${fmtSec(t3.part_durations?.part2 || 0)} | P3: ${fmtSec(t3.part_durations?.part3 || 0)})
+                                    Total Test Duration: <strong>${fmtSec(sumDurFinal)}</strong>
+                                    (P1: ${fmtSec(p1DurFinal)} | P2: ${fmtSec(p2DurFinal)} | P3: ${fmtSec(p3DurFinal)})
                                 </div>
                             </div>
                             ${bc ? `<div class="ie-band-pill ie-band-official"><span>Official Rounded Band</span><strong>${Number(bc.official_band || 6).toFixed(1)}</strong></div>` : ''}
@@ -2788,11 +3001,11 @@
                         ${t3.roadmap_2_week ? `
                             <div class="ie-roadmap-box">
                                 <strong>Prioritized 2-Week Mentorship Roadmap</strong>
-                                <ol>
-                                    <li><strong>Primary Bottleneck (Lowest-Scoring Criterion):</strong> ${esc(t3.roadmap_2_week.primary_bottleneck || '')}</li>
-                                    <li><strong>Secondary Upgrade (Closest +1.0 Band Gain):</strong> ${esc(t3.roadmap_2_week.secondary_upgrade || '')}</li>
-                                    <li><strong>Next Mock Exam Benchmark Goal:</strong> ${esc(t3.roadmap_2_week.next_mock_benchmark || '')}</li>
-                                </ol>
+                                <div class="ie-roadmap-steps">
+                                    <div class="ie-roadmap-item"><span class="ie-roadmap-num">01</span><div><strong>Primary Bottleneck:</strong> ${esc(t3.roadmap_2_week.primary_bottleneck || '')}</div></div>
+                                    <div class="ie-roadmap-item"><span class="ie-roadmap-num">02</span><div><strong>Secondary Upgrade:</strong> ${esc(t3.roadmap_2_week.secondary_upgrade || '')}</div></div>
+                                    <div class="ie-roadmap-item"><span class="ie-roadmap-num">03</span><div><strong>Next Mock Benchmark:</strong> ${esc(t3.roadmap_2_week.next_mock_benchmark || '')}</div></div>
+                                </div>
                             </div>
                         ` : ''}
                     </div>
@@ -2808,23 +3021,30 @@
                     ` : ''}
                 ` : '';
 
+        const p1Count = pqReviews.filter(r => r.part === 1).length;
+        const p2Count = pqReviews.filter(r => r.part === 2).length;
+        const p3Count = pqReviews.filter(r => r.part === 3).length;
+        const needsFixCount = pqReviews.filter(r => r.verdict !== 'strong').length;
+        debriefFilter = 'all';
+        debriefAllExpanded = false;
+
         stage.innerHTML = `
             ${renderAyaCard('mock', ayaHeadline, ayaMsg, 'Tip from Examiner Aya: Read the Proposed Upgraded Answers aloud once - that builds real exam-day muscle memory!', 'banner')}
-            <div class="ie-card">
+            <div class="ie-card ie-step-enter">
                 <div class="ie-mock-header">
                     <span class="ie-sec-badge">Official 3-Tier Examiner Debrief &bull; ${esc(mockState.test.title)}</span>
                     <button type="button" class="action-btn" onclick="exitMockTest()">Choose Another Mock Test</button>
                 </div>
                 <div class="ie-overall-hero">
                     <span>${bc ? 'Official Estimated IELTS Speaking Band' : 'Mock Test Complete'}</span>
-                    <strong style="font-size:1.85rem;">${bc ? `Band ${Number(bc.official_band).toFixed(1)} &bull; ` : ''}${totalAnswered} Responses &bull; ${fmtSec(totalSpeakSec)} &bull; ${stats.total_words} Words</strong>
+                    <strong style="font-size:1.85rem;">${bc ? `Band <span id="ieHeroBandNum">${Number(bc.official_band).toFixed(1)}</span> &bull; ` : ''}${totalAnswered} Responses &bull; ${fmtSec(sumDurFinal)} &bull; ${stats.total_words} Words</strong>
                     <p>Calibrated to Official IELTS Public Speaking Band Descriptors (Bands 4-9) with official floor-to-0.5 rounding across Fluency, Lexical Resource, Grammar, and Pronunciation.</p>
                 </div>
 
                 <div class="ie-mock-score-strip">
                     <div class="ie-ms-chip ok"><strong>${stats.strong_count}</strong><span>Strong Answers</span></div>
                     <div class="ie-ms-chip warn"><strong>${stats.needs_polish_count}</strong><span>Needs Polish / Expansion</span></div>
-                    <div class="ie-ms-chip bad"><strong>${stats.too_short_count + (stats.off_topic_count || 0)}</strong><span>Too Short / Off-Topic</span></div>
+                    <div class="ie-ms-chip bad"><strong>${stats.too_short_count + stats.off_topic_count}</strong><span>Too Short / Off-Topic</span></div>
                     <div class="ie-ms-chip info"><strong>${stats.avg_wpm || 0} WPM</strong><span>Average Speaking Pace</span></div>
                 </div>
 
@@ -2836,8 +3056,8 @@
                         return `
                             <div class="ie-crit-card">
                                 <div class="ie-crit-head"><strong>${esc(item.title)}</strong></div>
-                                <p class="ie-crit-str"><strong>Diagnostic:</strong> ${esc(obj.strength || '')}</p>
-                                <p class="ie-crit-up"><strong>Coaching Tip:</strong> ${esc(obj.how_to_band_up || obj.tip || '')}</p>
+                                <div class="ie-crit-diag-block"><strong>Diagnostic:</strong> ${esc(obj.strength || '')}</div>
+                                <div class="ie-crit-tip-block"><strong>Coaching Tip:</strong> ${esc(obj.how_to_band_up || obj.tip || '')}</div>
                             </div>
                         `;
                     }).join('')}
@@ -2851,8 +3071,8 @@
                     <div class="ie-tip-box">
                         <strong>Cohesive Agents Used</strong>
                         <div class="ie-linker-bank" style="margin:6px 0 0;">
-                            ${(rep.cohesive_devices_used && rep.cohesive_devices_used.length)
-                                ? rep.cohesive_devices_used.map(l => `<span class="ie-orange-hl">${esc(l)}</span>`).join(' ')
+                            ${uniqueCohesiveChips.length
+                                ? uniqueCohesiveChips.map(l => `<span class="ie-orange-hl">${esc(l)}</span>`).join(' ')
                                 : '<span class="ie-muted">None detected. Practice our 32 Cohesive Agents studio!</span>'}
                         </div>
                     </div>
@@ -2867,43 +3087,67 @@
 
                 <div class="ie-pq-section" style="margin-top:22px;">
                     <h3 class="ie-pq-heading">Question-by-Question Examiner Assessment (${pqReviews.length} Responses)</h3>
+                    <div class="ie-pq-filter-bar" role="region" aria-label="Filter Responses">
+                        <div class="ie-pq-filter-tabs">
+                            <button type="button" class="ie-pill-tab ie-pq-filter-btn active" data-filter="all" onclick="setDebriefFilter('all')">All (${pqReviews.length})</button>
+                            <button type="button" class="ie-pill-tab ie-pq-filter-btn" data-filter="1" onclick="setDebriefFilter('1')">Part 1 (${p1Count})</button>
+                            <button type="button" class="ie-pill-tab ie-pq-filter-btn" data-filter="2" onclick="setDebriefFilter('2')">Part 2 (${p2Count})</button>
+                            <button type="button" class="ie-pill-tab ie-pq-filter-btn" data-filter="3" onclick="setDebriefFilter('3')">Part 3 (${p3Count})</button>
+                            <button type="button" class="ie-pill-tab ie-pq-filter-btn" data-filter="fix" onclick="setDebriefFilter('fix')"><span class="ie-pq-fix-dot"></span>Needs Fix (${needsFixCount})</button>
+                        </div>
+                        <button type="button" id="iePqExpandAllBtn" class="action-btn" onclick="toggleAllDebriefCards()">Expand All</button>
+                    </div>
                     <div class="ie-pq-list">
                         ${pqReviews.map((rev, idx) => {
                             const vCls = rev.verdict === 'strong' ? 'ok' : (rev.verdict === 'needs_polish' ? 'warn' : 'bad');
                             const hasAudio = Boolean(audioUrls[idx]);
+                            const needsFix = rev.verdict !== 'strong';
+                            const openByDefault = idx === 0 || needsFix;
+                            const upgradeTitle = rev.verdict === 'strong' ? 'Band 8.0 Polish Suggestion' : 'Proposed Upgraded Version';
                             return `
-                                <article class="ie-pq-card ie-pq-${vCls}">
-                                    <div class="ie-pq-head">
-                                        <div class="ie-pq-qmeta">
-                                            <span class="ie-pq-part-tag">${esc(rev.label)}</span>
-                                            <span class="ie-pq-verdict ${vCls}">${esc(rev.verdict_label || rev.verdict)}</span>
-                                            <span class="ie-pq-stats">${rev.word_count || 0} words &bull; ${rev.duration_sec || 0}s${rev.wpm ? ` &bull; ${rev.wpm} WPM` : ''}</span>
-                                        </div>
-                                        ${hasAudio ? `<button type="button" class="ie-pq-mini-btn" onclick="playMockUserAudio(${idx})">${ICO.vol} Replay My Voice</button>` : ''}
-                                    </div>
-                                    <div class="ie-pq-question">${esc(rev.question)}</div>
-                                    <div class="ie-pq-said">
-                                        <span class="ie-pq-lbl">What You Said</span>
-                                        <p>${rev.transcript ? `"${esc(rev.transcript)}"` : '<em>(No speech detected)</em>'}</p>
-                                    </div>
-                                    <div class="ie-pq-assess">
-                                        <span class="ie-pq-lbl">Examiner Aya's Assessment</span>
-                                        <p>${esc(rev.assessment || '')}</p>
-                                    </div>
-                                    ${rev.proposed_upgrade ? `
-                                        <div class="ie-pq-upgrade">
-                                            <div class="ie-pq-upgrade-head">
-                                                <span class="ie-pq-lbl">Proposed Upgraded Version</span>
-                                                <button type="button" class="ie-pq-mini-btn" onclick="playMockNativeUpgrade(${idx})">${ICO.vol} Hear Native</button>
+                                <article class="ie-pq-card ie-pq-${vCls} ${openByDefault ? 'is-open' : ''}" data-part="${rev.part || 1}" data-needs-fix="${needsFix ? '1' : '0'}">
+                                    <button type="button" class="ie-pq-toggle-head" onclick="this.closest('.ie-pq-card').classList.toggle('is-open')">
+                                        <div class="ie-pq-head" style="width:100%;">
+                                            <div class="ie-pq-qmeta">
+                                                <span class="ie-pq-part-tag">${esc(rev.label)}</span>
+                                                <span class="ie-pq-verdict ${vCls}">${esc(rev.verdict_label || rev.verdict)}</span>
+                                                <span class="ie-pq-stats">${rev.word_count || 0} words &bull; ${rev.duration_sec || 0}s${rev.wpm ? ` &bull; ${rev.wpm} WPM` : ''}</span>
                                             </div>
-                                            <p>"${esc(rev.proposed_upgrade)}"</p>
+                                            <span class="ie-pq-chev" aria-hidden="true">${ICO.chev}</span>
                                         </div>
-                                    ` : ''}
-                                    ${rev.fix_explanation ? `
-                                        <div class="ie-pq-fix">
-                                            <strong>How to Improve:</strong> ${esc(rev.fix_explanation)}
+                                        <div class="ie-pq-question">${esc(rev.question)}</div>
+                                    </button>
+                                    <div class="ie-pq-body"><div class="ie-pq-body-inner">
+                                        <div class="ie-pq-compare">
+                                            <div class="ie-pq-said">
+                                                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+                                                    <span class="ie-pq-lbl">What You Said</span>
+                                                    ${hasAudio ? `<button type="button" class="ie-pq-mini-btn" onclick="playMockUserAudio(${idx})">${ICO.vol} Replay My Voice</button>` : ''}
+                                                </div>
+                                                <p>${rev.transcript ? `"${esc(rev.transcript)}"` : '<em>(No speech detected)</em>'}</p>
+                                            </div>
+                                            ${rev.proposed_upgrade ? `
+                                                <div class="ie-pq-upgrade">
+                                                    <div class="ie-pq-upgrade-head">
+                                                        <span class="ie-pq-lbl">${upgradeTitle}</span>
+                                                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                                            <button type="button" class="ie-pq-mini-btn" onclick="playMockNativeUpgrade(${idx}, this)">${ICO.vol} Hear Native</button>
+                                                            <button type="button" id="iePqShadowBtn_${idx}" class="ie-pq-mini-btn" onclick="shadowMockUpgrade(${idx})">${ICO.mic} Practice This</button>
+                                                        </div>
+                                                    </div>
+                                                    <p>"${esc(rev.proposed_upgrade)}"</p>
+                                                    <div id="iePqShadowStatus_${idx}" class="ie-muted" style="font-size:0.78rem;margin-top:4px;"></div>
+                                                </div>
+                                            ` : ''}
                                         </div>
-                                    ` : ''}
+                                        <div class="ie-pq-coaching-unified">
+                                            <div class="ie-pq-assess" style="margin:0 0 6px;">
+                                                <span class="ie-pq-lbl">Examiner Aya's Assessment</span>
+                                                <p style="margin:4px 0 0;">${esc(rev.assessment || '')}</p>
+                                            </div>
+                                            ${rev.fix_explanation ? `<div class="ie-pq-fix" style="margin:0;padding:6px 0 0;background:transparent;border:none;"><strong>How to Improve:</strong> ${esc(rev.fix_explanation)}</div>` : ''}
+                                        </div>
+                                    </div></div>
                                 </article>
                             `;
                         }).join('')}
@@ -2911,6 +3155,7 @@
                 </div>
             </div>
         `;
+        if (bc) animateBandCountUp('ieHeroBandNum', Number(bc.official_band || 6));
     }
 
     // =========================================================================
@@ -2965,13 +3210,15 @@
         preloadIeltsAudio(item.example);
 
         const stage = document.getElementById('ieltsStage');
+        const progPct = Math.min(100, Math.round((doneCount / 32) * 100));
         stage.innerHTML = `
-            ${renderAyaCard('practice', 'Aya', 'Pay attention closely, a victor is one who is attentive!')}
-            <div class="ie-card">
+            ${renderAyaCard('practice', 'Aya · Lexical Coach', 'Say it naturally inside your own sentence so it sticks for exam day!', '', 'compact ie-aya-compact')}
+            <div class="ie-card ie-step-enter">
                 <div class="ie-vocab-toolbar">
                     <div>
                         <span class="ie-sec-badge">${isIdiom ? '32 Modern Idioms' : '32 Cohesive Agents'} &bull; ${doneCount}/32 Practiced</span>
                         <h2 class="ie-card-title">${isIdiom ? 'Idioms Speak-to-Use Studio' : 'Cohesive Agents Speak-to-Use Studio'}</h2>
+                        <div class="ie-vocab-prog-bar" aria-label="${doneCount} of 32 practiced"><div class="ie-vocab-prog-fill" style="width:${progPct}%"></div></div>
                     </div>
                     <div class="ie-vocab-actions">
                         <div class="gm-l1-picker">
@@ -2987,7 +3234,7 @@
                     </div>
                 </div>
 
-                <!-- Collapsible "Others" Manual Picker (Hidden by Default to Keep Screen Clean!) -->
+                <!-- Collapsible "Others" Manual Picker (Smooth Expand/Collapse) -->
                 <div class="ie-others-drawer ${st.showOthers ? '' : 'hidden'}">
                     <div class="ie-others-head">
                         <strong>Choose Any ${isIdiom ? 'Idiom' : 'Cohesive Agent'} Manually</strong>
@@ -3007,13 +3254,14 @@
                     </div>
                 </div>
 
-                <!-- Active 4-Step Speak-to-Use Loop -->
-                <div class="ie-loop-box">
+                <!-- Active 3-Step Connected Speak-to-Use Loop -->
+                <div class="ie-loop-box ie-loop-flow ie-step-enter">
                     <div class="ie-loop-step">
+                        <span class="ie-step-dot-num" aria-hidden="true">1</span>
                         <span class="ie-step-tag">Step 1 &bull; Quick Teaching Card (#${item.id} of 32)</span>
                         <div class="ie-teach-head">
                             <h3 class="ie-target-phrase">${esc(label)}</h3>
-                            <span class="ie-pill-blue">${esc(item.register)}</span>
+                            <span class="ie-pill-blue tv-ipa-mono">${esc(item.ipa ? `${item.register} · ${item.ipa}` : item.register)}</span>
                             <span class="ie-l1-badge">${selectedL1.toUpperCase()}: ${esc(item.id_tr[selectedL1] || item.id_tr.id)}</span>
                         </div>
                         ${!isIdiom && groupMeta ? `<p class="ie-logic-rule"><strong>Logical Test (${esc(groupMeta.name)}):</strong> ${esc(groupMeta.logic_test)}</p>` : ''}
@@ -3022,10 +3270,11 @@
                     </div>
 
                     <div class="ie-loop-step">
+                        <span class="ie-step-dot-num" aria-hidden="true">2</span>
                         <span class="ie-step-tag">Step 2 &bull; Listen-Then-Repeat Model</span>
                         <p class="ie-example-sent">"${highlightSpan(item.example, item.highlight)}"</p>
                         <div class="ie-mic-bar">
-                            <button type="button" class="action-btn" onclick="playIeltsAudio(${JSON.stringify(item.example).replace(/"/g, '&quot;')})">${ICO.vol} Listen to Model</button>
+                            <button type="button" class="action-btn" onclick="playIeltsAudio(${JSON.stringify(item.example).replace(/"/g, '&quot;')}, 1.0, this)">${ICO.vol} Listen to Model</button>
                             <button type="button" id="ieVocRepeatMic" class="ie-mic-btn compact" onclick="runVocabRepeatMic('${kind}')">${ICO.mic} <span>Repeat Sentence into Mic</span></button>
                             <span id="ieVocRepeatStatus" class="ie-mic-status">Lock in rhythm and natural stress first.</span>
                         </div>
@@ -3033,18 +3282,19 @@
                     </div>
 
                     <div class="ie-loop-step">
+                        <span class="ie-step-dot-num" aria-hidden="true">3</span>
                         <span class="ie-step-tag">Step 3 &bull; Speak-to-Use Mic Task</span>
                         <p class="ie-task-prompt">Make your own spoken sentence using <span class="ie-orange-hl">${esc(label)}</span>.</p>
                         ${attempts >= 1 ? `<div class="ie-hint-box"><strong>Context Hint (Unlocked after Try #1):</strong> ${esc(item.hint)}</div>` : ''}
                         ${attempts >= 3 ? `
                             <div class="ie-model-box">
                                 <strong>Natural Model Answer (Unlocked after Try #3):</strong> "${esc(item.model)}"
-                                <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(item.model).replace(/"/g, '&quot;')})">${ICO.vol} Listen</button>
+                                <button type="button" class="gm-mini-speak-btn" onclick="playIeltsAudio(${JSON.stringify(item.model).replace(/"/g, '&quot;')}, 1.0, this)">${ICO.vol} Listen</button>
                             </div>
                         ` : ''}
                         <div class="ie-mic-bar">
                             <button type="button" id="ieVocUseMic" class="ie-mic-btn" onclick="runVocabUseMic('${kind}')">${ICO.mic} <span>Speak Your Own Sentence</span></button>
-                            <span id="ieVocUseStatus" class="ie-mic-status">TalkVolve checks logic, phrasing, and gives 4-color pointers!</span>
+                            <span id="ieVocUseStatus" class="ie-mic-status">TalkVance checks logic, phrasing, and gives 4-color pointers!</span>
                         </div>
                         <div id="ieVocUseFb" class="${st.lastEval ? '' : 'hidden'}">${st.lastEval || ''}</div>
                     </div>

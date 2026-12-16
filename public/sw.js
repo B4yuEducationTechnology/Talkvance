@@ -1,4 +1,4 @@
-const CACHE_NAME = "talkvance-v65";
+const CACHE_NAME = "talkvance-v64";
 const TTS_CACHE_NAME = "talkvance-tts-v1";
 const SHELL_ASSETS = [
   "/",
@@ -16,13 +16,13 @@ const SHELL_ASSETS = [
   "/privacy",
   "/manifest.json",
   "/static/css/style-new.css?v=64",
-  "/static/javascript/talkvance-guard.js?v=59",
+  "/static/javascript/talkvance-guard.js?v=58",
   "/static/javascript/talkvance-mascots.js?v=58",
   "/static/javascript/talkvance-audio.js?v=58",
   "/static/javascript/talkvance-icons.js?v=58",
   "/static/javascript/talkvance-modals.js?v=58",
   "/static/javascript/talkvance-wordtap.js?v=58",
-  "/static/javascript/talkvance-i18n.js?v=59",
+  "/static/javascript/talkvance-i18n.js?v=58",
   "/static/javascript/talkvance-engine.js?v=58",
   "/static/javascript/talkvance-alphabets.js?v=58",
   "/static/javascript/talkvance-srs-ui.js?v=58",
@@ -32,7 +32,7 @@ const SHELL_ASSETS = [
   "/static/javascript/callbacks.js?v=58",
   "/static/javascript/grammar.js?v=58",
   "/static/javascript/conversations.js?v=58",
-  "/static/javascript/ielts.js?v=60",
+  "/static/javascript/ielts.js?v=59",
   "/static/images/talkvance_hero_stack_light.webp?v=58",
   "/static/images/talkvance_hero_stack_dark.webp?v=58",
   "/static/images/talkvance_logo_v2.png?v=3",

@@ -455,6 +455,42 @@ function buildShortUpgradeExample(part, question, transcript) {
   return "Generally speaking, there are two sides to this issue: on the one hand it brings clear practical benefits, while on the other hand it requires careful balance.";
 }
 
+export function cleanUpgradeText(raw) {
+  let s = String(raw || "").trim();
+  if (!s) return "";
+  s = s.replace(/^(?:answer|upgraded(?:\s+version)?|model(?:\s+answer)?|band\s*[\d.]+\s*(?:polish|upgrade)?)\s*[:\-]\s*/i, "").trim();
+  for (let i = 0; i < 3; i++) {
+    if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'")) || (s.startsWith("\u201c") && s.endsWith("\u201d"))) {
+      s = s.slice(1, -1).trim();
+    } else {
+      break;
+    }
+  }
+  return s.replace(/^"{2,}|"{2,}$/g, "").trim();
+}
+
+export function dedupeLinkers(list) {
+  const seen = new Set();
+  const out = [];
+  for (const item of Array.isArray(list) ? list : []) {
+    const clean = String(item || "").trim();
+    const key = clean.toLowerCase();
+    if (clean && !seen.has(key)) {
+      seen.add(key);
+      out.push(clean);
+    }
+  }
+  return out;
+}
+
+export function formatLinkerList(list) {
+  const unique = dedupeLinkers(list).slice(0, 4);
+  if (!unique.length) return "";
+  if (unique.length === 1) return `'${unique[0]}'`;
+  if (unique.length === 2) return `'${unique[0]}' and '${unique[1]}'`;
+  return `${unique.slice(0, -1).map((x) => `'${x}'`).join(", ")}, and '${unique[unique.length - 1]}'`;
+}
+
 export function evaluateIeltsMockFull(body, knownLinkers = []) {
   const p1 = Array.isArray(body.part1_answers) ? body.part1_answers : [];
   const p2 = body.part2_answer || {};
@@ -462,10 +498,11 @@ export function evaluateIeltsMockFull(body, knownLinkers = []) {
 
   const detectLks = (txt) => {
     const low = String(txt || "").toLowerCase();
-    return knownLinkers.filter((l) => {
+    const matched = knownLinkers.filter((l) => {
       const esc = l.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       return new RegExp(`\\b${esc}\\b`, "i").test(low);
     });
+    return dedupeLinkers(matched);
   };
 
   const itemsRaw = [];
@@ -575,26 +612,29 @@ export function evaluateIeltsMockFull(body, knownLinkers = []) {
       }
       const verdictLbl = hasFixes && !underTarget ? "Polish Grammar" : hasFixes ? "Needs Expansion & Polish" : `Expand More (${wc}w)`;
       let assessment = `On-topic response (${wc} words, ${Math.round(dur)}s), however ${reasons.join(" and ")}.`;
-      if (lks.length) assessment += ` Good use of cohesive bridge(s): ${lks.slice(0, 3).join(", ")}.`;
+      if (lks.length) assessment += ` Good use of cohesive ${lks.length === 1 ? "bridge" : "bridges"} ${formatLinkerList(lks)}.`;
       perQuestionReviews.push({
         part, label, question: qText, transcript: tr, duration_sec: Math.round(dur), word_count: wc, wpm,
         verdict: "needs_polish", verdict_label: verdictLbl,
         assessment,
-        proposed_upgrade: hasFixes ? coach.proposed_fix : buildShortUpgradeExample(part, qText, tr),
+        proposed_upgrade: cleanUpgradeText(hasFixes ? coach.proposed_fix : buildShortUpgradeExample(part, qText, tr)),
         fix_explanation: hasFixes ? coach.proposed_explanation : "Keep your core point and add 1 more sentence with a specific reason or example ('For instance...', 'Mainly because...').",
         linkers_used: lks, issues: issueTips,
       });
     } else {
       counts.strong += 1;
       const lkNote = lks.length
-        ? ` Great cohesive flow using ${lks.slice(0, 3).join(", ")}.`
+        ? ` Great cohesive flow using ${formatLinkerList(lks)}.`
         : " Add one natural discourse marker (e.g. 'To be honest', 'On the other hand') to elevate cohesion even further.";
+      const polishBase = part === 3
+        ? `Broadly speaking, ${tr[0].toLowerCase() + tr.slice(1).replace(/[.!?]+$/, "")}, although it ultimately hinges on each community's priorities and long-term habits.`
+        : `To be completely honest, ${tr[0].toLowerCase() + tr.slice(1).replace(/[.!?]+$/, "")}, which makes a noticeable difference in day-to-day life.`;
       perQuestionReviews.push({
         part, label, question: qText, transcript: tr, duration_sec: Math.round(dur), word_count: wc, wpm,
         verdict: "strong", verdict_label: `Strong (${wc}w)`,
         assessment: `Well-developed, on-topic Part ${part} response (${wc} words in ${Math.round(dur)}s) with clean core grammar.${lkNote}`,
-        proposed_upgrade: "",
-        fix_explanation: "Next-level tip: weave in 1 vivid topic collocation or a brief contrasting perspective.",
+        proposed_upgrade: cleanUpgradeText(polishBase),
+        fix_explanation: "Band 8.0 Polish: weave in nuanced hedging or one precise topic collocation for extra precision.",
         linkers_used: lks, issues: [],
       });
     }
@@ -636,7 +676,7 @@ export function evaluateIeltsMockFull(body, knownLinkers = []) {
     ? `Brisk speaking pace (~${avgWpm} WPM across ${Math.round(totalSec)}s). Evaluated strictly on intelligibility and rhythm, never native accent.`
     : avgWpm < 85
     ? `Deliberate/hesitant pace (~${avgWpm} WPM across ${Math.round(totalSec)}s), partly affected by short paused replies.`
-    : `Clear, natural conversational pace (~${avgWpm} WPM across ${Math.round(totalSec)}s). TalkVolve evaluates clarity and rhythm, never native accent.`;
+    : `Clear, natural conversational pace (~${avgWpm} WPM across ${Math.round(totalSec)}s). TalkVance evaluates clarity and rhythm, never native accent.`;
   const pronTip = "Enunciate proper nouns and final consonants clearly, and pause briefly between clauses instead of repeating words (e.g., 'when when').";
 
   return {

@@ -1,5 +1,5 @@
 /**
- * TalkVolve Netlify Function: 3-Tier Official IELTS Speaking Examiner, Proctor & Mentor Feedback Engine
+ * TalkVance Netlify Function: 3-Tier Official IELTS Speaking Examiner, Proctor & Mentor Feedback Engine
  * Calibrated strictly to the Official IELTS Speaking Band Descriptors Matrix (Bands 4-9) and
  * official arithmetic-mean rounding-down rule: floor(((FC + LR + GRA + P) / 4) * 2) / 2.
  *
@@ -13,7 +13,7 @@
  *  - "idiom" / "cohesive": Speak-to-Use 4-color diagnostics
  */
 
-import { analyzeEnglishProposedFix, checkIeltsTopicRelevance, evaluateIeltsMockFull } from "./_english_coach.mjs";
+import { analyzeEnglishProposedFix, checkIeltsTopicRelevance, cleanUpgradeText, dedupeLinkers, evaluateIeltsMockFull } from "./_english_coach.mjs";
 import { callTalkVanceAI } from "./_ai_client.mjs";
 import { getEnvVar, guardRequest, SECURITY_HEADERS } from "./_security.mjs";
 
@@ -286,9 +286,9 @@ function buildTier2PartFallback(partNum, answers) {
 }
 
 function buildTier3MockFallback(body, fb) {
-  const p1 = Array.isArray(body.part1) ? body.part1 : [];
-  const p2 = body.part2 ? [body.part2] : [];
-  const p3 = Array.isArray(body.part3) ? body.part3 : [];
+  const p1 = Array.isArray(body.part1_answers) ? body.part1_answers : (Array.isArray(body.part1) ? body.part1 : []);
+  const p2 = body.part2_answer ? [body.part2_answer] : (body.part2 ? [body.part2] : []);
+  const p3 = Array.isArray(body.part3_answers) ? body.part3_answers : (Array.isArray(body.part3) ? body.part3 : []);
 
   const t2a = buildTier2PartFallback(1, p1);
   const t2b = buildTier2PartFallback(2, p2);
@@ -689,7 +689,7 @@ export default async (req) => {
                 "Verify English & topic relevance first: if off-topic/wrong language, set relevant=false, practice_score<=25, and bands <=4.5. " +
                 "Every criterion (FC, LR, GRA, P) MUST cite exact verbatim evidence from the candidate's transcript + give one concrete targeted band-up correction. " +
                 (audioB64
-                  ? "An actual audio recording of the candidate's voice is attached: listen directly to their pronunciation, word/sentence stress, thought-group chunking, rhythm, hesitation, and intonation when scoring Pronunciation (P) and Fluency (FC)! Never penalize regional accent — score intelligibility and prosody. "
+                  ? "An actual audio recording of the candidate's voice is attached: listen directly to their pronunciation, word/sentence stress, thought-group chunking, rhythm, hesitation, and intonation when scoring Pronunciation (P) and Fluency (FC)! Never penalize regional accent - score intelligibility and prosody. "
                   : "Never penalize regional accent in Pronunciation (only intelligibility, stress, chunking, intonation). ") +
                 "In band75_rewrite, rewrite the student's OWN exact idea into a natural target-length Band 7.5+ response with cohesive markers wrapped in **double asterisks** so the UI bolds them. " +
                 "Also include feedback_boxes with 5 exact keys: relevancy (topic relevance + task achievement, stating what is missing if incomplete), grammar (specific grammar errors and how to fix them), pronunciation (pronunciation/fluency delivery tip + how to improve), lexical (specific lexical resource upgrades: idioms, cohesive linkers, higher-band collocations), and suggestion (a single polished sentence directly improving their own previous answer, or empty string if completely off-topic). " +
@@ -814,7 +814,7 @@ export default async (req) => {
           {
             role: "system",
             content:
-              "You are TalkVolve's IELTS & Real-Life Idioms Coach. Evaluate whether the learner used the target idiom naturally, with accurate figurative logic and locked fixed wording. " +
+              "You are TalkVance's IELTS & Real-Life Idioms Coach. Evaluate whether the learner used the target idiom naturally, with accurate figurative logic and locked fixed wording. " +
               "Return ONLY valid JSON: {\"passed\":boolean,\"score\":number,\"pointers\":{\"green_logic\":string,\"orange_phrasing\":string,\"red_fix\":string,\"blue_rewrite\":string},\"band_up_rewrite\":string}.",
           },
           { role: "user", content: JSON.stringify(body) },
@@ -845,7 +845,7 @@ export default async (req) => {
           {
             role: "system",
             content:
-              "You are TalkVolve's IELTS Cohesive Agents Coach. Evaluate TRUE LOGICAL ACCURACY between Clause 1 and Clause 2 AND grammatical placement. " +
+              "You are TalkVance's IELTS Cohesive Agents Coach. Evaluate TRUE LOGICAL ACCURACY between Clause 1 and Clause 2 AND grammatical placement. " +
               "Return ONLY valid JSON: {\"passed\":boolean,\"score\":number,\"pointers\":{\"green_logic\":string,\"orange_placement\":string,\"red_fix\":string,\"blue_rewrite\":string},\"band_up_rewrite\":string}.",
           },
           { role: "user", content: JSON.stringify(body) },
@@ -889,7 +889,7 @@ export default async (req) => {
                 "ANTI-INFLATION CALIBRATION: Be 100% honest and never flatter or inflate bands! Band 5.0 = short/hesitant/frequent basic errors; Band 6.0 = speaks at length with noticeable grammar/vocab gaps or basic linkers; Band 7.0 = sustained fluency, less common collocations, flexible complex sentences with mostly error-free delivery; Band 8.0+ = effortless fluency, idiomatic precision, and abstract Part 3 societal reasoning. Cap FC <= 5.5 if Part 2 < 75 words or answers are overly brief; NEVER praise 1-word replies; penalize Part 3 ceilings accurately. " +
                 "For each of the 4 criteria (FC, LR, GRA, P), assign P1, P2, P3, and Final Band (0-9, 0.5 steps) + a Holistic Descriptor Justification explaining WHY THIS BAND AND NOT +0.5 (citing exact transcript evidence!). " +
                 "Provide Cross-Part Trajectory Analysis and a Prioritized 2-Week Mentorship Roadmap (primary_bottleneck, secondary_upgrade, next_mock_benchmark). " +
-                "Also evaluate every response in per_question_reviews. " +
+                "Also evaluate every single response in per_question_reviews: NEVER label an off-topic/unrelated response as 'strong' (use 'off_topic'); ALWAYS provide a clean natural spoken proposed_upgrade (or Band 8.0 polish if strong) for EVERY response including Part 3 Q4-Q6 with NO leading 'Answer:' prefix and NO double nested quotes. " +
                 "Return STRICT JSON ONLY: " +
                 "{\"scorecard\":[{\"short\":\"FC\"|\"LR\"|\"GRA\"|\"P\",\"p1\":number,\"p2\":number,\"p3\":number,\"final_band\":number,\"justification\":string}]," +
                 "\"cross_part_trajectory\":string," +
@@ -940,27 +940,55 @@ export default async (req) => {
         if (parsed.part_action_drills?.part3) t2.part3.action_drill = String(parsed.part_action_drills.part3).trim();
 
         const c = parsed.criteria || {};
+        const VALID_VERDICTS = new Set(["strong", "needs_polish", "too_short", "off_topic", "empty"]);
+        const OFF_TOPIC_RE = /\b(off-topic|off topic|unrelated|not relevant|irrelevant|did not answer the question|does not directly answer|wrong language)\b/i;
         const aiPq = Array.isArray(parsed.per_question_reviews) ? parsed.per_question_reviews : [];
         const mergedPq = fb.per_question_reviews.map((baseR, idx) => {
           const item = { ...baseR };
           const m = aiPq[idx];
           if (m && typeof m === "object") {
-            if (m.assessment) item.assessment = String(m.assessment);
-            if (m.proposed_upgrade) item.proposed_upgrade = String(m.proposed_upgrade);
-            if (m.fix_explanation) item.fix_explanation = String(m.fix_explanation);
+            if (m.assessment) item.assessment = String(m.assessment).trim();
+            if (m.proposed_upgrade) item.proposed_upgrade = cleanUpgradeText(m.proposed_upgrade);
+            if (m.fix_explanation) item.fix_explanation = String(m.fix_explanation).trim();
+            const candV = String(m.verdict || "").toLowerCase().trim();
+            if (VALID_VERDICTS.has(candV)) item.verdict = candV;
           }
+          item.proposed_upgrade = cleanUpgradeText(item.proposed_upgrade || baseR.proposed_upgrade || "");
+          if (item.word_count === 0) {
+            item.verdict = "empty";
+          } else if (OFF_TOPIC_RE.test(item.assessment || "")) {
+            item.verdict = "off_topic";
+          }
+          const wcNow = item.word_count || 0;
+          if (item.verdict === "off_topic") item.verdict_label = "Off-Topic";
+          else if (item.verdict === "empty") item.verdict_label = "No Speech Detected";
+          else if (item.verdict === "too_short") item.verdict_label = `Too Short (${wcNow}w)`;
+          else if (item.verdict === "needs_polish") item.verdict_label = baseR.verdict === "needs_polish" ? baseR.verdict_label : `Needs Polish (${wcNow}w)`;
+          else if (item.verdict === "strong") item.verdict_label = `Strong (${wcNow}w)`;
           return item;
         });
 
+        const syncedStats = {
+          ...fb.summary_stats,
+          strong_count: mergedPq.filter((r) => r.verdict === "strong").length,
+          needs_polish_count: mergedPq.filter((r) => r.verdict === "needs_polish").length,
+          too_short_count: mergedPq.filter((r) => r.verdict === "too_short").length,
+          off_topic_count: mergedPq.filter((r) => r.verdict === "off_topic").length,
+          empty_count: mergedPq.filter((r) => r.verdict === "empty").length,
+        };
+        const mergedCohesive = dedupeLinkers(
+          Array.isArray(parsed.cohesive_devices_used) ? parsed.cohesive_devices_used : fb.cohesive_devices_used
+        );
+
         return jsonResponse({
-          summary_stats: fb.summary_stats,
+          summary_stats: syncedStats,
           criteria: {
             fluency: { strength: String(c.fluency?.strength || fb.criteria.fluency.strength), how_to_band_up: String(c.fluency?.how_to_band_up || fb.criteria.fluency.how_to_band_up) },
             lexical: { strength: String(c.lexical?.strength || fb.criteria.lexical.strength), how_to_band_up: String(c.lexical?.how_to_band_up || fb.criteria.lexical.how_to_band_up) },
             grammar: { strength: String(c.grammar?.strength || fb.criteria.grammar.strength), how_to_band_up: String(c.grammar?.how_to_band_up || fb.criteria.grammar.how_to_band_up) },
             pronunciation: { strength: String(c.pronunciation?.strength || fb.criteria.pronunciation.strength), how_to_band_up: String(c.pronunciation?.how_to_band_up || fb.criteria.pronunciation.how_to_band_up) },
           },
-          cohesive_devices_used: Array.isArray(parsed.cohesive_devices_used) ? parsed.cohesive_devices_used : fb.cohesive_devices_used,
+          cohesive_devices_used: mergedCohesive,
           frameworks_detected: Array.isArray(parsed.frameworks_detected) ? parsed.frameworks_detected : fb.frameworks_detected,
           part_highlights: {
             part1: String(parsed.part_highlights?.part1 || fb.part_highlights.part1),

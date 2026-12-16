@@ -1,5 +1,5 @@
 /**
- * TalkVolve Dual-Provider AI Client (Option 2: $0 High-Quality Engine)
+ * TalkVance Dual-Provider AI Client (Option 2: $0 High-Quality Engine)
  * Priority cascade (live-verified Dec 2026 models):
  *   - Multimodal audio (when audioBase64 + GEMINI_API_KEY):
  *       Google Gemini 3.5 Flash Lite -> Gemini Flash Lite Latest (direct raw-audio listening!)

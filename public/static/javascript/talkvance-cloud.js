@@ -1,5 +1,5 @@
 /**
- * TalkVolve Cloud Accounts, Cross-Device Progress Sync & SM-2 Spaced Repetition Engine
+ * TalkVance Cloud Accounts, Cross-Device Progress Sync & SM-2 Spaced Repetition Engine
  * - Firebase Auth (Email/Password + Google Sign-In) + Cloud Firestore (Spark Free Plan)
  * - Offline-safe: dynamic ESM import so Guest Mode & local SRS work 100% offline too.
  * - Quota-friendly: stores progress & SRS in 2 compact Firestore docs per student
@@ -354,7 +354,7 @@
             '#separator:tab',
             '#html:true',
             '#notetype:Basic',
-            '#deck:TalkVolve Flashcards',
+            '#deck:TalkVance Flashcards',
             '#tags column:3',
         ];
         const rows = cards.map(c => {
@@ -569,7 +569,7 @@
             window.dispatchEvent(new CustomEvent('talkvance:cloud-synced'));
             window.dispatchEvent(new CustomEvent('talkvance:srs-updated'));
         } catch (err) {
-            console.warn('TalkVolve cloud sync warning:', err && err.message ? err.message : err);
+            console.warn('TalkVance cloud sync warning:', err && err.message ? err.message : err);
             syncStatus = navigator.onLine === false ? 'offline' : 'error';
             updateHeaderAccountUI();
         }
@@ -595,7 +595,7 @@
             lastSyncedAt = Date.now();
             updateHeaderAccountUI();
         } catch (err) {
-            console.warn('TalkVolve cloud push warning:', err && err.message ? err.message : err);
+            console.warn('TalkVance cloud push warning:', err && err.message ? err.message : err);
             syncStatus = navigator.onLine === false ? 'offline' : 'error';
             updateHeaderAccountUI();
         }
@@ -607,7 +607,7 @@
         pushTimer = setTimeout(() => { pushToCloudNow(); }, 2200);
     }
 
-    // Non-invasively listen to localStorage writes for TalkVolve progress keys so
+    // Non-invasively listen to localStorage writes for TalkVance progress keys so
     // Grammar, Gate Exams, and IELTS automatically sync to Firestore!
     try {
         const rawSetItem = Storage.prototype.setItem;
@@ -652,7 +652,7 @@
             });
             initVisitorPresenceAndCap();
         } catch (err) {
-            console.warn('TalkVolve Firebase unavailable (offline mode active):', err && err.message ? err.message : err);
+            console.warn('TalkVance Firebase unavailable (offline mode active):', err && err.message ? err.message : err);
             syncStatus = 'offline';
             updateHeaderAccountUI();
             updateVisitorChipUI(1, null, true);
@@ -778,7 +778,7 @@
 
     async function createTeacherClass(className, rawCode) {
         if (!currentUser || !fbDb || !fbMod) throw new Error('Sign in first to create a class.');
-        const cleanName = String(className || '').trim() || 'My TalkVolve Class';
+        const cleanName = String(className || '').trim() || 'My TalkVance Class';
         let code = normalizeClassCode(rawCode);
         if (!code) {
             const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
@@ -909,14 +909,22 @@
         const liveEl = chip.querySelector('#tvLiveCount');
         const totWrap = chip.querySelector('#tvTotalVisitsWrap');
         const totEl = chip.querySelector('#tvTotalVisits');
+        const tipEl = chip.querySelector('#tvVisitorTooltip');
         if (liveEl) liveEl.textContent = String(safeLive);
+        const statusWord = safeLive >= PRESENCE_CAP ? 'At Capacity' : 'Online';
         if (typeof totalVisits === 'number' && !isNaN(totalVisits) && totalVisits > 0) {
             if (totEl) totEl.textContent = totalVisits.toLocaleString();
             if (totWrap) totWrap.classList.remove('hidden');
-            chip.title = `${safeLive}/5 online now · ${totalVisits.toLocaleString()} total visits`;
+            const summary = `AI Speech Engine: ${statusWord} · ${safeLive}/${PRESENCE_CAP} active room slots · ${totalVisits.toLocaleString()} total sessions`;
+            chip.title = summary;
+            if (tipEl) tipEl.textContent = summary;
         } else {
             if (totWrap) totWrap.classList.add('hidden');
-            chip.title = isLocalFallback ? `${safeLive}/5 online now` : `${safeLive}/5 online now`;
+            const summary = isLocalFallback
+                ? `AI Speech Engine: Ready · ${safeLive}/${PRESENCE_CAP} active room slots`
+                : `AI Speech Engine: ${statusWord} · ${safeLive}/${PRESENCE_CAP} active room slots`;
+            chip.title = summary;
+            if (tipEl) tipEl.textContent = summary;
         }
     }
 
@@ -930,7 +938,7 @@
             ov.innerHTML = `
                 <div class="tv-capacity-card" role="dialog" aria-modal="true" aria-labelledby="tvCapTitle">
                     <div class="tv-cap-pill"><span class="tv-live-dot full"></span> Live Limit Reached (<span id="tvCapCount">${activeCount}</span>/${PRESENCE_CAP})</div>
-                    <h2 id="tvCapTitle">TalkVolve Practice Room is Currently Full</h2>
+                    <h2 id="tvCapTitle">TalkVance Practice Room is Currently Full</h2>
                     <p>To keep AI speech grading fast and responsive, simultaneous live visitors are capped at <strong>${PRESENCE_CAP} learners</strong> at once. Your slot opens automatically as soon as someone finishes.</p>
                     <div class="tv-cap-actions">
                         <button type="button" id="tvCapRetryBtn" class="tv-acct-primary-btn">Check Availability Now</button>
@@ -1062,13 +1070,17 @@
 
     function mountHeaderAccountButton() {
         const actions = document.querySelector('.header-actions');
+        const themeBtn = actions ? actions.querySelector('#themeToggleBtn') : null;
         if (actions && !document.getElementById('tvVisitorStatsChip')) {
-            const chip = document.createElement('span');
+            const chip = document.createElement('button');
+            chip.type = 'button';
             chip.id = 'tvVisitorStatsChip';
             chip.className = 'tv-visitor-chip lvl-green';
-            chip.title = '1/5 online now';
-            chip.innerHTML = `<span id="tvLiveDot" class="tv-live-dot lvl-green"></span><span id="tvLiveCount">1</span><span class="tv-live-slash">/${PRESENCE_CAP}</span><span id="tvTotalVisitsWrap" class="tv-live-total hidden"><span class="tv-live-sep">&middot;</span><span id="tvTotalVisits"></span></span>`;
-            actions.appendChild(chip);
+            chip.title = 'AI Speech Engine: Ready · 1/5 active room slots';
+            chip.setAttribute('aria-describedby', 'tvVisitorTooltip');
+            chip.innerHTML = `<span id="tvLiveDot" class="tv-live-dot lvl-green"></span><span id="tvLiveCount">1</span><span class="tv-live-slash">/${PRESENCE_CAP}</span><span id="tvTotalVisitsWrap" class="tv-live-total hidden"><span class="tv-live-sep">&middot;</span><span id="tvTotalVisits"></span></span><span id="tvVisitorTooltip" class="tv-status-tooltip" role="tooltip">AI Speech Engine: Ready &middot; 1/${PRESENCE_CAP} active room slots</span>`;
+            if (themeBtn) actions.insertBefore(chip, themeBtn);
+            else actions.appendChild(chip);
         }
         const staleStreakHost = document.getElementById('tvHeaderStreakHost');
         if (staleStreakHost && staleStreakHost.parentNode) staleStreakHost.parentNode.removeChild(staleStreakHost);
@@ -1579,12 +1591,20 @@
         const lastBand = ieltsProg && typeof ieltsProg.lastBand === 'number' ? ieltsProg.lastBand.toFixed(1) : null;
 
         const hasAnything = Boolean(currentUser || stats.completedMods > 0 || stats.totalCards > 0 || lastBand || rpDone > 0 || lastAct);
+        mount.classList.remove('hidden');
         if (!hasAnything) {
-            mount.innerHTML = '';
-            mount.classList.add('hidden');
+            mount.innerHTML = `
+                <div class="tv-quickstart-strip">
+                    <span class="tv-qs-label">Quick Start:</span>
+                    <div class="tv-qs-links">
+                        <a href="/arena" class="tv-qs-pill">1. Check IPA Pronunciation &rarr;</a>
+                        <a href="/ielts" class="tv-qs-pill">2. Try IELTS 21 Mock &rarr;</a>
+                        <a href="/grammar" class="tv-qs-pill">3. Speak Grammar Aloud &rarr;</a>
+                    </div>
+                </div>
+            `;
             return;
         }
-        mount.classList.remove('hidden');
 
         const firstName = currentUser ? (currentUser.displayName || currentUser.email || '').split('@')[0].split(' ')[0] : '';
         const greet = firstName ? `Welcome back, ${firstName}` : 'Welcome back';

@@ -1,5 +1,5 @@
 /**
- * TalkVolve Netlify Function: Online Translation Proxy
+ * TalkVance Netlify Function: Online Translation Proxy
  * Uses Google Translate with automatic MyMemory API fallback so translations work reliably from serverless IPs.
  */
 

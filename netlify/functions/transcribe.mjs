@@ -1,5 +1,5 @@
 /**
- * TalkVolve Netlify Function: High-Speed Groq Whisper Speech-to-Text Proxy
+ * TalkVance Netlify Function: High-Speed Groq Whisper Speech-to-Text Proxy
  * Supports all 16 languages (en, de, az, id, es, zh, tr, it, ru, fr, hi, ur, ja, ko, ar, pt).
  * Uses temperature=0 greedy decoding and optional mode="fast" (omits word timestamps for Frameworks).
  */

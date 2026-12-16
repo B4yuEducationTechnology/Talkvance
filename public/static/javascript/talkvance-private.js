@@ -1,5 +1,5 @@
 /**
- * TalkVolve Private Classes & Calendar-Connected Teaching Schedule (WIB / UTC+7)
+ * TalkVance Private Classes & Calendar-Connected Teaching Schedule (WIB / UTC+7)
  * - Public & student schedule view with automatic Monday rollover (Next Week -> This Week)
  * - Private Student Access unlock + 1-tap Class Request submission
  * - Hidden Teacher Mode (Ctrl+Shift+D -> 3333, zero visible toggle) to edit hourly slots
@@ -34,6 +34,25 @@
     let editingSlot = null;     // { weekId, dayKey, hour, weekTitle, dayLabel, dateLabel }
     let requestingSlot = null;  // { weekId, dayKey, hour, weekTitle, dayLabel, dateLabel }
     let showHandledRequests = false;
+    let useLocalTz = false;
+    let activeWeekTab = 'this'; // 'this' | 'next'
+    let showAvailableOnly = false;
+    let activeMobileDay = { this: '', next: '' };
+    let refreshingSpin = false;
+
+    const LOCAL_TZ_NAME = (() => {
+        try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local'; } catch (_) { return 'Local'; }
+    })();
+
+    const LOCAL_TZ_SHORT = (() => {
+        try {
+            const parts = new Intl.DateTimeFormat('en-US', { timeZoneName: 'short' }).formatToParts(new Date());
+            const tzPart = parts.find((p) => p.type === 'timeZoneName');
+            return tzPart ? tzPart.value : 'Local';
+        } catch (_) {
+            return 'Local';
+        }
+    })();
 
     function esc(str) {
         return String(str == null ? '' : str)
@@ -103,7 +122,38 @@
         return `${fmt(h)} - ${fmt(h + 1)}`;
     }
 
+    function formatSlotDisplayTime(weekId, dayOffset, h, asLocal) {
+        if (!asLocal) return formatHourRange(h);
+        try {
+            const dayYmd = addDaysYmd(weekId, dayOffset);
+            const parts = dayYmd.split('-').map((n) => parseInt(n, 10));
+            const startDate = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], h - 7, 0));
+            const endDate = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], h - 6, 0));
+            const tf = new Intl.DateTimeFormat([], { hour: 'numeric', minute: '2-digit', hour12: true });
+            return `${tf.format(startDate)} - ${tf.format(endDate)}`;
+        } catch (_) {
+            return formatHourRange(h);
+        }
+    }
+
+    function isSlotInPast(weekId, dayOffset, hr) {
+        const now = getWibNow();
+        const todayYmd = formatYmdUtc(now);
+        const dayDate = addDaysYmd(weekId, dayOffset);
+        if (dayDate < todayYmd) return true;
+        if (dayDate > todayYmd) return false;
+        return hr <= now.getUTCHours();
+    }
+
     function formatWibClock() {
+        if (useLocalTz) {
+            try {
+                const nowLocal = new Date();
+                const dowNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const tStr = new Intl.DateTimeFormat([], { hour: 'numeric', minute: '2-digit', hour12: true }).format(nowLocal);
+                return `${dowNames[nowLocal.getDay()]}, ${MONTH_SHORT[nowLocal.getMonth()]} ${nowLocal.getDate()} · ${tStr} ${LOCAL_TZ_SHORT}`;
+            } catch (_) {}
+        }
         const now = getWibNow();
         const h24 = now.getUTCHours();
         const min = String(now.getUTCMinutes()).padStart(2, '0');
@@ -198,7 +248,7 @@
             cloudMode = 'cloud';
             saveLocalState();
         } catch (err) {
-            console.warn('TalkVolve Private Schedule cloud read skipped:', err && err.message ? err.message : err);
+            console.warn('TalkVance Private Schedule cloud read skipped:', err && err.message ? err.message : err);
         }
         renderAll();
     }
@@ -218,7 +268,7 @@
             });
             cloudMode = 'cloud';
         } catch (err) {
-            console.warn('TalkVolve Private Schedule cloud write failed:', err && err.message ? err.message : err);
+            console.warn('TalkVance Private Schedule cloud write failed:', err && err.message ? err.message : err);
         }
     }
 
@@ -244,7 +294,7 @@
             await setDoc(doc(fs.db, 'privateRequests', reqObj.id), payload);
             cloudMode = 'cloud';
         } catch (err) {
-            console.warn('TalkVolve Private Request cloud write failed:', err && err.message ? err.message : err);
+            console.warn('TalkVance Private Request cloud write failed:', err && err.message ? err.message : err);
         }
     }
 
@@ -305,15 +355,22 @@
 
         const syncLabel = cloudMode === 'cloud' ? 'Live Cloud Synced' : 'Saved on This Device';
 
-        // 1. Top Toolbar: WIB Clock + Sync Status + Refresh
+        // 1. Top Toolbar: Clock + WIB/Local Toggle + Sync Status + Refresh
         const topToolbarHtml = `
             <div class="pv-toolbar">
                 <div class="pv-toolbar-left">
                     <span class="pv-wib-badge" id="tvPrivateClockBadge">${esc(formatWibClock())}</span>
-                    <span class="pv-sync-badge ${cloudMode === 'cloud' ? 'is-cloud' : ''}">${esc(syncLabel)}</span>
+                    <div class="pv-tz-toggle" role="group" aria-label="Timezone display">
+                        <button type="button" class="pv-tz-btn ${!useLocalTz ? 'is-active' : ''}" onclick="tvPrivateSetTz(false)">WIB</button>
+                        <button type="button" class="pv-tz-btn ${useLocalTz ? 'is-active' : ''}" onclick="tvPrivateSetTz(true)" title="${esc(LOCAL_TZ_NAME)}">My Local Time (${esc(LOCAL_TZ_SHORT)})</button>
+                    </div>
+                    <span class="pv-sync-badge ${cloudMode === 'cloud' ? 'is-cloud' : ''}">
+                        <span class="tv-live-dot lvl-green" aria-hidden="true"></span>
+                        <span>${esc(syncLabel)}</span>
+                    </span>
                 </div>
                 <div class="pv-toolbar-right">
-                    <button type="button" class="pv-refresh-btn" onclick="tvPrivateRefresh()">
+                    <button type="button" class="pv-refresh-btn ${refreshingSpin ? 'is-spinning' : ''}" onclick="tvPrivateRefresh()">
                         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
                         <span>Refresh</span>
                     </button>
@@ -426,7 +483,7 @@
                         <div>
                             <span class="pv-student-pill is-guest">Private Student Code</span>
                             <h2>Have a Student Code?</h2>
-                            <p>Enter your personal student code (for example: Rahma, Patricia, Bayu) to request an open hour and unlock every lesson on TalkVolve.</p>
+                            <p>Enter your personal student code (for example: STUDENT-2026) to request an open hour and unlock every lesson on TalkVance.</p>
                         </div>
                         <form class="pv-code-form" onsubmit="return tvPrivateSubmitCode(event)">
                             <input type="text" id="tvPrivateCodeInput" class="pv-code-input" placeholder="Enter student code..." autocomplete="off">
@@ -438,14 +495,46 @@
             `;
         }
 
-        // 4. Calendar Week Renderer
+        // 4. Segmented Week Switcher + Responsive Day Grid + Past-Slot Lock
+        const targetWeekId = activeWeekTab === 'next' ? nextMonday : thisMonday;
+        const targetWeekTitle = activeWeekTab === 'next' ? 'Next Week' : 'This Week';
+        const targetWeekBadge = activeWeekTab === 'next' ? 'UPCOMING' : 'THIS WEEK';
+        const targetWeekSub = activeWeekTab === 'next'
+            ? 'Plan ahead for next week! These hours automatically move into Current Week every Monday morning (WIB).'
+            : 'Every blue Available hour is open for booking. When Monday arrives, Next Week automatically rolls into This Week.';
+
+        if (!activeMobileDay[activeWeekTab]) {
+            const todayMatch = DAYS_TEMPLATE.find((d) => addDaysYmd(targetWeekId, d.offset) === todayYmd);
+            activeMobileDay[activeWeekTab] = todayMatch ? todayMatch.key : DAYS_TEMPLATE[0].key;
+        }
+        const selectedMobileKey = activeMobileDay[activeWeekTab];
+
         function renderWeek(weekId, badgeText, titleText, subText) {
-            const topRowDays = DAYS_TEMPLATE.slice(0, 4); // Mon - Thu (4 cols)
-            const botRowDays = DAYS_TEMPLATE.slice(4);    // Fri - Sun (3 cols)
+            const mobileDayTabsHtml = `
+                <div class="pv-mobile-day-strip" role="tablist" aria-label="Select day">
+                    ${DAYS_TEMPLATE.map((d) => {
+                        const dDate = addDaysYmd(weekId, d.offset);
+                        const isTod = dDate === todayYmd;
+                        const isPastDay = !teacherMode && dDate < todayYmd;
+                        const isSel = d.key === selectedMobileKey;
+                        const shortNum = dDate.slice(-2).replace(/^0/, '');
+                        return `
+                            <button type="button" role="tab" aria-selected="${isSel ? 'true' : 'false'}"
+                                class="pv-mob-day-pill ${isSel ? 'is-active' : ''} ${isTod ? 'is-today' : ''} ${isPastDay ? 'is-past' : ''}"
+                                onclick="tvPrivateSelectMobileDay('${d.key}')">
+                                <span class="pv-mob-dow">${d.name.slice(0, 3)}</span>
+                                <span class="pv-mob-num">${shortNum}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
 
             function renderDayCard(day) {
                 const dayDate = addDaysYmd(weekId, day.offset);
                 const isToday = dayDate === todayYmd;
+                const isPastDay = !teacherMode && dayDate < todayYmd;
+                const isMobActive = day.key === selectedMobileKey;
                 const quickControls = teacherMode
                     ? `<div class="pv-day-teacher-actions">
                             <button type="button" onclick="tvTeacherSetDay('${esc(weekId)}','${day.key}','available')">All Open</button>
@@ -453,9 +542,10 @@
                        </div>`
                     : '';
 
-                const slotsHtml = day.hours.map((hr) => {
+                const slotItems = day.hours.map((hr) => {
                     const slot = getRawSlot(weekId, day.key, hr);
                     const pendingReq = getPendingRequestForSlot(weekId, day.key, hr);
+                    const isPast = isSlotInPast(weekId, day.offset, hr);
                     const isMinePending = pendingReq && student.unlocked && pendingReq.studentHash === student.hash;
                     const isMineTaken = slot.status === 'taken' && student.unlocked && slot.studentHash === student.hash;
 
@@ -463,7 +553,10 @@
                     let pillText = 'Available';
                     let extraTag = '';
 
-                    if (slot.status === 'unavailable') {
+                    if (isPast && !teacherMode) {
+                        visualClass = 'is-past';
+                        pillText = 'Passed';
+                    } else if (slot.status === 'unavailable') {
                         visualClass = 'is-unavailable';
                         pillText = 'Unavailable';
                     } else if (slot.status === 'taken') {
@@ -484,33 +577,51 @@
                         }
                     }
 
-                    const clickable = teacherMode || (slot.status === 'available' && !pendingReq);
-                    const hintTitle = teacherMode
+                    if (showAvailableOnly && !teacherMode && visualClass !== 'is-available') {
+                        return '';
+                    }
+
+                    const clickable = teacherMode || (!isPast && slot.status === 'available' && !pendingReq);
+                    const hintTitle = isPast && !teacherMode
+                        ? 'This hour has already passed'
+                        : teacherMode
                         ? 'Tap to change this hour'
                         : slot.status === 'available' && !pendingReq
                         ? (student.unlocked ? 'Tap to request this hour' : 'Enter student code above to request')
                         : pillText;
+
+                    const displayTime = formatSlotDisplayTime(weekId, day.offset, hr, useLocalTz);
 
                     return `
                         <button type="button"
                             class="pv-slot-row ${visualClass} ${clickable ? 'is-clickable' : ''}"
                             title="${esc(hintTitle)}"
                             ${clickable ? `onclick="tvPrivateSlotClick('${esc(weekId)}','${day.key}',${hr})"` : 'disabled'}>
-                            <span class="pv-slot-time">${esc(formatHourRange(hr))}</span>
+                            <span class="pv-slot-time tv-ipa-mono">${esc(displayTime)}</span>
                             <span class="pv-slot-right">
                                 ${extraTag}
-                                <span class="pv-slot-badge ${visualClass}">${esc(pillText)}</span>
+                                <span class="pv-slot-badge ${visualClass}">
+                                    <span class="pv-badge-idle">${esc(pillText)}</span>
+                                    ${clickable && !teacherMode ? '<span class="pv-badge-hover" aria-hidden="true">Request &rarr;</span>' : ''}
+                                </span>
                             </span>
                         </button>
                     `;
-                }).join('');
+                }).filter(Boolean);
+
+                const slotsHtml = slotItems.length
+                    ? slotItems.join('')
+                    : '<div class="pv-empty-slots-note">No open hours remaining.</div>';
 
                 return `
-                    <div class="pv-day-card ${isToday ? 'is-today' : ''}">
+                    <div class="pv-day-card ${isToday ? 'is-today' : ''} ${isPastDay ? 'is-past-day' : ''} ${isMobActive ? 'is-mob-active' : ''}">
                         <div class="pv-day-head">
                             <div>
-                                <h4>${day.name}</h4>
-                                <span class="pv-day-date">${esc(formatShortDate(dayDate))}${isToday ? ' &bull; Today' : ''}</span>
+                                <div class="pv-day-title-line">
+                                    <h4>${day.name}</h4>
+                                    ${isToday ? '<span class="pv-today-pill">TODAY</span>' : ''}
+                                </div>
+                                <span class="pv-day-date">${esc(formatShortDate(dayDate))}${isPastDay ? ' &bull; Passed' : ''}</span>
                             </div>
                             ${quickControls}
                         </div>
@@ -520,7 +631,7 @@
             }
 
             return `
-                <section class="pv-week-section" aria-label="${esc(titleText)}">
+                <section class="pv-week-section is-week-enter" aria-label="${esc(titleText)}">
                     <div class="pv-week-head">
                         <div class="pv-week-title-row">
                             <h2>${esc(titleText)}</h2>
@@ -529,15 +640,35 @@
                         </div>
                         <p class="pv-week-sub">${esc(subText)}</p>
                     </div>
-                    <div class="pv-days-grid pv-grid-4">
-                        ${topRowDays.map(renderDayCard).join('')}
-                    </div>
-                    <div class="pv-days-grid pv-grid-3" style="margin-top:16px;">
-                        ${botRowDays.map(renderDayCard).join('')}
+                    ${mobileDayTabsHtml}
+                    <div class="pv-days-grid pv-balanced-grid">
+                        ${DAYS_TEMPLATE.map(renderDayCard).join('')}
                     </div>
                 </section>
             `;
         }
+
+        const weekSwitcherHtml = `
+            <div class="pv-controls-bar">
+                <div class="pv-week-switcher" role="tablist" aria-label="Schedule week">
+                    <button type="button" role="tab" aria-selected="${activeWeekTab === 'this' ? 'true' : 'false'}"
+                        class="pv-week-tab ${activeWeekTab === 'this' ? 'is-active' : ''}" onclick="tvPrivateSwitchWeek('this')">
+                        <span>This Week</span>
+                        <small>${esc(formatWeekRange(thisMonday))}</small>
+                    </button>
+                    <button type="button" role="tab" aria-selected="${activeWeekTab === 'next' ? 'true' : 'false'}"
+                        class="pv-week-tab ${activeWeekTab === 'next' ? 'is-active' : ''}" onclick="tvPrivateSwitchWeek('next')">
+                        <span>Next Week</span>
+                        <small>${esc(formatWeekRange(nextMonday))}</small>
+                    </button>
+                </div>
+                <button type="button" class="pv-avail-filter-btn ${showAvailableOnly ? 'is-active' : ''}"
+                    onclick="tvPrivateToggleAvailFilter()" aria-pressed="${showAvailableOnly ? 'true' : 'false'}">
+                    <span class="pv-dot is-available"></span>
+                    <span>Show Available Only</span>
+                </button>
+            </div>
+        `;
 
         const legendHtml = `
             <div class="pv-legend">
@@ -545,15 +676,16 @@
                 <span class="pv-legend-item"><i class="pv-dot is-requested"></i> Requested (Waiting teacher reply)</span>
                 <span class="pv-legend-item"><i class="pv-dot is-taken"></i> Taken (Class booked)</span>
                 <span class="pv-legend-item"><i class="pv-dot is-unavailable"></i> Unavailable (Off)</span>
+                <span class="pv-legend-item"><i class="pv-dot is-past"></i> Passed</span>
             </div>
         `;
 
         mount.innerHTML = topToolbarHtml
             + teacherPanelHtml
             + studentBoxHtml
+            + weekSwitcherHtml
             + legendHtml
-            + renderWeek(thisMonday, 'THIS WEEK', 'Current Week', 'Every blue Available hour is open for booking. When Monday arrives, Next Week automatically rolls into This Week.')
-            + renderWeek(nextMonday, 'UPCOMING', 'Next Week', 'Plan ahead for next week! These hours automatically move into Current Week every Monday morning (WIB).');
+            + renderWeek(targetWeekId, targetWeekBadge, targetWeekTitle, targetWeekSub);
     }
 
     // -------------------------------------------------------------------------
@@ -566,6 +698,7 @@
         return {
             weekId,
             dayKey,
+            dayOffset: day.offset,
             hour: Number(hour),
             weekTitle: weekId === thisMonday ? 'This Week' : 'Next Week',
             dayLabel: day.name,
@@ -573,10 +706,60 @@
         };
     }
 
+    function showPrivateToast(msg) {
+        let el = document.getElementById('tvPrivateToast');
+        if (!el) {
+            el = document.createElement('div');
+            el.id = 'tvPrivateToast';
+            el.className = 'pv-toast';
+            document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove('is-show'), 3200);
+    }
+
+    global.tvPrivateSetTz = function (toLocal) {
+        useLocalTz = !!toLocal;
+        renderAll();
+    };
+
+    global.tvPrivateSwitchWeek = function (tab) {
+        activeWeekTab = tab === 'next' ? 'next' : 'this';
+        renderAll();
+    };
+
+    global.tvPrivateToggleAvailFilter = function () {
+        showAvailableOnly = !showAvailableOnly;
+        renderAll();
+    };
+
+    global.tvPrivateSelectMobileDay = function (key) {
+        activeMobileDay[activeWeekTab] = key;
+        renderAll();
+    };
+
+    global.tvPrivateAddTopic = function (topicLabel) {
+        const inp = document.getElementById('tvReqTopicInput');
+        if (!inp) return;
+        const cur = String(inp.value || '').trim();
+        if (!cur) {
+            inp.value = topicLabel;
+        } else if (!cur.toLowerCase().includes(topicLabel.toLowerCase())) {
+            inp.value = `${cur}, ${topicLabel}`.slice(0, 140);
+        }
+        inp.focus();
+    };
+
     global.tvPrivateSlotClick = function (weekId, dayKey, hour) {
         const meta = getSlotMeta(weekId, dayKey, hour);
         if (isTeacherUnlocked()) {
             openTeacherSlotModal(meta);
+            return;
+        }
+        if (isSlotInPast(weekId, meta.dayOffset, meta.hour)) {
+            showPrivateToast('This time slot has already passed.');
             return;
         }
         const student = getStudentInfo();
@@ -597,12 +780,17 @@
     };
 
     function openStudentRequestModal(meta, student) {
+        if (isSlotInPast(meta.weekId, meta.dayOffset, meta.hour)) return;
         requestingSlot = meta;
         const m = document.getElementById('tvStudentReqModal');
         const whenEl = document.getElementById('tvReqWhenText');
         const nameEl = document.getElementById('tvReqStudentName');
         const topicEl = document.getElementById('tvReqTopicInput');
-        if (whenEl) whenEl.textContent = `${meta.weekTitle} · ${meta.dayLabel}, ${meta.dateLabel} · ${formatHourRange(meta.hour)} WIB`;
+        const wibStr = `${formatHourRange(meta.hour)} WIB`;
+        const localStr = useLocalTz
+            ? `${formatSlotDisplayTime(meta.weekId, meta.dayOffset, meta.hour, true)} ${LOCAL_TZ_SHORT} (${wibStr})`
+            : wibStr;
+        if (whenEl) whenEl.textContent = `${meta.weekTitle} · ${meta.dayLabel}, ${meta.dateLabel} · ${localStr}`;
         if (nameEl) nameEl.textContent = student.name;
         if (topicEl) topicEl.value = '';
         if (m) m.classList.remove('hidden');
@@ -619,6 +807,11 @@
         if (!requestingSlot) return false;
         const student = getStudentInfo();
         if (!student.unlocked) return false;
+        if (isSlotInPast(requestingSlot.weekId, requestingSlot.dayOffset, requestingSlot.hour)) {
+            global.closeStudentReqModal();
+            showPrivateToast('This slot has already passed.');
+            return false;
+        }
         const topicEl = document.getElementById('tvReqTopicInput');
         const topic = String((topicEl && topicEl.value) || '').trim().slice(0, 140);
         const slot = requestingSlot;
@@ -640,6 +833,7 @@
         requestsList.unshift(newReq);
         global.closeStudentReqModal();
         renderAll();
+        showPrivateToast('Class request sent to Bayuaji \u2713');
         await upsertRequestToCloud(newReq);
         return false;
     };
@@ -765,6 +959,9 @@
     };
 
     global.tvPrivateRefresh = function () {
+        refreshingSpin = true;
+        renderAll();
+        setTimeout(() => { refreshingSpin = false; }, 560);
         syncFromCloud();
     };
 

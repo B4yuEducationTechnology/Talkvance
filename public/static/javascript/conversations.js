@@ -1,9 +1,9 @@
 /**
- * TalkVolve: Real-Life Situations Conversations & Roleplay Studio (A1–B2)
+ * TalkVance: Real-Life Situations Conversations & Roleplay Studio (A1–B2)
  * 16 pre-scripted universal-transition scenarios with turn-by-turn voice practice,
  * live waveform, transcript & WPM pacing, AI relevance + Point A/B coaching,
  * native rewrite audio shadowing, and end-of-conversation summary.
- * Works seamlessly on both Netlify Always-On and Local Offline TalkVolve.
+ * Works seamlessly on both Netlify Always-On and Local Offline TalkVance.
  */
 (function () {
     'use strict';
@@ -464,7 +464,7 @@
                     <div class="cv-card-persona"><strong>${esc(sc.persona_name)}</strong> &bull; ${esc(sc.persona_role)}</div>
                     <div class="cv-card-footer">
                         <span class="cv-card-meta">${targetBrief}</span>
-                        <span class="gm-start-cta">${p && p.completed ? 'Practice Again →' : 'Start →'}</span>
+                        <span class="gm-start-cta">${p && p.completed ? 'Practice Again' : 'Start'} <span class="tv-arrow-slide" aria-hidden="true">&#8594;</span></span>
                     </div>
                 </article>
             `;
@@ -565,9 +565,15 @@
         if (!activeScenario) return;
         const q = activeScenario.questions[currentTurnIndex];
         const btn = document.getElementById('cvListenBtn');
-        if (btn) btn.innerHTML = '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Speaking...';
+        if (btn) {
+            btn.classList.add('is-audio-playing');
+            btn.innerHTML = '<span class="tv-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span> Speaking...';
+        }
         playTts(q, partnerSpeed, () => {
-            if (btn) btn.innerHTML = '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Listen Again';
+            if (btn) {
+                btn.classList.remove('is-audio-playing');
+                btn.innerHTML = '<svg class="tv-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Listen Again';
+            }
         });
     };
 

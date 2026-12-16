@@ -1,5 +1,5 @@
 /**
- * TalkVolve: Speaking-First Grammar Studio + Level-Up & Skip-Ahead Exam Engine
+ * TalkVance: Speaking-First Grammar Studio + Level-Up & Skip-Ahead Exam Engine
  * Live Curricula:
  *   - English: A1 to C2 (61 Micro-Modules + 6 Level-Up & Final Mastery Exams · EN & ID)
  *   - Italian: Pre-A1 to C2 (66 Micro-Modules + 7 Level-Up & Final Mastery Exams)
@@ -307,6 +307,11 @@
         return obj ? obj.name : 'English';
     }
 
+    function getCleanTargetLanguageName(lang = activeGrammarLang) {
+        if (lang === 'en' || lang === 'en_id' || lang === 'en_az') return 'English';
+        return getLangName(lang);
+    }
+
     function getSpeechLang(lang = activeGrammarLang) {
         return (!lang || lang === 'en_id' || lang === 'en_az') ? 'en' : lang;
     }
@@ -583,7 +588,14 @@
         if (onEnd) onEnd();
     }
 
-    function renderTokenHtml(tok, isFormula = false) {
+    const GRAMMAR_ROLE_NAMES = {
+        subj: 'Subject', who: 'Subject', verb: 'Verb', aux: 'Auxiliary / Helper',
+        obj: 'Object', adj: 'Adjective', adv: 'Adverb / Time', prep: 'Preposition / Place',
+        conj: 'Connector', neg: 'Negation', q: 'Question Word', end: 'Ending / Particle',
+        mod: 'Modifier', art: 'Article', pron: 'Pronoun',
+    };
+
+    function renderTokenHtml(tok, isFormula = false, idx = 0) {
         if (tok.role === 'op') {
             return `<span class="gm-op">${esc(tok.text)}</span>`;
         }
@@ -591,10 +603,12 @@
         const cls = isFormula ? `gm-block gm-role-${tok.role}` : `gm-word gm-role-${tok.role}${tok.highlight ? ' gm-highlight' : ''}${attachCls} tv-tap-word`;
         const badge = tok.badge ? `<sup class="gm-vbadge">${esc(tok.badge)}</sup>` : '';
         if (isFormula) {
-            return `<span class="${cls}">${esc(tok.text)}${badge}</span>`;
+            return `<span class="${cls}" style="--stagger-d:${(idx * 0.05).toFixed(2)}s">${esc(tok.text)}${badge}</span>`;
         }
         const lang = getSpeechLang();
-        return `<span class="${cls}" data-tv-word="${esc(tok.text)}" data-tv-lang="${esc(lang)}" title="Tap to translate &amp; hear">${esc(tok.text)}${badge}</span>`;
+        const roleName = tok.role_label || GRAMMAR_ROLE_NAMES[tok.role] || '';
+        const tipTxt = roleName ? `${roleName} · Tap to hear` : 'Tap to translate & hear';
+        return `<span class="${cls}" data-tv-word="${esc(tok.text)}" data-tv-lang="${esc(lang)}" data-role-tip="${esc(tipTxt)}" title="${esc(tipTxt)}">${esc(tok.text)}${badge}</span>`;
     }
 
     function renderFormulaRows(formulas) {
@@ -602,7 +616,7 @@
             <div class="gm-formula-row">
                 <span class="gm-formula-label">${esc(f.label)}</span>
                 <div class="gm-formula-blocks">
-                    ${(f.tokens || []).map(tok => renderTokenHtml(tok, true)).join('')}
+                    ${(f.tokens || []).map((tok, i) => renderTokenHtml(tok, true, i)).join('')}
                 </div>
             </div>
         `).join('');
@@ -886,7 +900,7 @@
     function renderGrammarLangBento() {
         const container = document.getElementById('gmLangBento');
         if (!container) return;
-        container.classList.remove('tv-bento-grid');
+        container.classList.remove('tv-bento-grid', 'gm-lang-bento-grid');
         container.classList.add('gm-lang-carousel-host');
         const icons = window.TalkVanceIcons;
         const cardsHtml = GRAMMAR_LANGUAGES.map(lang => {
@@ -960,7 +974,6 @@
             track.scrollTo({ left: idx * step, behavior: 'smooth' });
         };
 
-        // Smooth click-and-drag support on desktop + scroll-snap sync
         let isDown = false, startX = 0, startScroll = 0;
         window.__gmCarouselDragged = false;
         track.addEventListener('pointerdown', (e) => {
@@ -1365,15 +1378,30 @@
 
         if (banner) {
             const modeTag = devOpen ? 'Developer Test Mode (All Open)' : 'Sequential mastery + Level-Up Exam';
+            const modPct = mods.length > 0 ? Math.min(100, Math.round((completedCount / mods.length) * 100)) : 0;
             const examBtn = levelExam
-                ? `<button type="button" class="action-btn next-btn" style="margin-left:auto;padding:7px 14px;font-size:0.84rem;" onclick="openGrammarExam('${esc(levelExam.id)}', 'modules')">${levelExam.is_final ? 'Take Final Mastery Exam' : `Take ${esc(levelExam.from_level)} -> ${esc(levelExam.to_level)} Exam`}</button>`
+                ? `<button type="button" class="action-btn next-btn gm-stage-arrow" style="margin-left:auto;padding:7px 14px;font-size:0.84rem;" onclick="openGrammarExam('${esc(levelExam.id)}', 'modules')"><span>${levelExam.is_final ? 'Take Final Mastery Exam' : `Take ${esc(levelExam.from_level)} &rarr; ${esc(levelExam.to_level)} Exam`}</span> <span class="tv-arrow-slide" aria-hidden="true">&#8594;</span></button>`
                 : '';
             banner.innerHTML = `
                 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;">
-                    <div><strong>${esc(cur.level_title)}</strong> <span>${completedCount} / ${mods.length} modules completed &bull; ${modeTag}</span></div>
+                    <div style="flex:1;min-width:220px;">
+                        <strong>${esc(cur.level_title)}</strong> <span>${completedCount} / ${mods.length} modules complete &bull; ${modeTag}</span>
+                        <div class="gm-level-mini-bar" style="margin-top:6px;max-width:240px;" aria-hidden="true"><span style="width:${modPct}%;"></span></div>
+                    </div>
                     ${examBtn}
                 </div>
             `;
+        }
+        const gHubMods = document.getElementById('grahamGrammarBanner');
+        if (gHubMods && window.TalkVanceMascots) {
+            const g = window.TalkVanceMascots.grahamGrammarLine('hub', completedCount, activeGrammarLang === 'en_id');
+            gHubMods.innerHTML = window.TalkVanceMascots.renderCoachCard('graham', {
+                variant: 'banner', size: 'md', animated: true,
+                badge: g.badge,
+                title: `${completedCount}/${mods.length} modules complete`,
+                message: completedCount > 0 ? `${completedCount}/${mods.length} modules complete - keep your speaking streak going!` : g.message,
+                tip: g.tip,
+            });
         }
 
         const icons = window.TalkVanceIcons;
@@ -1552,7 +1580,7 @@
         }
 
         const natLbl = document.getElementById('s2NaturalLabel');
-        if (natLbl) natLbl.textContent = `Natural ${getLangName()}`;
+        if (natLbl) natLbl.textContent = `Natural ${getCleanTargetLanguageName()}`;
         const l1PickerWrap = document.getElementById('step4L1Select')?.closest('.gm-l1-picker');
         if (l1PickerWrap) l1PickerWrap.classList.toggle('hidden', isEnglishPromptTrack());
 
@@ -2185,7 +2213,7 @@
                     <div class="gm-example-tokens">
                         ${(ex.tokens || []).map(tok => renderTokenHtml(tok, false)).join(' ')}
                     </div>
-                    <button type="button" class="gm-mini-speak-btn" onclick="speakGrammarExample(${idx})" title="Listen to example">
+                    <button type="button" class="gm-mini-speak-btn" id="gmExSpeakBtn_${idx}" onclick="speakGrammarExample(${idx}, this)" title="Listen to example">
                         ${SVG_SPEAK} Listen
                     </button>
                 </div>
@@ -2200,9 +2228,19 @@
             .join(' ');
     }
 
-    window.speakGrammarExample = function (idx) {
+    window.speakGrammarExample = function (idx, btnEl) {
         if (!activeModule || !activeModule.examples[idx]) return;
-        playGrammarAudio(activeModule.examples[idx].text, 1.0);
+        const btn = btnEl || document.getElementById(`gmExSpeakBtn_${idx}`);
+        if (btn) {
+            btn.classList.add('is-audio-playing');
+            btn.innerHTML = '<span class="tv-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span> Playing';
+        }
+        playGrammarAudio(activeModule.examples[idx].text, 1.0, () => {
+            if (btn) {
+                btn.classList.remove('is-audio-playing');
+                btn.innerHTML = `${SVG_SPEAK} Listen`;
+            }
+        });
     };
 
     // -------------------------------------------------------------------------
@@ -2322,7 +2360,7 @@
 
         document.getElementById('s4MicStatus').innerText = passed
             ? 'Prompt passed! Tap Next or retry for an even higher score.'
-            : `Speak a complete ${getLangName()} sentence for "${item.word}"`;
+            : `Speak a complete ${getCleanTargetLanguageName()} sentence for "${item.word}"`;
     }
 
     window.playStep4Model = function () {
@@ -2390,7 +2428,7 @@
 
         document.getElementById('s5MicStatus').innerText = passed
             ? 'Great original sentence! Tap Next to continue.'
-            : `No hints, invent your own ${getLangName()} sentence and speak into the mic!`;
+            : `No hints, invent your own ${getCleanTargetLanguageName()} sentence and speak into the mic!`;
     }
 
     window.useStep5SafetySkip = function () {
