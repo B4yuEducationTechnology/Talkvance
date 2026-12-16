@@ -1,4 +1,4 @@
-const CACHE_NAME = "talkvance-v64";
+const CACHE_NAME = "talkvance-v68";
 const TTS_CACHE_NAME = "talkvance-tts-v1";
 const SHELL_ASSETS = [
   "/",
@@ -15,24 +15,25 @@ const SHELL_ASSETS = [
   "/ielts",
   "/privacy",
   "/manifest.json",
-  "/static/css/style-new.css?v=64",
-  "/static/javascript/talkvance-guard.js?v=58",
-  "/static/javascript/talkvance-mascots.js?v=58",
-  "/static/javascript/talkvance-audio.js?v=58",
-  "/static/javascript/talkvance-icons.js?v=58",
-  "/static/javascript/talkvance-modals.js?v=58",
-  "/static/javascript/talkvance-wordtap.js?v=58",
-  "/static/javascript/talkvance-i18n.js?v=58",
-  "/static/javascript/talkvance-engine.js?v=58",
-  "/static/javascript/talkvance-alphabets.js?v=58",
-  "/static/javascript/talkvance-srs-ui.js?v=58",
-  "/static/javascript/talkvance-verbs.js?v=58",
-  "/static/javascript/talkvance-private.js?v=61",
-  "/static/javascript/phoneme-diagnostics.js?v=1",
-  "/static/javascript/callbacks.js?v=58",
-  "/static/javascript/grammar.js?v=58",
-  "/static/javascript/conversations.js?v=58",
-  "/static/javascript/ielts.js?v=59",
+  "/static/css/style-new.css?v=68",
+  "/static/javascript/talkvance-guard.js?v=68",
+  "/static/javascript/talkvance-mascots.js?v=68",
+  "/static/javascript/talkvance-audio.js?v=68",
+  "/static/javascript/talkvance-icons.js?v=68",
+  "/static/javascript/talkvance-modals.js?v=68",
+  "/static/javascript/talkvance-wordtap.js?v=68",
+  "/static/javascript/talkvance-i18n.js?v=68",
+  "/static/javascript/talkvance-cloud.js?v=68",
+  "/static/javascript/talkvance-engine.js?v=68",
+  "/static/javascript/talkvance-alphabets.js?v=68",
+  "/static/javascript/talkvance-srs-ui.js?v=68",
+  "/static/javascript/talkvance-verbs.js?v=68",
+  "/static/javascript/talkvance-private.js?v=68",
+  "/static/javascript/phoneme-diagnostics.js?v=68",
+  "/static/javascript/callbacks.js?v=68",
+  "/static/javascript/grammar.js?v=68",
+  "/static/javascript/conversations.js?v=68",
+  "/static/javascript/ielts.js?v=68",
   "/static/images/talkvance_hero_stack_light.webp?v=58",
   "/static/images/talkvance_hero_stack_dark.webp?v=58",
   "/static/images/talkvance_logo_v2.png?v=3",
@@ -41,6 +42,7 @@ const SHELL_ASSETS = [
   "/static/images/ielts_logo_dark.png?v=2",
   "/static/images/talktastic_logo.png?v=1",
   "/static/images/episoden_logo.png?v=1",
+  "/static/images/founder_bayuaji.webp?v=1",
   "/static/images/whatsapp_circle.png",
   "/data/samples_en.json",
   "/data/offline_en.json",
@@ -184,24 +186,20 @@ self.addEventListener("fetch", (event) => {
     url.pathname === "/ielts";
 
   if (isHtmlNav) {
-    // Stale-While-Revalidate: instant <5ms navigation from cache + silent background refresh!
+    // True Network-First for HTML pages: desktop & mobile always load latest HTML/versioned CSS/JS online,
+    // falling back to cached pages only when offline.
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
-        cache.match(req).then((cached) => {
-          const networkPromise = fetch(req, { cache: "no-cache" })
-            .then((res) => {
-              if (res && res.status === 200 && res.type === "basic") {
-                cache.put(req, res.clone()).catch(() => {});
-              }
-              return res;
-            })
-            .catch(() => null);
-          if (cached) {
-            event.waitUntil(networkPromise);
-            return cached;
-          }
-          return networkPromise.then((res) => res || cache.match("/") || new Response("Offline", { status: 503 }));
-        })
+        fetch(req, { cache: "no-cache" })
+          .then((res) => {
+            if (res && res.status === 200 && res.type === "basic") {
+              cache.put(req, res.clone()).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() =>
+            cache.match(req).then((cached) => cached || cache.match("/") || new Response("Offline", { status: 503 }))
+          )
       )
     );
     return;

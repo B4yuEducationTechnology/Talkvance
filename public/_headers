@@ -17,10 +17,10 @@
   X-Robots-Tag: noindex, nofollow, noai, noimageai
 
 /static/css/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate
 
 /static/javascript/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate
   X-Robots-Tag: noindex, noai
 
 /static/images/*

@@ -2596,7 +2596,7 @@
         if (document.getElementById('tvCloudScriptLoader') || global.TalkVanceCloud) return;
         const s = document.createElement('script');
         s.id = 'tvCloudScriptLoader';
-        s.src = '/static/javascript/talkvance-cloud.js?v=60';
+        s.src = '/static/javascript/talkvance-cloud.js?v=68';
         s.defer = true;
         document.head.appendChild(s);
     }
