@@ -1,74 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://talkvance.pages.dev/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://talkvance.web.id/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://talkvance.pages.dev/grammar</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://talkvance.web.id/grammar</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://talkvance.pages.dev/ielts</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://talkvance.web.id/ielts</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://talkvance.pages.dev/speaking</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://talkvance.web.id/speaking</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://talkvance.pages.dev/arena</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://talkvance.web.id/arena</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://talkvance.pages.dev/conversations</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://talkvance.web.id/conversations</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://talkvance.pages.dev/stories</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://talkvance.web.id/stories</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://talkvance.pages.dev/phonics</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://talkvance.web.id/phonics</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://talkvance.pages.dev/alphabets</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://talkvance.web.id/alphabets</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://talkvance.pages.dev/frameworks</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://talkvance.web.id/frameworks</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://talkvance.pages.dev/vocabulary</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://talkvance.web.id/vocabulary</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://talkvance.pages.dev/privacy</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://talkvance.web.id/private</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://talkvance.web.id/privacy</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.40</priority>
   </url>

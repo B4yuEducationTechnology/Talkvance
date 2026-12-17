@@ -55,7 +55,7 @@
         document.addEventListener('DOMContentLoaded', function () {
             const banner = document.createElement('div');
             banner.style.cssText = 'position:fixed;inset:0;z-index:999999;background:#0e0312;color:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:system-ui,sans-serif;';
-            banner.innerHTML = '<h2 style="margin:0 0 10px;">TalkVance Original Edition</h2><p style="max-width:460px;line-height:1.6;color:#cbd5e1;">This copy is hosted on an unauthorized domain. Please visit the official TalkVance website.</p><a href="https://talkvance.netlify.app" style="margin-top:14px;padding:10px 20px;border-radius:999px;background:#3cb1f5;color:#081226;font-weight:700;text-decoration:none;">Open Official TalkVance</a>';
+            banner.innerHTML = '<h2 style="margin:0 0 10px;">TalkVance Original Edition</h2><p style="max-width:460px;line-height:1.6;color:#cbd5e1;">This copy is hosted on an unauthorized domain. Please visit the official TalkVance website.</p><a href="https://talkvance.web.id" style="margin-top:14px;padding:10px 20px;border-radius:999px;background:#3cb1f5;color:#081226;font-weight:700;text-decoration:none;">Open Official TalkVance</a>';
             document.body.innerHTML = '';
             document.body.appendChild(banner);
         });

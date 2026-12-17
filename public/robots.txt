@@ -69,4 +69,4 @@ Allow: /
 Disallow: /api/
 Disallow: /data/
 
-Sitemap: https://talkvance.pages.dev/sitemap.xml
+Sitemap: https://talkvance.web.id/sitemap.xml
